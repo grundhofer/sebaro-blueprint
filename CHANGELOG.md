@@ -14,6 +14,8 @@ Regeln, geänderte Werte und neue Seiten; **Korrektur** für Wortlaut, Beispiele
   - Geändert: STA-04, FAR-07, BEL-09. Tags und der Marker „Beispieldaten“ tragen die Haarlinie in `border` statt
     des Bedienrands in `border-strong`: Sie sind nie bedienbar und sollen nicht wie Tasten aussehen. Seite
     `design/parts/tag.md`.
+  - Geändert: EBE-07, FOR-01. Menüzeilen stehen 4 px im Rahmen, ihr Grund beim Darüberfahren und Drücken ist mit
+    8 px gerundet; die Wörter bleiben 16 px vom Rahmen (im Fenster 12 px). Seite `design/parts/menu.md`.
 
 - TEC-09: Die Prüfung nennt, was ein Release-Build einer Android-App am Rechtlichen in „Über“ prüft: die gelesene
   Lizenzliste und die Titel „Datenschutz“, „Impressum“ und „Lizenzen“. Die Regel selbst bleibt.
