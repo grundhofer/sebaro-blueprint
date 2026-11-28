@@ -6,7 +6,7 @@ The rare actions of an area behind one button („Mehr“), and the choices of a
 
 ## States
 
-- Item: hover fill, focus ring inside the row. Without a target it is disabled in `text-muted`.
+- Item: a rounded hover fill inside the frame, focus ring inside the row. Without a target it is disabled in `text-muted`.
 - Delete item: danger word and icon, last after a hairline, without the 45° cut.
 - Check item: a check slot at the start, the check in `accent` when chosen; the slot stays empty otherwise, so the
   words align.
@@ -15,12 +15,12 @@ The rare actions of an area behind one button („Mehr“), and the choices of a
 
 - It opens under its button, above it without room below, always inside the window.
 - Opening focuses the first item. The arrow keys move and wrap, Home and End jump, typed letters jump to the next
-  item that starts with them. Escape closes and returns focus to the button, Tab closes and moves on, a press
+  item starting with them. Escape closes and returns focus to the button, Tab closes and moves on, a press
   outside closes. A chosen item closes the menu first, then acts.
 - A submenu opens on a press, → or Enter, never on hover; ← and Escape close it. It stands beside its parent; where
   no side has room it takes the parent's place with a back row „‹ <name>“ first.
 - A change of the window's width or a scroll of the page closes every level.
-- A shortcut stands at the end of its row and goes under the words at large text.
+- A shortcut ends its row; at large text it goes under the words.
 
 ## Rules
 

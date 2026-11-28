@@ -8,6 +8,8 @@ The tile identifies an app. Grid and list show several apps on a website.
 
 - The tile comes ready-made from the product's kit in three sizes and draws its colours itself. Below the smallest
   size the small form of the sign is used.
+- Under the symbol stands the lime foot: a thin band across the whole width, a little under a fifth of the edge,
+  with an ink line above it. The kit draws it; never draw or change it yourself. [K25]
 - When the app's name stands next to the tile, the tile is hidden from screen readers; otherwise the tile itself
   speaks the name.
 - App grid: columns divided by hairlines, one on a phone, two on a tablet, four on a desktop, without a card fill
