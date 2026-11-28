@@ -12,3 +12,5 @@ same shape with the word „Beispieldaten“.
 - A tag is a fact, not an emphasis: it has the regular weight.
 - Sample data carries the marker „Beispieldaten“. [K27]
 - Never a pill. [FOR-06]
+- Its frame is the hairline, not the control edge: a tag is never clickable and must not look like a button.
+  [STA-04, FAR-07]

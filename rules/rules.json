@@ -377,8 +377,8 @@
    "id": "FAR-07",
    "area": "farbe",
    "title": "Haarlinie gliedert, border-strong begrenzt",
-   "rule": "Trenne Zeilen und Abschnitte mit 1 px border. Begrenze Bedienelemente (Nebenaktionen, Tags, Feldgrundlinien, Schalter aus, Radio-Ring) und Chart-Achsen mit border-strong (≥ 3 : 1). Eine Haarlinie ist nie die einzige Grenze eines Bedienelements.",
-   "rule_en": "border = decorative 1 px hairline; border-strong = control boundaries and chart axes (≥ 3:1); a hairline is never a control's only boundary.",
+   "rule": "Trenne Zeilen und Abschnitte mit 1 px border. Begrenze Bedienelemente (Nebenaktionen, Feldgrundlinien, Schalter aus, Radio-Ring) und Chart-Achsen mit border-strong (≥ 3 : 1). Tags und der Marker „Beispieldaten“ sind keine Bedienelemente und tragen die Haarlinie (STA-04). Eine Haarlinie ist nie die einzige Grenze eines Bedienelements.",
+   "rule_en": "border = decorative 1 px hairline; border-strong = control boundaries and chart axes (≥ 3:1); tags and the sample-data marker are no controls and take the hairline (STA-04); a hairline is never a control's only boundary.",
    "why": "border hat nur 1,29 / 1,55 : 1 auf bg; Bediengrenzen brauchen 3 : 1 (WCAG 1.4.11).",
    "do": "Feldgrundlinie und Nebenaktion in --sb-color-border-strong.",
    "dont": "Eingabefeld nur mit --sb-color-border umrahmen.",
@@ -389,7 +389,7 @@
    "status": "entschieden",
    "check": "Kontrast border-strong gegen den Grund jedes Bedienelements ≥ 3 : 1; kein Bedienelement, dessen einzige Kante --sb-color-border ist.",
    "example_hint": "sb-secondary-action mit border-strong-Rand; falsch: gleiche Taste mit hellgrauer Haarlinie, die im Hellmodus kaum sichtbar ist.",
-   "changed": "2026-11-25"
+   "changed": "2026-11-28"
   },
   {
    "id": "FAR-08",
@@ -1644,19 +1644,19 @@
    "id": "STA-04",
    "area": "status",
    "title": "Tags sind umrandete Wörter",
-   "rule": "Zeig Kennzeichen („Android“, „Web“, „macOS“, „Verfügbar“, „Beta“) als umrandetes Wort: 1 px border-strong, Radius 4, Innenabstand 1 8, caption-Gewicht. Tags sind nicht klickbar und tragen nie eine Statusfarbe; „Beta“ ist ein Tag, kein Status. Ein #Schlagwort, das zu einer Liste führt, ist ein Link im Link-Stil, nie ein Tag.",
-   "rule_en": "Tags: outlined word (1 px border-strong, radius 4, padding 1 8, caption weight), not interactive, never a status colour; „Beta“ is a tag. A #tag that leads to a list is a link in the link style, never a tag.",
-   "why": "Ein Tag ist eine Tatsache, keine Betonung.",
+   "rule": "Zeig Kennzeichen („Android“, „Web“, „macOS“, „Verfügbar“, „Beta“) als umrandetes Wort: 1 px Haarlinie in border, Radius 4, Innenabstand 1 8, caption-Gewicht. Tags sind nicht klickbar und tragen nie eine Statusfarbe; „Beta“ ist ein Tag, kein Status. Ein #Schlagwort, das zu einer Liste führt, ist ein Link im Link-Stil, nie ein Tag.",
+   "rule_en": "Tags: outlined word (1 px border hairline, radius 4, padding 1 8, caption weight), not interactive, never a status colour; „Beta“ is a tag. A #tag that leads to a list is a link in the link style, never a tag.",
+   "why": "Ein Tag ist eine Tatsache, keine Betonung. Er ist nie bedienbar, darum trägt er die Haarlinie und nicht den Bedienrand: Er soll nicht wie eine Taste aussehen.",
    "do": "<li class='sb-tag'>Beta</li> auf der App-Karte.",
    "dont": "Orange gefülltes Beta-Badge; klickbarer Tag; ein klickbares #Schlagwort als umrandetes Wort.",
-   "numbers": "Rand 1px; Radius 4px; Padding 1px 8px; caption 14/20 400",
+   "numbers": "Rand 1px border; Radius 4px; Padding 1px 8px; caption 14/20 400",
    "platforms": [
     "alle"
    ],
    "status": "entschieden",
    "check": "Review; keine Statusfarbe in .sb-tag.",
    "example_hint": "App-Karte mit Tags „Android“ „Verfügbar“ „Beta“ und ein #Schlagwort als Link; falsch: orange Beta-Pille.",
-   "changed": "2026-11-21"
+   "changed": "2026-11-28"
   },
   {
    "id": "STA-05",
@@ -2669,18 +2669,18 @@
    "area": "belege",
    "title": "Veraltet und Beispieldaten kennzeichnen",
    "rule": "Ersetz bei veralteten Fakten jede Aussage durch den Hinweis „Nicht für diese Version geprüft (geprüft für <v> am <Datum>)“ mit warning-Glyphe; auf Websites entfallen Ziffern und Sätze ganz. Markier jede Anzeige mit Demo- oder erfundenen Daten mit „Beispieldaten“ neben dem Titel.",
-   "rule_en": "Stale facts: a notice replaces every claim (web: digits and sentences not rendered); demo data carries the „Beispieldaten“ marker (1 px border-strong, radius 4, caption).",
+   "rule_en": "Stale facts: a notice replaces every claim (web: digits and sentences not rendered); demo data carries the „Beispieldaten“ marker (1 px border hairline, radius 4, caption).",
    "why": "Die Seite sagt nichts, was sie nicht belegen kann; erfundene Daten nie als echt ausgeben.",
    "do": ".sb-stale-notice; <span class='sb-demo-marker'>Beispieldaten</span>; Compose SbDemoMarker.",
    "dont": "Alte Aussagen mit neuer Version zeigen; Demo-Belege ohne Marker.",
-   "numbers": "Marker 1 px border-strong, Radius 4, caption",
+   "numbers": "Marker 1 px border, Radius 4, caption",
    "platforms": [
     "alle"
    ],
    "status": "entschieden",
    "check": "Negativtest mit data-sb-running-version; jeder Demo-Faktenblock enthält „Beispieldaten“.",
    "example_hint": "Datenschutz-Ansicht normal und veraltet, Belegliste mit Marker; falsch: Demo-Belege ohne Marker.",
-   "changed": "2026-11-21"
+   "changed": "2026-11-28"
   },
   {
    "id": "BEL-10",

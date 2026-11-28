@@ -10,6 +10,11 @@ Regeln, geänderte Werte und neue Seiten; **Korrektur** für Wortlaut, Beispiele
 
 ## Unveröffentlicht
 
+- Feinschliff der Oberfläche, etwas moderner und ruhiger:
+  - Geändert: STA-04, FAR-07, BEL-09. Tags und der Marker „Beispieldaten“ tragen die Haarlinie in `border` statt
+    des Bedienrands in `border-strong`: Sie sind nie bedienbar und sollen nicht wie Tasten aussehen. Seite
+    `design/parts/tag.md`.
+
 - TEC-09: Die Prüfung nennt, was ein Release-Build einer Android-App am Rechtlichen in „Über“ prüft: die gelesene
   Lizenzliste und die Titel „Datenschutz“, „Impressum“ und „Lizenzen“. Die Regel selbst bleibt.
 - Korrektur: Der Skill nennt beim Bauen die Sicherung neben Rahmen, Einstellungen, „Über“ und Lizenzen; ohne Inhalte der
