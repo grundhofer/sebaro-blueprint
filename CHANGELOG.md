@@ -10,6 +10,9 @@ Regeln, geänderte Werte und neue Seiten; **Korrektur** für Wortlaut, Beispiele
 
 ## Unveröffentlicht
 
+- Korrektur: Der Skill nennt beim Bauen die Sicherung neben Rahmen, Einstellungen, „Über“ und Lizenzen; ohne Inhalte der
+  Person fällt sie weg (TEC-15). `rules/home.json`: TEC-15 auf Android „usage“ statt „missing“, die Vorlage bringt den
+  Baustein mit. `design/parts/range.md`: der runde Daumen gilt fürs Web, auf Android ist er der Balken der Plattform.
 - Geändert: MOB-12. Die Filterwahl einer Kamera für Seiten kennt einen vierten Filter „Verbessert“ an zweiter
   Stelle, wo die App ihn anbietet: weißes Papier, ausgeglichene Schatten, die Farben bleiben (Stempel, Textmarker).
   Die Bildrechnung bringt die App mit; ohne Angabe bleibt es bei drei Filtern. Regler darunter sind Regler des

@@ -26,4 +26,4 @@ A value, or a span between two values, on a continuous scale or in steps.
 
 - The chosen part is the `accent` mark, never lime. [K4]
 - The value always stands as text beside the control.
-- The thumb is round; rail and fill have square ends. [FOR-06]
+- On the web the thumb is round; rail and fill have square ends. [FOR-06]
