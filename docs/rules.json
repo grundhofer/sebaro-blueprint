@@ -4107,9 +4107,9 @@
     "alle"
    ],
    "status": "entschieden",
-   "check": "export_system.py --verify: LICENSE.md im Export und unverändert. Im Produkt ohne Werkstatt: node sebaro/checks/verify-export.mjs --strict. Die Lizenzliste nennt alles Ausgelieferte mit seinem Lizenztext; ein Release-Build bricht ab, solange der Platzhalter des Anbietertexts steht.",
+   "check": "export_system.py --verify: LICENSE.md im Export und unverändert. Im Produkt ohne Werkstatt: node sebaro/checks/verify-export.mjs --strict. Die Lizenzliste nennt alles Ausgelieferte mit seinem Lizenztext; ein Release-Build bricht ab, solange der Platzhalter des Anbietertexts steht. In einer Android-App bricht er auch ab, wenn keine Quelle der App die Lizenzliste des Builds liest oder das Paket von „Über“ einen der Titel „Datenschutz“, „Impressum“ und „Lizenzen“ nicht benutzt; eine App, die ihre Lizenzliste bewusst selbst führt, nennt dafür deren Datei.",
    "example_hint": "Tabelle Dateiart → Lizenz; falsch: App-Kachel mit „MIT“.",
-   "changed": "2026-11-21"
+   "changed": "2026-11-28"
   },
   {
    "id": "TEC-10",

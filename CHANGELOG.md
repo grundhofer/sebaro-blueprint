@@ -10,6 +10,8 @@ Regeln, geänderte Werte und neue Seiten; **Korrektur** für Wortlaut, Beispiele
 
 ## Unveröffentlicht
 
+- TEC-09: Die Prüfung nennt, was ein Release-Build einer Android-App am Rechtlichen in „Über“ prüft: die gelesene
+  Lizenzliste und die Titel „Datenschutz“, „Impressum“ und „Lizenzen“. Die Regel selbst bleibt.
 - Korrektur: Der Skill nennt beim Bauen die Sicherung neben Rahmen, Einstellungen, „Über“ und Lizenzen; ohne Inhalte der
   Person fällt sie weg (TEC-15). `rules/home.json`: TEC-15 auf Android „usage“ statt „missing“, die Vorlage bringt den
   Baustein mit. `design/parts/range.md`: der runde Daumen gilt fürs Web, auf Android ist er der Balken der Plattform.
