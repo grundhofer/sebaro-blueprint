@@ -17,12 +17,21 @@ Regeln, geänderte Werte und neue Seiten; **Korrektur** für Wortlaut, Beispiele
 - Regler (`design/parts/range.md`): ein Baustein für Android (`SbSlider`) und React (`Range`) neben `sb-range`;
   Schritte als Abstand, Tasten, Name und Wert für den Screenreader, gesperrter Zustand und erzwungene Farben.
 
-- Neu, vorläufig: TEC-15. Jede App mit Inhalten der Person sichert sie von selbst in einen Ordner, den die Person
+- Neu: TEC-15. Jede App mit Inhalten der Person sichert sie von selbst in einen Ordner, den die Person
   über die Ordnerwahl des Systems gewählt hat, verschlüsselt mit einem einmal aus ihrem Passwort abgeleiteten
   Schlüssel (PBKDF2-HMAC-SHA256, Salt je Reihe), den ein Keystore-Schlüssel versiegelt; das Passwort wird nie
   gespeichert, jede Datei geht allein mit dem Passwort auf. Täglich oder wöchentlich und kurz nach einer Änderung,
   die neuesten Dateien bleiben, neutrale Namen, ein ruhiger Hinweis; „Aus Sicherung wiederherstellen“ neben der
-  Hauptaktion der leeren Kernansicht. Neue Seite `design/parts/backup.md`.
+  Hauptaktion der leeren Kernansicht. Inhalte der Person sind, was sie über die Zeit anlegt oder erfasst und nach
+  einem Verlust nicht in wenigen Minuten neu anlegen kann; eine App ohne solche Inhalte (nur Einstellungen oder
+  Voreinstellungen eines Werkzeugs wie ein Würfelset) hat keine Sicherung und keine ihrer Berechtigungen. Neue Seite
+  `design/parts/backup.md`.
+- TEC-13: Außerhalb des verschlüsselten Speichers darf neben den Geheimnissen der Zugangssperre auch der Schlüssel
+  der automatischen Sicherung liegen, versiegelt mit einem eigenen Keystore-Schlüssel (TEC-15). TEC-12: Die
+  automatische Sicherung in einen Ordner, den die Person gewählt hat, ist eine Handlung der Person (TEC-15).
+- TEC-14: Auch die Berechtigungen einer Bibliothek zählen; WorkManager bringt vier mit und kommt nur mit einer
+  Aufgabe, die die App hat, etwa der automatischen Sicherung. Die Prüfung nennt den Vergleich der Berechtigungen
+  des Release mit `release-permissions.txt` in der CI des Starters.
 
 - Neue Produktart Browser-Erweiterung (Chrome und Firefox, Manifest V3): Seite `design/platforms/extension.md`, Zeile
   `browser-extension` in der Tabelle des Skills und im Abschnitt für die `AGENTS.md`. Neuer Bereich „Plattform

@@ -1,9 +1,9 @@
 # Automatic backup
 
-Android only · a settings row, its view and the restore form, built from existing parts
+Android apps with the person's content · a settings row, its view and the restore form, built from existing parts
 
-Backs up everything the person stored, by itself and encrypted, into a folder they chose: the way back after a
-lost or broken phone, which the system's move to a new phone does not give for sensitive data.
+Backs up everything the person stored, by itself, encrypted, into a folder they chose: the way back after a lost
+or broken phone, which the move to a new phone does not give for sensitive data.
 
 ## States
 
