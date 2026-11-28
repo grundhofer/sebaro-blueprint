@@ -2742,19 +2742,20 @@
    "id": "ZEI-07",
    "area": "zeichen",
    "title": "Zeichen nie verändern",
-   "rule": "Färb ein Zeichen nie um, dreh, streck oder umrande es nicht und leg es nicht auf ein Foto. Auf der Kachel steht nur das Symbol, kein Kürzel, nie Wörter oder Namen. Kacheln kommen generiert aus brand/signs.json und werden unverändert eingebunden; bearbeite nie die eingefügten Kopien.",
-   "rule_en": "Never recolour, rotate, stretch or outline a sign or put it on a photo; a tile carries only the symbol, no code, never words or names; tiles are generated from brand/signs.json and inlined unchanged.",
+   "rule": "Färb ein Zeichen nie um, dreh, streck oder umrande es nicht und leg es nicht auf ein Foto. Auf der Kachel steht nur das Symbol über dem lindgrünen Fuß, kein Kürzel, nie Wörter oder Namen. Der Fuß ist schmal: ein Band über die ganze Breite, knapp ein Fünftel der Kante hoch, mit einer Tintenlinie darüber. Kacheln kommen generiert aus brand/signs.json und werden unverändert eingebunden; bearbeite nie die eingefügten Kopien.",
+   "rule_en": "Never recolour, rotate, stretch or outline a sign or put it on a photo; a tile carries only the symbol over the lime foot (a full-width band a little under a fifth of the edge high, with an ink line above it), no code, never words or names; tiles are generated from brand/signs.json and inlined unchanged.",
    "why": "Das Zeichen wird per Code gezeichnet; unverändert bleibt es in jeder erzeugten Ausgabe dasselbe.",
    "do": "tools/inline_assets.py; generiertes SVG mit role img, aria-label, title.",
    "dont": "Handbearbeitete Pfade; Familienfarben im Seiten-CSS; Zeichen auf Foto; „Tagwerk“ oder „Neu“ in der Kachel.",
-   "numbers": "",
+   "numbers": "Fuß: Band 13,5 von 72 Einheiten der Kante, Tintenlinie darüber 3 (ab 32 px; bei 48 px Band 9 px, Linie 2 px), unter 32 px 4,5 (bei 16 px Band 3 px, Linie 1 px)",
    "platforms": [
     "alle"
    ],
    "status": "entschieden",
    "check": "python3 tools/inline_assets.py --check; signs.py check.",
-   "example_hint": "Kachel unverändert mit Kürzel; falsch: gedrehte, umrandete Kachel mit dem App-Namen darin.",
-   "changed": "2026-11-21"
+   "example_hint": "Kachel unverändert, Symbol über dem schmalen Fuß; falsch: gedrehte, umrandete Kachel mit dem App-Namen darin.",
+   "changed": "2026-11-28",
+   "note": "Vorläufig: das Maß des Fußes."
   },
   {
    "id": "ZEI-13",

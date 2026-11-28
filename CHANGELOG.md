@@ -16,6 +16,9 @@ Regeln, geänderte Werte und neue Seiten; **Korrektur** für Wortlaut, Beispiele
     `design/parts/tag.md`.
   - Geändert: EBE-07, FOR-01. Menüzeilen stehen 4 px im Rahmen, ihr Grund beim Darüberfahren und Drücken ist mit
     8 px gerundet; die Wörter bleiben 16 px vom Rahmen (im Fenster 12 px). Seite `design/parts/menu.md`.
+  - Geändert: ZEI-07. Der lindgrüne Fuß der Kachel ist schmaler: Das Band ist knapp ein Fünftel der Kante hoch
+    (13,5 statt 18,5 von 72 Einheiten), die Tintenlinie darüber bei 48 px 2 px und bei 16 px 1 px; das Symbol rückt
+    mit der Linie nach unten. Vorläufig: das Maß. Seite `design/parts/app-sign-tile.md`.
 
 - TEC-09: Die Prüfung nennt, was ein Release-Build einer Android-App am Rechtlichen in „Über“ prüft: die gelesene
   Lizenzliste und die Titel „Datenschutz“, „Impressum“ und „Lizenzen“. Die Regel selbst bleibt.
