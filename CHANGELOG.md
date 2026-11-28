@@ -10,6 +10,13 @@ Regeln, geänderte Werte und neue Seiten; **Korrektur** für Wortlaut, Beispiele
 
 ## Unveröffentlicht
 
+- Geändert: MOB-12. Die Filterwahl einer Kamera für Seiten kennt einen vierten Filter „Verbessert“ an zweiter
+  Stelle, wo die App ihn anbietet: weißes Papier, ausgeglichene Schatten, die Farben bleiben (Stempel, Textmarker).
+  Die Bildrechnung bringt die App mit; ohne Angabe bleibt es bei drei Filtern. Regler darunter sind Regler des
+  Systems. Vorläufig: Wort und Stelle. Seite `design/parts/camera-and-photos.md`.
+- Regler (`design/parts/range.md`): ein Baustein für Android (`SbSlider`) und React (`Range`) neben `sb-range`;
+  Schritte als Abstand, Tasten, Name und Wert für den Screenreader, gesperrter Zustand und erzwungene Farben.
+
 - Neu: TEC-15. Jede App mit Inhalten der Person sichert sie von selbst in einen Ordner, den die Person
   über die Ordnerwahl des Systems gewählt hat, verschlüsselt mit einem einmal aus ihrem Passwort abgeleiteten
   Schlüssel (PBKDF2-HMAC-SHA256, Salt je Reihe), den ein Keystore-Schlüssel versiegelt; das Passwort wird nie
