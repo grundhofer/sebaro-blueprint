@@ -35,6 +35,7 @@
         "sb-primary-action__bar",
         "sb-primary-action__label",
         "sb-prose",
+        "sb-range__value",
         "sb-toc",
         "sb-view",
         "sb-window"

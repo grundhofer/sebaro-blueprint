@@ -10,6 +10,10 @@ Regeln, geänderte Werte und neue Seiten; **Korrektur** für Wortlaut, Beispiele
 
 ## Unveröffentlicht
 
+- Kopie des Systems auf sebaro Foundry v3.4.0 (vorher v3.1.2): Tags mit Haarlinie, eingerückte Menüzeilen,
+  weiche Hover-Flächen und der schmalere Fuß der App-Kachel, auch in der Kachel und den Favicons dieser Website;
+  dazu der Baustein Rückmeldung und der Regler. Die Notizen für Produkte stehen in `docs/sebaro/CHANGES.md`.
+
 - Feinschliff der Oberfläche, etwas moderner und ruhiger:
   - Geändert: STA-04, FAR-07, BEL-09. Tags und der Marker „Beispieldaten“ tragen die Haarlinie in `border` statt
     des Bedienrands in `border-strong`: Sie sind nie bedienbar und sollen nicht wie Tasten aussehen. Seite
