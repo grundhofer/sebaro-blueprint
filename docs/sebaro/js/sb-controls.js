@@ -20,7 +20,10 @@
 //   [data-sb-opens="id"]    opens <dialog id> as a modal; the dialog's form method="dialog" closes it; a press on the
 //                           scrim of a dialog.sb-dialog cancels it like Escape ("cancel", then close), unless the
 //                           press began inside it or a field of it has changed since it opened
-//   .sb-range__track        keeps the accent fill between the handles (--sb-range-from / --sb-range-to, 0..1)
+//   .sb-range__track        keeps the accent fill between the handles (--sb-range-from / --sb-range-to, 0..1); a
+//                           handle with data-sb-value="{} Gläser" gets its aria-valuetext from it on every change ({} =
+//                           the value as a number of the element's language), and a range with one handle shows the
+//                           same words in its .sb-range__value
 //   [data-sb-indeterminate] sets checkbox.indeterminate (no HTML attribute exists for it)
 //   .sb-tabs [role="tab"]   aria-selected + hidden on the tab panels (not for aria-disabled="true")
 //   .sb-code__copy          copies the code of its block; the label says „Kopiert“ for 2 s
@@ -480,6 +483,17 @@
     var to = inputs.length > 1 ? Math.max(frac(inputs[0]), frac(inputs[1])) : frac(inputs[0]);
     track.style.setProperty("--sb-range-from", String(from));
     track.style.setProperty("--sb-range-to", String(to));
+    for (var i = 0; i < inputs.length; i++) {
+      var form = inputs[i].getAttribute("data-sb-value");
+      if (form == null) continue;
+      var holder = inputs[i].closest("[lang]");
+      var number = parseFloat(inputs[i].value), shown;
+      try { shown = new Intl.NumberFormat((holder || document.documentElement).getAttribute("lang") || "de").format(number); } catch (e) { shown = String(number); }
+      var words = form.split("{}").join(shown);
+      inputs[i].setAttribute("aria-valuetext", words);
+      var value = inputs.length === 1 && track.parentElement && track.parentElement.querySelector(".sb-range__value");
+      if (value) value.textContent = words;
+    }
   }
   document.addEventListener("input", function (event) {
     var track = closestIn(event, ".sb-range__track");

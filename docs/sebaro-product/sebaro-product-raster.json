@@ -6,35 +6,35 @@
   "chromium": "153.0.8010.12",
   "files": {
     "web/favicon.ico": {
-      "sha256": "e18aa7ff2c8cafd7773cfa5668e51bc047cac9dd57f7f84fadebfb4150884526",
+      "sha256": "24e66fdcc674fabfbcff3ac7e27c4b0246b5019ecd5979153ea9590cbfcbcc18",
       "sources": {
-        "render/web/favicon-32.svg": "214d65c393750dfad721917dce566ec6a9ee0a6ad00eed0833999d3051d841ed",
-        "render/web/favicon-16.svg": "cbf58c3eaad5858e3c89eb493eaaa255ecd9b6df3ba0d2656b80ad4678a3ff46",
-        "render/web/favicon-48.svg": "214d65c393750dfad721917dce566ec6a9ee0a6ad00eed0833999d3051d841ed"
+        "render/web/favicon-32.svg": "4a8fa4ca6a7ad4e343b2edbbe9d5a23053663bf7eb9df512c9e1908a878efe44",
+        "render/web/favicon-16.svg": "19b6b38e32f9d68ab4afd0b7084a5971286503f55b5cf8aa87eaec754e048d81",
+        "render/web/favicon-48.svg": "4a8fa4ca6a7ad4e343b2edbbe9d5a23053663bf7eb9df512c9e1908a878efe44"
       }
     },
     "web/apple-touch-icon.png": {
-      "sha256": "d2dd3324058b6f61ac2b0c089498be9549297239f3c021dcf86521fbda326d46",
+      "sha256": "381aa6bcbc486ba82de53bcc7e66c6654aec57c9035ffb2c58f10047976e5e0e",
       "sources": {
-        "render/web/apple-touch-icon.svg": "a9e65c6a294205407f3316c0b116ff63b592e14850a9a357d525c42212b4601e"
+        "render/web/apple-touch-icon.svg": "63bdea77d6b7af7ee1f143a97fddf069a8631532d14f13db90410338d4aa34e1"
       }
     },
     "web/icon-192.png": {
-      "sha256": "41512826b91bd4f8e89c3c1b7f58ea5d043fd0bad339e33a3a6fbb2b30dff422",
+      "sha256": "dd4f05c39e35da09d0c54ed14dc5005e80766f42a28a056c5c0003dd47d221cb",
       "sources": {
-        "render/web/icon-192.svg": "b213737def7fb8431a3586f4e93f14b455a5aba0fd13b75c63a2150a9d557780"
+        "render/web/icon-192.svg": "cf3d19ba8940d73311190e1e2f02bd2ab50b2c2c917ce22a9b393fbcc2380e92"
       }
     },
     "web/icon-512.png": {
-      "sha256": "62443fef50f5c753fe48f9fcfdb9b21bad0cd53c1a8950ed9ae9e01c4c955520",
+      "sha256": "4fdb98065790afa783e176661b1494b42792ea963203f1d82eb64bcfd9403c96",
       "sources": {
-        "render/web/icon-512.svg": "db889aea0323817ab4c892e8a9a18303afd1f8f8b263ffa8eb7e5016e1d87d08"
+        "render/web/icon-512.svg": "64eed2ca2462abc457cf3445f0fe42d78a7a4a7c8d935a8b78383fe7aa61ce5a"
       }
     },
     "web/icon-mask.png": {
-      "sha256": "83f9077dc058a4fb8b028f5a4382785e4cf632a362d76e60856d0bcb624e1085",
+      "sha256": "c439c35de75faaea2f0f00365f2c5c1ef4a0569593275aed1483856abf0538a4",
       "sources": {
-        "render/web/icon-mask.svg": "0eb5df2831e22b71c935fdce74cb1b9c532a02f8cc8220ccfb503c99cb740173"
+        "render/web/icon-mask.svg": "d6b0e133d7ffebe9c39f9c6877eb73a599dc144b8af505043a4a6d44e87ea512"
       }
     }
   }
