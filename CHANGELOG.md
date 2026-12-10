@@ -10,6 +10,11 @@ Regeln, geänderte Werte und neue Seiten; **Korrektur** für Wortlaut, Beispiele
 
 ## Unveröffentlicht
 
+- Geändert (Entscheidung des Inhabers 2026-12-10): Ein Passwortfeld darf seinen Wert zeigen. Neben dem Feld steht
+  „Passwort zeigen“; es zeigt den Wert, wie getippt, und verbirgt ihn wieder, beginnt bei jedem Besuch aus, Fokus
+  und Cursor bleiben. Beim Passwort einer Sicherung steht es immer, weil ein Tippfehler dort nicht zu beheben ist.
+  Vorher: keine Taste, die den Wert zeigt. Seite `design/parts/text-field.md`.
+
 - Kopie des Systems auf sebaro Foundry v3.4.0 (vorher v3.1.2): Tags mit Haarlinie, eingerückte Menüzeilen,
   weiche Hover-Flächen und der schmalere Fuß der App-Kachel, auch in der Kachel und den Favicons dieser Website;
   dazu der Baustein Rückmeldung und der Regler. Die Notizen für Produkte stehen in `docs/sebaro/CHANGES.md`.
