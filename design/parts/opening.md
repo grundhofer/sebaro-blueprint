@@ -11,7 +11,7 @@ action. The product's picture follows after it, outside the opening.
   in light and dark.
 - Whole words always fit their column: a title that would be too wide is set smaller until they do. Without scripts
   an editorial title has to fit by its wording.
-- Under the heading stands the zone: a short sentence first, the primary action last, an ink line above. On phones
+- Under the heading stands the zone: a short sentence first, the primary action last, a layer line above. On phones
   and at large text it wraps, and the action stays at the end.
 - The picture stands in a product area that holds exactly one picture: an image with a useful alt text, or a
   specimen that cannot be operated, on a neutral ground of its own inside a frame.

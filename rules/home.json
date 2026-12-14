@@ -1,5 +1,5 @@
 {
- "$comment": "Where each rule of rules.json lives. core = design/KERN.md (ref = rule number); view = design/views.md (ref = type key); component = carried by a part (design/parts/); words = writing sheet; platform-* = the page of the platform type (design/platforms/) and its starter; check = automatic check; extra-* = optional sheet; playbook = how to start a project; lowered = accessibility rule above the floor of KERN rule 30, kept as built, no longer required. For a 'component' rule, web and android give the finding of an audit of the parts on 2026-11-11 (read from the code, nothing rendered): carried = the part keeps the rule by itself, usage = the author needs the line in the part's page, missing = no part yet, n/a = the rule does not apply there.",
+ "$comment": "Where each rule of rules.json lives. core = design/KERN.md (ref = rule number); view = design/views.md (ref = type key); component = carried by a part (design/parts/); words = writing sheet; platform-* = the page of the platform type (design/platforms/) and its starter; check = automatic check; extra-* = optional sheet; playbook = how to start a project; lowered = accessibility rule above the floor of KERN rule 30, kept as built, no longer required. parked = rule of a platform sebaro builds nothing for now (iOS: MOB-05 to MOB-08), kept for its return, not applied. For a 'component' rule, web and android give the finding of an audit of the parts on 2026-11-11 (read from the code, nothing rendered): carried = the part keeps the rule by itself, usage = the author needs the line in the part's page, missing = no part yet, n/a = the rule does not apply there.",
  "rules": {
   "HAL-03": {
    "home": "core",
@@ -725,16 +725,16 @@
    "ref": "settings"
   },
   "MOB-05": {
-   "home": "platform-ios"
+   "home": "parked"
   },
   "MOB-06": {
-   "home": "platform-ios"
+   "home": "parked"
   },
   "MOB-07": {
-   "home": "platform-ios"
+   "home": "parked"
   },
   "MOB-08": {
-   "home": "platform-ios"
+   "home": "parked"
   },
   "MOB-09": {
    "home": "view",

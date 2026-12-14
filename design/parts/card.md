@@ -6,10 +6,10 @@ A framed group of settings or figures. Things of one kind in a list are rows, no
 
 ## States
 
-- Grouping card: `bg` with the ink line around it, a title, text and actions.
+- Grouping card: `bg` with the layer line around it, a title, text and actions.
 - A card that is one link: the link sits in the title and covers the card; hover is `hover-fill`, the focus ring
   stands on the card.
-- Item card, for many alike cards in a board or a collection: a thin `border-strong` edge instead of the ink line.
+- Item card, for many alike cards in a board or a collection: a thin `border-strong` edge instead of the layer line.
   The current card carries the `accent` place line at its start; no other card does.
 
 ## Rules

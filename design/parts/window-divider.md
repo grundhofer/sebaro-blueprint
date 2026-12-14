@@ -6,7 +6,7 @@ The line between a pane and the content of a window. Dragging it changes the pan
 
 ## States
 
-- Docked pane: the divider is the 2 px ink line. The line stays ink; only the pointer changes, and keyboard focus
+- Docked pane: the divider is the 2 px layer line. It keeps its colour; only the pointer changes, and keyboard focus
   shows the ring.
 - Collapsed pane: a hairline at the window's edge where the pane was; its target stays.
 - Pane as an overlay (narrow window): no divider.

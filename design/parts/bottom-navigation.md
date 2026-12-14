@@ -7,7 +7,7 @@ edge. It stands in the bottom block, the sticky foot of a view, under the primar
 
 ## States
 
-- Current place: 3 px `accent` edge on top, filled icon, `link` colour and title weight.
+- Current place: a 3 px `accent` line, 32 wide, centred on top; filled icon, `link` colour and title weight.
 - Other places: outline icon and word in `text-muted`; hover turns them to `text`.
 
 ## Behaviour

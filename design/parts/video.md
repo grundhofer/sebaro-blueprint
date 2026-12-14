@@ -7,7 +7,7 @@ A video that plays in place after a press on its poster.
 ## States
 
 - Before the press: the poster in a frame, and centred on it the button „Abspielen“ (filled play icon plus the
-  word) on its own ground with the ink line, so it stays legible on any picture.
+  word) on its own ground with the layer line, so it stays legible on any picture.
 - Playing, web: the browser's controls with its captions menu; focus moves to the video.
 - Playing, Android: the app's player draws into the frame; the controls of the audio row stand under it with the
   chip „Untertitel“.

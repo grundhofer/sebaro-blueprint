@@ -11,7 +11,7 @@ Shows one thing of an app on the phone's home screen. There is nothing to edit i
 
 ## Behaviour
 
-- The frame is the ground `bg` with the ink layer line, rounded corners and no shadow.
+- The frame is the ground `bg` with the layer line, rounded corners and no shadow.
 - Small (2 × 1): one number, its unit and one sentence („61 Tage“, „bis zum Urlaub“).
 - Medium (4 × 2): a title, the next number with unit and sentence, and a list of at most three rows with name and
   value.

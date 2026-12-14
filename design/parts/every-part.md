@@ -32,8 +32,8 @@ What holds for all parts. A part's own page only adds what differs.
 
 - Every control is 48 high or has a 48 hit area. On pointer pages inline and breadcrumb links may be 24. [K30]
 - In desktop windows rows are 32, 48 or 64 and tools 32; under touch all are 48. [K30]
-- One radius per class: 4 for tags, inline code and the checkbox; 8 for buttons, fields, segments and chips; 12 for
-  cards, callouts, code blocks, toasts and menus; 16 for dialogs and sheets. [K11]
+- One radius per class: 4 for tags, inline code and the checkbox; 8 for buttons, fields, segments and chips; 16 for
+  cards, callouts, code blocks, toasts and menus; 24 for dialogs and sheets. [K11]
 - The pill radius only for avatar, switch, radio and the range thumb; rails, bars and rings have square ends.
   [FOR-06]
 

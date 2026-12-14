@@ -10,6 +10,34 @@ Regeln, geänderte Werte und neue Seiten; **Korrektur** für Wortlaut, Beispiele
 
 ## Unveröffentlicht
 
+## 5.0.0 · 2026-12-14
+
+- Ruhigere Oberfläche (Entscheidung des Inhabers 2026-12-14, Werte wie in sebaro Foundry):
+  - Geändert: EBE-01, EBE-02, EBE-03, EBE-04, EBE-06, EBE-07, EBE-08, FOR-02, FOR-05, AKT-02, NAV-04, NAV-06,
+    DAT-15, TXT-17, BIL-07, WEB-03, MOB-11, DSK-01, DSK-07, DSK-11, HAL-06, FAR-05. Die Ebenenlinie bleibt 2 px, ist bei Tag aber ein dunkles Grau
+    `#53555A` (6,84 : 1) statt Tinte; nachts bleibt sie `border-strong`. Die Regeln sagen „Ebenenlinie“ statt
+    „Tintenlinie“; die Zitatlinie hat ihre Farbe. Vorher: `#1C1E22`.
+  - Geändert: FOR-01, FOR-05, EBE-02, EBE-03, EBE-04, EBE-05, EBE-07, NAV-09, STA-05, DAT-13, DAT-17, TXT-08, TXT-11, BIL-07,
+    WEB-08. Radius `container` 16 statt 12 (Karten, Hinweise, Code, Kurzmeldungen, Menüs, Befehlspalette), `sheet`
+    24 statt 16 (Dialoge, Sheets); 4 und 8 bleiben. Kernregel 11 nennt 4, 8, 16, 24.
+  - Geändert: SCH-04, SCH-06, SCH-07, NAV-05. Große Rollen stehen enger: Zeilenhöhe Web display 40/44, headline
+    28/34, Apps display 32/36, headline 24/30; Laufweite display −0,02 em, headline −0,015 em, title −0,005 em,
+    dunkel je 0,01 em weiter.
+  - Geändert: FAR-08. Hover `#EEF0F4` / `#24272D` (vorher gleich dem Feld bzw. `surface-raised`), Druck `#E7E9EC`
+    / `#2A2E35`.
+  - Geändert: EIN-04. Segmente ohne Trennstriche zwischen den Möglichkeiten, nur der Rahmen außen.
+  - Geändert: NAV-01, NAV-03. Die Ortslinie der unteren Navigation ist 32 px breit und steht mittig über dem Icon.
+  - Geändert: BEW-02. Im Web blenden Dialog, Sheet und Menü beim Schließen in 120 ms mit der exit-Kurve aus.
+- Geparkt: MOB-05, MOB-06, MOB-07, MOB-08 (iOS). Neues Zuhause „parked“ in `rules/home.json`; sie gelten erst wieder, wenn sebaro
+  eine iOS-App baut. EBE-04 nennt das Formular-Sheet auf iOS nicht mehr als Ausnahme. Die Seite `ios.html` sagt das.
+- Kernregeln: Jede Regel trägt eine Marke, was sie trägt: `[Bauteil …]`, `[Starter …]`, `[Lint …]` (L in
+  `lint-web.sh`, A in `lint-android.sh`) oder `[du]`. Regel 3 sagt, wie eine Lücke nach sebaro kommt: Die
+  Lückenzeile beginnt mit `[kennung]`, ein Werkzeug der Foundry zählt sie, ein Release nennt `closes: [kennung]`.
+- `design/checklist.md` ist eine Liste von 15 Sichtpunkten (S01 bis S15) statt 56 Prüfpunkten: nur, was ein Bild
+  zeigt. Vor einem Produktions-Release prüft ein Subagent sie am Kontaktbogen und schreibt `docs/abnahme.md`.
+- Der Skill ist eine Weiche: Art wählen, Starter auspacken, dessen `AGENTS.md` folgen; `BLUEPRINT.md` kommt mit dem
+  Starter statt per `gh api`. Eine Regel liest man mit einem `jq`-Einzeiler statt des ganzen Katalogs.
+
 - Geändert (Entscheidung des Inhabers 2026-12-10): Ein Passwortfeld darf seinen Wert zeigen. Unter dem Feld steht
   „Passwort zeigen“ als Zeile mit Kästchen (kein Auge allein, D105); es zeigt den Wert, wie getippt, und verbirgt ihn wieder, beginnt bei jedem Besuch aus, Fokus
   und Cursor bleiben. Beim Passwort einer Sicherung steht es immer, weil ein Tippfehler dort nicht zu beheben ist.
