@@ -36,7 +36,7 @@ Sample data carries the marker „Beispieldaten“ in every form.
 - Websites use digits; apps never do. Evidence never opens in a modal sheet. [BEL-02, BEL-03]
 - The result line gives the date of the checks behind its note. Apps add the version, websites leave it out.
 - The fixed words are the same in every product: the four check states, „nicht belegt“, „Ort nicht belegt“,
-  „Bleibt auf diesem Gerät.“, „Beispieldaten“, „Wie geprüft?“. [K20]
+  „Bleibt auf deinen Geräten.“, „Beispieldaten“, „Wie geprüft?“. [K20]
 - Name the facts, not a vague term: „ohne Analyse-Skripte, ohne Werbe-IDs, ohne Cookies“ instead of „ohne
   Tracking“. An app without ads says „Keine Werbe-SDKs · Keine Werbe-ID“, never „Ohne Werbung“ or „werbefrei“.
   [K27]

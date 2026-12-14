@@ -12,6 +12,9 @@ Regeln, geänderte Werte und neue Seiten; **Korrektur** für Wortlaut, Beispiele
 
 ## 5.0.0 · 2026-12-14
 
+- Geändert: BEL-10, MOB-10, ERW-01. Der Datenweg-Satz für lokale Daten heißt „Bleibt auf deinen Geräten.“
+  (englisch „Stays on your devices.“) statt „Bleibt auf diesem Gerät.“: Normale Daten ziehen beim Gerätewechsel mit
+  (TEC-12). Kernregel 16 und die Seiten `action-hint.md`, `claim-row.md`, `evidence.md` sagen es gleich.
 - Ruhigere Oberfläche (Entscheidung des Inhabers 2026-12-14, Werte wie in sebaro Foundry):
   - Geändert: EBE-01, EBE-02, EBE-03, EBE-04, EBE-06, EBE-07, EBE-08, FOR-02, FOR-05, AKT-02, NAV-04, NAV-06,
     DAT-15, TXT-17, BIL-07, WEB-03, MOB-11, DSK-01, DSK-07, DSK-11, HAL-06, FAR-05. Die Ebenenlinie bleibt 2 px, ist bei Tag aber ein dunkles Grau

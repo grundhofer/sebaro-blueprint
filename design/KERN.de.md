@@ -57,7 +57,7 @@ oder der Starter; [du]: nur du. Die Regel gilt so oder so. Sie sagen dasselbe wi
     selbst. Ab Android 13 bestätigt das System die Kopie: keine Kurzmeldung. [AKT-05, EBE-05]
 15. [du] Wer etwas Gespeichertes löscht, wird immer in einem Dialog gefragt, der sagt, was verloren geht.
     [AKT-07, AKT-08]
-16. [du] Unter einer Aktion, die Daten verschickt, sagt eine Zeile, wohin. Nur lokal: „Bleibt auf diesem Gerät.“
+16. [du] Unter einer Aktion, die Daten verschickt, sagt eine Zeile, wohin. Nur lokal: „Bleibt auf deinen Geräten.“
     [BEL-10]
 
 ## Navigation
