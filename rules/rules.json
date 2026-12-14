@@ -291,7 +291,7 @@
    "why": "Wer die Farbe sieht, weiß sofort, was sie bedeutet. Eine Farbregel wirkt auf jedem Alltagsbildschirm.",
    "do": "M1 „Heute“: einzige Farben sind die 3-px-Kante über „Heute“, das lindgrüne „Neue Gewohnheit“, zwei Statusglyphen und die App-Kachel.",
    "dont": "Deko-Farbe, farbige Köpfe oder Kartenflächen, Tasten in Marken- oder Produktfarbe, Kobalt als Buttonfläche, Farben ohne Rolle.",
-   "numbers": "Ort: accent, link, link-visited, focus, selection, on-accent; nächster Schritt: primary-action, -hover, -pressed, on-primary-action, primary-action-outline; Zustand: success, warning, danger, info; Produkt: 8 signTiles (--sb-tile-<group>); Kategorie: --sb-category-1 … -6; Markierung: --sb-mark, --sb-mark-edge; Grau: bg, surface, surface-raised, surface-sunken, text, text-muted, text-subtle, border, border-strong, scrim",
+   "numbers": "Ort: accent, link, link-visited, focus, selection, on-accent; nächster Schritt: primary-action, -hover, -pressed, on-primary-action, primary-action-outline; Zustand: success, warning, danger, info; Produkt: 8 signTiles (--sb-tile-<group>); Kategorie: --sb-category-1 … -6; Markierung: --sb-mark, --sb-mark-edge; Grau: bg, surface, surface-raised, surface-sunken, text, text-muted, text-subtle, border, border-strong, layer-line (EBE-01), scrim",
    "platforms": [
     "alle"
    ],
@@ -299,7 +299,7 @@
    "check": "Jede Farbe einer Rolle zuordnen; Farblint L1–L8; Graustufen-Screenshot bleibt lesbar.",
    "example_hint": "Zwei sb-phone nebeneinander: richtig graue Liste, 3-px-Ortslinie, eine sb-primary-action unten, sb-status mit Glyphe+Wort; falsch blauer Kopf, getönte Karten, grüner Chip, rote Zählpunkte.",
    "note": "Kobalt hat einen weiteren Job: Zeichen auf Fotos (Rahmen und Griffe) sind eine 2-px-Linie in accent auf einem Saum in bg (BIL-08).",
-   "changed": "2026-11-23"
+   "changed": "2026-12-14"
   },
   {
    "id": "FAR-02",
@@ -400,7 +400,7 @@
    "why": "Eine farbige Hover-Fläche wäre eine Rolle ohne Job; ein dunklerer Hover wirkt im Dunkelmodus wie ein Loch. Antippen zeigt auf allen Plattformen dieselbe kurze graue Füllung, auf Android also keine Welle.",
    "do": "background: var(--sb-color-hover-fill) an Listenzeilen und ruhigen Bedienelementen.",
    "dont": "box-shadow beim Hover, accent-subtle als Hover, opacity-Overlays, surface-sunken als Hover (dunkel #101419).",
-   "numbers": "--sb-color-hover-fill #EEF0F4 / #24272D; --sb-color-pressed-fill #E7E9EC / #2A2E35; Übergang 120 ms (--sb-motion-duration-short)",
+   "numbers": "--sb-color-hover-fill #EEF0F4 / #212429; --sb-color-pressed-fill #E7E9EC / #25282F; Übergang 120 ms (--sb-motion-duration-short)",
    "platforms": [
     "alle"
    ],
@@ -898,7 +898,7 @@
    "why": "Linien statt Flächen: eine Ebene erkennt man an ihrer Ebenenlinie, nicht an einem Schatten. Bei Tag ist sie ein dunkles Grau statt Tinte: Sie trennt deutlich (6,84 : 1), wirkt aber nicht wie mit dem Stift gezogen. Ein textfarbiger Rahmen blendet auf dunklem Grund, daher nachts border-strong (3,82 : 1).",
    "do": "Karte und Dialog ringsum; Sheet und Popover nur oben; Fußblock oben; Site-Kopf unten; Site-Fuß oben; Seitenleiste an der Endkante; Gruppe mit 2-px-Rahmen außen, 1-px-Haarlinien innen.",
    "dont": "box-shadow an Karten, Menüs oder Overlays; getönte Seitenleiste; 2-px-Linien zwischen Listenzeilen; Haarlinie als Ebenenkante.",
-   "numbers": "--sb-x-sebaro-layer-line-width 2px; --sb-x-sebaro-layer-line-color #53555A / #76797F (6,84 / 3,82 : 1); --sb-elevation-<level>-surface = bg; --sb-elevation-<level>-shadow none; Haarlinie 1px --sb-color-border",
+   "numbers": "--sb-x-sebaro-layer-line-width 2px; --sb-color-layer-line #53555A / #76797F (6,84 / 3,82 : 1); --sb-elevation-<level>-surface = bg; --sb-elevation-<level>-shadow none; Haarlinie 1px --sb-color-border",
    "platforms": [
     "alle"
    ],
