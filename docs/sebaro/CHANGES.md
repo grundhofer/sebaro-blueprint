@@ -5,6 +5,232 @@ hand for someone who builds a product; the newest release stands first. Every pr
 release publishes it beside the copies, and `checks/update-copy.mjs` prints the sections between the release a copy
 had and the one it fetched. The headings are the release tags.
 
+## v3.7.1
+
+A patch: the local data-path line of web products names this device again (owner's decision of 2026-12-15, D172). No
+renamed or removed token, class or signature.
+
+**What to do**
+
+- Website, web app, desktop app and browser extension: set your own copies of the line back to „Bleibt auf diesem
+  Gerät.“ / „Stays on this device.“ where the data lies in the browser or on the computer only.
+- Android: nothing; the line stays „Bleibt auf deinen Geräten.“ / „Stays on your devices.“ (TEC-12).
+
+**Every web product**
+
+- `sb-facts.js` (`onDevice`) and the starters `webapp-vite` and `browser-extension` (`localOnly`) say „Bleibt auf
+  diesem Gerät.“ / „Stays on this device.“: what a browser keeps does not move to a new device.
+
+## v3.7.0
+
+A minor release: the design refresh of D170 (7), looked at by the owner (D171). New palette role, changed token
+values; no renamed or removed token, class or signature.
+
+**What to do**
+
+- Update the copy and look once at your own screens in light and dark: cards, dialogs and sheets are rounder, the
+  layer line by day is dark grey, large titles are set tighter.
+- Draw your render pictures and store pictures anew; they change with the radii, the line and the type.
+- Replace own colours of a layer line (the text colour as a 2 px frame) with the token `x-sebaro.layer-line.color`
+  (web `--sb-x-sebaro-layer-line-color`, Android `SebaroTheme.tokens.x.layerLineColor`).
+
+**Every product**
+
+- New palette role `layer-line`: light #53555A (6.84:1 on bg, before the text ink #1C1E22), dark #76797F as before
+  (border-strong); warm #5B544C / #80776F. `x-sebaro.layer-line.color` points to it.
+- Light `hover-fill` #E9EBEE → #EEF0F4: a hovered row no longer looks like a field. Dark hover and pressed fills stay.
+- `radius.container` 12 → 16 px, `radius.sheet` 16 → 24 px.
+- Display, headline and title styles: negative letter spacing (−0.015 to −0.02 em) and tighter line heights.
+
+**Every web product**
+
+- Segmented controls lose the lines between their options; the bottom navigation marks the place with a 32 px line
+  centred over the icon; dialogs, sheets and popover menus fade out in 120 ms (at once with reduced motion).
+
+**Every Android app**
+
+- `SbSegmented` without dividers, `SbNavigationBar` with the short centred place line, `SbProductArea` and the widget
+  follow the radius tokens. D130 drops only positive letter spacing now (`SbWrapText`, `SbValueTile`).
+
+## v3.6.1
+
+A patch: fixes from an audit of the Android apps. No renamed or removed token, class or signature.
+
+**Every Android app with `SbShareRows`**
+
+- The mark of an expected share is left out when the bar is narrower than the mark itself (under 4 dp): before,
+  `coerceIn` threw an `IllegalArgumentException` and the screen crashed. Nothing has to change.
+
+**Every Android app made from the starter `android-compose`** (the starter's files are the product's own; take the
+changes over by hand where the product kept them)
+
+- `core/backup`: `KeystoreSealing.seal` deletes the Keystore key and makes a new one once when sealing fails
+  (a broken or invalidated key), so entering the password again after `BackupKeyLostException` stores the key again.
+- `core/backup`: the backup state file `backup.preferences_pb` is replaced by an empty one when it is corrupt
+  (`ReplaceFileCorruptionHandler` in `BackupModule`), and `DataStoreBackupStateStore.state` reads an `IOException` as
+  „backup off“; the backup then has to be set up again.
+- `feature/settings`: `backupRoute` and `restoreRoute` take their view model from their own
+  `rememberViewModelStoreOwner()` (`hiltViewModel<…>(rememberViewModelStoreOwner())`) instead of the owner around the
+  pane.
+- `NOTIFICATIONS.md`: words outside Compose resolve the app language with
+  `sbResolveAppLocale(context, appLocales(resources), fallback = Locale.ENGLISH)`.
+
+## v3.6.0
+
+A minor release, the first harvest of the gap lists and a lighter way through a new product (owner's OK of
+2026-12-14, D170). New parameters, parts, helpers and checks; no renamed or removed token, class or signature. The
+design refresh (radii, layer line, type, navigation) is not in this release: it waits for the owner's look (BA90).
+
+closes: [listrow-selected], [format-helpers], [product-area-shrink], [flow-row-public], [data-path-sentence], [web-segmented], [web-choice], [web-steps], [web-callout]
+
+**What to do**
+
+- Android: replace own `currentRow`/`currentTitle` helpers with `SbListRow(selected = …)`, own money, decimal,
+  duration, size and "in n days" formatters with `sbFormat*` where the output matches, own FlowRow workarounds with
+  `SbFlowRow`, own shrinking of `SbProductArea` values; drop the matching lines in `docs/sebaro-luecken.md`.
+- Android: the local data-path line is now „Bleibt auf deinen Geräten.“ / „Stays on your devices.“; replace your own
+  copies of the old sentence in strings.xml.
+- Web app and desktop: replace own Segmented, Choice, Steps and Callout with `react/*.tsx` of the copy.
+- Every product: add `node <copy>/checks/lint-text.mjs .` to CI (warnings only); Android also `lint-store.mjs` once
+  `app/src/main/play/listings/` exists. Fix a finding or mark it `sebaro-allow <ID>: <reason>`.
+- Android: take from the starter `RenderTest` (wide and large), `.github/contact_sheet.py` with the ci upload,
+  `StoreShotTest`, `release-size-limit.txt` (your measured size + 15 %) and `ViewsTableTest` with the two new columns
+  of `docs/ansichten.md`.
+- Android: take `sebaro-update.yml` (update pull request; secret `SEBARO_UPDATE_TOKEN`, own cron from `rename.py`),
+  `release.yml` input `storeEintrag`, the `promote.yml` warning about `docs/abnahme.md`, and the Kotlin hold of
+  `.github/dependabot.yml` (Kotlin 2.5 breaks Hilt 2.61).
+- Web products: move the weekly `cron` of `ci.yml` off `17 5 * * 1`; websites move `playwright test` into `test:e2e`.
+- Every product: start each new line of `docs/sebaro-luecken.md` with an id `[short-id]`; keep open questions in
+  `docs/offene-fragen.md` in the starter's format; `AGENTS.md` of the starter is the one reading plan.
+
+**Every Android app**
+
+- `SbListRow` has `selected: Boolean = false`: a 3 dp accent edge at the start, the title in link colour and title
+  weight, TalkBack hears "selected". Hidden binary bridges keep the old signatures.
+- New public helpers in `SbMessages.kt`: `sbFormatMoney`, `sbFormatDecimal` (true minus U+2212, no „−0,0“),
+  `sbFormatDuration`, `sbFormatFileSize`, `sbFormatRelativeDays`; each with a `Locale` and as a composable that reads
+  `sbAppLocale()`. Product wording such as „seit 2 Tagen überfällig“ stays the app's.
+- `SbProductArea` shrinks its value in steps from 92 to 32 sp to keep it on one line.
+- `SbFlowRow` is public.
+- `sbMessages().staysOnDevice` reads „Bleibt auf deinen Geräten.“ / „Stays on your devices.“ (TEC-12: normal data
+  moves along to a new device). Web parts, facts and the starters say the same.
+- `checks/lint-store.mjs` checks the Play listings (30/80/4000 characters, both languages, word rules).
+- The starter's `RenderTest` draws `wide` (840 dp) and `large` (English, font scale 1.3) besides light and dark
+  (qualifier order `…-notnight-xhdpi`); `ci.yml` writes `docs/screens/kontaktbogen.html` with
+  `.github/contact_sheet.py` and uploads `docs/screens/` as artifact `kontaktbogen` (7 days).
+- `StoreShotTest` (core/testing) draws the Play pictures DE+EN, 1080 × 2100, no alpha, into
+  `docs/play/screenshots/<de|en>/`, only with `-Psebaro.store=true`; `sebaro.android.rendertests` passes
+  `sebaro.store` on, so a product drops its own per-module `systemProperty("sebaro.store", …)` lines.
+- `release-size-limit.txt` and the ci step „Größe des Release“; set your own measured APK/AAB size + 15 %.
+- `docs/ansichten.md` has the columns „Zustände“ and „Render-Test“, checked by `ViewsTableTest`: list, overview and
+  search name an empty and an error case.
+- `sebaro-update.yml` opens an update pull request with at most ten lines of „What to do“ and the gap lines this
+  release closes; without `SEBARO_UPDATE_TOKEN` (fine-grained PAT or app token, Contents and Pull requests write) it
+  only checks, as before. A pull request opened with `GITHUB_TOKEN` would start no CI.
+- `release.yml` input `storeEintrag` (job `store-eintrag`, `publishReleaseListing`): only with the owner's OK, after
+  checking the service account's app permissions. The starter has `app/src/main/play/listings/{de-DE,en-US}/`.
+- `promote.yml` warns before production when `docs/abnahme.md` is missing, still the template or older than the last
+  change in `app/src` or `feature`.
+- `.github/dependabot.yml` holds Kotlin minor and major updates: Kotlin 2.5 writes metadata Hilt 2.61 cannot read.
+
+**Every web app and desktop app with React**
+
+- New parts in the core of the profiles webapp and desktop: `react/Segmented.tsx`, `react/Choice.tsx`,
+  `react/Steps.tsx` (writes its own short line from five steps on, `data-sb-own-now`), `react/Callout.tsx` (title or
+  lead word, actions, „Ausblenden“ moves the focus on, optional announcement). All words come from the product
+  (`stepOf`, `doneWord`, `hide.label`).
+
+**Every product**
+
+- New `checks/lint-text.mjs` in every profile copy: rules T1–T8 (U+202F/U+2009, „!“, „...“, gender signs, emoji,
+  „wir“, DE/EN keys of JSON words, bare „OK/Ja/Weiter“ action labels) as warnings; `--strict` fails on them later.
+  Exceptions: `sebaro-allow <ID>: <reason>` on the line or the line above; JSON: `sebaro-allow.txt` beside the file.
+- `product/product_kit.py` 1.6.0 (PRODUCT-CONTRACT 1.5): `sebaro.product.json` takes an optional `profile` (`data`
+  as `{de, en}`, `permissions`, `backup`, `network`); add it only after updating to this copy.
+- The starters bring `docs/offene-fragen.md` (recommendation first, pro and contra, „Gebaut als“, status; the build
+  never waits) and `docs/sebaro-luecken.md` with ids; `AGENTS.md` is the one reading plan, rules are looked up with
+  `jq '.rules[]|select(.id=="AKT-01")|{rule,do,dont,check}' <kit>/rules/rules.json`.
+- Websites from the astro starter: `npm test` is check and vitest; `npm run test:e2e` runs Playwright by hand.
+
+**The Foundry's own tools** (not in a copy): `tools/deps_refresh.py` (checksums of Gradle Dependabot pull requests,
+at most two repositories, daytime; after its push Dependabot no longer rebases: on a conflict comment
+`@dependabot recreate` and run again), `tools/luecken_ernte.py` (counts gap ids across products; a candidate from the
+second product), `tools/sammelseite.py` (one private page of open questions, gap candidates and store drafts),
+`tools/steckbrief.py` (privacy block and store skeleton from `profile`), `docs/messwerte-2026-12-14.md` (baseline).
+
+## v3.5.1
+
+A patch: a password field is private in a feedback picture. Since v3.5.0 „Passwort zeigen“ can show a password, and
+the field of the copy was not marked, so a picture taken while it was shown could hold the password in plain text.
+No renamed or removed token, class or signature.
+
+**Every Android app with a password field**
+
+- The control of `SbPasswordField` (the box with the value, not its label, help, error or „Passwort zeigen“) is
+  `Modifier.sbPrivate()`, shown or masked: black in the picture of `sbCaptureWindow` / `rememberSbFeedbackCapture()`.
+  Nothing has to change. An app that put `Modifier.sbPrivate()` on `SbPasswordField` itself, or on a box around it,
+  may remove it (a mark on the whole field blacks out its label and the row too).
+- `Modifier.sbPrivate()` and `SbPrivateAreas` moved from `SbFeedback.kt` (pack `feedback`) into the new core file
+  `designsystem/SbPrivate.kt`, same package, same names: an import stays as it is. An app without the pack `feedback`
+  has `sbPrivate()` now too; without the pack nothing reads the marks.
+
+**Every web app and desktop app with React**
+
+- The input of `react/PasswordField.tsx` carries `data-sb-private`. Nothing has to change; a product that wrapped
+  `PasswordField` or its own password input to mark it may remove that.
+
+**Every web product with a password field**
+
+- The password input carries `data-sb-private` beside `type="password"`, so it stays black in a feedback picture also
+  while „Passwort zeigen“ shows its value: `<input id="pw" type="password" data-sb-private
+  autocomplete="current-password" autocapitalize="off" spellcheck="false">`. Add it where the page writes its own
+  markup.
+- `sb-feedback.js` (pack `feedback`) also blacks out every password field without the attribute: an input of type
+  `password`, or with `autocomplete` `current-password` or `new-password`, which a shown field keeps. A field shown
+  as `type="text"` without such an `autocomplete` is private only with `data-sb-private`.
+
+## v3.5.0
+
+A minor release: a new parameter, a new React file and a new web pack; no renamed or removed token, class or signature.
+A password field may show its value (Blueprint `design/parts/text-field.md`, the owner's decision of 2026-12-10):
+„Passwort zeigen“ under the field shows the value as typed, starts off on every visit and keeps the focus in the field;
+a backup password always has it. Before, a password field had no key that shows the value.
+
+**Every Android app with a password field**
+
+- `SbPasswordField` puts the check row „Passwort zeigen“ (English „Show password“, the word `passwordShow` of the
+  words table) under the field, under its help or error: as wide as its words, at least 48 dp, TalkBack hears a
+  checkbox with its state. Checked shows the value, unchecked masks it again; the field stays the same, so focus,
+  cursor and selection stay, and a touch on the row does not take the focus from the field (the keyboard stays open).
+  It starts unchecked whenever the field enters the screen, also after a rotation, and is never stored. Every app
+  gets it with the update, the starter's backup and restore screens too; nothing has to change.
+- New parameter `reveal: Boolean = true`. `reveal = false` leaves the row out, only for a password that is not a
+  backup password and where the product decided against it. The old signature stays as a hidden binary bridge.
+- The `modifier` of `SbPasswordField` now sits on the column of field and row, no longer on the text field alone:
+  padding, width and `focusRequester` work as before (a requester reaches the field); a test that looks for the
+  field by a `testTag` from that modifier finds the column instead (`hasSetTextAction()` finds the field).
+- A product that built its own control beside the copy (a `PasswordInput` that swaps `SbPasswordField` for
+  `SbTextField` while shown, with its own „Passwort zeigen“ / „Passwort verbergen“ under the fields) can take
+  `SbPasswordField` alone after the update and remove its control and its strings. Each field then has its own row.
+
+**Every web app and desktop app with React**
+
+- New `react/PasswordField.tsx` (core of both profiles): `PasswordField({ id, label, help, error, value, onChange,
+  autoComplete, revealWord, reveal })`, a `Field` with `type="password"`, no corrections, and the check row under
+  it; `revealWord` is the product's word („Passwort zeigen“ / „Show password“). Same behaviour as on Android; sending
+  its form masks the value again. `Field` takes an optional `after` that stands under the error and the help.
+- A product with its own password field on `Field` and its own „Passwort zeigen“ (a checkbox under the fields) can
+  take `PasswordField` after the update and remove its own.
+
+**Every web product with a password field**
+
+- The markup of the row, under the field's error and help:
+  `<label class="sb-checkbox sb-field__reveal"><input type="checkbox" data-sb-reveal="<id of the field>"><span>Passwort zeigen</span></label>`,
+  the words in the page's language. The new pack `password` (all three web profiles) brings `js/sb-password.js`,
+  which switches the field and keeps focus and selection; without it the row does nothing, so a page with the row
+  loads it. It writes no words. The row stands at the field's start, as wide as its words; Edge's own eye in the
+  field is hidden where the row stands.
+
 ## v3.4.0
 
 A minor release with new functions (`sbWidgetSmall(…, options)`, `sbWidgetMedium(…, options)`), fixes found by a

@@ -1,7 +1,7 @@
 /* generated — do not edit.
  * sebaroDesign token contract 2.1 · draft "sebaro" · palette "sebaro"
- * source: systems/sebaro/tokens/tokens.json (sha256 d5185a125799376b)
- *         palettes/sebaro.json (sha256 8eff705277592a50)
+ * source: systems/sebaro/tokens/tokens.json (sha256 9fddc5dd4edffccc)
+ *         palettes/sebaro.json (sha256 ac97dc7ff7ed0390)
  * builder: tools/build_tokens.py 2.1.0 · spec: shared/TOKEN-CONTRACT.md
  *
  * Tailwind CSS v4 bridge. Import order:
@@ -69,6 +69,7 @@
   --color-primary-action-outline: var(--sb-color-primary-action-outline);
   --color-hover-fill: var(--sb-color-hover-fill);
   --color-pressed-fill: var(--sb-color-pressed-fill);
+  --color-layer-line: var(--sb-color-layer-line);
   --color-dataviz-categorical-1: var(--sb-dataviz-categorical-1);
   --color-dataviz-categorical-2: var(--sb-dataviz-categorical-2);
   --color-dataviz-categorical-3: var(--sb-dataviz-categorical-3);

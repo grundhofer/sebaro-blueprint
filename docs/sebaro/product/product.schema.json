@@ -40,6 +40,18 @@
         }
       }
     },
+    "profile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["data", "permissions", "backup", "network"],
+      "description": "Optional (kit 1.6.0): what the product does with data, in four facts. The source of tools/steckbrief.py in the maintainers' repository, which writes a privacy block in German and English and the frame of the store texts from it. The kit draws nothing from it and leaves it out of the declaration's meaning, so adding or changing it makes no folder stale.",
+      "properties": {
+        "data": {"type": "array", "items": {"$ref": "#/$defs/words"}, "description": "The kinds of data the product stores, each in German and English as a privacy text names them (\"Deine Notizen\" / \"Your notes\"). Empty for a product that stores nothing."},
+        "permissions": {"type": "array", "uniqueItems": true, "items": {"type": "string", "pattern": "^[A-Z][A-Z0-9_]*$"}, "description": "The Android permissions of the release, as their short names (POST_NOTIFICATIONS, CAMERA); the merged manifest's, libraries included. Empty for none or for a product without Android."},
+        "backup": {"type": "boolean", "description": "Whether the product writes a backup or export file that the person keeps elsewhere (an automatic backup, an export): then its data do not only stay on this device."},
+        "network": {"type": "boolean", "description": "Whether the product itself sends or fetches anything over the network (the INTERNET permission, a server, a fetch)."}
+      }
+    },
     "outputs": {
       "type": "array",
       "minItems": 1,
@@ -50,6 +62,7 @@
   },
   "$defs": {
     "text": {"type": "string", "minLength": 1, "pattern": "\\S"},
+    "words": {"type": "object", "additionalProperties": false, "required": ["de", "en"], "properties": {"de": {"$ref": "#/$defs/text"}, "en": {"$ref": "#/$defs/text"}}},
     "colour": {"type": "string", "pattern": "^#[0-9A-Fa-f]{6}$"},
     "glyph": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/path"}},
     "path": {

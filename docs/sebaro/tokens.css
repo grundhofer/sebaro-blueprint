@@ -1,7 +1,7 @@
 /* generated — do not edit.
  * sebaroDesign token contract 2.1 · draft "sebaro" · palette "sebaro"
- * source: systems/sebaro/tokens/tokens.json (sha256 d5185a125799376b)
- *         palettes/sebaro.json (sha256 8eff705277592a50)
+ * source: systems/sebaro/tokens/tokens.json (sha256 9fddc5dd4edffccc)
+ *         palettes/sebaro.json (sha256 ac97dc7ff7ed0390)
  * builder: tools/build_tokens.py 2.1.0 · spec: shared/TOKEN-CONTRACT.md
  */
 
@@ -39,8 +39,8 @@
   --sb-spacing-section-wide: var(--sb-space-16);
   --sb-radius-small: 4px;
   --sb-radius-control: 8px;
-  --sb-radius-container: 12px;
-  --sb-radius-sheet: 16px;
+  --sb-radius-container: 16px;
+  --sb-radius-sheet: 24px;
   --sb-radius-pill: 9999px;
   --sb-border-width-hairline: 1px;
   --sb-border-width-control: 1px;
@@ -154,8 +154,9 @@
   --sb-color-primary-action-pressed: #90CC59;
   --sb-color-on-primary-action: #1C1E22;
   --sb-color-primary-action-outline: #1C1E22;
-  --sb-color-hover-fill: #E9EBEE;
+  --sb-color-hover-fill: #EEF0F4;
   --sb-color-pressed-fill: #E7E9EC;
+  --sb-color-layer-line: #53555A;
   --sb-dataviz-categorical-1: #1F1F1F;
   --sb-dataviz-categorical-2: #AB8704;
   --sb-dataviz-categorical-3: #089772;
@@ -196,21 +197,21 @@
   --sb-mark-edge: #8D894E;
   --sb-type-display-family: var(--sb-font-family-display);
   --sb-type-display-size: 2.5rem;
-  --sb-type-display-line-height: 1.2;
+  --sb-type-display-line-height: 1.1;
   --sb-type-display-weight: 670;
-  --sb-type-display-tracking: 0em;
-  --sb-type-display: 670 2.5rem/1.2 var(--sb-font-family-display);
+  --sb-type-display-tracking: -0.02em;
+  --sb-type-display: 670 2.5rem/1.1 var(--sb-font-family-display);
   --sb-type-headline-family: var(--sb-font-family-display);
   --sb-type-headline-size: 1.75rem;
-  --sb-type-headline-line-height: 1.2857;
+  --sb-type-headline-line-height: 1.2143;
   --sb-type-headline-weight: 670;
-  --sb-type-headline-tracking: 0em;
-  --sb-type-headline: 670 1.75rem/1.2857 var(--sb-font-family-display);
+  --sb-type-headline-tracking: -0.015em;
+  --sb-type-headline: 670 1.75rem/1.2143 var(--sb-font-family-display);
   --sb-type-title-family: var(--sb-font-family-ui);
   --sb-type-title-size: 1.25rem;
   --sb-type-title-line-height: 1.4;
   --sb-type-title-weight: 670;
-  --sb-type-title-tracking: 0em;
+  --sb-type-title-tracking: -0.005em;
   --sb-type-title: 670 1.25rem/1.4 var(--sb-font-family-ui);
   --sb-type-body-family: var(--sb-font-family-ui);
   --sb-type-body-size: 1rem;
@@ -251,21 +252,21 @@
   --sb-type-numeric: 400 1rem/1.5 var(--sb-font-family-ui);
   --sb-type-mobile-display-family: var(--sb-font-family-display);
   --sb-type-mobile-display-size: 2rem;
-  --sb-type-mobile-display-line-height: 1.25;
+  --sb-type-mobile-display-line-height: 1.125;
   --sb-type-mobile-display-weight: 670;
-  --sb-type-mobile-display-tracking: 0em;
-  --sb-type-mobile-display: 670 2rem/1.25 var(--sb-font-family-display);
+  --sb-type-mobile-display-tracking: -0.02em;
+  --sb-type-mobile-display: 670 2rem/1.125 var(--sb-font-family-display);
   --sb-type-mobile-headline-family: var(--sb-font-family-display);
   --sb-type-mobile-headline-size: 1.5rem;
-  --sb-type-mobile-headline-line-height: 1.3333;
+  --sb-type-mobile-headline-line-height: 1.25;
   --sb-type-mobile-headline-weight: 670;
-  --sb-type-mobile-headline-tracking: 0em;
-  --sb-type-mobile-headline: 670 1.5rem/1.3333 var(--sb-font-family-display);
+  --sb-type-mobile-headline-tracking: -0.015em;
+  --sb-type-mobile-headline: 670 1.5rem/1.25 var(--sb-font-family-display);
   --sb-type-mobile-title-family: var(--sb-font-family-ui);
   --sb-type-mobile-title-size: 1.25rem;
   --sb-type-mobile-title-line-height: 1.4;
   --sb-type-mobile-title-weight: 670;
-  --sb-type-mobile-title-tracking: 0em;
+  --sb-type-mobile-title-tracking: -0.005em;
   --sb-type-mobile-title: 670 1.25rem/1.4 var(--sb-font-family-ui);
   --sb-type-mobile-body-family: var(--sb-font-family-ui);
   --sb-type-mobile-body-size: 1rem;
@@ -310,7 +311,6 @@
   --sb-type-mobile-numeric-tracking: 0em;
   --sb-type-mobile-numeric-variant: tabular-nums;
   --sb-type-mobile-numeric: 400 1rem/1.5 var(--sb-font-family-ui);
-  --sb-x-sebaro-layer-line-color: var(--sb-color-text);
 }
 
 /* 3. Dark mode from the OS preference, unless the root opts out with data-theme="light". */
@@ -360,6 +360,7 @@
     --sb-color-primary-action-outline: #A9E277;
     --sb-color-hover-fill: #212429;
     --sb-color-pressed-fill: #25282F;
+    --sb-color-layer-line: #76797F;
     --sb-dataviz-categorical-1: #F8F8F8;
     --sb-dataviz-categorical-2: #FCC959;
     --sb-dataviz-categorical-3: #5ADDC7;
@@ -400,21 +401,21 @@
     --sb-mark-edge: #E3B831;
     --sb-type-display-family: var(--sb-font-family-display);
     --sb-type-display-size: 2.5rem;
-    --sb-type-display-line-height: 1.2;
+    --sb-type-display-line-height: 1.1;
     --sb-type-display-weight: 700;
-    --sb-type-display-tracking: 0.01em;
-    --sb-type-display: 700 2.5rem/1.2 var(--sb-font-family-display);
+    --sb-type-display-tracking: -0.01em;
+    --sb-type-display: 700 2.5rem/1.1 var(--sb-font-family-display);
     --sb-type-headline-family: var(--sb-font-family-display);
     --sb-type-headline-size: 1.75rem;
-    --sb-type-headline-line-height: 1.2857;
+    --sb-type-headline-line-height: 1.2143;
     --sb-type-headline-weight: 700;
-    --sb-type-headline-tracking: 0.01em;
-    --sb-type-headline: 700 1.75rem/1.2857 var(--sb-font-family-display);
+    --sb-type-headline-tracking: -0.005em;
+    --sb-type-headline: 700 1.75rem/1.2143 var(--sb-font-family-display);
     --sb-type-title-family: var(--sb-font-family-ui);
     --sb-type-title-size: 1.25rem;
     --sb-type-title-line-height: 1.4;
     --sb-type-title-weight: 700;
-    --sb-type-title-tracking: 0.01em;
+    --sb-type-title-tracking: 0.005em;
     --sb-type-title: 700 1.25rem/1.4 var(--sb-font-family-ui);
     --sb-type-body-family: var(--sb-font-family-ui);
     --sb-type-body-size: 1rem;
@@ -455,21 +456,21 @@
     --sb-type-numeric: 430 1rem/1.5 var(--sb-font-family-ui);
     --sb-type-mobile-display-family: var(--sb-font-family-display);
     --sb-type-mobile-display-size: 2rem;
-    --sb-type-mobile-display-line-height: 1.25;
+    --sb-type-mobile-display-line-height: 1.125;
     --sb-type-mobile-display-weight: 700;
-    --sb-type-mobile-display-tracking: 0.01em;
-    --sb-type-mobile-display: 700 2rem/1.25 var(--sb-font-family-display);
+    --sb-type-mobile-display-tracking: -0.01em;
+    --sb-type-mobile-display: 700 2rem/1.125 var(--sb-font-family-display);
     --sb-type-mobile-headline-family: var(--sb-font-family-display);
     --sb-type-mobile-headline-size: 1.5rem;
-    --sb-type-mobile-headline-line-height: 1.3333;
+    --sb-type-mobile-headline-line-height: 1.25;
     --sb-type-mobile-headline-weight: 700;
-    --sb-type-mobile-headline-tracking: 0.01em;
-    --sb-type-mobile-headline: 700 1.5rem/1.3333 var(--sb-font-family-display);
+    --sb-type-mobile-headline-tracking: -0.005em;
+    --sb-type-mobile-headline: 700 1.5rem/1.25 var(--sb-font-family-display);
     --sb-type-mobile-title-family: var(--sb-font-family-ui);
     --sb-type-mobile-title-size: 1.25rem;
     --sb-type-mobile-title-line-height: 1.4;
     --sb-type-mobile-title-weight: 700;
-    --sb-type-mobile-title-tracking: 0.01em;
+    --sb-type-mobile-title-tracking: 0.005em;
     --sb-type-mobile-title: 700 1.25rem/1.4 var(--sb-font-family-ui);
     --sb-type-mobile-body-family: var(--sb-font-family-ui);
     --sb-type-mobile-body-size: 1rem;
@@ -514,7 +515,6 @@
     --sb-type-mobile-numeric-tracking: 0.01em;
     --sb-type-mobile-numeric-variant: tabular-nums;
     --sb-type-mobile-numeric: 430 1rem/1.5 var(--sb-font-family-ui);
-    --sb-x-sebaro-layer-line-color: var(--sb-color-border-strong);
   }
 }
 
@@ -564,6 +564,7 @@
   --sb-color-primary-action-outline: #A9E277;
   --sb-color-hover-fill: #212429;
   --sb-color-pressed-fill: #25282F;
+  --sb-color-layer-line: #76797F;
   --sb-dataviz-categorical-1: #F8F8F8;
   --sb-dataviz-categorical-2: #FCC959;
   --sb-dataviz-categorical-3: #5ADDC7;
@@ -604,21 +605,21 @@
   --sb-mark-edge: #E3B831;
   --sb-type-display-family: var(--sb-font-family-display);
   --sb-type-display-size: 2.5rem;
-  --sb-type-display-line-height: 1.2;
+  --sb-type-display-line-height: 1.1;
   --sb-type-display-weight: 700;
-  --sb-type-display-tracking: 0.01em;
-  --sb-type-display: 700 2.5rem/1.2 var(--sb-font-family-display);
+  --sb-type-display-tracking: -0.01em;
+  --sb-type-display: 700 2.5rem/1.1 var(--sb-font-family-display);
   --sb-type-headline-family: var(--sb-font-family-display);
   --sb-type-headline-size: 1.75rem;
-  --sb-type-headline-line-height: 1.2857;
+  --sb-type-headline-line-height: 1.2143;
   --sb-type-headline-weight: 700;
-  --sb-type-headline-tracking: 0.01em;
-  --sb-type-headline: 700 1.75rem/1.2857 var(--sb-font-family-display);
+  --sb-type-headline-tracking: -0.005em;
+  --sb-type-headline: 700 1.75rem/1.2143 var(--sb-font-family-display);
   --sb-type-title-family: var(--sb-font-family-ui);
   --sb-type-title-size: 1.25rem;
   --sb-type-title-line-height: 1.4;
   --sb-type-title-weight: 700;
-  --sb-type-title-tracking: 0.01em;
+  --sb-type-title-tracking: 0.005em;
   --sb-type-title: 700 1.25rem/1.4 var(--sb-font-family-ui);
   --sb-type-body-family: var(--sb-font-family-ui);
   --sb-type-body-size: 1rem;
@@ -659,21 +660,21 @@
   --sb-type-numeric: 430 1rem/1.5 var(--sb-font-family-ui);
   --sb-type-mobile-display-family: var(--sb-font-family-display);
   --sb-type-mobile-display-size: 2rem;
-  --sb-type-mobile-display-line-height: 1.25;
+  --sb-type-mobile-display-line-height: 1.125;
   --sb-type-mobile-display-weight: 700;
-  --sb-type-mobile-display-tracking: 0.01em;
-  --sb-type-mobile-display: 700 2rem/1.25 var(--sb-font-family-display);
+  --sb-type-mobile-display-tracking: -0.01em;
+  --sb-type-mobile-display: 700 2rem/1.125 var(--sb-font-family-display);
   --sb-type-mobile-headline-family: var(--sb-font-family-display);
   --sb-type-mobile-headline-size: 1.5rem;
-  --sb-type-mobile-headline-line-height: 1.3333;
+  --sb-type-mobile-headline-line-height: 1.25;
   --sb-type-mobile-headline-weight: 700;
-  --sb-type-mobile-headline-tracking: 0.01em;
-  --sb-type-mobile-headline: 700 1.5rem/1.3333 var(--sb-font-family-display);
+  --sb-type-mobile-headline-tracking: -0.005em;
+  --sb-type-mobile-headline: 700 1.5rem/1.25 var(--sb-font-family-display);
   --sb-type-mobile-title-family: var(--sb-font-family-ui);
   --sb-type-mobile-title-size: 1.25rem;
   --sb-type-mobile-title-line-height: 1.4;
   --sb-type-mobile-title-weight: 700;
-  --sb-type-mobile-title-tracking: 0.01em;
+  --sb-type-mobile-title-tracking: 0.005em;
   --sb-type-mobile-title: 700 1.25rem/1.4 var(--sb-font-family-ui);
   --sb-type-mobile-body-family: var(--sb-font-family-ui);
   --sb-type-mobile-body-size: 1rem;
@@ -718,7 +719,6 @@
   --sb-type-mobile-numeric-tracking: 0.01em;
   --sb-type-mobile-numeric-variant: tabular-nums;
   --sb-type-mobile-numeric: 430 1rem/1.5 var(--sb-font-family-ui);
-  --sb-x-sebaro-layer-line-color: var(--sb-color-border-strong);
 }
 
 /* 4a. Colour tone "warm" (Papier, choice „Warm“; PALETTE-CONTRACT 2.5 variants, D90):
@@ -740,6 +740,7 @@
   --sb-color-pressed-fill: #F1E8DA;
   --sb-color-on-primary-action: #231C18;
   --sb-color-primary-action-outline: #231C18;
+  --sb-color-layer-line: #5B544C;
 }
 @media (prefers-color-scheme: dark) {
   :root[data-sb-tone="warm"]:not([data-theme="light"]) {
@@ -757,6 +758,7 @@
     --sb-color-pressed-fill: #2E2620;
     --sb-color-on-primary-action: #101114;
     --sb-color-primary-action-outline: #A9E277;
+    --sb-color-layer-line: #80776F;
   }
 }
 :root[data-sb-tone="warm"][data-theme="dark"],
@@ -775,6 +777,7 @@
   --sb-color-pressed-fill: #2E2620;
   --sb-color-on-primary-action: #101114;
   --sb-color-primary-action-outline: #A9E277;
+  --sb-color-layer-line: #80776F;
 }
 
 /* 5. Tokens that reference mode- or product-dependent values. Re-declared on every theme and
@@ -805,6 +808,7 @@
   --sb-x-sebaro-chart-axis: var(--sb-color-border-strong);
   --sb-x-sebaro-chart-bar: var(--sb-color-border-strong);
   --sb-x-sebaro-chart-bar-current: var(--sb-color-accent);
+  --sb-x-sebaro-layer-line-color: var(--sb-color-layer-line);
   --sb-focus-ring: var(--sb-focus-width) solid var(--sb-color-focus);
 }
 /* 6a. Sign tiles (PALETTE-CONTRACT 2.2 signTiles, D50, D51): tile and sign colour of the app signs per
@@ -945,8 +949,9 @@
     --sb-color-primary-action-pressed: #90CC59;
     --sb-color-on-primary-action: #1C1E22;
     --sb-color-primary-action-outline: #1C1E22;
-    --sb-color-hover-fill: #E9EBEE;
+    --sb-color-hover-fill: #EEF0F4;
     --sb-color-pressed-fill: #E7E9EC;
+    --sb-color-layer-line: #53555A;
     --sb-dataviz-categorical-1: #1F1F1F;
     --sb-dataviz-categorical-2: #AB8704;
     --sb-dataviz-categorical-3: #089772;
@@ -987,21 +992,21 @@
     --sb-mark-edge: #8D894E;
     --sb-type-display-family: var(--sb-font-family-display);
     --sb-type-display-size: 2.5rem;
-    --sb-type-display-line-height: 1.2;
+    --sb-type-display-line-height: 1.1;
     --sb-type-display-weight: 670;
-    --sb-type-display-tracking: 0em;
-    --sb-type-display: 670 2.5rem/1.2 var(--sb-font-family-display);
+    --sb-type-display-tracking: -0.02em;
+    --sb-type-display: 670 2.5rem/1.1 var(--sb-font-family-display);
     --sb-type-headline-family: var(--sb-font-family-display);
     --sb-type-headline-size: 1.75rem;
-    --sb-type-headline-line-height: 1.2857;
+    --sb-type-headline-line-height: 1.2143;
     --sb-type-headline-weight: 670;
-    --sb-type-headline-tracking: 0em;
-    --sb-type-headline: 670 1.75rem/1.2857 var(--sb-font-family-display);
+    --sb-type-headline-tracking: -0.015em;
+    --sb-type-headline: 670 1.75rem/1.2143 var(--sb-font-family-display);
     --sb-type-title-family: var(--sb-font-family-ui);
     --sb-type-title-size: 1.25rem;
     --sb-type-title-line-height: 1.4;
     --sb-type-title-weight: 670;
-    --sb-type-title-tracking: 0em;
+    --sb-type-title-tracking: -0.005em;
     --sb-type-title: 670 1.25rem/1.4 var(--sb-font-family-ui);
     --sb-type-body-family: var(--sb-font-family-ui);
     --sb-type-body-size: 1rem;
@@ -1042,21 +1047,21 @@
     --sb-type-numeric: 400 1rem/1.5 var(--sb-font-family-ui);
     --sb-type-mobile-display-family: var(--sb-font-family-display);
     --sb-type-mobile-display-size: 2rem;
-    --sb-type-mobile-display-line-height: 1.25;
+    --sb-type-mobile-display-line-height: 1.125;
     --sb-type-mobile-display-weight: 670;
-    --sb-type-mobile-display-tracking: 0em;
-    --sb-type-mobile-display: 670 2rem/1.25 var(--sb-font-family-display);
+    --sb-type-mobile-display-tracking: -0.02em;
+    --sb-type-mobile-display: 670 2rem/1.125 var(--sb-font-family-display);
     --sb-type-mobile-headline-family: var(--sb-font-family-display);
     --sb-type-mobile-headline-size: 1.5rem;
-    --sb-type-mobile-headline-line-height: 1.3333;
+    --sb-type-mobile-headline-line-height: 1.25;
     --sb-type-mobile-headline-weight: 670;
-    --sb-type-mobile-headline-tracking: 0em;
-    --sb-type-mobile-headline: 670 1.5rem/1.3333 var(--sb-font-family-display);
+    --sb-type-mobile-headline-tracking: -0.015em;
+    --sb-type-mobile-headline: 670 1.5rem/1.25 var(--sb-font-family-display);
     --sb-type-mobile-title-family: var(--sb-font-family-ui);
     --sb-type-mobile-title-size: 1.25rem;
     --sb-type-mobile-title-line-height: 1.4;
     --sb-type-mobile-title-weight: 670;
-    --sb-type-mobile-title-tracking: 0em;
+    --sb-type-mobile-title-tracking: -0.005em;
     --sb-type-mobile-title: 670 1.25rem/1.4 var(--sb-font-family-ui);
     --sb-type-mobile-body-family: var(--sb-font-family-ui);
     --sb-type-mobile-body-size: 1rem;
@@ -1101,7 +1106,6 @@
     --sb-type-mobile-numeric-tracking: 0em;
     --sb-type-mobile-numeric-variant: tabular-nums;
     --sb-type-mobile-numeric: 400 1rem/1.5 var(--sb-font-family-ui);
-    --sb-x-sebaro-layer-line-color: var(--sb-color-text);
   }
   :root[data-sb-tone="warm"]:not([data-theme="light"]),
   :root[data-sb-tone="warm"] [data-theme] {
@@ -1119,5 +1123,6 @@
     --sb-color-pressed-fill: #F1E8DA;
     --sb-color-on-primary-action: #231C18;
     --sb-color-primary-action-outline: #231C18;
+    --sb-color-layer-line: #5B544C;
   }
 }
