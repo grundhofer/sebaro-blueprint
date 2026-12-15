@@ -393,7 +393,7 @@ body.sb-page { container: sb-page sb-content / inline-size; }
 
 /* contents as an overlay over a reader (D102 (34)): nav.sb-toc.sb-toc--overlay[popover], opened by
    a button with popovertarget and aria-expanded. The rows of sb-toc on the surface of sb-menu: overlay surface in its
-   2 px ink line, radius 12, 4 px above and below, 200-320 px (12.5em-20em at large text), rows of 48 in body, hover the
+   2 px ink line, radius 16, 4 px above and below, 200-320 px (12.5em-20em at large text), rows of 48 in body, hover the
    fill; in a window (data-sb-density="window") rows of 32 in label at body weight. The current entry keeps sb-toc's place
    line, link colour and title weight (aria-current="location"). sb-controls.js places it under its button and moves the
    arrows; without the script the browser still opens and closes it (Escape, a press outside) */
@@ -893,6 +893,11 @@ html:has(.sb-bottom-block:not(.sb-window > .sb-bottom-block)) {
 .sb-search > input::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; }
 .sb-search > .sb-icon-button { margin-inline-start: auto; }
 
+/* password (Blueprint text-field, 2026-12-11): „Passwort zeigen“ is a check row under the field, under its error and
+   help, as wide as its words (sb-password.js, React PasswordField); the browser's own eye (Edge) does not stand beside it */
+.sb-field > .sb-field__reveal { justify-self: start; }
+.sb-field:has(> .sb-field__reveal) .sb-field__control > input::-ms-reveal { display: none; }
+
 /* select: native select without its arrow, the chevron icon at the end */
 .sb-select { position: relative; padding-inline-end: 0; }
 .sb-select > select { -webkit-appearance: none; appearance: none; padding-inline-end: calc(var(--sb-space-3) + var(--sb-size-icon-lg) + 8px); cursor: pointer; }   /* the chevron's room, not more: at 200 % text 48 px of rem would cut the chosen words (D99 (1)); the gap behind the chevron in px, as the 24 px icon is */
@@ -982,7 +987,6 @@ html:has(.sb-bottom-block:not(.sb-window > .sb-bottom-block)) {
   border: var(--sb-border-width-control) solid var(--sb-color-border-strong); border-radius: var(--sb-radius-control); overflow: hidden;
 }
 .sb-segmented__option { position: relative; display: flex; }
-.sb-segmented__option + .sb-segmented__option { border-inline-start: var(--sb-border-width-control) solid var(--sb-color-border-strong); }
 .sb-segmented__option > input { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; margin: 0; opacity: 0; cursor: pointer; }
 .sb-segmented__face {
   flex: 1; display: flex; align-items: center; justify-content: center; gap: var(--sb-space-1);
@@ -1006,13 +1010,12 @@ html:has(.sb-bottom-block:not(.sb-window > .sb-bottom-block)) {
 /* disabled segments (EIN-04, STA-03, D80): a disabled option shows its word in text-muted, no hover fill,
    cursor not-allowed. A chosen option that is disabled keeps its check, its weight and its 3 px bottom edge, the edge
    in border-strong and the word in text-muted (cobalt marks what can be acted on). A wholly disabled control
-   (`<fieldset class="sb-segmented" disabled>`, or every input disabled) draws frame, separators and legend grey */
+   (`<fieldset class="sb-segmented" disabled>`, or every input disabled) draws frame and legend grey. No lines between
+   the options (design refresh M8): the frame, the bottom edge and the check carry the choice */
 .sb-segmented__option:has(> input:disabled), .sb-segmented__option > input:disabled { cursor: not-allowed; }
 .sb-segmented__option > input:disabled + .sb-segmented__face { background: transparent; color: var(--sb-color-text-muted); }
 .sb-segmented__option > input:checked:disabled + .sb-segmented__face { border-block-end-color: var(--sb-color-border-strong); }
 .sb-segmented:disabled .sb-segmented__options, .sb-segmented__options:not(:has(input:enabled)) { border-color: var(--sb-color-border); }
-.sb-segmented:disabled .sb-segmented__option + .sb-segmented__option,
-.sb-segmented__options:not(:has(input:enabled)) > .sb-segmented__option + .sb-segmented__option { border-inline-start-color: var(--sb-color-border); }
 .sb-segmented:disabled > legend, .sb-segmented:not(:has(input:enabled)) > legend { color: var(--sb-color-text-muted); }
 /* large text (D100 (3)): sb-fit.js turns a control whose option does not fit its column (Compose's measure) into a
    select with the same options and the legend as its label; the radios stay the form's value, hidden */
@@ -1234,7 +1237,7 @@ mark[aria-current="true"], .sb-mark[aria-current="true"] { border-block-end: var
 /* card: grouped content at elevation level 1 (bg + 2 px ink layer line, no tone, no shadow; D46); never tinted.
    The 2 px ink line is for cards that group settings or figures; many cards of one kind in a window (board,
    collections) take --item: a 1 px border-strong edge, the 3 px place line only on the current card (D83 (3),
-   FOR-05). Radius 12 for both */
+   FOR-05). Radius 16 (radius.container) for both */
 .sb-card {
   position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sb-space-2); align-content: start;
   padding: var(--sb-spacing-inset-container); box-sizing: border-box;
@@ -1753,7 +1756,7 @@ svg .sb-chart__value--current { font-weight: var(--sb-type-title-weight); }
 .sb-table :where([role="row"] > :last-child) { padding-inline-end: 0; }
 .sb-table .sb-num { text-align: end; font-variant-numeric: var(--sb-type-numeric-variant); }
 
-/* code: block on surface-sunken (radius 12) with a copy button; inline code; keys. The one form is the wrapper
+/* code: block on surface-sunken (radius 16) with a copy button; inline code; keys. The one form is the wrapper
    div.sb-code > .sb-code__bar + pre; a bare pre.sb-code (generated Markdown, no bar) gets the same
    padding and scroll so it is never broken, but it has no copy button */
 /* the margin resets of code and quote sit in :where(), so .sb-prose > * + * gives them the stack above */
@@ -2179,7 +2182,7 @@ kbd, .sb-kbd {
 .sb-audio__message:empty, .sb-video__message:empty { display: none; }
 :is(.sb-audio__message, .sb-video__message) > .sb-icon { flex: none; margin-block-start: 2px; margin-block-start: calc((1lh - 16px) / 2); color: var(--sb-color-danger); }   /* centred on the first line at every text size: 2 px at 100 % */
 
-/* video (D91 B12b): a native <video> with its poster in a 16:9 frame (1 px border-strong, radius 12,
+/* video (D91 B12b): a native <video> with its poster in a 16:9 frame (1 px border-strong, radius 16,
    like the item card), no autoplay, nothing loads before the press (preload="none"); captions as <track>. Over the
    poster one real button „Abspielen“ (icon + word, 48 px), centred, on its own ground with the 2 px ink line, so it
    stays legible on any picture; after the press the browser's own controls take over (sb-media.js). The poster is
@@ -2261,7 +2264,7 @@ kbd, .sb-kbd {
 .sb-changelog time { color: var(--sb-color-text-muted); }
 
 /* board (D91 B1b, B2b; D83 (3)): columns separated by hairlines only, no frame around a column; the cards are the only
-   boxes (sb-card sb-card--item, 1 px, radius 12, the current card with the place line). The board is a size
+   boxes (sb-card sb-card--item, 1 px, radius 16, the current card with the place line). The board is a size
    container: below 640 px of its own width the columns sit side by side and are swiped (B2b), with sb-board.js
    adding the position bar „Spalte 2 von 3: …“ and the two step buttons */
 .sb-board { container: sb-board / inline-size; display: grid; grid-template-columns: minmax(0, 1fr); min-inline-size: 0; }
@@ -2703,7 +2706,7 @@ a.sb-pagination__page:hover, a.sb-pagination__page.is-hover { text-decoration: u
 /* screenshot grid (D91 W5b) */
 /* every picture visible, no sideways scrolling: two columns from 2 × 10 rem + 24 px, three as soon as a third fits
    at a third of the width, never four (the form-grid rule). Each picture in a box of its device's ratio (phone
-   390 / 844 by default, --window 16 / 10), 1 px border-strong, radius 12, no shadow and no device frame; the caption
+   390 / 844 by default, --window 16 / 10), 1 px border-strong, radius 16, no shadow and no device frame; the caption
    is text below it. A missing picture keeps its box: image icon and „Bildschirmfoto folgt“, no fill. Light and dark
    pictures as the image pair (.sb-illustration-light / -dark, page CSS) */
 .sb-shots {
@@ -2727,19 +2730,25 @@ a.sb-pagination__page:hover, a.sb-pagination__page.is-hover { text-decoration: u
 
 /* ===================================================================== 7 navigation and overlays */
 
-/* bottom navigation: icon AND word (D36); current = 3 px accent top edge + filled icon + link colour + weight */
+/* bottom navigation: icon AND word (D36); current = 3 px accent line + filled icon + link colour + weight. The line is
+   32 px wide (the 24 px icon and 4 px at each side), centred at the top edge, square ends (design refresh M9) */
 .sb-bottom-nav { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
 .sb-bottom-nav__item {
+  position: relative;
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--sb-space-0-5);
   min-block-size: var(--sb-space-16); padding: var(--sb-space-2) 0; box-sizing: border-box;
-  border-block-start: var(--sb-border-width-strong) solid transparent;
   color: var(--sb-color-text-muted); text-decoration: none;
   font: var(--sb-type-mobile-label-small); letter-spacing: var(--sb-type-mobile-label-small-tracking);
+}
+.sb-bottom-nav__item[aria-current="page"]::before {
+  content: ""; position: absolute; inset-block-start: 0; inset-inline: 0; margin-inline: auto;
+  inline-size: calc(var(--sb-size-icon-lg) + 2 * var(--sb-space-1)); block-size: 0;
+  border-block-start: var(--sb-border-width-strong) solid var(--sb-color-accent);
 }
 .sb-bottom-nav__item:visited { color: var(--sb-color-text-muted); }
 .sb-bottom-nav__item:hover, .sb-bottom-nav__item.is-hover { color: var(--sb-color-text); }
 .sb-bottom-nav__item[aria-current="page"] {
-  border-block-start-color: var(--sb-color-accent); color: var(--sb-color-link);
+  color: var(--sb-color-link);
   font-weight: var(--sb-type-mobile-title-weight);
 }
 .sb-bottom-nav__item:focus-visible { outline-offset: calc(-1 * var(--sb-focus-width)); }
@@ -2785,7 +2794,7 @@ button.sb-side-nav__item {
 .sb-tabs__tab:is(:disabled, [aria-disabled="true"]),
 .sb-tabs__tab:is(:disabled, [aria-disabled="true"]):is(:hover, .is-hover) { color: var(--sb-color-text-subtle); cursor: not-allowed; }
 
-/* confirmation dialog: overlay elevation, radius 16, 24 padding; never a primary action inside */
+/* confirmation dialog: overlay elevation, radius 24 (radius.sheet), 24 padding; never a primary action inside */
 .sb-dialog {
   box-sizing: border-box; inline-size: min(35rem, calc(100vw - 2 * var(--sb-spacing-gutter))); max-inline-size: none; padding: var(--sb-space-6);
   border: var(--sb-elevation-overlay-border-width) solid var(--sb-elevation-overlay-border-color); border-radius: var(--sb-radius-sheet);
@@ -2795,7 +2804,7 @@ button.sb-side-nav__item {
   overflow-y: auto;   /* the whole dialog scrolls in its frame also where no modal <dialog> brings it (a framework's div) */
 }
 /* a modal dialog centres by the browser's margin: auto, which a CSS reset (`* { margin: 0 }`) removes; so it is stated here */
-dialog.sb-dialog:modal { margin: auto; }
+dialog.sb-dialog:is(:modal, :not([open])) { margin: auto; }
 .sb-dialog::backdrop { background: var(--sb-color-scrim); }
 .sb-dialog form { margin: 0; }
 .sb-dialog__title { margin: 0 0 var(--sb-space-3); font: var(--sb-type-title); letter-spacing: var(--sb-type-title-tracking); }
@@ -2861,7 +2870,7 @@ dialog.sb-dialog:modal { margin: auto; }
    settings (D102 (52), D46 (4)); the token is kept („reducedMotion: keep“), because tokens.css collapses
    motion.duration.long under both settings since contract 1.10. The entry from below keeps motion.duration.long */
 :is(.sb-dialog:modal, .sb-sheet:modal, .sb-command-palette:modal, .sb-note-popover:popover-open, .sb-menu:popover-open, .sb-toc--overlay:popover-open, .sb-enter) {
-  animation: sb-fade-in var(--sb-x-sebaro-enter-fade-duration) var(--sb-motion-easing-standard) both;
+  animation: sb-fade-in var(--sb-x-sebaro-enter-fade-duration) var(--sb-motion-easing-standard) backwards;
 }
 @media (prefers-reduced-motion: no-preference) {
   :is(.sb-dialog:modal, .sb-sheet:modal, .sb-command-palette:modal, .sb-note-popover:popover-open, .sb-menu:popover-open, .sb-toc--overlay:popover-open, .sb-enter):not([data-sb-motion="reduce"], [data-sb-motion="reduce"] *) {
@@ -2872,6 +2881,21 @@ dialog.sb-dialog:modal { margin: auto; }
   .sb-toc .sb-toc__group > .sb-toc__group-head > .sb-icon) { transition: none; }
 @keyframes sb-enter { from { opacity: 0; transform: translateY(var(--sb-x-sebaro-enter-distance)); } }
 @keyframes sb-fade-in { from { opacity: 0; } }
+/* leaving (design refresh M10): a modal dialog, a sheet <dialog> and a popover menu fade out over motion.duration.short
+   (120 ms) with the exit easing instead of vanishing, their scrim with them; display and overlay (allow-discrete) keep
+   them shown and in the top layer until the fade ends. Opening is the entry rule above: a closed overlay is
+   display: none, so nothing transitions when it opens. Reduced motion (either setting) collapses the duration to 1 ms,
+   so they close at once. The entry keeps no fill after it ends (backwards, not both): Chromium starts no opacity
+   transition from a value a CSS animation still fills. While it closes :modal no longer matches, so the placement of dialog.sb-dialog and
+   dialog.sb-sheet also names the closed state (:not([open]), drawn only during the fade) */
+dialog:is(.sb-dialog, .sb-sheet), .sb-menu[popover] {
+  transition: opacity var(--sb-motion-duration-short) var(--sb-motion-easing-exit),
+    display var(--sb-motion-duration-short) var(--sb-motion-easing-exit) allow-discrete,
+    overlay var(--sb-motion-duration-short) var(--sb-motion-easing-exit) allow-discrete;
+}
+dialog:is(.sb-dialog, .sb-sheet)::backdrop { transition: opacity var(--sb-motion-duration-short) var(--sb-motion-easing-exit); }
+dialog:is(.sb-dialog, .sb-sheet):not([open]), dialog:is(.sb-dialog, .sb-sheet):not([open])::backdrop,
+.sb-menu[popover]:not(:popover-open) { opacity: 0; }
 
 /* D144: full product-colour start and bare symbol, then fade; first visit per tab. */
 .sb-start { display: none; }
@@ -2884,7 +2908,7 @@ html.sb-starting > body > .sb-start, .sb-starting > .sb-start {
 .sb-start__tile { color: inherit; display: block; inline-size: var(--sb-x-sebaro-start-tile-size); block-size: var(--sb-x-sebaro-start-tile-size); line-height: 0; transform-origin: center; }
 .sb-start__tile > svg { inline-size: 100%; block-size: 100%; }
 
-/* bottom sheet (pickers): overlay surface, top corners 16, a title row with the close button */
+/* bottom sheet (pickers): overlay surface, top corners 24 (radius.sheet), a title row with the close button */
 .sb-sheet {
   box-sizing: border-box; inline-size: 100%; padding: var(--sb-space-2) var(--sb-spacing-gutter) var(--sb-space-4);
   border: 0; border-block-start: var(--sb-elevation-overlay-border-width) solid var(--sb-elevation-overlay-border-color);
@@ -2922,7 +2946,7 @@ html.sb-starting > body > .sb-start, .sb-starting > .sb-start {
 }
 
 /* menu: overflow menu, rows of 48; a destructive row shows the danger word with its icon. The rows stand 4 px inside
-   the frame and their hover and pressed grounds are rounded (8 px inside the 12 px frame); the words keep their 16 px
+   the frame and their hover and pressed grounds are rounded (8 px inside the 16 px frame); the words keep their 16 px
    from the frame, so only the ground moves in */
 .sb-menu {
   display: grid; grid-template-columns: minmax(0, 1fr); min-inline-size: 200px; max-inline-size: 320px; margin: 0; padding: var(--sb-space-1) min(var(--sb-space-1), 4px); box-sizing: border-box; list-style: none;
@@ -2972,7 +2996,7 @@ html.sb-starting > body > .sb-start, .sb-starting > .sb-start {
 /* bottom sheet as a modal <dialog class="sb-sheet">: docked to the bottom edge over the full width, at most 85 % of
    the window high (the content scrolls inside), the safe area below the last row, the palette scrim behind it.
    The page behind does not scroll while it is open */
-dialog.sb-sheet:modal {
+dialog.sb-sheet:is(:modal, :not([open])) {
   position: fixed; inset: auto 0 0 0; margin: 0; inline-size: 100%; max-inline-size: none;
   max-block-size: 85dvh; overflow: auto; overscroll-behavior: contain;
   padding-block-end: calc(var(--sb-space-4) + env(safe-area-inset-bottom));
@@ -2986,7 +3010,7 @@ dialog.sb-sheet > form { margin: 0; }
    top layer and is placed against the window. Its side edges now border the scrim, so the ink line runs up them too
    (a layer ends there, D46); the foot stays on the window edge */
 @media (min-width: 640px) {
-  dialog.sb-sheet:modal {
+  dialog.sb-sheet:is(:modal, :not([open])) {
     inline-size: min(560px, 100%); inset-inline: 0; margin-inline: auto;
     border-inline: var(--sb-elevation-overlay-border-width) solid var(--sb-elevation-overlay-border-color);
   }
@@ -3250,7 +3274,7 @@ dialog.sb-sheet > form { margin: 0; }
 .sb-tooltip > .sb-keys { margin-inline-start: var(--sb-space-2); vertical-align: bottom; }
 
 /* sb-command-palette (D67 (4), D84; sb-window.js)
-   <dialog> opened by ⌘K / Strg+K or [data-sb-palette-open]; overlay surface with the 2 px ink line, radius 12 like a
+   <dialog> opened by ⌘K / Strg+K or [data-sb-palette-open]; overlay surface with the 2 px ink line, radius 16 like a
    menu, no shadow. Search row (combobox), listbox of group sections (head + role=group of .sb-row options: __check
    slot, name, .sb-keys), the empty sentence (role=status), the key hints at the bottom. The active option carries the
    place line and the link colour (no weight change while the arrows move); hover is the fill */
@@ -3310,7 +3334,7 @@ dialog.sb-command-palette { margin-inline: auto; margin-block: min(12vh, 96px) a
   font: var(--sb-type-caption); letter-spacing: var(--sb-type-caption-tracking); color: var(--sb-color-text-muted);
 }
 /* sb-completion (D104 (40)): the list an editor opens under its caret ([[ for a link, # for a tag), built from
-   the parts there are: the surface of sb-menu (2 px ink line, radius 12, 4 px above and below), sb-row options of
+   the parts there are: the surface of sb-menu (2 px ink line, radius 16, 4 px above and below), sb-row options of
    32 px (48 under touch), the active option as in the palette (3 px place line and link colour, no fill, no weight
    change), the matched letters in body-strong (D102 (6)), long names wrap. The editor owns the keys and the place
    (aria-autocomplete="list", aria-controls, aria-activedescendant) */
@@ -4134,6 +4158,7 @@ div.sb-side-nav__head { display: flex; align-items: center; gap: var(--sb-space-
   .sb-icon-button[aria-disabled="true"], .sb-tabs__tab[aria-disabled="true"] { color: GrayText; }
   .sb-primary-action { border-color: ButtonText; }
   .sb-site-nav a[aria-current="page"], .sb-language-switch a[aria-current="true"], .sb-language-switch__option > input:checked + span, .sb-bottom-nav__item[aria-current="page"],
+  .sb-bottom-nav__item[aria-current="page"]::before,
   .sb-side-nav__item[aria-current="page"], .sb-tabs__tab[aria-selected="true"], .sb-toc a[aria-current],
   .sb-card--item[aria-current="true"],
   .sb-segmented__option > input:checked + .sb-segmented__face, .sb-progress__step[aria-current="step"],
@@ -4263,6 +4288,7 @@ div.sb-side-nav__head { display: flex; align-items: center; gap: var(--sb-space-
   /* the 3 px place line at the start edge, the same 3 px as room at the end, so the word stays in the middle */
   .sb-app-frame__rail .sb-bottom-nav__item { flex: 0 0 auto; padding-inline: 1px 3px; border-block-start: 0; border-inline-start: 3px solid transparent; }
   .sb-app-frame__rail .sb-bottom-nav__item[aria-current="page"] { border-inline-start-color: var(--sb-color-accent); }
+  .sb-app-frame__rail .sb-bottom-nav__item[aria-current="page"]::before { content: none; }
   .sb-app-frame__body:has(> .sb-app-frame__rail) .sb-top-bar__heading > .sb-sign-tile { display: none; }
   .sb-app-frame__body:has(> .sb-app-frame__rail) > .sb-app-frame__pane--start { grid-column: 2; grid-row: 1; }
   .sb-app-frame__body:has(> .sb-app-frame__rail) > .sb-app-frame__pane--end { grid-column: 3; grid-row: 1; }

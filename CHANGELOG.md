@@ -10,6 +10,9 @@ Regeln, geänderte Werte und neue Seiten; **Korrektur** für Wortlaut, Beispiele
 
 ## Unveröffentlicht
 
+- Website: die sebaro-Kopie `docs/sebaro/` steht auf Foundry v3.7.1 (vorher v3.4.0). Die Beispiele der Bauteile zeigen
+  jetzt die Design-Auffrischung, die die Regeln seit 5.0.0 beschreiben. Keine Regel geändert.
+
 ## 5.0.1 · 2026-12-15
 
 - Geändert (Entscheidung des Inhabers 2026-12-15): BEL-10, ERW-01. Der Datenweg-Satz für lokale Daten heißt auf

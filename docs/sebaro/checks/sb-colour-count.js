@@ -57,7 +57,7 @@ function sbControlLevels(view) {
 function sbColourCount(view) {
   var ROLES = {
     neutral: ["bg", "surface", "surface-raised", "surface-sunken", "text", "text-muted", "text-subtle", "border",
-      "border-strong", "scrim", "on-accent", "on-primary-action", "hover-fill", "pressed-fill"],
+      "border-strong", "scrim", "on-accent", "on-primary-action", "hover-fill", "pressed-fill", "layer-line"],
     place: ["accent", "link", "link-visited", "focus", "selection"],
     primary: ["primary-action", "primary-action-hover", "primary-action-pressed", "primary-action-outline"],
     status: ["success", "warning", "danger", "info"],

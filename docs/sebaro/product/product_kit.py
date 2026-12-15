@@ -57,7 +57,7 @@ if str(HERE) not in sys.path:
 import sign_geometry as GEO  # noqa: E402  (path data, glyphs, stroke masters, the foot tile; standard library)
 from sign_geometry import fmt  # noqa: E402
 
-TOOL_VERSION = "1.5.0"   # 1.5.0 (the owner, 2026-11-28): the tile's foot is thinner, its band 13.5 of 72 units instead of 18.5, and the symbol moves down with the line (sign_geometry.FOOT_LAYOUT): every tile, launcher layer, favicon, raster source and the Play feature graphic change, tiles.json does not; tile.radius may be at most the foot's cap (sign_geometry.foot_max_radius, 13/72) instead of 0.25; 1.4.0 (D150): the tile group "placeholder" (PLACEHOLDER_TILE), the starters' tile until a product picks its own: build and check take it and print a warning that names the fix, the exit code stays; outputs unchanged; 1.3.1: `tiles` is a command only in tools/ of the maintainers' repository (WORKSHOP), not in a copy, whose --help shows build and check alone; the head, two docstrings, a comment and --help name no path of the maintainers' repository as the place of the contract, and that repository by its name, sebaro-foundry; outputs unchanged; 1.3.0 (the owner's look of 2026-11-14): the Play feature graphic android/play-feature-1024x500.png (24-bit RGB) with its source render/android/play-feature-1024x500.svg: the tile's ground, line and band in the scale of the Play icon, the sign and the product's name in the name font of tiles.json, which the source embeds; tiles.json 1.2 with "font"; 1.2.0 (D148 stage 6c): check compares the declaration by its meaning (the record's declaration.meaning, the sha256 of its JSON with sorted keys and no white space), so a formatter's white space or key order is not „stale“, a record of 1.1 is still read by its bytes; sign/tile-small.svg for web and desktop, the tile's form below 32 px as Android's sb_sign_<id>_small; NOTICE.md, the terms of the folder's files; record 1.2; 1.1.0 (D148 stage 6a): the start of an Android app (sb_symbol_<id>, sb_splash_symbol_<id>, sebaro_start*.xml with Theme.Sebaro.Start), one SVG per raster file in render/ with the record's "raster" list, check reads the renderer's record (missing, edited, stale by sha256; --no-raster), build --render runs product/render.mjs, tiles.json 1.1 with the raster measures, record 1.1; 1.0.0 (D148 stage 2): first version
+TOOL_VERSION = "1.6.0"   # 1.6.0 (2026-12-14): the optional block "profile" (four facts about data, the source of the maintainers' tools/steckbrief.py): checked, drawn from by nothing and left out of the declaration's meaning, so adding it makes no folder stale; outputs unchanged; 1.5.0 (the owner, 2026-11-28): the tile's foot is thinner, its band 13.5 of 72 units instead of 18.5, and the symbol moves down with the line (sign_geometry.FOOT_LAYOUT): every tile, launcher layer, favicon, raster source and the Play feature graphic change, tiles.json does not; tile.radius may be at most the foot's cap (sign_geometry.foot_max_radius, 13/72) instead of 0.25; 1.4.0 (D150): the tile group "placeholder" (PLACEHOLDER_TILE), the starters' tile until a product picks its own: build and check take it and print a warning that names the fix, the exit code stays; outputs unchanged; 1.3.1: `tiles` is a command only in tools/ of the maintainers' repository (WORKSHOP), not in a copy, whose --help shows build and check alone; the head, two docstrings, a comment and --help name no path of the maintainers' repository as the place of the contract, and that repository by its name, sebaro-foundry; outputs unchanged; 1.3.0 (the owner's look of 2026-11-14): the Play feature graphic android/play-feature-1024x500.png (24-bit RGB) with its source render/android/play-feature-1024x500.svg: the tile's ground, line and band in the scale of the Play icon, the sign and the product's name in the name font of tiles.json, which the source embeds; tiles.json 1.2 with "font"; 1.2.0 (D148 stage 6c): check compares the declaration by its meaning (the record's declaration.meaning, the sha256 of its JSON with sorted keys and no white space), so a formatter's white space or key order is not „stale“, a record of 1.1 is still read by its bytes; sign/tile-small.svg for web and desktop, the tile's form below 32 px as Android's sb_sign_<id>_small; NOTICE.md, the terms of the folder's files; record 1.2; 1.1.0 (D148 stage 6a): the start of an Android app (sb_symbol_<id>, sb_splash_symbol_<id>, sebaro_start*.xml with Theme.Sebaro.Start), one SVG per raster file in render/ with the record's "raster" list, check reads the renderer's record (missing, edited, stale by sha256; --no-raster), build --render runs product/render.mjs, tiles.json 1.1 with the raster measures, record 1.1; 1.0.0 (D148 stage 2): first version
 SCHEMA_VERSION = "1.0"                  # sebaro.product.json (PRODUCT-CONTRACT)
 TILES_FORMAT = "1.2"                    # product/tiles.json (1.2: "font"; 1.1: "raster")
 RECORD_FORMAT = "1.2"                   # sebaro-product.json (1.2: declaration.meaning; 1.1: "raster" instead of "notProduced")
@@ -1161,7 +1161,9 @@ ID_RE = re.compile(r"[a-z0-9]+(-[a-z0-9]+)*")
 # 1.4.0 (D150): the starters' tile group. A product that keeps it builds and checks, with a warning: it picks its own
 # group before its first release (PRODUCT-CONTRACT section 2).
 PLACEHOLDER_TILE = "placeholder"
-DECLARATION_KEYS = {"$schema", "$comment", "schemaVersion", "id", "name", "shortName", "tile", "sign", "web", "outputs"}
+DECLARATION_KEYS = {"$schema", "$comment", "schemaVersion", "id", "name", "shortName", "tile", "sign", "web", "outputs",
+                    "profile"}
+PROFILE_KEYS = ("data", "permissions", "backup", "network")   # 1.6.0: all four required in a "profile"
 DECLARATION_REQUIRED = ("schemaVersion", "id", "name", "tile", "sign", "outputs")
 WEB_KEYS = {"name", "themeColor", "backgroundColor", "manifest", "headThemeColor"}
 
@@ -1227,6 +1229,8 @@ def declaration_problems(doc: Any) -> list[str]:
         if not isinstance(outs, list) or not outs or any(o not in OUTPUT_KINDS for o in outs) \
                 or len(set(map(str, outs))) != len(outs):
             probs.append(f"outputs must list one or more of {', '.join(OUTPUT_KINDS)}, each once, got {outs!r}")
+    if "profile" in doc:
+        probs += profile_problems(doc["profile"])
     if "web" in doc:
         web = doc["web"]
         if not isinstance(web, dict):
@@ -1248,6 +1252,28 @@ def declaration_problems(doc: Any) -> list[str]:
                     if own:
                         probs.append("web.manifest must not set " + ", ".join(own) + " (name and shortName, web.name, "
                                      "web.themeColor and web.backgroundColor say them; icons are written by the kit)")
+    return probs
+
+
+def profile_problems(profile: Any) -> list[str]:
+    """The structure of the optional "profile" (1.6.0): data in German and English, Android permission names, two
+    booleans. Nothing is drawn from it."""
+    if not isinstance(profile, dict):
+        return ["profile must be an object with data, permissions, backup and network"]
+    probs = [f"profile: unknown key {k!r}" for k in sorted(set(profile) - set(PROFILE_KEYS))]
+    probs += [f"profile.{k} is required" for k in PROFILE_KEYS if k not in profile]
+    data = profile.get("data", [])
+    if not isinstance(data, list) or any(
+            not isinstance(d, dict) or set(d) != {"de", "en"}
+            or any(not isinstance(v, str) or not v.strip() for v in d.values()) for d in data):
+        probs.append("profile.data must be a list of {\"de\": …, \"en\": …} with non-empty strings")
+    perms = profile.get("permissions", [])
+    if not isinstance(perms, list) or len(set(map(str, perms))) != len(perms) or any(
+            not isinstance(x, str) or not re.fullmatch(r"[A-Z][A-Z0-9_]*", x) for x in perms):
+        probs.append("profile.permissions must list Android permission names (POST_NOTIFICATIONS), each once")
+    for key in ("backup", "network"):
+        if key in profile and not isinstance(profile[key], bool):
+            probs.append(f"profile.{key} must be true or false")
     return probs
 
 
@@ -1458,8 +1484,11 @@ def raster_source_paths(job: dict) -> list[str]:
 
 def declaration_meaning(raw: bytes) -> str:
     """The sha256 of what a declaration says (1.2.0): its JSON with the keys sorted and no white space. A formatter
-    that moves white space or reorders keys does not change it; any value does, a `$comment` too."""
+    that moves white space or reorders keys does not change it; any value does, a `$comment` too. The "profile"
+    (1.6.0) is left out: no output is drawn from it."""
     doc = json.loads(raw.decode("utf-8"))
+    if isinstance(doc, dict):
+        doc.pop("profile", None)
     return sha256_bytes(json.dumps(doc, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode("utf-8"))
 
 
