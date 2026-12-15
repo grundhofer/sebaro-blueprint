@@ -10,6 +10,13 @@ Regeln, geänderte Werte und neue Seiten; **Korrektur** für Wortlaut, Beispiele
 
 ## Unveröffentlicht
 
+## 5.0.1 · 2026-12-15
+
+- Geändert (Entscheidung des Inhabers 2026-12-15): BEL-10, ERW-01. Der Datenweg-Satz für lokale Daten heißt auf
+  Websites, in Web-Apps, Desktop-Apps und Erweiterungen wieder „Bleibt auf diesem Gerät.“ („Stays on this device.“):
+  Dort kommt beim Gerätewechsel nichts mit. Android-Apps behalten „Bleibt auf deinen Geräten.“ (TEC-12). Kernregel 16
+  und die Seiten `action-hint.md`, `claim-row.md`, `evidence.md` sagen es gleich.
+
 ## 5.0.0 · 2026-12-14
 
 - Geändert: BEL-10, MOB-10, ERW-01. Der Datenweg-Satz für lokale Daten heißt „Bleibt auf deinen Geräten.“

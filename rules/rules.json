@@ -1,7 +1,7 @@
 {
  "$schema": "./rules.schema.json",
- "version": "5.0.0",
- "date": "2026-12-14",
+ "version": "5.0.1",
+ "date": "2026-12-15",
  "areas": [
   {
    "id": "haltung",
@@ -2686,8 +2686,8 @@
    "id": "BEL-10",
    "area": "belege",
    "title": "Hinweis direkt unter der Aktion",
-   "rule": "Schreib unter jede Aktion mit Datenweg immer einen Hinweis „<Auslöser>. Ziel: <wohin>.“ in caption, text-muted, direkt darunter. Bleiben die Daten lokal, steht dort trotzdem „Bleibt auf deinen Geräten.“ Nie im Tooltip. Der Hinweis gilt immer, auch in einem Produkt ohne facts.json; dann ist er von Hand geschrieben und sagt nur, was sich belegen lässt. Öffnet eine Menüzeile einen Dialog oder ein Blatt, steht der Hinweis dort, direkt unter der Taste, die sendet. Sind die Fakten veraltet, entfällt der aus ihnen erzeugte Hinweis mit den übrigen Aussagen.",
-   "rule_en": "Under each action with a data path, always: hint „<Trigger>. Ziel: <to>.“ (caption, text-muted); local only, still: „Bleibt auf deinen Geräten.“ (English „Stays on your devices.“); never in a tooltip. The hint holds always, also without facts.json; then it is written by hand and says only what can be shown. For an action started from a menu row, the hint stands in the dialog or sheet the row opens, right under its sending button. While the facts are stale, the hint generated from them is withheld with the claims.",
+   "rule": "Schreib unter jede Aktion mit Datenweg immer einen Hinweis „<Auslöser>. Ziel: <wohin>.“ in caption, text-muted, direkt darunter. Bleiben die Daten lokal, steht dort trotzdem „Bleibt auf diesem Gerät.“, in einer Android-App „Bleibt auf deinen Geräten.“, weil normale Daten beim Wechsel des Telefons mitkommen (TEC-12). Nie im Tooltip. Der Hinweis gilt immer, auch in einem Produkt ohne facts.json; dann ist er von Hand geschrieben und sagt nur, was sich belegen lässt. Öffnet eine Menüzeile einen Dialog oder ein Blatt, steht der Hinweis dort, direkt unter der Taste, die sendet. Sind die Fakten veraltet, entfällt der aus ihnen erzeugte Hinweis mit den übrigen Aussagen.",
+   "rule_en": "Under each action with a data path, always: hint „<Trigger>. Ziel: <to>.“ (caption, text-muted); local only, still: „Bleibt auf diesem Gerät.“ (English „Stays on this device.“), in an Android app „Bleibt auf deinen Geräten.“ („Stays on your devices.“), whose normal data moves to a new phone (TEC-12); never in a tooltip. The hint holds always, also without facts.json; then it is written by hand and says only what can be shown. For an action started from a menu row, the hint stands in the dialog or sheet the row opens, right under its sending button. While the facts are stale, the hint generated from them is withheld with the claims.",
    "why": "Die Folge einer Handlung steht dort, wo sie ausgelöst wird, auch wenn die Daten auf dem Gerät bleiben. Ein Hinweis aus veralteten Fakten nennte ein Ziel, das für diese Version nicht geprüft ist.",
    "do": "„Nur auf deinen Befehl. Ziel: CSV-Datei an einem Ort deiner Wahl.“ zentriert 8 px unter der Hauptaktion.",
    "dont": "Hinweis im Tooltip oder auf einer anderen Seite; keine Zeile, weil die Daten ja auf dem Gerät bleiben; ein beruhigendes Wort im Hinweis, das nichts belegt; ein erzeugter Hinweis neben dem Vermerk „Nicht für diese Version geprüft“.",
@@ -2699,7 +2699,7 @@
    "check": "Review aller Aktionen mit Datenweg; mit veralteten Fakten steht kein erzeugter Hinweis.",
    "example_hint": "Aktionszone „Als CSV exportieren“ mit Hinweis darunter; falsch: Hinweis nur im Tooltip.",
    "note": "Ein von Hand geschriebener Hinweis sagt „Ort nicht belegt“, wo der Ort nicht gezeigt ist. Vorläufig: die Beispiele dafür, was als belegbar gilt.",
-   "changed": "2026-12-14"
+   "changed": "2026-12-15"
   },
   {
    "id": "ZEI-01",
@@ -4212,7 +4212,7 @@
    "rule": "Bau das Popup einer Erweiterung als eine Ansicht: oben Kachel und Titel, dann der Inhalt, unten höchstens eine Hauptaktion mit ihrer Zeile zum Datenweg. Keine Navigation, kein Menü „Mehr“, kein Start in der Produktfarbe. Ein Link führt zur Optionsseite, die alles Weitere trägt. Auf einer Seite, auf der die Erweiterung nichts tun kann, zeigt das Popup seinen leeren Zustand, keinen Fehler.",
    "rule_en": "The popup of an extension is one view: tile and title on top, the content, at most one primary action at the bottom with its data-path line. No navigation, no „Mehr“ menu, no start in the product colour. A link leads to the options page, which carries the rest. On a page the extension cannot act on, the popup shows its empty state, not an error.",
    "why": "Das Popup öffnet sich bei jedem Klick auf das Symbol und schließt, sobald man daneben klickt: Es ist ein Blick und ein Handgriff. Ein Start bei jedem Öffnen hielte genau diesen Handgriff auf, ein Rahmen mit Orten passt nicht in rund 380 px.",
-   "do": "Popup auf einer Produktseite: Titel „Diese Seite“, Feld mit dem erkannten Namen, unten „Sichern in Einträge“ und „Bleibt auf deinen Geräten.“; darunter der Link „Alle Einträge“.",
+   "do": "Popup auf einer Produktseite: Titel „Diese Seite“, Feld mit dem erkannten Namen, unten „Sichern in Einträge“ und „Bleibt auf diesem Gerät.“; darunter der Link „Alle Einträge“.",
    "dont": "Eine untere Navigation im Popup; das Menü „Mehr“ im Popup; der Start in der Produktfarbe bei jedem Öffnen; „Fehler“ auf einer Browser-Seite wie dem neuen Tab.",
    "numbers": "Breite des Popups rund 380 px; eine Hauptaktion",
    "platforms": [
@@ -4222,7 +4222,7 @@
    "check": "Das Popup hat genau eine Ansicht mit data-sb-view, keine Navigation und kein .sb-start; der Screens-Test der Vorlage prüft es in Hell bei 390 px und in Dunkel bei 1440 px.",
    "example_hint": "Popup mit Kachel, Titel, zwei Feldern und der Hauptaktion unten; falsch: Popup mit drei Orten unten.",
    "note": "Vorläufig, mit der Produktart browser-extension angelegt; noch kein Produkt veröffentlicht.",
-   "changed": "2026-12-14"
+   "changed": "2026-12-15"
   },
   {
    "id": "ERW-02",
