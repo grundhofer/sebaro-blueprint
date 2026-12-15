@@ -52,7 +52,8 @@ A: `checks/lint-android.sh`) or the starter; [du]: only you. The rule holds eith
     key stays visible. A copy key shows „Kopiert“ in itself for 2 s. From Android 13 the system confirms a copy: no
     toast. [AKT-05, EBE-05]
 15. [du] Deleting something saved always asks in a dialog that says what is lost. [AKT-07, AKT-08]
-16. [du] Under an action that sends data, one line says where it goes. Local only: „Bleibt auf deinen Geräten.“ [BEL-10]
+16. [du] Under an action that sends data, one line says where. Local: „Bleibt auf diesem Gerät.“ (Android: „deinen
+    Geräten“) [BEL-10]
 
 ## Navigation
 

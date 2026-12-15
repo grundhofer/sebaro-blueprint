@@ -20,8 +20,8 @@ example under settings › privacy or in „Über“. Shared rules: Evidence.
 - The whole row is the target, at least 56 high. Hairlines divide the rows.
 - The claim of a remote place starts with the pin icon.
 - The block has a title, with „Beispieldaten“ for sample data.
-- First comes „Auf diesem Gerät“: plain rows without a note, one per place on the device, each with „Bleibt auf deinen
-  Geräten.“
+- First comes „Auf diesem Gerät“: plain rows without a note, one per place on the device, each with „Bleibt auf diesem
+  Gerät.“ (Android: „Bleibt auf deinen Geräten.“)
 - Then the claims in a fixed order: account, tracking, remote places, data paths, backup, permissions and
   libraries, licence and source.
 - The block ends with the closing line, the check summary and „Wie geprüft?“.
