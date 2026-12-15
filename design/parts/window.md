@@ -7,7 +7,7 @@ zone across the whole width. A simple app without panes uses a wide view instead
 
 ## Behaviour
 
-- Each part is a layer, set off by the 2 px ink line. Hairlines stand only inside a part.
+- Each part is a layer, set off by the 2 px layer line. Hairlines stand only inside a part.
 - The window adapts to its own width, not to the screen. The content keeps at least 480 px: as the window narrows,
   first the inspector, then the sidebar leaves the row and becomes a closed overlay at its edge. The smallest window
   is 480 × 400. [DSK-04, DSK-07]

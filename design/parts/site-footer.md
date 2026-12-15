@@ -7,7 +7,7 @@ site must carry.
 
 ## Behaviour
 
-- The ink line on top sets it apart from the page; the copyright line stands in caption and `text-muted`.
+- The layer line on top sets it apart from the page; the copyright line stands in caption and `text-muted`.
 - Links: „Impressum“ and „Datenschutz“ always, „Barrierefreiheit“ when the product has that page. A website also
   links „Lizenzen“, the page with the licence texts of what it contains; a web app reaches them through „Über“.
 - „GitHub“ stands there, with the external-link icon, only when the product has a public repository. A product under

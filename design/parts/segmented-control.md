@@ -2,7 +2,7 @@
 
 `sb-segmented` · `SbSegmented`
 
-Two to four short options that switch a view or a value, side by side in one frame: „Woche · Monat · Jahr“.
+Two to four short options that switch a view or a value, side by side in one frame, no divider between them: „Woche · Monat · Jahr“.
 
 ## States
 
@@ -10,7 +10,7 @@ Two to four short options that switch a view or a value, side by side in one fra
 - Hover `hover-fill`; the focus ring stands inside the option.
 - One option disabled: its word in `text-muted`; arrow keys skip it. A chosen option that is disabled keeps check,
   weight and edge, the edge in `border-strong`.
-- The whole control disabled: frame, separators and legend in `border` and `text-muted`.
+- The whole control disabled: frame and legend in `border` and `text-muted`.
 
 ## Behaviour
 

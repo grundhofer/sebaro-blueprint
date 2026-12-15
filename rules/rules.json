@@ -1,7 +1,7 @@
 {
  "$schema": "./rules.schema.json",
- "version": "4.1.0",
- "date": "2026-11-22",
+ "version": "5.0.0",
+ "date": "2026-12-14",
  "areas": [
   {
    "id": "haltung",
@@ -37,7 +37,7 @@
    "id": "ebenen",
    "prefix": "EBE",
    "title": "Ebenen",
-   "intro": "Ebenen trennt eine Linie in Tinte, nie ein Grundton oder Schatten."
+   "intro": "Ebenen trennt die 2-px-Ebenenlinie, nie ein Grundton oder Schatten."
   },
   {
    "id": "bewegung",
@@ -133,7 +133,7 @@
    "id": "plattform-mobile",
    "prefix": "MOB",
    "title": "Plattform Mobil",
-   "intro": "Was nur für Handy-Apps gilt, auf Android und iOS (Plattform „App“): Theme, gezähmtes Material 3, Haptik bei Touch, Hell oder Dunkel in den Einstellungen; auf iOS das Swift-Paket mit eigener unterer Leiste, eigenem Löschen-Dialog und Formular-Sheet. Mitteilungen am Handy regelt MOB-09, Widgets auf dem Startbildschirm MOB-11, Kamera und Seitenansicht MOB-12; Regeln für Berechtigungen kommen erst, wenn sie wichtig werden."
+   "intro": "Was nur für Handy-Apps gilt (Plattform „App“): Theme, gezähmtes Material 3, Haptik bei Touch, Hell oder Dunkel in den Einstellungen. Die Regeln für iOS (MOB-05 bis MOB-08) sind geparkt, solange sebaro keine iOS-App baut. Mitteilungen am Handy regelt MOB-09, Widgets auf dem Startbildschirm MOB-11, Kamera und Seitenansicht MOB-12; Regeln für Berechtigungen kommen erst, wenn sie wichtig werden."
   },
   {
    "id": "plattform-desktop",
@@ -217,7 +217,7 @@
    "rule": "Gib jedem wiederkehrenden Gestaltungselement einen echten Wert oder eine Funktion. Die Identität muss auf Alltagsbildschirmen (Liste, Formular, Artikel) sichtbar sein, nicht nur im Heldenbild.",
    "rule_en": "Every recurring design element carries a real value or function; identity must show on everyday screens, not only in hero images.",
    "why": "Ohne diese Regel sehen Produkte auf Alltagsbildschirmen gleich aus und sind nur in Heldenbild und Faktenseite eigen.",
-   "do": "Signaturelemente, die überall wirken: Tintenlinien, untere Aktionszone, 3-px-Ortslinie, Fortschritt in der Hauptaktion.",
+   "do": "Signaturelemente, die überall wirken: Ebenenlinien, untere Aktionszone, 3-px-Ortslinie, Fortschritt in der Hauptaktion.",
    "dont": "Deko-Illustrationen als Leitbild, Tagbogen ohne Information, Schmucklinien ohne Bedeutung.",
    "numbers": "",
    "platforms": [
@@ -225,8 +225,8 @@
    ],
    "status": "entschieden",
    "check": "Vergleichsbogen ohne Heldenfeld und Faktenseite: ist sebaro noch erkennbar?",
-   "example_hint": "Formular mit sb-field, Tintenlinie über sb-bottom-block und lindgrüner sb-primary-action (erkennbar sebaro) gegen dasselbe Formular als graues Standardformular mit Deko-Bild oben.",
-   "changed": "2026-11-21"
+   "example_hint": "Formular mit sb-field, Ebenenlinie über sb-bottom-block und lindgrüner sb-primary-action (erkennbar sebaro) gegen dasselbe Formular als graues Standardformular mit Deko-Bild oben.",
+   "changed": "2026-12-14"
   },
   {
    "id": "HAL-07",
@@ -291,7 +291,7 @@
    "why": "Wer die Farbe sieht, weiß sofort, was sie bedeutet. Eine Farbregel wirkt auf jedem Alltagsbildschirm.",
    "do": "M1 „Heute“: einzige Farben sind die 3-px-Kante über „Heute“, das lindgrüne „Neue Gewohnheit“, zwei Statusglyphen und die App-Kachel.",
    "dont": "Deko-Farbe, farbige Köpfe oder Kartenflächen, Tasten in Marken- oder Produktfarbe, Kobalt als Buttonfläche, Farben ohne Rolle.",
-   "numbers": "Ort: accent, link, link-visited, focus, selection, on-accent; nächster Schritt: primary-action, -hover, -pressed, on-primary-action, primary-action-outline; Zustand: success, warning, danger, info; Produkt: 8 signTiles (--sb-tile-<group>); Kategorie: --sb-category-1 … -6; Markierung: --sb-mark, --sb-mark-edge; Grau: bg, surface, surface-raised, surface-sunken, text, text-muted, text-subtle, border, border-strong, scrim",
+   "numbers": "Ort: accent, link, link-visited, focus, selection, on-accent; nächster Schritt: primary-action, -hover, -pressed, on-primary-action, primary-action-outline; Zustand: success, warning, danger, info; Produkt: 8 signTiles (--sb-tile-<group>); Kategorie: --sb-category-1 … -6; Markierung: --sb-mark, --sb-mark-edge; Grau: bg, surface, surface-raised, surface-sunken, text, text-muted, text-subtle, border, border-strong, layer-line (EBE-01), scrim",
    "platforms": [
     "alle"
    ],
@@ -299,7 +299,7 @@
    "check": "Jede Farbe einer Rolle zuordnen; Farblint L1–L8; Graustufen-Screenshot bleibt lesbar.",
    "example_hint": "Zwei sb-phone nebeneinander: richtig graue Liste, 3-px-Ortslinie, eine sb-primary-action unten, sb-status mit Glyphe+Wort; falsch blauer Kopf, getönte Karten, grüner Chip, rote Zählpunkte.",
    "note": "Kobalt hat einen weiteren Job: Zeichen auf Fotos (Rahmen und Griffe) sind eine 2-px-Linie in accent auf einem Saum in bg (BIL-08).",
-   "changed": "2026-11-23"
+   "changed": "2026-12-14"
   },
   {
    "id": "FAR-02",
@@ -343,7 +343,7 @@
    "title": "Gründe in vier Grautönen",
    "rule": "Lege jede Ansicht auf bg. surface-sunken trägt Eingabefelder, Codeblöcke und die gesperrte Hauptaktion; surface und surface-raised nur für Schieberegler-Daumen und Select-Optionen. Der Dunkelgrund bleibt leicht blau getönt; einen Mindestabstand zu den Gründen fremder Produkte gibt es nicht.",
    "rule_en": "Every view sits on bg; surface-sunken for input fills, code blocks and the disabled primary action; surface/surface-raised only for range thumbs and select options; dark grounds stay slightly blue-tinted, with no distance goal to other products' grounds.",
-   "why": "Grau trägt alles ohne Aufgabe. Ebenen trennt die Tintenlinie, nicht der Grundton.",
+   "why": "Grau trägt alles ohne Aufgabe. Ebenen trennt die Ebenenlinie, nicht der Grundton.",
    "do": "Feld auf --sb-color-surface-sunken, Seite auf --sb-color-bg.",
    "dont": "Karten oder Abschnitte mit eigenem Grundton absetzen; Feld auf eigenem sunken-Abschnitt.",
    "numbers": "--sb-color-bg #F4F5F8 / #1B1E24; --sb-color-surface #FBFCFE / #1E2126; --sb-color-surface-raised #FFFFFF / #212429; --sb-color-surface-sunken #E9EBEE / #101419 (hell / dunkel)",
@@ -353,7 +353,7 @@
    "status": "entschieden",
    "check": "Computed background der Seite = --sb-color-bg in beiden Modi; keine Hex-Werte im Code.",
    "example_hint": "Formular mit sb-field auf bg; falsch: dasselbe Formular in einem surface-sunken-Kasten (engstes Paar 3,05 : 1).",
-   "changed": "2026-11-25"
+   "changed": "2026-12-14"
   },
   {
    "id": "FAR-06",
@@ -400,14 +400,14 @@
    "why": "Eine farbige Hover-Fläche wäre eine Rolle ohne Job; ein dunklerer Hover wirkt im Dunkelmodus wie ein Loch. Antippen zeigt auf allen Plattformen dieselbe kurze graue Füllung, auf Android also keine Welle.",
    "do": "background: var(--sb-color-hover-fill) an Listenzeilen und ruhigen Bedienelementen.",
    "dont": "box-shadow beim Hover, accent-subtle als Hover, opacity-Overlays, surface-sunken als Hover (dunkel #101419).",
-   "numbers": "--sb-color-hover-fill #E9EBEE / #212429; --sb-color-pressed-fill #E7E9EC / #25282F; Übergang 120 ms (--sb-motion-duration-short)",
+   "numbers": "--sb-color-hover-fill #EEF0F4 / #212429; --sb-color-pressed-fill #E7E9EC / #25282F; Übergang 120 ms (--sb-motion-duration-short)",
    "platforms": [
     "alle"
    ],
    "status": "entschieden",
    "check": "Hover-Regeln nutzen hover-fill; Texte darauf ≥ 4,5 : 1; grep box-shadow zeigt nur Danger-Inset und forced-colors.",
    "example_hint": "sb-list-row und sb-secondary-action in Ruhe/Zeiger/Gedrückt (is-hover, is-pressed) in beiden Modi; falsch: Schatten und Blautönung beim Hover.",
-   "changed": "2026-11-25"
+   "changed": "2026-12-14"
   },
   {
    "id": "FAR-09",
@@ -580,19 +580,19 @@
    "id": "SCH-04",
    "area": "schrift",
    "title": "Schriftskala: wenige feste Rollen",
-   "rule": "Nutze nur die Rollen der Skala. Web: display 40/48, headline 28/36, title 20/28, body und body-strong 16/24, label, caption und code 14/20, numeric 16/24. Apps: display 32/40, headline 24/32, Rest gleich; label-small 12/16 nur für die Bottom-Navigation. Eine Gewichtsstufe je Ebene, kein Kursiv in der Oberfläche.",
-   "rule_en": "Type roles only: web display 40/48, headline 28/36, title 20/28, body/body-strong 16/24, label/caption/code 14/20, numeric 16/24; mobile display 32/40, headline 24/32; 12/16 label-small only for bottom nav; one weight step per level; no italic in UI.",
+   "rule": "Nutze nur die Rollen der Skala. Web: display 40/44, headline 28/34, title 20/28, body und body-strong 16/24, label, caption und code 14/20, numeric 16/24. Apps: display 32/36, headline 24/30, Rest gleich; label-small 12/16 nur für die Bottom-Navigation. Große Rollen stehen enger: display −0,02 em, headline −0,015 em, title −0,005 em, die übrigen 0 (dunkel je 0,01 em weiter, SCH-05). Eine Gewichtsstufe je Ebene, kein Kursiv in der Oberfläche.",
+   "rule_en": "Type roles only: web display 40/44, headline 28/34, title 20/28, body/body-strong 16/24, label/caption/code 14/20, numeric 16/24; mobile display 32/36, headline 24/30; tracking display −0.02 em, headline −0.015 em, title −0.005 em, the rest 0 (dark +0.01 em each, SCH-05); 12/16 label-small only for bottom nav; one weight step per level; no italic in UI.",
    "why": "Wenige Stufen halten die Hierarchie ruhig; Body nie unter 16, Hilfstext nie unter 14. Die Tagesgewichte 570/670 gibt es, weil die Achse bei 700 endet; sie sind vorläufig.",
    "do": "font: var(--sb-type-title) für Kartentitel; Titel 670, Zeilentitel 570, Text 400; Kursiv nur für Werktitel in Artikeln.",
    "dont": "18 px oder 22 px; Stock-M3-labelMedium für Fließtext (wird 12 px); kursive Hinweise.",
-   "numbers": "Web: display 40/48 670/700; headline 28/36 670/700; title 20/28 670/700; body 16/24 400/430; body-strong 16/24 570/600; label 14/20 570/600; caption 14/20 400/430; code 14/20 500/500; numeric 16/24 400/430. Mobile: --sb-type-mobile-display 32/40, -headline 24/32, -label-small 12/16 400/430",
+   "numbers": "Web: display 40/44 670/700; headline 28/34 670/700; title 20/28 670/700; body 16/24 400/430; body-strong 16/24 570/600; label 14/20 570/600; caption 14/20 400/430; code 14/20 500/500; numeric 16/24 400/430. Mobile: --sb-type-mobile-display 32/36, -headline 24/30, -label-small 12/16 400/430; Laufweite hell / dunkel: display −0,02 / −0,01 em, headline −0,015 / −0,005 em, title −0,005 / +0,005 em, übrige 0 / +0,01 em",
    "platforms": [
     "alle"
    ],
    "status": "entschieden",
    "check": "Alle font-size-Werte ∈ {12 nur Bottom-Nav, 14, 16, 20, 24, 28, 32, 40} px; font-style: italic nur an <cite>/<i> in Artikeln.",
    "example_hint": "Typo-Leiter aller Rollen hell und dunkel; falsch: 18-px-Kursivhinweis.",
-   "changed": "2026-11-21"
+   "changed": "2026-12-14"
   },
   {
    "id": "SCH-05",
@@ -616,12 +616,12 @@
    "id": "SCH-06",
    "area": "schrift",
    "title": "Überschriften umbrechen, nie abschneiden",
-   "rule": "Lass Überschriften umbrechen und trenn sie von Hand (&shy;), nie mit Auslassungspunkten. Automatisch getrennt wird nur ein einzelnes Wort, das allein nicht in die Zeile passt (ZUG-09): im Web gibt sb-fit.js nur diesem Wort einen Trennstrich, in Compose der Titel der oberen Leiste. Namen und Code in Überschriften brechen bei großer Schrift am Zeilenende ohne Trennstrich, Kennungen nie; unter 640 px nutzt die Seitenüberschrift die mobile Display-Rolle 32/40. Ein Produktname bricht ohne Strich; nur die Wortmarke im Kopf darf an der Stelle, die das Produkt mit einem weichen Trennstrich markiert, mit Strich brechen (NAV-06).",
-   "rule_en": "Headings wrap with manual hyphenation (&shy;), never an ellipsis; only a single word that alone does not fit its line is hyphenated automatically (ZUG-09: sb-fit.js on the web, the top-bar title in Compose); names and code in headings break at the line end without a hyphen at large text, identifiers never; below 640 px h1 uses mobile display 32/40; A product name breaks without a hyphen; only the wordmark in the header may break with one where the product marks it with a soft hyphen (NAV-06).",
+   "rule": "Lass Überschriften umbrechen und trenn sie von Hand (&shy;), nie mit Auslassungspunkten. Automatisch getrennt wird nur ein einzelnes Wort, das allein nicht in die Zeile passt (ZUG-09): im Web gibt sb-fit.js nur diesem Wort einen Trennstrich, in Compose der Titel der oberen Leiste. Namen und Code in Überschriften brechen bei großer Schrift am Zeilenende ohne Trennstrich, Kennungen nie; unter 640 px nutzt die Seitenüberschrift die mobile Display-Rolle 32/36. Ein Produktname bricht ohne Strich; nur die Wortmarke im Kopf darf an der Stelle, die das Produkt mit einem weichen Trennstrich markiert, mit Strich brechen (NAV-06).",
+   "rule_en": "Headings wrap with manual hyphenation (&shy;), never an ellipsis; only a single word that alone does not fit its line is hyphenated automatically (ZUG-09: sb-fit.js on the web, the top-bar title in Compose); names and code in headings break at the line end without a hyphen at large text, identifiers never; below 640 px h1 uses mobile display 32/36; A product name breaks without a hyphen; only the wordmark in the header may break with one where the product marks it with a soft hyphen (NAV-06).",
    "why": "Abgeschnittene Überschriften verstecken Inhalt; automatische Trennung zerreißt Produktnamen. Ein Wort oder Code, der bei großer Schrift nicht in die Zeile passt, liefe sonst über den Rand.",
    "do": "h1, h2, h3 { hyphens: manual; }; ein Produktname in einer Überschrift als <span translate='no'>RetroBeam</span>, Code als <code>remember</code>; sb-fit.js am Ende des body.",
    "dont": "text-overflow: ellipsis an Titeln; hyphens: auto für eine ganze Überschrift; ein Trennstrich in Code oder einem Namen.",
-   "numbers": "Grenze 639.98px; mobile display 32/40",
+   "numbers": "Grenze 639.98px; mobile display 32/36",
    "platforms": [
     "alle"
    ],
@@ -629,7 +629,7 @@
    "check": "Keine ellipsis an h1–h6; Review bei 390 px.",
    "example_hint": "Langer deutscher Titel mit &shy; auf 320 px Breite getrennt; falsch: „Gewohnheitsstatisti…“.",
    "note": "Im Web legt sb-fit.js span.sb-hyphenate nur um das eine zu lange Wort; ohne Skript bricht ein solches Wort ohne Strich. Code in Überschriften ist eine Ausnahme zu „Bezeichner brechen nie“; Kennungen (sb-id) brechen weiter nie, Dateinamen nur nach - . _ / (TXT-15). Vorläufig: translate='no' als Zeichen eines Produktnamens.",
-   "changed": "2026-11-21"
+   "changed": "2026-12-14"
   },
   {
    "id": "SCH-07",
@@ -640,7 +640,7 @@
    "why": "Ein h2 in einer Karte soll wie ein Titel aussehen, ein h4 in einer tiefen Seite wie ein Label; mit Klassen bleibt die Gliederung für Bildschirmleser richtig und das Aussehen gleich.",
    "do": "<h2 class='sb-type-title'>Erinnerungen</h2> in einer Karte; <h3 class='sb-type-label'>Belege</h3>.",
    "dont": "Ein h4 wählen, weil es kleiner aussieht; font-size von Hand; sb-card__title zusammen mit sb-type-title.",
-   "numbers": "display 40/48, headline 28/36, title 20/28, body-strong 16/24 (570/600), label 14/20 (570/600)",
+   "numbers": "display 40/44, headline 28/34, title 20/28, body-strong 16/24 (570/600), label 14/20 (570/600)",
    "platforms": [
     "web",
     "desktop"
@@ -648,7 +648,7 @@
    "status": "entschieden",
    "check": "Überschriftenebenen folgen der Gliederung (axe heading-order); grep font-size an Überschriften = 0.",
    "example_hint": "Kartentitel als h2 mit sb-type-title; falsch: h4 als Kartentitel, weil es kleiner ist.",
-   "changed": "2026-11-21"
+   "changed": "2026-12-14"
   },
   {
    "id": "RAU-01",
@@ -783,29 +783,29 @@
    "id": "FOR-01",
    "area": "form",
    "title": "Ein Radius je Klasse",
-   "rule": "Nutze genau einen Radius je Klasse: 4 px für Tags, Marker, Inline-Code, Checkbox; 8 px für Tasten, Felder, Segmente, Chips, Tooltips und den Grund einer Menüzeile; 12 px für Karten (beide Formen), Hinweise, Codeblöcke, Toasts, Menüs, Befehlspalette; 16 px für Dialoge und Sheets; die Pille nur nach FOR-06. Menschen sind Kreise, App-Zeichen abgerundete Quadrate.",
-   "rule_en": "One radius per class: small 4, control 8 (also a menu row's ground), container 12 (both card forms, callouts, code, toasts, menus, palette), sheet 16; pill only as FOR-06; sign tile edge × 0.1667.",
+   "rule": "Nutze genau einen Radius je Klasse: 4 px für Tags, Marker, Inline-Code, Checkbox; 8 px für Tasten, Felder, Segmente, Chips, Tooltips und den Grund einer Menüzeile; 16 px für Karten (beide Formen), Hinweise, Codeblöcke, Toasts, Menüs, Befehlspalette; 24 px für Dialoge und Sheets; die Pille nur nach FOR-06. Menschen sind Kreise, App-Zeichen abgerundete Quadrate.",
+   "rule_en": "One radius per class: small 4, control 8 (also a menu row's ground), container 16 (both card forms, callouts, code, toasts, menus, palette), sheet 24; pill only as FOR-06; sign tile edge × 0.1667.",
    "why": "Gleiche Dinge sehen gleich aus; der Kreis ist für Personen reserviert, das abgerundete Quadrat für App-Zeichen.",
    "do": "border-radius: var(--sb-radius-control) an jeder Taste.",
    "dont": "Pillen-Tasten; 6-px- oder 20-px-Sonderradien.",
-   "numbers": "--sb-radius-small 4px; --sb-radius-control 8px; --sb-radius-container 12px; --sb-radius-sheet 16px; --sb-radius-pill 9999px (FOR-06); --sb-x-sebaro-sign-tile-radius-ratio 0.1667",
+   "numbers": "--sb-radius-small 4px; --sb-radius-control 8px; --sb-radius-container 16px; --sb-radius-sheet 24px; --sb-radius-pill 9999px (FOR-06); --sb-x-sebaro-sign-tile-radius-ratio 0.1667",
    "platforms": [
     "alle"
    ],
    "status": "entschieden",
    "check": "grep border-radius: nur var(--sb-radius-*).",
    "example_hint": "Reihe sb-tag, Taste, sb-card, Dialog, sb-switch, sb-avatar, Kachel mit Radius-Beschriftung.",
-   "note": "Vorläufig: alle Stufen außer dem Kartenradius 12 und der Pille (FOR-06).",
-   "changed": "2026-11-28"
+   "note": "Vorläufig: alle Stufen außer dem Kartenradius 16 und der Pille (FOR-06).",
+   "changed": "2026-12-14"
   },
   {
    "id": "FOR-02",
    "area": "form",
    "title": "Jede Linie hat eine Bedeutung",
-   "rule": "Nutze jede Linie nur für ihre Bedeutung: Haarlinie 1 px border (Zeilen, Abschnitte), Ebenenlinie 2 px Tinte, Zitatlinie 2 px Tinte am Anfang zitierter Worte (TXT-17), Link-Unterstreichung 2 px link, Bedienrand 1 px border-strong (destruktiv: danger mit 45°-Kante), Ort 3 px accent, Hauptaktionsrand 2 px, Fehlerlinie 2 px danger, Fokusring 2 px mit 2 px Abstand.",
-   "rule_en": "Each line type has one meaning: hairline 1 px border, layer 2 px ink, quote line 2 px ink on the start edge of quoted words (TXT-17), link 2 px link, control 1 px border-strong, place 3 px accent, primary outline 2 px, error 2 px danger, focus 2 + 2 px.",
-   "why": "Linien statt Flächen: wenn jede Linie eine Bedeutung hat, liest man sie wie Farben. Zitatlinie und Ebenenlinie teilen Breite und Tinte und unterscheiden sich durch den Ort: die Ebenenlinie begrenzt eine Ebene mit eigenem Grund, die Zitatlinie steht im Fließtext nur am Anfang der zitierten Worte.",
-   "do": "Kartenkante 2 px Tinte, Zeilentrenner 1 px border.",
+   "rule": "Nutze jede Linie nur für ihre Bedeutung: Haarlinie 1 px border (Zeilen, Abschnitte), Ebenenlinie 2 px, Zitatlinie 2 px in ihrer Farbe am Anfang zitierter Worte (TXT-17), Link-Unterstreichung 2 px link, Bedienrand 1 px border-strong (destruktiv: danger mit 45°-Kante), Ort 3 px accent, Hauptaktionsrand 2 px, Fehlerlinie 2 px danger, Fokusring 2 px mit 2 px Abstand.",
+   "rule_en": "Each line type has one meaning: hairline 1 px border, layer line 2 px, quote line 2 px in its colour on the start edge of quoted words (TXT-17), link 2 px link, control 1 px border-strong, place 3 px accent, primary outline 2 px, error 2 px danger, focus 2 + 2 px.",
+   "why": "Linien statt Flächen: wenn jede Linie eine Bedeutung hat, liest man sie wie Farben. Zitatlinie und Ebenenlinie teilen Breite und Farbe und unterscheiden sich durch den Ort: die Ebenenlinie begrenzt eine Ebene mit eigenem Grund, die Zitatlinie steht im Fließtext nur am Anfang der zitierten Worte.",
+   "do": "Kartenkante 2 px Ebenenlinie, Zeilentrenner 1 px border.",
    "dont": "3-px-Kobaltlinie als Deko über Überschriften; 2-px-Linien zwischen Listenzeilen; Zitatlinie mit Grund, Radius oder in Kobalt.",
    "numbers": "--sb-border-width-hairline 1px; --sb-x-sebaro-layer-line-width 2px (Ebenen- und Zitatlinie); --sb-x-sebaro-link-underline-width 2px; --sb-border-width-control 1px; --sb-border-width-strong 3px; --sb-x-sebaro-primary-action-outline-width 2px; Fehlerlinie 2px; --sb-focus-width 2px; --sb-focus-offset 2px",
    "platforms": [
@@ -814,7 +814,7 @@
    "status": "entschieden",
    "check": "Jede border/outline im CSS einem Linientyp dieser Regel zuordnen.",
    "example_hint": "Legende aller acht Linientypen mit je einem Mini-Beispiel.",
-   "changed": "2026-11-21"
+   "changed": "2026-12-14"
   },
   {
    "id": "FOR-03",
@@ -856,20 +856,20 @@
    "id": "FOR-05",
    "area": "form",
    "title": "Viele gleiche Karten im Fenster: 1-px-Rand, „Mehr“ sichtbar",
-   "rule": "Gib vielen gleichartigen Karten in Desktop-Apps und Web-Apps mit Fenster (Board, Sammlungen) einen 1-px-Rand in border-strong, Radius 12 (sb-card--item); die Ortslinie trägt nur die aktuelle Karte. Karten, die Einstellungen oder Kennzahlen gruppieren, behalten die 2-px-Tintenlinie (EBE-02). Je Karte ist nur das graue „Mehr“-Zeichen immer sichtbar; alles Weitere liegt in dessen Menü (AKT-10), Bearbeiten geht per Doppelklick oder Taste.",
-   "rule_en": "Many cards of one kind in a window (board, collection): sb-card--item with 1 px border-strong, radius 12, place line only on the current card; grouping cards keep the 2 px ink line (EBE-02); only the grey „more“ glyph is always visible, edit by double-click or key.",
-   "why": "Die 2-px-Tintenlinie gehört Karten, die gruppieren; viele gleichartige Karten im Fenster bekommen 1 px. „Mehr“ bleibt sichtbar, weil Touch kein Darüberfahren kennt: ein graues Zeichen je Karte funktioniert überall, auch auf Tablets.",
+   "rule": "Gib vielen gleichartigen Karten in Desktop-Apps und Web-Apps mit Fenster (Board, Sammlungen) einen 1-px-Rand in border-strong, Radius 16 (sb-card--item); die Ortslinie trägt nur die aktuelle Karte. Karten, die Einstellungen oder Kennzahlen gruppieren, behalten die 2-px-Ebenenlinie (EBE-02). Je Karte ist nur das graue „Mehr“-Zeichen immer sichtbar; alles Weitere liegt in dessen Menü (AKT-10), Bearbeiten geht per Doppelklick oder Taste.",
+   "rule_en": "Many cards of one kind in a window (board, collection): sb-card--item with 1 px border-strong, radius 16, place line only on the current card; grouping cards keep the 2 px layer line (EBE-02); only the grey „more“ glyph is always visible, edit by double-click or key.",
+   "why": "Die 2-px-Ebenenlinie gehört Karten, die gruppieren; viele gleichartige Karten im Fenster bekommen 1 px. „Mehr“ bleibt sichtbar, weil Touch kein Darüberfahren kennt: ein graues Zeichen je Karte funktioniert überall, auch auf Tablets.",
    "do": "<article class='sb-card sb-card--item' aria-current='true'> für die aktuelle Karte; Mehr-Icon oben am Ende in text-muted.",
-   "dont": "3-px-Grauleiste an jeder Karte (novalis heute); 2-px-Tintenlinie um jede Board-Karte; Radius 8; Bedienelemente nur beim Darüberfahren.",
-   "numbers": "Kartenrand 1 px border-strong; Radius 12 (--sb-radius-container); Ortslinie 3 px accent nur an der aktuellen Karte",
+   "dont": "3-px-Grauleiste an jeder Karte (novalis heute); 2-px-Ebenenlinie um jede Board-Karte; Radius 8; Bedienelemente nur beim Darüberfahren.",
+   "numbers": "Kartenrand 1 px border-strong; Radius 16 (--sb-radius-container); Ortslinie 3 px accent nur an der aktuellen Karte",
    "platforms": [
     "desktop",
     "web"
    ],
    "status": "entschieden",
    "check": "Board mit der Tastatur durchgehen: nur die fokussierte Karte trägt die Ortslinie; auf Touch ist „Mehr“ erreichbar.",
-   "example_hint": "Board-Spalte mit drei sb-card--item, die aktuelle mit Ortslinie, jede mit Mehr-Zeichen; falsch: Tintenrahmen und Grauleiste an jeder Karte.",
-   "changed": "2026-11-21"
+   "example_hint": "Board-Spalte mit drei sb-card--item, die aktuelle mit Ortslinie, jede mit Mehr-Zeichen; falsch: Ebenenlinie als Rahmen und Grauleiste an jeder Karte.",
+   "changed": "2026-12-14"
   },
   {
    "id": "FOR-06",
@@ -892,50 +892,50 @@
   {
    "id": "EBE-01",
    "area": "ebenen",
-   "title": "Ebenen durch Tintenlinien, nie Schatten",
-   "rule": "Trenne Ebenen (Karte, Einstellungsgruppe, klebende Leiste, Fensterteile, Popover, Dialog, Menü, Toast, Tooltip, Sheet) durch eine 2-px-Linie in Tinte auf bg, nie durch Grundton oder Schatten. Innerhalb einer Ebene (Zeilen, Abschnitte, Tabellenzeilen, Hinweisrahmen) bleibt die 1-px-Haarlinie in border.",
-   "rule_en": "Layers are separated by a 2 px ink line on bg (text by day, border-strong by night), never by ground tone or shadow; inside a layer only the 1 px border hairline.",
-   "why": "Linien statt Flächen: eine Ebene erkennt man an ihrer Tintenlinie, nicht an einem Schatten. Ein textfarbiger Rahmen blendet auf dunklem Grund, daher nachts border-strong (3,82 : 1).",
+   "title": "Ebenen durch die Ebenenlinie, nie Schatten",
+   "rule": "Trenne Ebenen (Karte, Einstellungsgruppe, klebende Leiste, Fensterteile, Popover, Dialog, Menü, Toast, Tooltip, Sheet) durch die 2-px-Ebenenlinie auf bg (hell ein dunkles Grau, dunkel border-strong), nie durch Grundton oder Schatten. Innerhalb einer Ebene (Zeilen, Abschnitte, Tabellenzeilen, Hinweisrahmen) bleibt die 1-px-Haarlinie in border.",
+   "rule_en": "Layers are separated by a 2 px layer line on bg (dark grey #53555A by day, border-strong by night), never by ground tone or shadow; inside a layer only the 1 px border hairline.",
+   "why": "Linien statt Flächen: eine Ebene erkennt man an ihrer Ebenenlinie, nicht an einem Schatten. Bei Tag ist sie ein dunkles Grau statt Tinte: Sie trennt deutlich (6,84 : 1), wirkt aber nicht wie mit dem Stift gezogen. Ein textfarbiger Rahmen blendet auf dunklem Grund, daher nachts border-strong (3,82 : 1).",
    "do": "Karte und Dialog ringsum; Sheet und Popover nur oben; Fußblock oben; Site-Kopf unten; Site-Fuß oben; Seitenleiste an der Endkante; Gruppe mit 2-px-Rahmen außen, 1-px-Haarlinien innen.",
    "dont": "box-shadow an Karten, Menüs oder Overlays; getönte Seitenleiste; 2-px-Linien zwischen Listenzeilen; Haarlinie als Ebenenkante.",
-   "numbers": "--sb-x-sebaro-layer-line-width 2px; --sb-x-sebaro-layer-line-color #1C1E22 / #76797F (15,31 / 3,82 : 1); --sb-elevation-<level>-surface = bg; --sb-elevation-<level>-shadow none; Haarlinie 1px --sb-color-border",
+   "numbers": "--sb-x-sebaro-layer-line-width 2px; --sb-color-layer-line #53555A / #76797F (6,84 / 3,82 : 1); --sb-elevation-<level>-surface = bg; --sb-elevation-<level>-shadow none; Haarlinie 1px --sb-color-border",
    "platforms": [
     "alle"
    ],
    "status": "entschieden",
    "check": "grep -n 'box-shadow' css/sebaro.css zeigt nur das gedrückte Inset der Gefahrtaste und forced-colors; Compose shadowElevation 0 dp; Dunkelrahmen nicht heller als Text.",
-   "example_hint": "sb-card und sb-menu mit Tintenlinie, darin Zeilen mit Haarlinie; falsch: weiße Karte mit Schatten auf grauem Grund.",
-   "changed": "2026-11-25"
+   "example_hint": "sb-card und sb-menu mit Ebenenlinie, darin Zeilen mit Haarlinie; falsch: weiße Karte mit Schatten auf grauem Grund.",
+   "changed": "2026-12-14"
   },
   {
    "id": "EBE-02",
    "area": "ebenen",
-   "title": "Karten nur für Gruppen, mit Tintenlinie",
-   "rule": "Nutze Karten nur, um Einstellungen oder Kennzahlen zu gruppieren: bg mit 2-px-Tintenlinie, Radius 12, Innenabstand 16, ohne Grundton und Schatten. Listeneinträge sind keine Karten; viele gleichartige Karten in Fenstern haben 1 px (FOR-05). Eine ganze Karte als Link bekommt den Link im Titel, den Fokusring auf der Karte.",
-   "rule_en": "Cards only to group settings or figures: bg + 2 px ink line, radius 12, padding 16, never tinted or shadowed; list items are not cards; many cards of one kind in windows use 1 px (FOR-05); card link in the title, focus ring on the card.",
-   "why": "Zeilen statt Karten halten den Bildschirm ruhig; eine Karte gruppiert und zeigt das mit der Tintenlinie.",
+   "title": "Karten nur für Gruppen, mit Ebenenlinie",
+   "rule": "Nutze Karten nur, um Einstellungen oder Kennzahlen zu gruppieren: bg mit 2-px-Ebenenlinie, Radius 16, Innenabstand 16, ohne Grundton und Schatten. Listeneinträge sind keine Karten; viele gleichartige Karten in Fenstern haben 1 px (FOR-05). Eine ganze Karte als Link bekommt den Link im Titel, den Fokusring auf der Karte.",
+   "rule_en": "Cards only to group settings or figures: bg + 2 px layer line, radius 16, padding 16, never tinted or shadowed; list items are not cards; many cards of one kind in windows use 1 px (FOR-05); card link in the title, focus ring on the card.",
+   "why": "Zeilen statt Karten halten den Bildschirm ruhig; eine Karte gruppiert und zeigt das mit der Ebenenlinie.",
    "do": "<div class='sb-card'><h3 class='sb-card__title'>Erinnerungen</h3>…; Link-Karte mit <a class='sb-card__link'>.",
    "dont": "Grau hinterlegte Karte mit Schatten; eine Karte je Listeneintrag; Kartenhover mit stärkerem Rand.",
-   "numbers": "Linie 2px; Radius 12px (--sb-radius-container); Padding 16px; Hover --sb-color-hover-fill",
+   "numbers": "Linie 2px; Radius 16px (--sb-radius-container); Padding 16px; Hover --sb-color-hover-fill",
    "platforms": [
     "alle"
    ],
    "status": "entschieden",
    "check": "Keine box-shadow an .sb-card; keine .sb-card in Listen.",
    "example_hint": "Karte „Erinnerungen“ und Link-Karte „Datenschutz“; falsch: getönte Schattenkarte je Listeneintrag.",
-   "note": "Die Tintenlinie gilt auch in Fenstern für gruppierende Karten; nur Board- und Sammlungskarten haben dort 1 px (FOR-05).",
-   "changed": "2026-11-21"
+   "note": "Die Ebenenlinie gilt auch in Fenstern für gruppierende Karten; nur Board- und Sammlungskarten haben dort 1 px (FOR-05).",
+   "changed": "2026-12-14"
   },
   {
    "id": "EBE-03",
    "area": "ebenen",
    "title": "Dialog: nativ, modal, über Scrim",
-   "rule": "Öffne Bestätigungen als natives <dialog> mit showModal() über dem Scrim: bg, 2-px-Tintenrahmen, Radius 16, Innenabstand 24, höchstens 560 px. Titel ist die Frage, Text die Folge, Aktionen rechtsbündig. Escape, Zurück und Tippen auf den Scrim brechen ab; im Dialog gibt es nie eine Hauptaktion. Den Scrim gibt es nur hinter modalen Dialogen und Sheets, auf jeder Plattform mit dem Wert der Palette, auch auf Android, nie mit dem Abdunkeln des Systems. Passt ein Wert bei großer Schrift nicht in das einzeilige Feld eines Eingabedialogs, scrollt er im Feld, wie in jedem einzeiligen Feld (EIN-01); der Dialog wird dafür nicht breiter.",
-   "rule_en": "Confirm dialogs: native <dialog> showModal over the scrim, bg + 2 px ink, radius 16, padding 24, max 560 px; question title; actions end-aligned; Escape/back/scrim cancel; never a primary action; scrim only behind modal dialogs and sheets, with the palette value on every platform, Android included, never the system dim. A value too long for an input dialog's one-line field at large text scrolls inside the field, as in every one-line field (EIN-01); the dialog does not grow for it.",
+   "rule": "Öffne Bestätigungen als natives <dialog> mit showModal() über dem Scrim: bg, 2-px-Ebenenlinie ringsum, Radius 24, Innenabstand 24, höchstens 560 px. Titel ist die Frage, Text die Folge, Aktionen rechtsbündig. Escape, Zurück und Tippen auf den Scrim brechen ab; im Dialog gibt es nie eine Hauptaktion. Den Scrim gibt es nur hinter modalen Dialogen und Sheets, auf jeder Plattform mit dem Wert der Palette, auch auf Android, nie mit dem Abdunkeln des Systems. Passt ein Wert bei großer Schrift nicht in das einzeilige Feld eines Eingabedialogs, scrollt er im Feld, wie in jedem einzeiligen Feld (EIN-01); der Dialog wird dafür nicht breiter.",
+   "rule_en": "Confirm dialogs: native <dialog> showModal over the scrim, bg + 2 px layer line, radius 24, padding 24, max 560 px; question title; actions end-aligned; Escape/back/scrim cancel; never a primary action; scrim only behind modal dialogs and sheets, with the palette value on every platform, Android included, never the system dim. A value too long for an input dialog's one-line field at large text scrolls inside the field, as in every one-line field (EIN-01); the dialog does not grow for it.",
    "why": "Löschen fragt nach, und ein modaler Dialog hält die Frage fest. Der Scrim hat überall den Wert der Palette (hell 32 %): Ein dunklerer färbte das Lindgrün oliv, und das Abdunkeln des Systems sähe je Plattform anders aus. Ein langer Wert scrollt im Feld, statt den Dialog bildschirmbreit zu machen.",
    "do": "<dialog class='sb-dialog' aria-labelledby aria-describedby><form method='dialog'>…; Compose SbConfirmDialog (zeichnet den Scrim der Palette selbst, das Fenster des Systems dunkelt nicht ab) und SbBottomSheet (scrimColor aus der Palette).",
    "dont": "AlertDialog mit Tonal-Elevation; Schatten; Scrim über Bildern, Hero oder Ladezuständen; am Handy das Abdunkeln des Systems (60 % Schwarz) hinter dem Dialog.",
-   "numbers": "Radius 16 (--sb-radius-sheet); Padding 24 (--sb-space-6); max. 560 px (Handy: Breite − 2 × 16); Tastenabstand 12, 24 darüber; rein 8 px in 200 ms, raus 120 ms; --sb-color-scrim hell #1C1E2252 (32 %), dunkel #00000099 (60 %)",
+   "numbers": "Radius 24 (--sb-radius-sheet); Padding 24 (--sb-space-6); max. 560 px (Handy: Breite − 2 × 16); Tastenabstand 12, 24 darüber; rein 8 px in 200 ms, raus 120 ms; --sb-color-scrim hell #1C1E2252 (32 %), dunkel #00000099 (60 %)",
    "platforms": [
     "alle"
    ],
@@ -943,18 +943,18 @@
    "check": "Farbprüfung des Dialogs „Hauptaktion 0“; Fokus kehrt nach Escape zum Auslöser zurück; --sb-color-scrim nur in Dialog/Sheet. Compose: in der Ecke hinter SbConfirmDialog liegt der Scrim der Palette über bg (Werkstatt, auf dem Rechner gezeichnet und gemessen).",
    "example_hint": "Echter sb-dialog hinter „Gewohnheit löschen“ über abgedunkeltem Formular; falsch: Schattenkasten mit lindgrüner „OK“-Taste.",
    "note": "Vorläufig: Ausblenddauer 120 ms.",
-   "changed": "2026-11-21"
+   "changed": "2026-12-14"
   },
   {
    "id": "EBE-04",
    "area": "ebenen",
    "title": "Bottom Sheet nur zum Auswählen",
-   "rule": "Nutz Bottom Sheets nur für Auswahl (Radiozeilen oder Liste): bg mit 2-px-Tintenlinie oben, obere Ecken 16, Kopf mit Titel und Schließen-Taste, kein Ziehgriff. Ab 640 px Fensterbreite ist das offene Sheet höchstens 560 px breit und steht unten in der Mitte, die Tintenlinie läuft dann auch an seinen Seiten hoch; am Handy bleibt es über die ganze Breite. Belege öffnen sich nie im Sheet, sondern in ihrer Zeile. Einzige Ausnahme ist das Formular-Sheet auf iOS (sbFormSheet, MOB-07): volle Höhe, „Sichern“ unten, eine Aufgabe mit Ende statt einer Auswahl; auf Android und im Web gibt es keine Ausnahme.",
-   "rule_en": "Bottom sheets for pickers only: top ink line, top radius 16, head with title + close, no drag handle; from 640 px window width at most 560 px wide and centred at the bottom (ink line up both sides), full width on phones; never for evidence; the one exception is the iOS form sheet (sbFormSheet, MOB-07).",
+   "rule": "Nutz Bottom Sheets nur für Auswahl (Radiozeilen oder Liste): bg mit 2-px-Ebenenlinie oben, obere Ecken 24, Kopf mit Titel und Schließen-Taste, kein Ziehgriff. Ab 640 px Fensterbreite ist das offene Sheet höchstens 560 px breit und steht unten in der Mitte, die Ebenenlinie läuft dann auch an seinen Seiten hoch; am Handy bleibt es über die ganze Breite. Belege öffnen sich nie im Sheet, sondern in ihrer Zeile.",
+   "rule_en": "Bottom sheets for pickers only: top layer line, top radius 24, head with title + close, no drag handle; from 640 px window width at most 560 px wide and centred at the bottom (layer line up both sides), full width on phones; never for evidence.",
    "why": "Der Ziehgriff zeigt keine Daten; Aussage-Zeilen klappen an Ort und Stelle auf. Ab 640 px ist das Sheet höchstens 560 px breit wie der Bestätigungsdialog; seine Seiten grenzen dann an die Abdunklung, dort endet eine Ebene.",
    "do": "<dialog class='sb-sheet' aria-labelledby='t'><form method='dialog'> „Erinnerung wählen“ mit Radiozeilen; geöffnet über data-sb-opens oder sbSheet.open(sheet).",
-   "dont": "Sheet mit Griff; Beleg im Sheet; Sheet auf dem Desktop über die ganze Fensterbreite; ein Formular im Sheet außer auf iOS (MOB-07).",
-   "numbers": "Radius 16px oben; Linie 2px; ab 640 px Fensterbreite höchstens 560 px breit; höchstens 85 % der Fensterhöhe",
+   "dont": "Sheet mit Griff; Beleg im Sheet; Sheet auf dem Desktop über die ganze Fensterbreite; ein Formular im Sheet.",
+   "numbers": "Radius 24px oben; Linie 2px; ab 640 px Fensterbreite höchstens 560 px breit; höchstens 85 % der Fensterhöhe",
    "platforms": [
     "mobile",
     "web"
@@ -962,7 +962,7 @@
    "status": "entschieden",
    "check": "Bei 1440 px ist das offene Sheet 560 px breit und unten in der Mitte; Escape und „Schließen“ schließen, der Fokus kehrt zum Auslöser zurück.",
    "example_hint": "Sheet „Kategorie wählen“ mit sb-radio-Zeilen; falsch: Sheet mit Ziehgriff, das einen Beleg zeigt.",
-   "changed": "2026-11-21"
+   "changed": "2026-12-14"
   },
   {
    "id": "EBE-05",
@@ -973,7 +973,7 @@
    "why": "Eine Kurzmeldung steht nur kurz; darum trägt sie nur, was sich zurückholen lässt, nie einen Fehler und nie das Löschen. Die Hauptaktion zeigt ihr Ergebnis selbst, eine Taste „Kopieren“ auch; die Kurzmeldung bleibt für die Kopie, nach der keine Taste mehr zu sehen ist. Ab Android 13 zeigt das System selbst, dass kopiert wurde; eine zweite Meldung wäre doppelt.",
    "do": "Toast „Eintrag ausgeblendet“ mit <button class='sb-toast__action'>Rückgängig</button>; Web sbToast.show(toast); Compose SbToast; Kopie aus der Palette: „In die Zwischenablage kopiert“ ohne Aktion; Taste „Kopieren“: 2 s „Kopiert“ in der Taste, keine Kurzmeldung; Formular: <button class='sb-icon-button' aria-label='Seite 3 entfernen'>…#close…</button> in sb-list-row__trail, danach „„Seite 3“ entfernt“ · „Rückgängig“.",
    "dont": "„Gewohnheit gelöscht · Rückgängig“ statt Dialog; „Export fehlgeschlagen“ als Toast; „Gespeichert!“, wenn der Schalter sichtbar umsprang; Toast nach der Hauptaktion; eine eigene Dauer je Meldung; eine Kurzmeldung nach einer Taste „Kopieren“, die selbst „Kopiert“ zeigt; eine Kurzmeldung für die Kopie ab Android 13.",
-   "numbers": "Dauer 6 s, fest; Radius 12px; min. 48px; Padding 4 4 4 16; max. 560px; 1 Aktion höchstens",
+   "numbers": "Dauer 6 s, fest; Radius 16px; min. 48px; Padding 4 4 4 16; max. 560px; 1 Aktion höchstens",
    "platforms": [
     "alle"
    ],
@@ -981,14 +981,14 @@
    "check": "Review aller Toast-Auslöser gegen die Liste der erlaubten Fälle; keiner ist Hauptaktion, Löschen, Fehler oder eine Taste „Kopieren“; Zeiger und Fokus halten die Meldung.",
    "example_hint": "Toast „Eintrag ausgeblendet“ mit sb-toast__action „Rückgängig“ und die Kopie „In die Zwischenablage kopiert“ ohne Aktion; falsch: Toast „Export fehlgeschlagen“ und „Gelöscht – Rückgängig“ ohne Dialog. Dazu ein Formular, aus dessen Liste „Seite 3“ entfernt wurde.",
    "note": "Die erlaubten Fälle: (1) ein Eintrag aus einer Zeile oder Schnellaktion („Glas eingetragen · 6 / 8“ nach dem Plus der Zeile, nicht nach der Hauptaktion), (2) Ausblenden, Archivieren, Verschieben, das sich zurückholen lässt, (3) eine umkehrbare Änderung per Menü oder Kürzel, deren Wirkung man nicht sieht, (4) die Kopie in die Zwischenablage. Vorläufig: Escape schließt eine gezeigte Kurzmeldung von überall (nicht, solange ein Dialog oder ein offenes Popover die Taste hat); ihr Satz erscheint zwei Bilder nach ihr, damit Screenreader ihn hören; die Wörter beim Entfernen, das Icon close und der Fokus danach auf der Taste der nächsten Zeile, sonst der vorigen, sonst auf der Aktion zum Hinzufügen.",
-   "changed": "2026-11-21"
+   "changed": "2026-12-14"
   },
   {
    "id": "EBE-06",
    "area": "ebenen",
    "title": "Tooltip nur als Zusatz",
-   "rule": "Nutz Tooltips nur bei Zeiger- und Tastaturbedienung und nie als einzigen Ort einer Information: bg mit 2-px-Tintenlinie, Radius 8, Innenabstand 4 8, caption, role='tooltip', per aria-describedby verknüpft, gebaut mit sb-tooltip.js (erscheint nach 400 ms, bleibt, wenn der Zeiger darauf wechselt, schließt mit Escape). Icon-Tasten brauchen trotzdem ein aria-label.",
-   "rule_en": "Tooltips only for pointer and keyboard, never the only place of information: bg + 2 px ink, radius 8, caption, role=tooltip via aria-describedby, sb-tooltip.js (400 ms delay, hoverable, Escape hides); icon buttons still need aria-label.",
+   "rule": "Nutz Tooltips nur bei Zeiger- und Tastaturbedienung und nie als einzigen Ort einer Information: bg mit 2-px-Ebenenlinie, Radius 8, Innenabstand 4 8, caption, role='tooltip', per aria-describedby verknüpft, gebaut mit sb-tooltip.js (erscheint nach 400 ms, bleibt, wenn der Zeiger darauf wechselt, schließt mit Escape). Icon-Tasten brauchen trotzdem ein aria-label.",
+   "rule_en": "Tooltips only for pointer and keyboard, never the only place of information: bg + 2 px layer line, radius 8, caption, role=tooltip via aria-describedby, sb-tooltip.js (400 ms delay, hoverable, Escape hides); icon buttons still need aria-label.",
    "why": "Touch und Tastatur sehen keinen Hover; Information darf nicht verschwinden.",
    "do": "<button aria-label='Kalender' aria-describedby='tip'>…<span class='sb-tooltip' role='tooltip' id='tip'>Kalender öffnen</span>",
    "dont": "Pflichtinformation oder Statusbedeutung nur im Tooltip.",
@@ -1000,18 +1000,18 @@
    "status": "entschieden",
    "check": "Tooltip-Text ist nur Zusatz; Ein-/Ausblenden ist in den Demos noch nicht geskriptet.",
    "example_hint": "Kalender-Icon-Taste mit Tooltip; falsch: Konfliktstatus nur im Tooltip einer Baumzeile.",
-   "changed": "2026-11-21"
+   "changed": "2026-12-14"
   },
   {
    "id": "EBE-07",
    "area": "ebenen",
    "title": "Menü nach ARIA-Muster",
-   "rule": "Bau Überlauf- und Kontextmenüs mit role='menu' und menuitem-Zeilen (48 px, in Desktop-Apps und Web-Apps mit Fenster 32 px), Icon in text-muted + Wort; Auslöser mit aria-haspopup='menu', aria-expanded und popovertarget; bg mit 2-px-Tinte, Radius 12, 200–320 px breit; die Zeilen stehen 4 px im Rahmen, ihr Grund beim Darüberfahren und Drücken ist mit 8 px gerundet, die Wörter bleiben 16 px vom Rahmen (im Fenster 12 px); Pfeiltasten, Pos1/Ende, Buchstaben, Escape und Fokusrückgabe über sb-menu.js. Ein Untermenü hängt an einer Zeile mit Chevron, öffnet mit →, Eingabe oder Druck, nie beim Darüberfahren, und schließt mit ← oder Escape. Es steht neben seinem Elternmenü, sein erster Eintrag auf der Höhe seiner Zeile: ein Untermenü des Hauptmenüs zur Leserichtung, sonst zur anderen Seite, ein tieferes in die Richtung seines Elternmenüs. Ist zu keiner Seite Platz, ersetzt es sein Elternmenü an dessen Stelle (gleiche Kante, gleiche Breite), mit der Zeile „‹ <Name des Elternmenüs>“ zuerst, die Screenreader „Zurück zu <Name>“ nennen; diese Zeile, ← und Escape gehen eine Ebene zurück. Keine Ebene verdeckt Einträge einer anderen, und jede Ebene bleibt im Fenster. Jedes Menü und Untermenü trägt einen Namen (aria-label). Ändert sich die Breite des Fensters oder scrollt die Seite, schließt sich das ganze Menü, und der Fokus geht auf den Auslöser zurück, wenn er im Menü war; eine reine Höhenänderung und das Scrollen im Menü selbst schließen nicht. Die Löschzeile zeigt Wort und Icon in danger, öffnet trotzdem den Dialog und trägt keine Kante. Ein Menü, das höher als das Fenster ist, scrollt in seinem Rahmen; solange es scrollt, ist das Menü selbst ein Tab-Halt (sb-menu.js setzt tabindex=\"0\" und nimmt es wieder weg, wenn es passt oder sich schließt), damit es sich mit Tasten scrollen lässt.",
-   "rule_en": "Menus: role=menu with menuitem rows (48 px, 32 px in windows), trigger with aria-haspopup, aria-expanded and popovertarget; bg + 2 px ink, radius 12, 200–320 px; rows 4 px inside the frame with an 8 px rounded hover and pressed ground, words 16 px from the frame (12 px in windows); keys and focus return by sb-menu.js; submenus hang on a row with a chevron, open with →, Enter or a press (never on hover), close with ← or Escape; a submenu stands beside its parent (the top menu's on the reading side, else the other; deeper ones keep their parent's direction), and where no side has room it replaces its parent in place (same edge and width) with the back row „‹ <parent>“ first (accessible name „Zurück zu <parent>“; it, ← and Escape go back one level); no level covers items of another, every level stays inside the window, every menu has a name; a change of the window's width or a scroll of the page closes every level (focus back on the trigger if it was in the menu), a height-only change and scrolling inside the menu do not; the delete row is danger word + icon, opens the dialog, no cut. A menu taller than the window scrolls in its frame; while it scrolls the menu itself is a tab stop (sb-menu.js sets tabindex=\"0\" and removes it when it fits or closes), so keys can scroll it.",
+   "rule": "Bau Überlauf- und Kontextmenüs mit role='menu' und menuitem-Zeilen (48 px, in Desktop-Apps und Web-Apps mit Fenster 32 px), Icon in text-muted + Wort; Auslöser mit aria-haspopup='menu', aria-expanded und popovertarget; bg mit 2-px-Ebenenlinie, Radius 16, 200–320 px breit; die Zeilen stehen 4 px im Rahmen, ihr Grund beim Darüberfahren und Drücken ist mit 8 px gerundet, die Wörter bleiben 16 px vom Rahmen (im Fenster 12 px); Pfeiltasten, Pos1/Ende, Buchstaben, Escape und Fokusrückgabe über sb-menu.js. Ein Untermenü hängt an einer Zeile mit Chevron, öffnet mit →, Eingabe oder Druck, nie beim Darüberfahren, und schließt mit ← oder Escape. Es steht neben seinem Elternmenü, sein erster Eintrag auf der Höhe seiner Zeile: ein Untermenü des Hauptmenüs zur Leserichtung, sonst zur anderen Seite, ein tieferes in die Richtung seines Elternmenüs. Ist zu keiner Seite Platz, ersetzt es sein Elternmenü an dessen Stelle (gleiche Kante, gleiche Breite), mit der Zeile „‹ <Name des Elternmenüs>“ zuerst, die Screenreader „Zurück zu <Name>“ nennen; diese Zeile, ← und Escape gehen eine Ebene zurück. Keine Ebene verdeckt Einträge einer anderen, und jede Ebene bleibt im Fenster. Jedes Menü und Untermenü trägt einen Namen (aria-label). Ändert sich die Breite des Fensters oder scrollt die Seite, schließt sich das ganze Menü, und der Fokus geht auf den Auslöser zurück, wenn er im Menü war; eine reine Höhenänderung und das Scrollen im Menü selbst schließen nicht. Die Löschzeile zeigt Wort und Icon in danger, öffnet trotzdem den Dialog und trägt keine Kante. Ein Menü, das höher als das Fenster ist, scrollt in seinem Rahmen; solange es scrollt, ist das Menü selbst ein Tab-Halt (sb-menu.js setzt tabindex=\"0\" und nimmt es wieder weg, wenn es passt oder sich schließt), damit es sich mit Tasten scrollen lässt.",
+   "rule_en": "Menus: role=menu with menuitem rows (48 px, 32 px in windows), trigger with aria-haspopup, aria-expanded and popovertarget; bg + 2 px layer line, radius 16, 200–320 px; rows 4 px inside the frame with an 8 px rounded hover and pressed ground, words 16 px from the frame (12 px in windows); keys and focus return by sb-menu.js; submenus hang on a row with a chevron, open with →, Enter or a press (never on hover), close with ← or Escape; a submenu stands beside its parent (the top menu's on the reading side, else the other; deeper ones keep their parent's direction), and where no side has room it replaces its parent in place (same edge and width) with the back row „‹ <parent>“ first (accessible name „Zurück zu <parent>“; it, ← and Escape go back one level); no level covers items of another, every level stays inside the window, every menu has a name; a change of the window's width or a scroll of the page closes every level (focus back on the trigger if it was in the menu), a height-only change and scrolling inside the menu do not; the delete row is danger word + icon, opens the dialog, no cut. A menu taller than the window scrolls in its frame; while it scrolls the menu itself is a tab stop (sb-menu.js sets tabindex=\"0\" and removes it when it fits or closes), so keys can scroll it.",
    "why": "Das Standardmuster kennen Tastatur und Screenreader. Ein Untermenü ohne Platz ersetzt sein Elternmenü, wie native Menüs es tun: Bei 390 px lag sonst die dritte Ebene auf der zweiten und verdeckte deren Einträge. Die Löschzeile bleibt destruktiv, die Kante gehört der Taste im Dialog. Scrollt die Seite, schließt sich das Menü, statt mit seinem Auslöser zu wandern oder ohne ihn stehen zu bleiben.",
    "do": "<ul class='sb-menu' role='menu'><li role='none'><button class='sb-menu__item' role='menuitem'>",
    "dont": "Löschen direkt aus dem Menü ohne Rückfrage; Kante oder Rahmen an der Menüzeile; Schatten unter dem Menü; ein Untermenü, das Einträge seines Elternmenüs oder einer anderen Ebene verdeckt; ein Menü, das nach dem Drehen oder Verkleinern des Fensters offen an der alten Stelle stehen bleibt; ein Menü, das offen bleibt, während die Seite scrollt.",
-   "numbers": "Zeilen 48px (Fenster 32 px, data-sb-density=\"window\"); Breite 200–320px (Fenster ab 240 px); Radius 12px; Padding 4; Zeilengrund Radius 8px; Wörter 16 px vom Rahmen (Fenster 12 px); Höhe höchstens Fenster − 16 px",
+   "numbers": "Zeilen 48px (Fenster 32 px, data-sb-density=\"window\"); Breite 200–320px (Fenster ab 240 px); Radius 16px; Padding 4; Zeilengrund Radius 8px; Wörter 16 px vom Rahmen (Fenster 12 px); Höhe höchstens Fenster − 16 px",
    "platforms": [
     "alle"
    ],
@@ -1019,14 +1019,14 @@
    "check": "axe; Tastaturtest mit sb-menu.js: Pfeile, Pos1/Ende, → und ← im Untermenü, Escape mit Fokusrückgabe. Lage der Untermenüs bei 1440, 1024, 700, 640, 390 und 320 px, von rechts nach links, mit Touch und mit dem Auslöser nahe dem unteren Rand: kein sichtbarer Eintrag einer Ebene ist verdeckt, ohne Platz ersetzt ein Untermenü sein Elternmenü mit der Zeile „‹ …“ (Name „Zurück zu …“) zuerst, Eingabe darauf, ← und Escape führen zurück, jede Ebene bleibt im Fenster. Die Breite ändern oder die Seite scrollen schließt alles, der Fokus steht auf dem Auslöser; nur die Höhe ändern lässt das Menü offen. In der Werkstatt prüft das tools/tests/test_menu.py, nur in Chromium.",
    "example_hint": "Menü „Mehr“ mit Bearbeiten, Teilen, Trennlinie, Löschen; falsch: Löschzeile mit 45°-Kante, die sofort löscht.",
    "note": "Seltenes und Löschen im „Mehr“-Menü: AKT-10. Prüfelemente im Menü: DSK-05. Die Taste „Menü“: DSK-08. Vorläufig: der Name „Zurück zu <Name>“ (WCAG 2.5.3) und der Tab-Halt eines scrollenden Menüs; ein tabindex, den die Seite selbst setzt, bleibt. Nicht geprüft: WebKit, Firefox, Screenreader, echte Touch-Geräte.",
-   "changed": "2026-11-28"
+   "changed": "2026-12-14"
   },
   {
    "id": "EBE-08",
    "area": "ebenen",
    "title": "Aktionszone über die ganze Fensterbreite",
-   "rule": "Zieh die Aktionszone in Desktop-Apps und Web-Apps mit Fenster unter Seitenleiste und Inhalt über die ganze Fensterbreite: eine durchgehende Tintenlinie, am Anfang der Stand-Satz, der die Summe der Zustände genau einmal nennt (STA-07), am Ende die Hauptaktion. So steht die Taste in jedem Fenster an derselben Stelle, auch bei geschlossener Seitenleiste. Gebaut als sb-window mit sb-bottom-block.",
-   "rule_en": "Desktop apps and windowed web apps: the bottom action zone spans the full window width under sidebar and content (sb-window + sb-bottom-block): one continuous ink line, the state sentence with the one total at the start (STA-07), the primary action at the end.",
+   "rule": "Zieh die Aktionszone in Desktop-Apps und Web-Apps mit Fenster unter Seitenleiste und Inhalt über die ganze Fensterbreite: eine durchgehende Ebenenlinie, am Anfang der Stand-Satz, der die Summe der Zustände genau einmal nennt (STA-07), am Ende die Hauptaktion. So steht die Taste in jedem Fenster an derselben Stelle, auch bei geschlossener Seitenleiste. Gebaut als sb-window mit sb-bottom-block.",
+   "rule_en": "Desktop apps and windowed web apps: the bottom action zone spans the full window width under sidebar and content (sb-window + sb-bottom-block): one continuous layer line, the state sentence with the one total at the start (STA-07), the primary action at the end.",
    "why": "Die Taste steht in jedem Fenster an derselben Stelle, auch wenn die Seitenleiste zu ist; unten läuft eine durchgehende Linie. Reichte die Seitenleiste bis zum Boden, spränge der Stand-Satz beim Auf- und Zuklappen.",
    "do": "<div class='sb-window'> … <div class='sb-bottom-block'><div class='sb-primary-action-bar'><p class='sb-primary-action-bar__status' role='status'>1 Notiz nicht gesichert.</p><button class='sb-primary-action'>…Neue Notiz…",
    "dont": "Seitenleiste bis zum Boden mit einer Zone nur unter dem Inhalt; eine Hauptaktion, die beim Zuklappen der Seitenleiste wandert.",
@@ -1038,7 +1038,7 @@
    "status": "entschieden",
    "check": "Fenster-Screenshot mit offener und geschlossener Seitenleiste: Taste und Linie stehen an derselben Stelle.",
    "example_hint": "Zwei sb-window (Seitenleiste offen und zu) mit derselben durchgehenden Zone; falsch: Seitenleiste bis zum Boden, Zone nur unter dem Inhalt.",
-   "changed": "2026-11-21"
+   "changed": "2026-12-14"
   },
   {
    "id": "BEW-01",
@@ -1063,19 +1063,19 @@
    "id": "BEW-02",
    "area": "bewegung",
    "title": "Neues kommt von unten",
-   "rule": "Lass alles Neue (Dialog, Sheet, Menü, Toast, Palette, Fußnoten-Popover, frisch hinzugefügte Zeile, Inhalt nach dem Start) 8 px von unten in 200 ms mit der emphasized-Kurve hereinkommen, nur mit transform und opacity.",
-   "rule_en": "Whatever is new enters from below: 8 px, 200 ms, emphasized easing, transform and opacity only.",
+   "rule": "Lass alles Neue (Dialog, Sheet, Menü, Toast, Palette, Fußnoten-Popover, frisch hinzugefügte Zeile, Inhalt nach dem Start) 8 px von unten in 200 ms mit der emphasized-Kurve hereinkommen, nur mit transform und opacity. Im Web blenden Dialog, Sheet und Menü beim Schließen in 120 ms mit der exit-Kurve aus, ohne Weg.",
+   "rule_en": "Whatever is new enters from below: 8 px, 200 ms, emphasized easing, transform and opacity only. On the web dialogs, sheets and menus fade out in 120 ms with the exit easing, without moving.",
    "why": "Eine Richtung für alles Neue. Das Einblenden nutzt nur Compositor-Eigenschaften; die laufen überall flüssig.",
    "do": "<li class='sb-list-row sb-enter'>; Compose AnimatedVisibility(visible, enter = sbEnter()).",
    "dont": "Von der Seite oder oben, Skalieren, Federn, Bounce, height/top animieren, längere Dauer.",
-   "numbers": "--sb-x-sebaro-enter-distance 8px; --sb-motion-duration-long 200ms; --sb-motion-easing-emphasized cubic-bezier(0.05, 0.7, 0.1, 1)",
+   "numbers": "--sb-x-sebaro-enter-distance 8px; --sb-motion-duration-long 200ms; --sb-motion-easing-emphasized cubic-bezier(0.05, 0.7, 0.1, 1); Ausblenden im Web --sb-motion-duration-short 120ms, --sb-motion-easing-exit",
    "platforms": [
     "alle"
    ],
    "status": "entschieden",
    "check": "check_demo.py MOT1/MOT2; keine Animation außer @keyframes sb-enter/sb-fade-in/sb-spin/sb-sweep.",
    "example_hint": "Knopf „Toast zeigen“: Toast gleitet 8 px von unten; falsch: von rechts mit Bounce.",
-   "changed": "2026-11-21"
+   "changed": "2026-12-14"
   },
   {
    "id": "BEW-03",
@@ -1137,8 +1137,8 @@
    "id": "AKT-02",
    "area": "aktionen",
    "title": "Die untere Aktionszone",
-   "rule": "Bau die Zone überall gleich: Taste 56 px, eine 2-px-Tintenlinie darüber, Beschriftung Verb + Ding. Auf dem Handy füllt die Taste die Breite (minus 2 × 16) direkt über Navigation oder Tastatur; ab 640 px Breite der Ansicht steht sie in natürlicher Breite (mindestens 200 px) am Ende der Leiste, der Stand-Satz am Anfang. Auf Websites ist die Hauptaktion ebenfalls 56 px hoch und das letzte Element des Abschnitts vor „Belege“.",
-   "rule_en": "Bottom action zone everywhere: 56 px button (websites too), 2 px ink line above, verb + thing; phones full width −2×16 above nav/keyboard; from 640 px of the view natural width (≥ 200 px) at the end with the state sentence at the start; websites: last in the section before „Belege“.",
+   "rule": "Bau die Zone überall gleich: Taste 56 px, eine 2-px-Ebenenlinie darüber, Beschriftung Verb + Ding. Auf dem Handy füllt die Taste die Breite (minus 2 × 16) direkt über Navigation oder Tastatur; ab 640 px Breite der Ansicht steht sie in natürlicher Breite (mindestens 200 px) am Ende der Leiste, der Stand-Satz am Anfang. Auf Websites ist die Hauptaktion ebenfalls 56 px hoch und das letzte Element des Abschnitts vor „Belege“.",
+   "rule_en": "Bottom action zone everywhere: 56 px button (websites too), 2 px layer line above, verb + thing; phones full width −2×16 above nav/keyboard; from 640 px of the view natural width (≥ 200 px) at the end with the state sentence at the start; websites: last in the section before „Belege“.",
    "why": "Wiedererkennung durch dieselbe Stelle und Größe auf jeder Plattform.",
    "do": "<div class='sb-bottom-block'><div class='sb-primary-action-bar'><p class='sb-primary-action-bar__status'>Noch 2 offen.</p><button class='sb-primary-action'>…; Stand-Satz in caption, text-muted; ein Fehlergrund (__message) ersetzt ihn.",
    "dont": "Stand-Satz rechts; Zone ohne Linie oder mit Schatten; Taste über die volle Fensterbreite; Hauptaktion neben der Löschtaste.",
@@ -1150,7 +1150,7 @@
    "check": "Screenshots bei 390 und 1440 px: genau eine Taste unten, breit rechts mit Stand-Satz links; Farbprüfung je Ansicht.",
    "example_hint": "Drei Rahmen: sb-phone (volle Breite), breite Ansicht („60 Wörter · gesichert“ links, Taste rechts), Website-Abschnitt (56 px vor der Belegliste); falsch: schmale zentrierte Taste ohne Linie.",
    "note": "In Fenstern reicht die Zone über die ganze Breite (EBE-08).",
-   "changed": "2026-11-21"
+   "changed": "2026-12-14"
   },
   {
    "id": "AKT-03",
@@ -1324,8 +1324,8 @@
    "id": "NAV-01",
    "area": "navigation",
    "title": "Ortslinie: 3 px Kobalt plus Zweitmerkmal",
-   "rule": "Markiere den aktuellen Ort auf jeder Plattform mit einer 3-px-Linie in accent plus einem Merkmal ohne Farbe (gefülltes Icon, Haken oder Titelgewicht). Lage: untere Navigation oben, Reiter, Segmente und Website-Kopf unten, Seitenleiste, Inhaltsverzeichnis, offene Aussage-Zeile und angesprungene Fußnote am Anfang. Nie nur Fläche, Pille, Tönung oder Fettschrift.",
-   "rule_en": "Current place = 3 px accent line on every platform plus a non-colour cue (filled icon, check, title weight); never a fill, pill, tint or bold alone.",
+   "rule": "Markiere den aktuellen Ort auf jeder Plattform mit einer 3-px-Linie in accent plus einem Merkmal ohne Farbe (gefülltes Icon, Haken oder Titelgewicht). Lage: untere Navigation oben, 32 px breit mittig über dem Icon, Reiter, Segmente und Website-Kopf unten, Seitenleiste, Inhaltsverzeichnis, offene Aussage-Zeile und angesprungene Fußnote am Anfang. Nie nur Fläche, Pille, Tönung oder Fettschrift.",
+   "rule_en": "Current place = 3 px accent line on every platform (bottom nav: 32 px wide, centred on top) plus a non-colour cue (filled icon, check, title weight); never a fill, pill, tint or bold alone.",
    "why": "Ein Zeichen für den aktuellen Ort auf jeder Plattform und in jedem neuen Navigationsmuster. Das Merkmal ohne Farbe hält ihn auch ohne Farbe erkennbar.",
    "do": "Untere Navigation: Linie oben + home--filled + link-Farbe + Gewicht 670/700; unter forced-colors die Kante in CanvasText.",
    "dont": "Material-NavigationBarItem mit Auswahl-Pille; getönter Hintergrund hinter dem aktiven Reiter.",
@@ -1336,7 +1336,7 @@
    "status": "entschieden",
    "check": "Graustufen-Screenshot: Ort bleibt erkennbar; jedes Muster hat 3-px-accent-Kante und ein zweites Merkmal, keine background-color.",
    "example_hint": "sb-bottom-nav, sb-side-nav und sb-tabs nebeneinander mit Ortslinie; falsch: gefüllte Pille hinter dem aktiven Eintrag.",
-   "changed": "2026-11-21"
+   "changed": "2026-12-14"
   },
   {
    "id": "NAV-02",
@@ -1368,25 +1368,25 @@
    "why": "Feste, ruhige Orientierung; Wörter bleiben sichtbar; Ortslinie oben. Die M3-Pille wäre eine gefüllte Akzentfläche.",
    "do": "<nav class='sb-bottom-nav' aria-label='Tagwerk'> mit aria-current='page'; Compose SbNavigationBar mit selectableGroup und Role.Tab.",
    "dont": "6 Ziele; Hamburger-Menü; NavigationBarItem mit Pille; Navigation auf Unterseiten.",
-   "numbers": "3–5 Ziele; 64px; Icon 24; Label 12/16; Abstand 2px; Kante 3px",
+   "numbers": "3–5 Ziele; 64px; Icon 24; Label 12/16; Abstand 2px; Ortslinie 3 × 32 px oben mittig",
    "platforms": [
     "mobile"
    ],
    "status": "entschieden",
    "check": "Review der Bildschirmhierarchie; Android A4, A9.",
    "example_hint": "Oberste Ebene mit Leiste, Unterseite M4 mit Schließen-Icon ohne Leiste; falsch: Hamburger-Menü.",
-   "changed": "2026-11-21"
+   "changed": "2026-12-14"
   },
   {
    "id": "NAV-04",
    "area": "navigation",
    "title": "Seitenleiste ab Tablet und Fenster",
-   "rule": "Ab 840 dp (Tablet) bzw. 1024 px (Desktop-Fenster, Tauri) wird die Navigation zur Seitenleiste sb-side-nav: 240 px breit, Zeilen 48 px (in Desktop-Apps und Web-Apps mit Fenster 32 px) mit Icon 24 + 12 px + Wort 14/20, Startabstand 16; aktueller Ort mit 3-px-Kante am Anfang; 2-px-Tintenlinie an der Endkante der Leiste. Ein Gruppenkopf der Seitenleiste darf kompakte Werkzeuge haben (32 px, Icon mit Tooltip, am Ende des Kopfs), nur solche, die auf diese Gruppe wirken; der Name der Gruppe bricht um. Hat die Seitenleiste „Einstellungen“, steht es unten in einem Fuß, der nie scrollt; darüber scrollen Orte, Gruppenköpfe, Sortierwahl und Baum gemeinsam, eine Haarlinie trennt beide. Der Fuß trägt nur „Einstellungen“ (Icon und Wort), nie eine Summe der Zustände. Ist kein Ordner und keine Sammlung offen, bleibt die Seitenleiste eines Fensters mit nur dem Fuß „Einstellungen“ stehen, in ihrer Breite und mit ihrer Linie; der Bereich darüber bleibt leer, ohne Satz (vorläufig), denn den einen Satz und „Ordner öffnen …“ trägt der leere Zustand im Inhalt. Passt der Zustand einer Zeile nicht neben ihren Namen, steht er mit Zeichen und Wort in einer eigenen Zeile unter dem Namen, dort, wo der Name beginnt (ZUG-09). Ein leerer Baum hat keinen eigenen Rollrahmen und keine Mindesthöhe: Sein Satz (DAT-07) steht direkt im Bereich über dem Fuß und scrollt mit ihm. Bekommt eine Zeile des Baums den Fokus, rollt der Bereich so wenig wie nötig, dass sie nicht unter dem Fuß liegt (sb-window.js).",
-   "rule_en": "Side nav from 840 dp (tablet) / 1024 px (desktop, Tauri): 240 px, 48 px rows (32 px in desktop/windowed web apps), icon 24 + 12 + label 14/20, 3 px start edge on current, 2 px ink line at its end edge; A sidebar group head may carry compact tools (32 px, icon with tooltip, at its end), only ones that act on that group; the group's name wraps. „Einstellungen“ stands in a sidebar foot that never scrolls; places, group heads, sort choice and tree scroll together above a hairline; the foot never holds a total of states. With no folder or collection open, a window's sidebar stays with only its foot „Einstellungen“, same width and line, its scroll area empty and without a sentence; a row's status that does not fit beside the name goes onto its own line under the name, starting where the name starts. An empty tree has no scroll frame or minimum height of its own: its sentence (DAT-07) stands directly in the area above the foot and scrolls with it. A tree row that gets focus is scrolled out from under the foot by the least amount (sb-window.js).",
+   "rule": "Ab 840 dp (Tablet) bzw. 1024 px (Desktop-Fenster, Tauri) wird die Navigation zur Seitenleiste sb-side-nav: 240 px breit, Zeilen 48 px (in Desktop-Apps und Web-Apps mit Fenster 32 px) mit Icon 24 + 12 px + Wort 14/20, Startabstand 16; aktueller Ort mit 3-px-Kante am Anfang; 2-px-Ebenenlinie an der Endkante der Leiste. Ein Gruppenkopf der Seitenleiste darf kompakte Werkzeuge haben (32 px, Icon mit Tooltip, am Ende des Kopfs), nur solche, die auf diese Gruppe wirken; der Name der Gruppe bricht um. Hat die Seitenleiste „Einstellungen“, steht es unten in einem Fuß, der nie scrollt; darüber scrollen Orte, Gruppenköpfe, Sortierwahl und Baum gemeinsam, eine Haarlinie trennt beide. Der Fuß trägt nur „Einstellungen“ (Icon und Wort), nie eine Summe der Zustände. Ist kein Ordner und keine Sammlung offen, bleibt die Seitenleiste eines Fensters mit nur dem Fuß „Einstellungen“ stehen, in ihrer Breite und mit ihrer Linie; der Bereich darüber bleibt leer, ohne Satz (vorläufig), denn den einen Satz und „Ordner öffnen …“ trägt der leere Zustand im Inhalt. Passt der Zustand einer Zeile nicht neben ihren Namen, steht er mit Zeichen und Wort in einer eigenen Zeile unter dem Namen, dort, wo der Name beginnt (ZUG-09). Ein leerer Baum hat keinen eigenen Rollrahmen und keine Mindesthöhe: Sein Satz (DAT-07) steht direkt im Bereich über dem Fuß und scrollt mit ihm. Bekommt eine Zeile des Baums den Fokus, rollt der Bereich so wenig wie nötig, dass sie nicht unter dem Fuß liegt (sb-window.js).",
+   "rule_en": "Side nav from 840 dp (tablet) / 1024 px (desktop, Tauri): 240 px, 48 px rows (32 px in desktop/windowed web apps), icon 24 + 12 + label 14/20, 3 px start edge on current, 2 px layer line at its end edge; A sidebar group head may carry compact tools (32 px, icon with tooltip, at its end), only ones that act on that group; the group's name wraps. „Einstellungen“ stands in a sidebar foot that never scrolls; places, group heads, sort choice and tree scroll together above a hairline; the foot never holds a total of states. With no folder or collection open, a window's sidebar stays with only its foot „Einstellungen“, same width and line, its scroll area empty and without a sentence; a row's status that does not fit beside the name goes onto its own line under the name, starting where the name starts. An empty tree has no scroll frame or minimum height of its own: its sentence (DAT-07) stands directly in the area above the foot and scrolls with it. A tree row that gets focus is scrolled out from under the foot by the least amount (sb-window.js).",
    "why": "Icon, Wort und Ortslinie tragen auch in großen Fenstern. Der Fuß scrollt nie, damit „Einstellungen“ an seinem Platz bleibt; der Zustand einer Zeile rutscht unter den Namen, statt ihn zu zerdrücken.",
    "do": "<nav class='sb-side-nav' aria-label='…'><ul><li><a class='sb-side-nav__item' aria-current='page'>; Tablet-Compose: NavigationRail ohne Indikator, Labels immer; Gruppenkopf: <div class='sb-side-nav__head'><p class='sb-side-nav__name'>Ordner</p><div class='sb-side-nav__tools' role='group'><button class='sb-icon-button sb-icon-button--compact' aria-label='Neuer Ordner'>…</button></div></div>. Fuß: <div class='sb-side-nav__scroll'>Orte, Köpfe, Baum</div><div class='sb-side-nav__foot'><a class='sb-side-nav__item' aria-keyshortcuts='Meta+,'>…Einstellungen</a></div>. Ohne offene Sammlung: <div class='sb-side-nav__scroll'></div> bleibt leer, darunter der Fuß; im Inhalt <div class='sb-empty'> und die Hauptaktion „Ordner öffnen …“.",
    "dont": "Icon-only-Rail; gefüllte Auswahlfläche; graue Leistenfläche; „Einstellungen“, das mit dem Baum wegscrollt; eine Summe „3 nicht gesichert“ im Fuß.; eine Seitenleiste, die ohne offene Sammlung verschwindet oder einen eigenen Satz trägt; ein Zustand, der den Namen Buchstabe für Buchstabe bricht oder die Leiste seitlich scrollen lässt.",
-   "numbers": "≥ 840 dp / ≥ 1024 px; Breite 240 px; Zeile 48 px (Desktop-Fenster 32 px); Icon 24; Abstand 12; Label 14/20; Startabstand 16; Ortslinie 3 px; Endkante 2 px Tinte",
+   "numbers": "≥ 840 dp / ≥ 1024 px; Breite 240 px; Zeile 48 px (Desktop-Fenster 32 px); Icon 24; Abstand 12; Label 14/20; Startabstand 16; Ortslinie 3 px; Endkante 2 px Ebenenlinie",
    "platforms": [
     "alle"
    ],
@@ -1394,18 +1394,18 @@
    "check": "Breitfenster-Screenshot; Graustufen: aktueller Eintrag an Linie, Füllung und Gewicht erkennbar. Fenster ohne offene Sammlung: der Fuß „Einstellungen“ steht unten, die Leiste behält 240 px und ihre Linie. Leerer Ordner bei 200 %: vom Satz liegt nichts unter dem Fuß, ohne dass der Bereich scrollt; mit Tab zur letzten Zeile des Baums: sie steht über dem Fuß.",
    "example_hint": "Fenster mit Seitenleiste und breiter Aktionszone; falsch: Icon-Rail ohne Wörter mit blauer Fläche. Dazu die Seitenleiste ohne offene Sammlung mit nur dem Fuß.",
    "note": "Im Fenster ist 240 px die Startbreite, ziehbar von 200 bis 360 px (DSK-07); im Rahmen data-sb-density=\"window\" sind die Zeilen 32 px mit 20-px-Icon, im sb-window ist die Seitenleiste ausblendbar (DSK-04). Eine App, die eine Zeile ohne Fokus ins Bild rollt, ruft scrollIntoView({ block: \"nearest\" }). Vorläufig: die Maße, die Namen sb-side-nav__scroll und sb-side-nav__foot, 8 px über und unter den Orten, 4 px über und unter der Zeile im Fuß, dass nur eine Seitenleiste mit Fuß nicht als Ganzes scrollt, und der leere Baum ohne Rollrahmen. Nicht geprüft: ein echter Virtualisierer, von rechts nach links.",
-   "changed": "2026-11-21"
+   "changed": "2026-12-14"
   },
   {
    "id": "NAV-05",
    "area": "navigation",
    "title": "Obere Leiste ohne Hauptaktion",
-   "rule": "Bau die obere App-Leiste 64 px hoch auf bg, ohne Füllung, Schatten oder Scroll-Elevation: auf obersten Bildschirmen Kachel 32 + Titel headline 24/32, auf Unterseiten Zurück oder Schließen + Titel 20/28, am Ende Icon-Tasten. Nie eine Hauptaktion oder „Sichern“ in die obere Leiste. Im Editor am Telefon steht „Sichern“ unten und nur, solange etwas ungesichert ist (AKT-01).",
+   "rule": "Bau die obere App-Leiste 64 px hoch auf bg, ohne Füllung, Schatten oder Scroll-Elevation: auf obersten Bildschirmen Kachel 32 + Titel headline 24/30, auf Unterseiten Zurück oder Schließen + Titel 20/28, am Ende Icon-Tasten. Nie eine Hauptaktion oder „Sichern“ in die obere Leiste. Im Editor am Telefon steht „Sichern“ unten und nur, solange etwas ungesichert ist (AKT-01).",
    "rule_en": "Top bar 64 px on bg, no fill/shadow/elevation; top level = 32 px tile + headline, sub-screens = back/close + title; never a primary action or „Sichern“ in it. In a phone editor „Sichern“ stands at the bottom and only while something is unsaved (AKT-01).",
    "why": "Die Hauptaktion steht immer unten, auch „Sichern“.",
    "do": "Bearbeiten-Ansicht: Schließen am Anfang, „Sichern“ unten in der Leiste; Compose SbTopBar. Editor am Telefon: Titel ist der Name des Dokuments, „Sichern“ unten nur bei ungesicherten Änderungen.",
    "dont": "„Sichern“ oben rechts; farbige Top-Bar.",
-   "numbers": "Höhe 64px; Titel 24/32 bzw. 20/28; Kachel 32; Zurück-Taste 48",
+   "numbers": "Höhe 64px; Titel 24/30 bzw. 20/28; Kachel 32; Zurück-Taste 48",
    "platforms": [
     "alle"
    ],
@@ -1413,7 +1413,7 @@
    "check": "Farbprüfung der Ansicht; keine sb-primary-action im Kopf.",
    "example_hint": "Drei Kopfleisten: oberste Ebene, Unterseite, Bearbeiten; falsch: Bearbeiten mit „Sichern“ oben.",
    "note": "Mit Reitern im Editor am Telefon bleibt der Name des Dokuments der Titel, die Reiter stehen darunter.",
-   "changed": "2026-11-21"
+   "changed": "2026-12-14"
   },
   {
    "id": "NAV-06",
@@ -1431,8 +1431,8 @@
    "status": "entschieden",
    "check": "Website der Familie: die Wörter „Apps“, „Projekte“, „Über“, „Kontakt“; jede Website: „DE / EN“ und „Hell oder Dunkel“, bei 390 px in beiden Modi zwei Zeilen, kein Überlauf. Web-App ohne Fenster: drei bis fünf Orte, „Einstellungen“ zuletzt; „Mehr“ zeigt drei Gruppen, in jeder trägt genau eine Zeile den Haken.",
    "example_hint": "Kopf der Blueprint-Seite bei 390 px mit allen vier Wörtern und die obere Leiste einer Web-App ohne Fenster mit Kachel, Titel und „Mehr“; falsch: Hamburger und Mond-Icon.",
-   "note": "Die untere Kante des Kopfs ist die 2-px-Tintenlinie. Der weiche Trennstrich steht nur in der Wortmarke der Seite, nie im Zeichen, im Manifest oder im Vorschaubild; ein Name ohne Markierung bricht ohne Strich.",
-   "changed": "2026-11-21"
+   "note": "Die untere Kante des Kopfs ist die 2-px-Ebenenlinie. Der weiche Trennstrich steht nur in der Wortmarke der Seite, nie im Zeichen, im Manifest oder im Vorschaubild; ein Name ohne Markierung bricht ohne Strich.",
+   "changed": "2026-12-14"
   },
   {
    "id": "NAV-07",
@@ -1481,7 +1481,7 @@
    "why": "Ein Kürzel in allen Apps: ⌘K / Strg+K. Der Haken steht dort, wo ihn auch das native Menü zeigt; ein Schalter am Zeilenende wäre ein zweites Zeichen für „an“.",
    "do": "<dialog class='sb-command-palette' data-sb-density='window'> mit sb-command-palette__group „Ansicht“ und einer sb-row mit aria-checked='true' für „Seitenleiste“; Kürzel als <span class='sb-keys' data-sb-keys='Mod+N'>; novalis behält ⇧⌘P als zweites Kürzel.",
    "dont": "Schalter in Palettenzeilen; „Befehl:“ vor jedem Eintrag; aktive Zeile als Kobaltfläche; ein eigenes Palettenkürzel je App.",
-   "numbers": "Kürzel ⌘K / Strg+K; Zeilen 32 px (sb-row); Breite höchstens 560 px; Radius 12; Ortslinie 3 px accent",
+   "numbers": "Kürzel ⌘K / Strg+K; Zeilen 32 px (sb-row); Breite höchstens 560 px; Radius 16; Ortslinie 3 px accent",
    "platforms": [
     "desktop",
     "web"
@@ -1490,7 +1490,7 @@
    "check": "⌘K bzw. Strg+K öffnet die Palette; Tastaturtest (Pfeile, Enter, Escape, Fokus zurück); Graustufen-Screenshot: Haken und Ortslinie ohne Farbe lesbar.",
    "example_hint": "Statische sb-command-palette mit Gruppen, Haken und Kürzeln; falsch: „Befehl:“ in jeder Zeile, Schalter, Kobaltfläche.",
    "note": "Tastenkürzel stehen als echte Zeichen aus sebaro Sans/Mono (ICO-08); sb-window.js schreibt sie unter Windows und Linux als Wörter. Vorläufig: die Wörter der Fußzeile der Suche, „Keine Notiz enthält „…“.“ und dass die Suche beim nächsten Öffnen leer beginnt; die Suche selbst baut das Produkt.",
-   "changed": "2026-11-21"
+   "changed": "2026-12-14"
   },
   {
    "id": "NAV-10",
@@ -1662,12 +1662,12 @@
    "id": "STA-05",
    "area": "status",
    "title": "Hinweise ohne Füllung und Farbkante",
-   "rule": "Bau Hinweise („Hinweis“, „Achtung“, „Fehler“, „Erfolg“) mit 20-px-Glyphe in der Statusfarbe, Titel in body-strong und Text in text, in einem 1-px-Haarlinienrahmen mit Radius 12 und role='note'. Keine Fläche, keine farbige Kante. Unter dem Text darf ein Hinweis Aktionen tragen (div.sb-callout__actions): Nebenaktionen oder Textaktionen, nie die Hauptaktion und nie lindgrün, und zuletzt „Ausblenden“ mit close--16 vor dem Wort (button.sb-text-action.sb-callout__hide); sb-controls.js blendet ihn dann aus und setzt den Fokus auf das nächste Bedienelement, die Wahl merkt sich das Produkt.",
-   "rule_en": "Callouts: 20 px filled status glyph + body-strong title + text in a 1 px hairline frame, radius 12, role=note; no fill, no coloured edge; optional actions under the text (sb-callout__actions: secondary or text actions, never the primary action, never lime) and last „Ausblenden“ with close--16 (sb-callout__hide, sb-controls.js hides it and moves focus on).",
+   "rule": "Bau Hinweise („Hinweis“, „Achtung“, „Fehler“, „Erfolg“) mit 20-px-Glyphe in der Statusfarbe, Titel in body-strong und Text in text, in einem 1-px-Haarlinienrahmen mit Radius 16 und role='note'. Keine Fläche, keine farbige Kante. Unter dem Text darf ein Hinweis Aktionen tragen (div.sb-callout__actions): Nebenaktionen oder Textaktionen, nie die Hauptaktion und nie lindgrün, und zuletzt „Ausblenden“ mit close--16 vor dem Wort (button.sb-text-action.sb-callout__hide); sb-controls.js blendet ihn dann aus und setzt den Fokus auf das nächste Bedienelement, die Wahl merkt sich das Produkt.",
+   "rule_en": "Callouts: 20 px filled status glyph + body-strong title + text in a 1 px hairline frame, radius 16, role=note; no fill, no coloured edge; optional actions under the text (sb-callout__actions: secondary or text actions, never the primary action, never lime) and last „Ausblenden“ with close--16 (sb-callout__hide, sb-controls.js hides it and moves focus on).",
    "why": "Die 3-px-Kante bedeutet „aktueller Ort“; Statusfarbe lebt nur auf Glyphen. Aktionen im Hinweis sind Nebenaktionen, nie lindgrün.",
    "do": "<div class='sb-callout sb-callout--warning' role='note' aria-labelledby='t'>; <div class='sb-callout__actions'><button class='sb-secondary-action'>Neu laden</button>…<button class='sb-text-action sb-callout__hide'>…close--16…Ausblenden</button></div>",
    "dont": "Gelb hinterlegter Hinweis mit linker Farbleiste. Eine lindgrüne Taste im Hinweis.",
-   "numbers": "Glyphe 20px (info--filled, warning--filled, error--filled, success--filled); Rahmen 1px; Radius 12px; Padding 12 16",
+   "numbers": "Glyphe 20px (info--filled, warning--filled, error--filled, success--filled); Rahmen 1px; Radius 16px; Padding 12 16",
    "platforms": [
     "alle"
    ],
@@ -1675,7 +1675,7 @@
    "check": "grep background/border-inline-start in .sb-callout = 0.",
    "example_hint": "Vier Hinweisarten untereinander und ein Hinweis „Außerhalb geändert“ mit „Neu laden“, „Meine behalten“ und „Ausblenden“; falsch: farbige Leiste links und getönte Fläche.",
    "note": "Vorläufig: „Ausblenden“ als Textaktion mit Zeichen statt als Icon-Taste am Ende der ersten Zeile; ein Hinweis aus einem Satz darf den Titel weglassen, wenn der Satz mit dem Wort der Art und einem Doppelpunkt in body-strong beginnt („Achtung: …“), dann ohne aria-labelledby.",
-   "changed": "2026-11-21"
+   "changed": "2026-12-14"
   },
   {
    "id": "STA-06",
@@ -1814,12 +1814,12 @@
    "id": "EIN-04",
    "area": "eingaben",
    "title": "Chips und Segmente: Kante statt Füllung",
-   "rule": "Nutz Segmente nur für 2–4 kurze Optionen, die eine Ansicht ändern („Woche · Monat · Jahr“), sonst Radiozeilen. Filterchips sind <button aria-pressed> mit 36-px-Rahmen im 48-px-Ziel, im Fenster (data-sb-density=\"window\") mit 32 px, bei Touch dort wieder 48 px. Gewählt heißt bei beiden: 3-px-accent-Unterkante, Haken, Titelgewicht, link-Farbe; nie gefüllt. Passt bei großer Schrift ein Wort einer segmentierten Auswahl nicht auf zwei Zeilen in seine Spalte, wird sie zum Auswahlfeld, in Compose und im Web; der Wert im Formular bleibt derselbe (ZUG-09). In Compose wählen ← und → in der Reihe, ↑ und ↓ verlassen sie.",
-   "rule_en": "Segmented control for 2–4 short options; filter chips <button aria-pressed>, 36 px frame in 48 px target (32 px in a window, 48 px there under touch); chosen = 3 px accent bottom edge + check + weight; never filled; a segmented control whose words do not fit their columns on two lines at large text becomes a select, in Compose and on the web, the form value unchanged (ZUG-09); in Compose ← → choose, ↑ ↓ leave the row.",
+   "rule": "Nutz Segmente nur für 2–4 kurze Optionen, die eine Ansicht ändern („Woche · Monat · Jahr“), sonst Radiozeilen; zwischen ihren Möglichkeiten steht kein Trennstrich, nur der Rahmen außen. Filterchips sind <button aria-pressed> mit 36-px-Rahmen im 48-px-Ziel, im Fenster (data-sb-density=\"window\") mit 32 px, bei Touch dort wieder 48 px. Gewählt heißt bei beiden: 3-px-accent-Unterkante, Haken, Titelgewicht, link-Farbe; nie gefüllt. Passt bei großer Schrift ein Wort einer segmentierten Auswahl nicht auf zwei Zeilen in seine Spalte, wird sie zum Auswahlfeld, in Compose und im Web; der Wert im Formular bleibt derselbe (ZUG-09). In Compose wählen ← und → in der Reihe, ↑ und ↓ verlassen sie.",
+   "rule_en": "Segmented control for 2–4 short options, one outer frame and no dividers between them; filter chips <button aria-pressed>, 36 px frame in 48 px target (32 px in a window, 48 px there under touch); chosen = 3 px accent bottom edge + check + weight; never filled; a segmented control whose words do not fit their columns on two lines at large text becomes a select, in Compose and on the web, the form value unchanged (ZUG-09); in Compose ← → choose, ↑ ↓ leave the row.",
    "why": "Gefüllte Segmente oder Chips setzen Farbe als Fläche hinter Text; die Ortslinie ist der einzige Auswahl-Job. Segmente, deren Wörter bei großer Schrift nicht passen, werden zum Auswahlfeld, statt Wörter zu zerreißen.",
    "do": "<div class='sb-chips' role='group' aria-label='Kategorie filtern' data-sb-single>; Eingabechip mit Knopf „<Wert> entfernen“; <fieldset class='sb-segmented'><legend>Zeitraum</legend>; Compose SbSegmented (zeigt bei zu großer Schrift selbst SbSelectField); Web: sb-fit.js zeigt dann ein natives <select> mit denselben Wörtern, die Legende als seine Beschriftung, und die Radios bleiben der Wert im Formular.",
    "dont": "Blau gefülltes Segment; farbig gefüllter Chip.",
-   "numbers": "Segmente 2–4, Höhe 48px, Rand 1px; Chip-Rahmen 36px, Ziel 48px; Kante 3px; im Fenster 32 px (bei Touch 48 px)",
+   "numbers": "Segmente 2–4, Höhe 48px, Rand 1px außen, keine Trennstriche; Chip-Rahmen 36px, Ziel 48px; Kante 3px; im Fenster 32 px (bei Touch 48 px)",
    "platforms": [
     "alle"
    ],
@@ -1827,7 +1827,7 @@
    "check": "Keine background-Farbe für :checked/aria-pressed; axe button-name an sb-chip__remove.",
    "example_hint": "Filter „Alle · Gesundheit · Lernen“ und Segmente „Woche · Monat · Jahr“; falsch: gefülltes aktives Segment.",
    "note": "Bei 200 % Schrift auf 360 px werden „Aus · Stündlich · Alle 2 Std.“ und „Woche · Monat · Jahr“ zum Auswahlfeld, bei 100 % keins. Gesperrte Möglichkeiten bleiben gesperrt, der Fokus wandert mit, und ein zurückgesetztes Formular zeigt im Auswahlfeld wieder den alten Wert. Ohne Skript brechen die Wörter um. Im Web wählen auch ↑ und ↓. Vorläufig: Solange das Auswahlfeld steht, hat die Gruppe keine eigene Rolle, damit die Legende nur einmal genannt wird. Nicht geprüft: Screenreader.",
-   "changed": "2026-11-21"
+   "changed": "2026-12-14"
   },
   {
    "id": "EIN-05",
@@ -2116,7 +2116,7 @@
    "why": "Wischen hat Schwächen: Wo bin ich, Konflikt mit der Zurück-Geste des Systems, wohin kommt „Neue Karte“, die Tastatur. Die Leiste mit Tasten, die sichtbare Kante der nächsten Spalte und die Hauptaktion mit dem Spaltennamen beantworten sie; die Tasten kollidieren nie mit einer Geste. In einer breiten Tafel sind alle Spalten zu sehen; dort braucht die Hauptaktion keinen Spaltennamen.",
    "do": "<div class='sb-board' id='b'><div class='sb-board__columns'><section class='sb-board__column' aria-labelledby='c1'><div class='sb-board__head'><h3 class='sb-board__title' id='c1'><span class='sb-board__name'>Verbessern</span> <span class='sb-board__count'>2<span class='sb-visually-hidden'> Karten</span></span></h3>…; Hauptaktion „Neue Karte<span data-sb-board-target='b' hidden> in „<span data-sb-board-name='b'>…</span>“</span>“: sb-board.js zeigt den Spaltennamen nur, solange gewischt wird.",
    "dont": "Jede Spalte in einem Rahmen oder auf grauem Grund; Spalten am Handy untereinander; Wischen ohne Positionsleiste; „Neue Karte“ ohne Spalte, solange gewischt wird; die Spalte im Namen der Hauptaktion einer breiten Tafel; Karten nur durch Ziehen verschiebbar; die ganze Seite scrollt seitlich.",
-   "numbers": "Haarlinie 1 px border; Spaltenkopf 32 px (48 px mit 48-px-Taste); Karte 1 px border-strong, Radius 12; schmal unter 640 px eigener Breite: Spalte = Breite minus 48 px, scroll-snap je Spalte",
+   "numbers": "Haarlinie 1 px border; Spaltenkopf 32 px (48 px mit 48-px-Taste); Karte 1 px border-strong, Radius 16; schmal unter 640 px eigener Breite: Spalte = Breite minus 48 px, scroll-snap je Spalte",
    "platforms": [
     "alle"
    ],
@@ -2124,7 +2124,7 @@
    "check": "Bei 390 px: Positionsleiste da, Tab erreicht jede Spalte, die Seite ist nicht breiter als das Fenster; im Fenster schmaler als 640 px nennt „Neue Karte“ die Spalte, breit heißt die Hauptaktion nur „Neue Karte“.",
    "example_hint": "Board in 390 px mit Positionsleiste und „Neue Karte in …“; falsch: gerahmte Spalten auf grauem Grund.",
    "note": "Die Spaltenbreite ist die kleinste Breite, breite Fenster verteilen den Rest. Vorläufig: die Ränder und das Plus der Nebenaktion je Spalte (das eine schmale Tafel weglässt).",
-   "changed": "2026-11-21"
+   "changed": "2026-12-14"
   },
   {
    "id": "DAT-14",
@@ -2149,12 +2149,12 @@
    "id": "DAT-15",
    "area": "daten",
    "title": "Verläufe: stehender Gruppenkopf und Zeitleiste ohne Strich",
-   "rule": "Lass in Listen nach Tagen oder Gruppen den Kopf der aktuellen Gruppe oben stehen (sb-list-header--sticky, Grund bg); nur solange er steht, trägt er die 2-px-Linie in Tinte darunter, an seinem Platz hat er keine. Zeig den Verlauf einer Sache als Zeitleiste (sb-timeline): das Datum grau in einer festen Spalte, das Zeichen grau und 16 px, der Titel als Link auf die Fassung, Haarlinien zwischen den Einträgen, kein senkrechter Strich. Nur ein Ereignis, das etwas verlangt, trägt das Warnzeichen, immer mit seinem Wort, so auch „Konflikt“ (STA-08). Das Neueste steht oben; lange Verläufe enden mit „Ältere zeigen“.",
-   "rule_en": "Grouped lists keep the current group's head at the top (sb-list-header--sticky, ground bg) with the 2 px ink line below it only while it is stuck; a history is a timeline (sb-timeline): grey date in a fixed column, grey 16 px glyph, the title links to the version, hairlines, no vertical stroke; only an event that asks for something gets the warning glyph with its word, „Konflikt“ too (STA-08); newest first, „Ältere zeigen“ instead of endless scrolling.",
-   "why": "Steht der Kopf, liegt er über Inhalt und ist damit eine Ebene; nur dann trägt er die Tintenlinie. Ein senkrechter Strich in der Zeitleiste wäre ein Linientyp ohne Bedeutung (FOR-02).",
+   "rule": "Lass in Listen nach Tagen oder Gruppen den Kopf der aktuellen Gruppe oben stehen (sb-list-header--sticky, Grund bg); nur solange er steht, trägt er die 2-px-Ebenenlinie darunter, an seinem Platz hat er keine. Zeig den Verlauf einer Sache als Zeitleiste (sb-timeline): das Datum grau in einer festen Spalte, das Zeichen grau und 16 px, der Titel als Link auf die Fassung, Haarlinien zwischen den Einträgen, kein senkrechter Strich. Nur ein Ereignis, das etwas verlangt, trägt das Warnzeichen, immer mit seinem Wort, so auch „Konflikt“ (STA-08). Das Neueste steht oben; lange Verläufe enden mit „Ältere zeigen“.",
+   "rule_en": "Grouped lists keep the current group's head at the top (sb-list-header--sticky, ground bg) with the 2 px layer line below it only while it is stuck; a history is a timeline (sb-timeline): grey date in a fixed column, grey 16 px glyph, the title links to the version, hairlines, no vertical stroke; only an event that asks for something gets the warning glyph with its word, „Konflikt“ too (STA-08); newest first, „Ältere zeigen“ instead of endless scrolling.",
+   "why": "Steht der Kopf, liegt er über Inhalt und ist damit eine Ebene; nur dann trägt er die Ebenenlinie. Ein senkrechter Strich in der Zeitleiste wäre ein Linientyp ohne Bedeutung (FOR-02).",
    "do": "<h3 class='sb-list-header sb-list-header--sticky' id='g2'>Gestern <span class='sb-list-header__count'>4</span></h3><ul class='sb-list' aria-labelledby='g2'>…; <ol class='sb-timeline'><li class='sb-timeline__item'><time class='sb-timeline__date'>Heute, 14:32</time><span class='sb-timeline__mark'>…</span><div class='sb-timeline__main'><p class='sb-timeline__title'><a class='sb-timeline__link'>…",
    "dont": "Linie unter dem Kopf auch an seinem Platz; getönter Grund für den stehenden Kopf; Zeitleiste mit Strich und Punkten darauf; farbige Zeichen für jedes Ereignis; endloses Nachladen.",
-   "numbers": "Linie 2 px Tinte (--sb-x-sebaro-layer-line-*) nur bei scroll-state(stuck: top) oder data-sb-state='stuck' (sb-sticky.js); Datumsspalte 7 rem; Einträge 48 px am Handy, im Fenster 32 / 48 px",
+   "numbers": "Ebenenlinie 2 px (--sb-x-sebaro-layer-line-*) nur bei scroll-state(stuck: top) oder data-sb-state='stuck' (sb-sticky.js); Datumsspalte 7 rem; Einträge 48 px am Handy, im Fenster 32 / 48 px",
    "platforms": [
     "alle"
    ],
@@ -2162,7 +2162,7 @@
    "check": "In einer scrollenden Liste: Linie nur am stehenden Kopf; ohne Skript und ohne scroll-state steht der Kopf ohne Linie; die Zeitleiste hat keine senkrechte Linie.",
    "example_hint": "Scrollende Liste nach Tagen mit stehendem Kopf und eine Zeitleiste; falsch: Zeitleiste mit Strich und bunten Punkten.",
    "note": "Vorläufig: In Compose schiebt der nächste Gruppenkopf den stehenden hinaus, im Web gleitet er darüber.",
-   "changed": "2026-11-21"
+   "changed": "2026-12-14"
   },
   {
    "id": "DAT-16",
@@ -2187,19 +2187,19 @@
    "id": "DAT-17",
    "area": "daten",
    "title": "Ort zuerst als Text, darunter eine kleine Karte",
-   "rule": "Schreib einen Ort zuerst als Text mit der Ortsnadel pin in Textfarbe, nie in Kobalt, dazu „In Karten öffnen“ als externen Link. Darunter darf eine kleine statische Karte stehen: höchstens 360 px breit, 1-px-Rahmen in border-strong, Radius 12, als lokales Bild oder als SVG aus dem Code in Grau, mit einer Beschreibung. Nie Kacheln oder Skripte eines Kartendienstes.",
-   "rule_en": "A place is text first: the pin icon in text colour (never cobalt) with the address and the external link „In Karten öffnen“; below it may stand a small static map (at most 360 px, 1 px border-strong, radius 12) as a local image or a code-drawn grey SVG with a description; never tiles or scripts of a map service.",
+   "rule": "Schreib einen Ort zuerst als Text mit der Ortsnadel pin in Textfarbe, nie in Kobalt, dazu „In Karten öffnen“ als externen Link. Darunter darf eine kleine statische Karte stehen: höchstens 360 px breit, 1-px-Rahmen in border-strong, Radius 16, als lokales Bild oder als SVG aus dem Code in Grau, mit einer Beschreibung. Nie Kacheln oder Skripte eines Kartendienstes.",
+   "rule_en": "A place is text first: the pin icon in text colour (never cobalt) with the address and the external link „In Karten öffnen“; below it may stand a small static map (at most 360 px, 1 px border-strong, radius 16) as a local image or a code-drawn grey SVG with a description; never tiles or scripts of a map service.",
    "why": "Kobalt heißt „hier in der App“. Kacheln eines Kartendienstes wären Anfragen an einen fremden Server (HAL-09), darum eine kleine statische Karte.",
    "do": "<div class='sb-place'><div class='sb-place__address'><svg class='sb-icon sb-icon--20'><use href='#pin'/></svg>…<a class='sb-place__link' href='geo:…'>In Karten öffnen<svg …external-link--16/></a></div><svg class='sb-place__map' role='img' aria-label='Kartenausschnitt, gezeichnet: …'>…</svg></div>",
    "dont": "Eingebettete Karte eines Kartendienstes; Nadel in Kobalt oder Rot; Karte ohne Beschreibung; nur die Karte ohne Adresse als Text; farbige Kartenarten.",
-   "numbers": "Karte höchstens 360 px breit; Rahmen 1 px border-strong; Radius 12; Nadel 20 px in text; Link-Ziel 24 px, unter 1024 px und bei Touch 48 px",
+   "numbers": "Karte höchstens 360 px breit; Rahmen 1 px border-strong; Radius 16; Nadel 20 px in text; Link-Ziel 24 px, unter 1024 px und bei Touch 48 px",
    "platforms": [
     "alle"
    ],
    "status": "entschieden",
    "check": "Netzwerk-Log: keine Anfrage an einen Kartendienst; die Karte hat role='img' mit aria-label oder alt.",
    "example_hint": "Adresse mit Nadel und Link, darunter die gezeichnete Karte; falsch: Karte ohne Adresse mit Nadel in Kobalt.",
-   "changed": "2026-11-21"
+   "changed": "2026-12-14"
   },
   {
    "id": "TXT-01",
@@ -2335,19 +2335,19 @@
    "id": "TXT-08",
    "area": "text",
    "title": "Code in sebaro Mono mit drei gedämpften Tönen",
-   "rule": "Zeig Codeblöcke als sb-code (surface-sunken, Radius 12) mit Leiste: Sprache in caption und Knopf „Kopieren“, der 2 s „Kopiert“ zeigt; <pre tabindex='0'> in code 14/20 (sebaro Mono 500). Hervorgehobener Code nutzt nur die fünf Looks (TXT-10, Töne FAR-11), ohne Fett und Kursiv; nicht hervorgehobener Code steht in text. Inline-Code nur für Maschinenwerte; Tasten als <kbd>.",
-   "rule_en": "Code blocks: surface-sunken, radius 12, bar with language + „Kopieren“ (2 s „Kopiert“), focusable <pre>, sebaro Mono 500 14/20; highlighted code only in the five looks (TXT-10, tones FAR-11), no bold or italic; unhighlighted code is text; inline code only for machine values; keys as <kbd>.",
+   "rule": "Zeig Codeblöcke als sb-code (surface-sunken, Radius 16) mit Leiste: Sprache in caption und Knopf „Kopieren“, der 2 s „Kopiert“ zeigt; <pre tabindex='0'> in code 14/20 (sebaro Mono 500). Hervorgehobener Code nutzt nur die fünf Looks (TXT-10, Töne FAR-11), ohne Fett und Kursiv; nicht hervorgehobener Code steht in text. Inline-Code nur für Maschinenwerte; Tasten als <kbd>.",
+   "rule_en": "Code blocks: surface-sunken, radius 16, bar with language + „Kopieren“ (2 s „Kopiert“), focusable <pre>, sebaro Mono 500 14/20; highlighted code only in the five looks (TXT-10, tones FAR-11), no bold or italic; unhighlighted code is text; inline code only for machine values; keys as <kbd>.",
    "why": "Mono nur für Code, IDs und Versionen. Die drei Töne sind ein eigener Abschnitt der Palette und gelten in allen Produkten (FAR-11).",
    "do": "<pre tabindex='0'><code>…</code></pre>; „Strg + K“ als <kbd> mit 2-px-Unterkante. Eigene Hervorhebung mit <span class='sb-tok-keyword|string|constant|comment'>.",
    "dont": "Syntaxfarben außerhalb der drei Codetöne; fette oder kursive Code-Teile; Prosa in Mono.",
-   "numbers": "Radius 12px; code 14/20, wght 500; „Kopiert“ 2 s",
+   "numbers": "Radius 16px; code 14/20, wght 500; „Kopiert“ 2 s",
    "platforms": [
     "alle"
    ],
    "status": "entschieden",
    "check": "axe scrollable-region-focusable; im Code nur die Codetöne aus FAR-11.",
    "example_hint": "Kotlin-Block mit Kopieren-Knopf; falsch: Code in Kobalt, Lindgrün oder Statusfarben.",
-   "changed": "2026-11-21"
+   "changed": "2026-12-14"
   },
   {
    "id": "TXT-09",
@@ -2396,14 +2396,14 @@
    "why": "Ein Zustand muss den Verlust der Farbe überstehen (STA-01). Diff-Zeilen sind die einzige Ausnahme von FAR-02: Sie dürfen eine getönte Fläche haben, immer mit + oder − davor.",
    "do": "<span class='sb-tok-invalid'>…</span> plus Meldung; <figure class='sb-diff'><figcaption class='sb-diff__bar'><span class='sb-diff__file'>habit.json</span><span>Fassung 1.4.0 gegen 1.3.2</span></figcaption><div class='sb-diff__lines' role='region' aria-label='…' tabindex='0'><div class='sb-diff__line sb-diff__line--del'>…<span class='sb-diff__sign' aria-hidden='true'>−</span><span class='sb-diff__code'><span class='sb-visually-hidden'>entfernt: </span>…</span></div>…</div><p class='sb-diff__sum'>2 Zeilen hinzugefügt, 1 entfernt</p></figure>",
    "dont": "Fehlerhaften Code rot einfärben; Diff nur mit grüner und roter Fläche ohne Randzeichen; Bindestrich statt U+2212; getönte Fläche hinter anderem Code als Diff-Zeilen.",
-   "numbers": "Unterlinie 2 px wavy, danger; Randzeichen + / U+2212; Flächen success-subtle / danger-subtle; Kasten surface-sunken, Radius 12",
+   "numbers": "Unterlinie 2 px wavy, danger; Randzeichen + / U+2212; Flächen success-subtle / danger-subtle; Kasten surface-sunken, Radius 16",
    "platforms": [
     "alle"
    ],
    "status": "entschieden",
    "check": "Graustufen-Screenshot: Fehler an der Wellenlinie, Änderungen an + und − erkennbar.",
    "example_hint": "sb-diff mit einer entfernten und zwei neuen Zeilen, darunter Code mit Wellenlinie und Meldung; falsch: Diff nur als rote und grüne Flächen, Fehler nur rot gefärbt.",
-   "changed": "2026-11-21",
+   "changed": "2026-12-14",
    "note": "Gemessen auf den Flächen: hell success-subtle text 14,61, text-muted 4,82; danger-subtle 13,93 / 4,60; dunkel success-subtle 12,06 / 5,28; danger-subtle 12,40 / 5,43 : 1."
   },
   {
@@ -2501,10 +2501,10 @@
   {
    "id": "TXT-17",
    "area": "text",
-   "title": "Zitate mit Tintenlinie am Anfang",
-   "rule": "Setz zitierte Worte als sb-quote: die 2-px-Linie in Tinte nur am Anfang der zitierten Worte, vom ersten bis zum letzten zitierten Absatz, 16 px Abstand zum Text, ohne Grund, Radius oder weitere Kante. Die Quelle steht darunter in caption und text-muted, außerhalb der Linie. Kein Kursiv; Anführungszeichen gehören zum Text, nie ins CSS. Markdown-Zitate in sb-prose sehen gleich aus. Eine Liste in einem Zitat rückt wie eine Liste im Fließtext um 1,5em ein.",
-   "rule_en": "Quotes (sb-quote, .sb-prose > blockquote): the 2 px ink quote line on the start edge of the quoted words only, 16 px to the text, no ground, radius or other edge; the source below in caption text-muted outside the line; no italics; quotation marks belong to the text. A list inside a quote indents 1.5em like a top-level list.",
-   "why": "Tinte heißt sonst Ebene, darum ist die Zitatlinie ein eigener Linientyp (FOR-02), den der Ort unterscheidet: Die Ebenenlinie begrenzt eine Ebene mit eigenem Grund, die Zitatlinie steht im Fließtext; die Ortslinie ist 3 px Kobalt.",
+   "title": "Zitate mit Zitatlinie am Anfang",
+   "rule": "Setz zitierte Worte als sb-quote: die 2-px-Linie in der Farbe der Ebenenlinie nur am Anfang der zitierten Worte, vom ersten bis zum letzten zitierten Absatz, 16 px Abstand zum Text, ohne Grund, Radius oder weitere Kante. Die Quelle steht darunter in caption und text-muted, außerhalb der Linie. Kein Kursiv; Anführungszeichen gehören zum Text, nie ins CSS. Markdown-Zitate in sb-prose sehen gleich aus. Eine Liste in einem Zitat rückt wie eine Liste im Fließtext um 1,5em ein.",
+   "rule_en": "Quotes (sb-quote, .sb-prose > blockquote): the 2 px quote line in the layer-line colour on the start edge of the quoted words only, 16 px to the text, no ground, radius or other edge; the source below in caption text-muted outside the line; no italics; quotation marks belong to the text. A list inside a quote indents 1.5em like a top-level list.",
+   "why": "Diese Linie heißt sonst Ebene, darum ist die Zitatlinie ein eigener Linientyp (FOR-02), den der Ort unterscheidet: Die Ebenenlinie begrenzt eine Ebene mit eigenem Grund, die Zitatlinie steht im Fließtext; die Ortslinie ist 3 px Kobalt.",
    "do": "<figure class='sb-quote'><blockquote class='sb-quote__text'><p>„Ich will sehen, was eine App mit meinen Daten macht.“</p></blockquote><figcaption class='sb-quote__source'>Teilnehmerin einer Befragung, Oktober 2026</figcaption></figure>",
    "dont": "Zitat in einem Kasten mit grauem Grund; Linie in Kobalt oder 3 px; Quelle innerhalb der Linie; ganzes Zitat kursiv; große Anführungszeichen als Schmuck.",
    "numbers": "Linie 2 px (--sb-x-sebaro-layer-line-width, --sb-x-sebaro-layer-line-color); Abstand 16 px; Quelle caption 14/20; Liste im Zitat 1.5em Einzug, auch gegen ein Zurücksetzen der Listen wie ul { padding: 0 }",
@@ -2514,7 +2514,7 @@
    "status": "entschieden",
    "check": "Kein Grund und kein Radius an .sb-quote; Graustufen-Screenshot: Zitatlinie und Ebenenlinie stehen an verschiedenen Orten.",
    "example_hint": "Absatz, Zitat mit Linie und Quelle darunter; falsch: Zitat im grauen Kasten mit Kobaltkante und Kursivschrift.",
-   "changed": "2026-11-21"
+   "changed": "2026-12-14"
   },
   {
    "id": "BEL-01",
@@ -2686,8 +2686,8 @@
    "id": "BEL-10",
    "area": "belege",
    "title": "Hinweis direkt unter der Aktion",
-   "rule": "Schreib unter jede Aktion mit Datenweg immer einen Hinweis „<Auslöser>. Ziel: <wohin>.“ in caption, text-muted, direkt darunter. Bleiben die Daten lokal, steht dort trotzdem „Bleibt auf diesem Gerät.“ Nie im Tooltip. Der Hinweis gilt immer, auch in einem Produkt ohne facts.json; dann ist er von Hand geschrieben und sagt nur, was sich belegen lässt. Öffnet eine Menüzeile einen Dialog oder ein Blatt, steht der Hinweis dort, direkt unter der Taste, die sendet. Sind die Fakten veraltet, entfällt der aus ihnen erzeugte Hinweis mit den übrigen Aussagen.",
-   "rule_en": "Under each action with a data path, always: hint „<Trigger>. Ziel: <to>.“ (caption, text-muted); local only, still: „Bleibt auf diesem Gerät.“; never in a tooltip. The hint holds always, also without facts.json; then it is written by hand and says only what can be shown. For an action started from a menu row, the hint stands in the dialog or sheet the row opens, right under its sending button. While the facts are stale, the hint generated from them is withheld with the claims.",
+   "rule": "Schreib unter jede Aktion mit Datenweg immer einen Hinweis „<Auslöser>. Ziel: <wohin>.“ in caption, text-muted, direkt darunter. Bleiben die Daten lokal, steht dort trotzdem „Bleibt auf deinen Geräten.“ Nie im Tooltip. Der Hinweis gilt immer, auch in einem Produkt ohne facts.json; dann ist er von Hand geschrieben und sagt nur, was sich belegen lässt. Öffnet eine Menüzeile einen Dialog oder ein Blatt, steht der Hinweis dort, direkt unter der Taste, die sendet. Sind die Fakten veraltet, entfällt der aus ihnen erzeugte Hinweis mit den übrigen Aussagen.",
+   "rule_en": "Under each action with a data path, always: hint „<Trigger>. Ziel: <to>.“ (caption, text-muted); local only, still: „Bleibt auf deinen Geräten.“ (English „Stays on your devices.“); never in a tooltip. The hint holds always, also without facts.json; then it is written by hand and says only what can be shown. For an action started from a menu row, the hint stands in the dialog or sheet the row opens, right under its sending button. While the facts are stale, the hint generated from them is withheld with the claims.",
    "why": "Die Folge einer Handlung steht dort, wo sie ausgelöst wird, auch wenn die Daten auf dem Gerät bleiben. Ein Hinweis aus veralteten Fakten nennte ein Ziel, das für diese Version nicht geprüft ist.",
    "do": "„Nur auf deinen Befehl. Ziel: CSV-Datei an einem Ort deiner Wahl.“ zentriert 8 px unter der Hauptaktion.",
    "dont": "Hinweis im Tooltip oder auf einer anderen Seite; keine Zeile, weil die Daten ja auf dem Gerät bleiben; ein beruhigendes Wort im Hinweis, das nichts belegt; ein erzeugter Hinweis neben dem Vermerk „Nicht für diese Version geprüft“.",
@@ -2699,7 +2699,7 @@
    "check": "Review aller Aktionen mit Datenweg; mit veralteten Fakten steht kein erzeugter Hinweis.",
    "example_hint": "Aktionszone „Als CSV exportieren“ mit Hinweis darunter; falsch: Hinweis nur im Tooltip.",
    "note": "Ein von Hand geschriebener Hinweis sagt „Ort nicht belegt“, wo der Ort nicht gezeigt ist. Vorläufig: die Beispiele dafür, was als belegbar gilt.",
-   "changed": "2026-11-21"
+   "changed": "2026-12-14"
   },
   {
    "id": "ZEI-01",
@@ -3003,12 +3003,12 @@
    "id": "BIL-07",
    "area": "bilder",
    "title": "Video mit Vorschaubild und Abspieltaste",
-   "rule": "Zeig ein Video als natives <video> mit Vorschaubild vom eigenen Server und einer echten Taste „Abspielen“ in der Mitte (sb-video, sb-media.js): 48 px hoch, auf eigenem Grund bg mit 2-px-Tintenlinie, play--filled und Wort; ihr Name beginnt mit dem sichtbaren Wort („Abspielen: <Titel>, Video, 3 Minuten 42 Sekunden“). Das Vorschaubild lädt mit der Seite, das Video erst nach dem Druck. Das Vorschaubild hat eine Beschreibung in einem Satz, die nur der Screenreader liest und die per aria-describedby an Taste und Video hängt; nach dem Druck fällt sie am Video weg. Titel, Länge und Untertitelsprachen stehen als Text darunter, Untertitel als <track>. Nie Autoplay, nie ein fremder Player.",
-   "rule_en": "Video: native <video> with a poster from the own server and a real centred button „Abspielen“ (sb-video, sb-media.js; 48 px, own bg ground with 2 px ink line, play--filled + word, its name starts with the visible word); the poster loads with the page, the video only after the press; the poster has a one-sentence description for screen readers only, wired by aria-describedby to button and video and dropped from the video after the press; title, length and caption languages as text below, captions as <track>; never autoplay or a foreign player.",
+   "rule": "Zeig ein Video als natives <video> mit Vorschaubild vom eigenen Server und einer echten Taste „Abspielen“ in der Mitte (sb-video, sb-media.js): 48 px hoch, auf eigenem Grund bg mit 2-px-Ebenenlinie, play--filled und Wort; ihr Name beginnt mit dem sichtbaren Wort („Abspielen: <Titel>, Video, 3 Minuten 42 Sekunden“). Das Vorschaubild lädt mit der Seite, das Video erst nach dem Druck. Das Vorschaubild hat eine Beschreibung in einem Satz, die nur der Screenreader liest und die per aria-describedby an Taste und Video hängt; nach dem Druck fällt sie am Video weg. Titel, Länge und Untertitelsprachen stehen als Text darunter, Untertitel als <track>. Nie Autoplay, nie ein fremder Player.",
+   "rule_en": "Video: native <video> with a poster from the own server and a real centred button „Abspielen“ (sb-video, sb-media.js; 48 px, own bg ground with 2 px layer line, play--filled + word, its name starts with the visible word); the poster loads with the page, the video only after the press; the poster has a one-sentence description for screen readers only, wired by aria-describedby to button and video and dropped from the video after the press; title, length and caption languages as text below, captions as <track>; never autoplay or a foreign player.",
    "why": "Ein Vorschaubild kostet eine Anfrage mehr, braucht einen Alt-Text, und die Taste muss auf jedem Bild lesbar bleiben. Darum kommt es vom eigenen Server (im Dunkeln ein zweites) und das Video erst nach dem Druck; die Beschreibung ersetzt den Alt-Text, den poster nicht hat; die Taste hat ihren eigenen Grund.",
    "do": "<figure class='sb-video' data-sb-video><div class='sb-video__frame'><video class='sb-video__media' poster='…-light.webp' data-sb-poster-dark='…-dark.webp' preload='none' playsinline controls aria-describedby='p'>…<track kind='captions' srclang='de' label='Deutsch' default></video><button class='sb-video__play' type='button' aria-label='Abspielen: …' aria-describedby='p' hidden>…</button></div><figcaption class='sb-video__caption'>…</figcaption><p class='sb-visually-hidden' id='p'>Vorschaubild: …</p></figure>",
    "dont": "Autoplay; der eingebettete Player einer Plattform; ein Video, das vor dem Druck lädt; ein Play-Icon ohne Wort; ein Vorschaubild mit Schrift; ein Vorschaubild ohne Beschreibung.",
-   "numbers": "Rahmen 16 : 9, 1 px border-strong, Radius 12; Taste 48 px, Linie 2 px, Radius 8; preload='none'",
+   "numbers": "Rahmen 16 : 9, 1 px border-strong, Radius 16; Taste 48 px, Linie 2 px, Radius 8; preload='none'",
    "platforms": [
     "alle"
    ],
@@ -3016,7 +3016,7 @@
    "check": "Netzwerk-Log: vor dem Druck nur das Vorschaubild (im Dunkeln zwei), das Video danach; axe video-caption; nach dem Druck liegt der Fokus auf dem Video.",
    "example_hint": "Video mit hellem und dunklem Vorschaubild und der Taste „Abspielen“; falsch: Play-Dreieck ohne Wort direkt auf dem Bild.",
    "note": "Nicht geprüft: echte Wiedergabe auf einem Gerät, TalkBack.",
-   "changed": "2026-11-21"
+   "changed": "2026-12-14"
   },
   {
    "id": "BIL-08",
@@ -3264,8 +3264,8 @@
    "id": "WEB-03",
    "area": "plattform-web",
    "title": "Fußzeile mit den Pflichtlinks",
-   "rule": "Schließ jede Website mit einer Fußzeile: Tintenlinie oben, Copyright-Zeile in caption/text-muted, Links „Impressum“, „Datenschutz“ und „Lizenzen“ immer (die Seite mit den Lizenztexten dessen, was die Website enthält, TEC-09), „Barrierefreiheit“, wenn das Produkt diese Seite hat, „GitHub“ mit external-link--16 nur, wenn das Produkt ein öffentliches Repository hat, und immer bei einem Produkt unter der AGPL, dann mit „Quelltext“ als Hilfe im title. Dazu kommt auf jeder Website „Darstellung“ mit der Wahl „Farbton: Kühl · Warm“ (FAR-15); eine Web-App ohne Fenster lässt „Darstellung“ und „Lizenzen“ weg: Ihr Farbton steht neben „Hell oder Dunkel“ in ihrem Menü „Mehr“ (NAV-06), zu den Lizenzen führt „Über“.",
-   "rule_en": "Site footer: ink line on top, caption copyright, links Impressum, Datenschutz and Lizenzen always (Lizenzen: the page with the licence texts of what the site contains, TEC-09), Barrierefreiheit when the product has that page, GitHub (+ external-link icon) only when the product has a public repository, and always for a product under the AGPL, then with „Quelltext“ as its title; „Darstellung“ with „Farbton: Kühl · Warm“ (FAR-15) on every website; a web app without a window leaves „Darstellung“ and „Lizenzen“ out: its tone stands beside „Hell oder Dunkel“ in its „Mehr“ menu (NAV-06), „Über“ leads to its licences.",
+   "rule": "Schließ jede Website mit einer Fußzeile: Ebenenlinie oben, Copyright-Zeile in caption/text-muted, Links „Impressum“, „Datenschutz“ und „Lizenzen“ immer (die Seite mit den Lizenztexten dessen, was die Website enthält, TEC-09), „Barrierefreiheit“, wenn das Produkt diese Seite hat, „GitHub“ mit external-link--16 nur, wenn das Produkt ein öffentliches Repository hat, und immer bei einem Produkt unter der AGPL, dann mit „Quelltext“ als Hilfe im title. Dazu kommt auf jeder Website „Darstellung“ mit der Wahl „Farbton: Kühl · Warm“ (FAR-15); eine Web-App ohne Fenster lässt „Darstellung“ und „Lizenzen“ weg: Ihr Farbton steht neben „Hell oder Dunkel“ in ihrem Menü „Mehr“ (NAV-06), zu den Lizenzen führt „Über“.",
+   "rule_en": "Site footer: layer line on top, caption copyright, links Impressum, Datenschutz and Lizenzen always (Lizenzen: the page with the licence texts of what the site contains, TEC-09), Barrierefreiheit when the product has that page, GitHub (+ external-link icon) only when the product has a public repository, and always for a product under the AGPL, then with „Quelltext“ as its title; „Darstellung“ with „Farbton: Kühl · Warm“ (FAR-15) on every website; a web app without a window leaves „Darstellung“ and „Lizenzen“ out: its tone stands beside „Hell oder Dunkel“ in its „Mehr“ menu (NAV-06), „Über“ leads to its licences.",
    "why": "Pflichtlinks stehen immer am selben Ort, die Lizenztexte bei ihnen. „GitHub“ darf nur fehlen, wenn der Code nicht öffentlich ist; für AGPL-Produkte ist der Link Pflicht, weil die AGPL verlangt, dass ein Netzdienst seinen Quelltext anbietet. Der Farbton steht im Fuß, damit der Kopf nur „Hell oder Dunkel“ behält.",
    "do": "<footer class='sb-site-footer'>…<ul class='sb-site-footer__links'>…</ul><section class='sb-site-footer__display' aria-labelledby='d' data-sb-tone-choice hidden><h2 id='d'>Darstellung</h2><fieldset class='sb-segmented'><legend>Farbton</legend>…; AGPL: <a href='…' title='Quelltext'>GitHub<svg …external-link--16…></a>; Links einer Website in der Folge „Impressum“, „Datenschutz“, „Barrierefreiheit“, „Lizenzen“, „GitHub“; Web-App ohne Fenster: derselbe Fuß ohne „Lizenzen“ und ohne sb-site-footer__display.",
    "dont": "Impressum nur im Menü; Fußzeile mit grauem Grund; die Wahl des Farbtons im Kopf; ein Link „GitHub“ ohne öffentlichen Code; ein Produkt unter der AGPL ohne „GitHub“; „Darstellung“ im Fuß einer Web-App ohne Fenster; eine Website ohne „Lizenzen“ im Fuß.",
@@ -3276,7 +3276,7 @@
    "status": "entschieden",
    "check": "Review jeder Seite: Impressum und Datenschutz im Fuß, auf einer Website auch Lizenzen, Barrierefreiheit, wo es die Seite gibt; GitHub nur bei öffentlichem Repository. Ein Produkt unter der AGPL zeigt „GitHub“ mit title „Quelltext“; eine Web-App ohne Fenster hat kein „Darstellung“ im Fuß und „Farbton“ in ihrem Menü „Mehr“.",
    "example_hint": "Fußzeile der Blueprint-Seite (ihr Code ist öffentlich, deshalb mit GitHub) und der Fuß einer Web-App ohne Fenster unter der AGPL, ohne „Darstellung“; falsch: graue Fußfläche ohne Barrierefreiheit-Link.",
-   "changed": "2026-11-21",
+   "changed": "2026-12-14",
    "note": "Vorläufig: die englische Hilfe „Source code“."
   },
   {
@@ -3356,19 +3356,19 @@
    "id": "WEB-08",
    "area": "plattform-web",
    "title": "Bildschirmfotos im Raster",
-   "rule": "Zeig Bildschirmfotos einer App im Raster, alle sichtbar, ohne seitliches Wischen: zwei Spalten, drei sobald eine dritte passt, nie vier. Jedes Foto steht in einem Kasten im Seitenverhältnis seines Geräts mit 1-px-Rahmen in border-strong und Radius 12, ohne Schatten und ohne Handyrahmen, mit Bildunterschrift darunter und einem Alt-Text, der sagt, was der Bildschirm zeigt. Hell und Dunkel sind ein Bildpaar. Fehlt ein Foto, bleibt der Kasten mit „Bildschirmfoto folgt“.",
-   "rule_en": "Screenshots stand in a grid (sb-shots), all visible, no sideways swiping: two columns, three once a third fits, never four; each in a box of its device's ratio with 1 px border-strong and radius 12, no shadow, no device frame, caption below, alt text saying what the screen shows; light and dark as an image pair; a missing one keeps its box with „Bildschirmfoto folgt“.",
+   "rule": "Zeig Bildschirmfotos einer App im Raster, alle sichtbar, ohne seitliches Wischen: zwei Spalten, drei sobald eine dritte passt, nie vier. Jedes Foto steht in einem Kasten im Seitenverhältnis seines Geräts mit 1-px-Rahmen in border-strong und Radius 16, ohne Schatten und ohne Handyrahmen, mit Bildunterschrift darunter und einem Alt-Text, der sagt, was der Bildschirm zeigt. Hell und Dunkel sind ein Bildpaar. Fehlt ein Foto, bleibt der Kasten mit „Bildschirmfoto folgt“.",
+   "rule_en": "Screenshots stand in a grid (sb-shots), all visible, no sideways swiping: two columns, three once a third fits, never four; each in a box of its device's ratio with 1 px border-strong and radius 16, no shadow, no device frame, caption below, alt text saying what the screen shows; light and dark as an image pair; a missing one keeps its box with „Bildschirmfoto folgt“.",
    "why": "Eine Reihe zum Wischen versteckt, was rechts liegt; das Raster zeigt alles auf einen Blick.",
    "do": "<ul class='sb-shots'><li><figure class='sb-shot'><div class='sb-shot__frame'><img class='sb-illustration-light' …><img class='sb-illustration-dark' …></div><figcaption>Heute: was noch offen ist</figcaption></figure></li>…</ul>; sb-shots--window für 16 : 10.",
    "dont": "Karussell mit Punkten; Handyrahmen und Schatten; Fotos von fremden Servern; Alt-Text „Screenshot 1“; ein leerer Platz ohne Kasten.",
-   "numbers": "Spalten ab 2 × 10 rem + 24 px; Handy 390 : 844, Fenster 16 : 10; Rahmen 1 px, Radius 12; width und height an jedem img, loading='lazy' unter dem ersten Bildschirm",
+   "numbers": "Spalten ab 2 × 10 rem + 24 px; Handy 390 : 844, Fenster 16 : 10; Rahmen 1 px, Radius 16; width und height an jedem img, loading='lazy' unter dem ersten Bildschirm",
    "platforms": [
     "web"
    ],
    "status": "entschieden",
    "check": "Bei 390 px zwei Spalten ohne seitliches Scrollen; jedes img hat alt, width und height.",
    "example_hint": "Raster mit einem Platz „Bildschirmfoto folgt“; falsch: Karussell mit Punkten.",
-   "changed": "2026-11-21"
+   "changed": "2026-12-14"
   },
   {
    "id": "WEB-09",
@@ -3516,8 +3516,8 @@
    "status": "entschieden",
    "check": "lint-sebaro-ios.sh mit Exit 0; Simulator hell und dunkel; auf echten Geräten und mit VoiceOver nicht geprüft.",
    "example_hint": "iOS-Bildschirm „Heute“ mit Kachel im Kopf und unserer unteren Leiste; falsch: Tab-Leiste des Systems mit Glas und Pille.",
-   "note": "Nur iOS. Geprüft im iOS-Simulator, nicht auf einem Gerät.",
-   "changed": "2026-11-21"
+   "note": "Geparkt: sebaro baut zurzeit keine iOS-App; die Regel gilt erst wieder, wenn iOS zurückkommt. Nur iOS. Geprüft im iOS-Simulator, nicht auf einem Gerät.",
+   "changed": "2026-12-14"
   },
   {
    "id": "MOB-06",
@@ -3535,8 +3535,8 @@
    "status": "entschieden",
    "check": "lint-sebaro-ios.sh Regeln I2 und I3 mit Exit 0; das Kontextmenü per langem Druck ist im Simulator nicht prüfbar (offen).",
    "example_hint": "Zeile mit Kontextmenü, „Löschen …“ zuletzt, und unser Dialog; falsch: rote Wischfläche hinter der Zeile.",
-   "note": "Nur iOS. Nicht auf einem Gerät geprüft: langer Druck, VoiceOver-Aktionen, der Fokus auf „Abbrechen“.",
-   "changed": "2026-11-21"
+   "note": "Geparkt: sebaro baut zurzeit keine iOS-App; die Regel gilt erst wieder, wenn iOS zurückkommt. Nur iOS. Nicht auf einem Gerät geprüft: langer Druck, VoiceOver-Aktionen, der Fokus auf „Abbrechen“.",
+   "changed": "2026-12-14"
   },
   {
    "id": "MOB-07",
@@ -3554,8 +3554,8 @@
    "status": "entschieden",
    "check": "Simulator: mit Änderungen schließt das Wischen nicht; die Breite auf dem iPad ist nicht gerendert (offen).",
    "example_hint": "Formular-Sheet mit „Abbrechen“ oben und „Sichern“ unten; falsch: „Sichern“ oben rechts.",
-   "note": "Nur iOS. Auf einem iPad nicht gerendert.",
-   "changed": "2026-11-21"
+   "note": "Geparkt: sebaro baut zurzeit keine iOS-App; die Regel gilt erst wieder, wenn iOS zurückkommt. Nur iOS. Auf einem iPad nicht gerendert.",
+   "changed": "2026-12-14"
   },
   {
    "id": "MOB-08",
@@ -3573,8 +3573,8 @@
    "status": "entschieden",
    "check": "lint-sebaro-ios.sh Regeln I7 und I8 mit Exit 0; im Simulator mit AX5 angesehen; auf einem Gerät nicht geprüft.",
    "example_hint": "Dieselbe Zeile in Standardgröße und in AX5, der Status unter dem Titel; falsch: abgeschnittener Text in fester Höhe.",
-   "note": "Nur iOS.",
-   "changed": "2026-11-21"
+   "note": "Geparkt: sebaro baut zurzeit keine iOS-App; die Regel gilt erst wieder, wenn iOS zurückkommt. Nur iOS.",
+   "changed": "2026-12-14"
   },
   {
    "id": "MOB-09",
@@ -3602,7 +3602,7 @@
    "rule": "Lass ein Schütteln des Telefons die Hauptaktion nur zusätzlich zur Taste auslösen: immer in den Einstellungen der App abschaltbar, nie der einzige Weg, mit demselben Ergebnis und derselben Rückmeldung wie der Druck. Der Satz dazu steht im einen Hinweis der Hauptaktion („Oder schüttle dein Telefon.“), nach einem Hinweis zum Datenweg in derselben Zeile.",
    "rule_en": "A shake may trigger the primary action only in addition to its button: always switchable off in the app's settings, never the only way, same result and feedback; its sentence („Oder schüttle dein Telefon.“) stands in the primary action's one hint, after a data-path hint.",
    "why": "Eine Geste, die man nicht sieht und nicht jeder ausführen kann, ersetzt keine Taste.",
-   "do": "Hinweis unter „Würfeln“: „Bleibt auf diesem Gerät. Oder schüttle dein Telefon.“; in den Einstellungen eine Schalterzeile „Schütteln zum Würfeln“; Compose SbPrimaryActionModel(hint = …).",
+   "do": "Hinweis unter „Würfeln“: „Bleibt auf deinen Geräten. Oder schüttle dein Telefon.“; in den Einstellungen eine Schalterzeile „Schütteln zum Würfeln“; Compose SbPrimaryActionModel(hint = …).",
    "dont": "Schütteln als einzige Bedienung; Schütteln, das löscht oder sendet; ein eigener Ton oder eine eigene Animation nur für das Schütteln; der Satz, obwohl der Schalter aus ist.",
    "numbers": "ein Hinweis je Hauptaktion",
    "platforms": [
@@ -3610,16 +3610,16 @@
    ],
    "status": "entschieden",
    "check": "Jede Aktion, die Schütteln auslöst, hat ihre Taste; der Schalter in den Einstellungen nimmt Schütteln und Satz weg.",
-   "example_hint": "Hauptaktion „Würfeln“ mit dem Hinweis „Bleibt auf diesem Gerät. Oder schüttle dein Telefon.“; falsch: nur „Schüttle dein Telefon“ ohne Taste.",
+   "example_hint": "Hauptaktion „Würfeln“ mit dem Hinweis „Bleibt auf deinen Geräten. Oder schüttle dein Telefon.“; falsch: nur „Schüttle dein Telefon“ ohne Taste.",
    "note": "Vorläufig: Schütteln löst nie etwas aus, das löscht oder sendet; dasselbe gilt für eine andere Geste mit einem Sensor; mit dem Schalter aus fällt der Satz weg; der Satz steht nach dem Hinweis zum Datenweg. Auf keinem Gerät geprüft.",
-   "changed": "2026-11-21"
+   "changed": "2026-12-14"
   },
   {
    "id": "MOB-11",
    "area": "plattform-mobile",
    "title": "Widget auf dem Startbildschirm: eine Sache, eine Taste",
-   "rule": "Zeig in einem Widget auf dem Startbildschirm eine Sache der App, nichts zum Bearbeiten. Rahmen: Grund bg mit der 2-px-Tintenlinie, Ecken 16 px, kein Schatten, nie die Fläche des Systems. Zwei Größen, nicht frei ziehbar: klein (2 × 1) mit einer Zahl, ihrer Einheit und einem Satz; mittel (4 × 2) mit einem Titel, der nächsten Zahl mit Einheit und Satz und einer Liste von höchstens drei Zeilen (Name und Wert, eine Haarlinie darüber). Schrift sebaro Sans über ein XML-Layout ohne Glance: die Zahl in display mit Tabellenziffern, die Einheit in body-strong, Titel, Satz und Werte in text-muted, nichts kleiner als 14. Das ganze Widget ist eine Taste, die die App öffnet; die Zeilen sind keine eigenen Tasten. Beim Drücken wird der Grund pressed-fill wie bei einer Zeile, ohne Welle. Bei großer Schrift behält das Widget seine Zellen, der Text wächst bis 125 % und bleibt dort; dann fällt beim kleinen der Satz weg, beim mittleren die Liste, und die App zeigt alles. Kein Widget 1 × 1, kein Ring, kein Zustand nur über Farbe.",
-   "rule_en": "A home-screen widget shows one thing of the app, nothing to edit: bg ground with the 2 px ink line, 16 px corners, no shadow, never the system's surface; two fixed sizes, small 2 × 1 (number, unit, sentence) and medium 4 × 2 (title, number with unit and sentence, at most three rows of name and value with a hairline above); sebaro Sans through an XML layout without Glance (number display with tabular figures, unit body-strong, title, sentence and values text-muted, nothing below 14); the whole widget is one button that opens the app, rows are no targets; pressed = pressed-fill, no ripple; at large text the cells stay, text grows up to 125 %, the small widget drops its sentence and the medium one its list. No 1 × 1, no ring, no state by colour alone.",
+   "rule": "Zeig in einem Widget auf dem Startbildschirm eine Sache der App, nichts zum Bearbeiten. Rahmen: Grund bg mit der 2-px-Ebenenlinie, Ecken 16 px, kein Schatten, nie die Fläche des Systems. Zwei Größen, nicht frei ziehbar: klein (2 × 1) mit einer Zahl, ihrer Einheit und einem Satz; mittel (4 × 2) mit einem Titel, der nächsten Zahl mit Einheit und Satz und einer Liste von höchstens drei Zeilen (Name und Wert, eine Haarlinie darüber). Schrift sebaro Sans über ein XML-Layout ohne Glance: die Zahl in display mit Tabellenziffern, die Einheit in body-strong, Titel, Satz und Werte in text-muted, nichts kleiner als 14. Das ganze Widget ist eine Taste, die die App öffnet; die Zeilen sind keine eigenen Tasten. Beim Drücken wird der Grund pressed-fill wie bei einer Zeile, ohne Welle. Bei großer Schrift behält das Widget seine Zellen, der Text wächst bis 125 % und bleibt dort; dann fällt beim kleinen der Satz weg, beim mittleren die Liste, und die App zeigt alles. Kein Widget 1 × 1, kein Ring, kein Zustand nur über Farbe.",
+   "rule_en": "A home-screen widget shows one thing of the app, nothing to edit: bg ground with the 2 px layer line, 16 px corners, no shadow, never the system's surface; two fixed sizes, small 2 × 1 (number, unit, sentence) and medium 4 × 2 (title, number with unit and sentence, at most three rows of name and value with a hairline above); sebaro Sans through an XML layout without Glance (number display with tabular figures, unit body-strong, title, sentence and values text-muted, nothing below 14); the whole widget is one button that opens the app, rows are no targets; pressed = pressed-fill, no ripple; at large text the cells stay, text grows up to 125 %, the small widget drops its sentence and the medium one its list. No 1 × 1, no ring, no state by colour alone.",
    "why": "Ein Widget zeigt eine Sache und ist eine einzige Taste, die die App öffnet. Es ist ein XML-Layout ohne Glance, weil Glance für Text nur die Schriften des Systems nimmt, nie sebaro Sans. Bei großer Schrift bleibt ein kleines Widget klein: Der Text wächst bis 125 %, der Satz fällt weg.",
    "do": "Klein: „61 Tage“, darunter „bis zum Urlaub“; mittel: „Termine“, „3 Tage“, „bis zum Zahnarzt“ und drei Zeilen mit Name und Wert. Android: layout/sb_widget_small.xml und layout/sb_widget_medium.xml, drawable/sb_widget_frame.xml und die Styles SbWidget.* aus dem Android-Export; die App füllt sie mit sbWidgetSmall(…) / sbWidgetMedium(…) und gibt die Größe aus getAppWidgetOptions mit.",
    "dont": "Die Fläche des Systems oder ein Schatten; ein Widget 1 × 1 oder eines, das man frei ziehen kann; ein Countdown-Ring; Zeilen oder Tasten im Widget als eigene Ziele; Text in der Schrift des Systems; Text, den die Zelle bei großer Schrift abschneidet; Lindgrün oder eine Statusfarbe ohne Wort.",
@@ -3630,8 +3630,8 @@
    "status": "entschieden",
    "check": "Compose-Render der Werkstatt (SbWidget hell und dunkel bei Schriftgröße 1,0 und 2,0, auch in den kleinsten Zellen: nichts abgeschnitten) und aapt2 link der Layouts; auf keinem Gerät und in keinem Startbildschirm.",
    "example_hint": "Kleines Widget in Ruhe und gedrückt, mittleres Widget mit drei Zeilen, nachgezeichnet; falsch: Systemfläche mit Schatten, Ring und Zeilen als eigene Tasten.",
-   "note": "Nur Android; eine App mit Glance setzt das Layout selbst mit AndroidRemoteViews ein. Vorläufig: Satz und Liste fallen schon knapp über 100 % weg; ein Druck öffnet die App an der gezeigten Sache; TalkBack liest alles in einem Satz, auch was wegfällt; Satz und Zeilenname bleiben einzeilig und enden bei Überlänge mit „…“, Werte nie gekürzt; mit Tastatur der Fokusring am Rand des Widgets, die Tintenlinie innen; die Schriftgröße gilt ab der letzten Aktualisierung; Android 7 zeigt die Schrift des Systems; passt der Inhalt nicht in die Zelle, die der Startbildschirm gibt, fallen erst Zeilen von unten weg, dann der Satz, dann werden die Ränder schmaler und die Schrift geht bis 100 % zurück, zuletzt fällt die Einheit neben der Zahl weg. Nicht geprüft: wie Startbildschirme verschiedener Hersteller die Zellen bemessen, ob eine Zelle unter 48 dp Höhe vorkommt (Androids Regel erlaubt 40 dp), TalkBack am Widget.",
-   "changed": "2026-11-21"
+   "note": "Nur Android; eine App mit Glance setzt das Layout selbst mit AndroidRemoteViews ein. Vorläufig: Satz und Liste fallen schon knapp über 100 % weg; ein Druck öffnet die App an der gezeigten Sache; TalkBack liest alles in einem Satz, auch was wegfällt; Satz und Zeilenname bleiben einzeilig und enden bei Überlänge mit „…“, Werte nie gekürzt; mit Tastatur der Fokusring am Rand des Widgets, die Ebenenlinie innen; die Schriftgröße gilt ab der letzten Aktualisierung; Android 7 zeigt die Schrift des Systems; passt der Inhalt nicht in die Zelle, die der Startbildschirm gibt, fallen erst Zeilen von unten weg, dann der Satz, dann werden die Ränder schmaler und die Schrift geht bis 100 % zurück, zuletzt fällt die Einheit neben der Zahl weg. Nicht geprüft: wie Startbildschirme verschiedener Hersteller die Zellen bemessen, ob eine Zelle unter 48 dp Höhe vorkommt (Androids Regel erlaubt 40 dp), TalkBack am Widget.",
+   "changed": "2026-12-14"
   },
   {
    "id": "MOB-12",
@@ -3656,8 +3656,8 @@
    "id": "DSK-01",
    "area": "plattform-desktop",
    "title": "Tauri-Fenster wie eine Web-App",
-   "rule": "Bau jede Tauri-Ansicht als sb-window (Titelleiste, Seitenleiste, Inhalt, Inspektor, Aktionszone über die ganze Breite, data-sb-density=\"window\") bzw. als sb-view sb-view--wide für einfache Fenster, Fensterteile getrennt durch Tintenlinien, die Produktfarbe nach ZEI-01 in der Kachel der Titelleiste, auf dem Start und in höchstens einer Produktfläche je Ansicht, nie auf Titelleiste, Seitenleiste oder Bedienelementen. Halte CSP script-src 'self' (Theme-Zeile und Skripte als Dateien, Fakten als JSON-Blöcke); den Grund des Fensters wählt Rust aus der gespeicherten Wahl (DSK-14).",
-   "rule_en": "Tauri views: sb-window (title bar, sidebar, content, inspector, full-width action zone, window density) or sb-view sb-view--wide for simple windows; parts separated by ink lines, product colour per ZEI-01 in the title-bar tile, on the start and in at most one product area per view, never on title bar, sidebar or controls; CSP script-src 'self'; the window ground comes from the stored choice in Rust (DSK-14).",
+   "rule": "Bau jede Tauri-Ansicht als sb-window (Titelleiste, Seitenleiste, Inhalt, Inspektor, Aktionszone über die ganze Breite, data-sb-density=\"window\") bzw. als sb-view sb-view--wide für einfache Fenster, Fensterteile getrennt durch Ebenenlinien, die Produktfarbe nach ZEI-01 in der Kachel der Titelleiste, auf dem Start und in höchstens einer Produktfläche je Ansicht, nie auf Titelleiste, Seitenleiste oder Bedienelementen. Halte CSP script-src 'self' (Theme-Zeile und Skripte als Dateien, Fakten als JSON-Blöcke); den Grund des Fensters wählt Rust aus der gespeicherten Wahl (DSK-14).",
+   "rule_en": "Tauri views: sb-window (title bar, sidebar, content, inspector, full-width action zone, window density) or sb-view sb-view--wide for simple windows; parts separated by layer lines, product colour per ZEI-01 in the title-bar tile, on the start and in at most one product area per view, never on title bar, sidebar or controls; CSP script-src 'self'; the window ground comes from the stored choice in Rust (DSK-14).",
    "why": "Ein Tauri-Fenster ist eine Webseite in einer System-Webview; dieselben Klassen halten Web und Desktop gleich, und der Start sieht aus wie im Web. Das Fenstergerüst gehört zum System, kein Produkt baut es nach.",
    "do": "<div class='sb-window sb-window--fill' data-sb-density='window'>; data-tauri-drag-region an der Titelleiste; Fenster in Rust anlegen (DSK-14); theme-init.js als Datei.",
    "dont": "Inline-Skripte; eigene Fensterklassen neben sebaro.css; weißer Blitz beim Öffnen; getönte Seitenleiste.",
@@ -3669,7 +3669,7 @@
    "check": "check_demo.py --csp \"default-src 'self'; style-src 'self'; script-src 'self'\"; in echter Tauri-Webview nicht verifiziert.",
    "example_hint": "sb-window mit Titelleiste, Seitenleiste, Inhalt und Aktionszone; falsch: getönte Seitenleiste mit Schatten und petrolfarbenen Reitern.",
    "note": "Titelleiste, Größen, Menü, Kürzel, Reiter, Ziehen und Ablegen, mehrere Fenster, Mitteilungen und Fenstergrund regeln DSK-06 bis DSK-15. Die Regel bleibt vorläufig, bis das Fenstergerüst und die CSP in einer echten Tauri-Webview gelaufen sind.",
-   "changed": "2026-11-21"
+   "changed": "2026-12-14"
   },
   {
    "id": "DSK-02",
@@ -3772,8 +3772,8 @@
    "id": "DSK-07",
    "area": "plattform-desktop",
    "title": "Kleines Fenster erlaubt, ziehbare Trennlinien",
-   "rule": "Erlaube Fenster ab 480 × 400 px; die Seitenteile weichen, der Inhalt behält 480 px (DSK-04). Die Tintenlinien zwischen Seitenteil und Inhalt lassen sich ziehen: Seitenleiste 200–360 px, Inspektor 240–400 px; unter die kleinste Breite gezogen klappt der Teil zu, ein Doppelklick gibt die Startbreite zurück. Mit der Tastatur bewegen ← und → die Linie um 8 px (mit ⇧ 32 px), Pos1 und Ende springen an die Grenzen, Eingabe klappt zu und auf. Ohne Ziehen wählt das Menü „Darstellung“ „Schmal · Normal · Breit“. Ist das Fenster für den Teil zu schmal (dort liegt er als Überlagerung über dem Inhalt), merkt die Wahl nur die Breite: Der Teil bleibt, wie er ist, eine geschlossene Überlagerung bleibt zu, und der Fokus geht zurück auf „Menü“; die Breite gilt, sobald Platz ist. Die Breiten bleiben je Fenster gespeichert. Ein zugeklappter Teil lässt am Fensterrand seine Trennlinie als Haarlinie stehen, mit 24 px Trefferfläche; Eingabe oder Doppelklick klappt ihn auf.",
-   "rule_en": "Windows from 480 × 400 px; side parts give way, content keeps 480 px (DSK-04); the ink lines between a pane and the content are draggable (sidebar 200–360, inspector 240–400 px; below the minimum the pane collapses, double click = start width), keyboard ← → 8 px (⇧ 32 px), Home/End, Enter collapses; without dragging the menu „Darstellung“ offers „Schmal · Normal · Breit“ (in a window too narrow for the pane the choice only stores the width: the pane stays closed, focus back on „Menü“); widths stored per window (sb-window__divider); A collapsed pane leaves its divider at the window edge as a hairline with a 24 px target; Enter or a double click opens it.",
+   "rule": "Erlaube Fenster ab 480 × 400 px; die Seitenteile weichen, der Inhalt behält 480 px (DSK-04). Die Ebenenlinien zwischen Seitenteil und Inhalt lassen sich ziehen: Seitenleiste 200–360 px, Inspektor 240–400 px; unter die kleinste Breite gezogen klappt der Teil zu, ein Doppelklick gibt die Startbreite zurück. Mit der Tastatur bewegen ← und → die Linie um 8 px (mit ⇧ 32 px), Pos1 und Ende springen an die Grenzen, Eingabe klappt zu und auf. Ohne Ziehen wählt das Menü „Darstellung“ „Schmal · Normal · Breit“. Ist das Fenster für den Teil zu schmal (dort liegt er als Überlagerung über dem Inhalt), merkt die Wahl nur die Breite: Der Teil bleibt, wie er ist, eine geschlossene Überlagerung bleibt zu, und der Fokus geht zurück auf „Menü“; die Breite gilt, sobald Platz ist. Die Breiten bleiben je Fenster gespeichert. Ein zugeklappter Teil lässt am Fensterrand seine Trennlinie als Haarlinie stehen, mit 24 px Trefferfläche; Eingabe oder Doppelklick klappt ihn auf.",
+   "rule_en": "Windows from 480 × 400 px; side parts give way, content keeps 480 px (DSK-04); the layer lines between a pane and the content are draggable (sidebar 200–360, inspector 240–400 px; below the minimum the pane collapses, double click = start width), keyboard ← → 8 px (⇧ 32 px), Home/End, Enter collapses; without dragging the menu „Darstellung“ offers „Schmal · Normal · Breit“ (in a window too narrow for the pane the choice only stores the width: the pane stays closed, focus back on „Menü“); widths stored per window (sb-window__divider); A collapsed pane leaves its divider at the window edge as a hairline with a 24 px target; Enter or a double click opens it.",
    "why": "Ein kleines Fenster ist erlaubt, die Seitenteile weichen. WCAG 2.5.7 verlangt einen Weg ohne Ziehen; „Schmal · Normal · Breit“ ist dieser Weg.",
    "do": "<div class='sb-window__divider' role='separator' aria-orientation='vertical' aria-controls='sidebar' aria-label='Breite der Seitenleiste' aria-valuemin='200' aria-valuemax='360' aria-valuenow='240'></div>; Tauri minWidth 480, minHeight 400; sb-window.js.",
    "dont": "Ein großes Mindestfenster; eine Trennlinie ohne Tastatur oder ohne Weg ohne Ziehen; eine dickere oder farbige Linie zum Greifen; Inhalt unter 480 px gezogen; „Breit“ im schmalen Fenster, das den versteckten Teil aufklappt und den Fokus hineinsetzt.",
@@ -3786,7 +3786,7 @@
    "check": "Fenster auf 480 × 400 px; Trennlinie mit Tab erreichen und mit Pfeilen bewegen; „Schmal · Normal · Breit“ im Menü; neu laden behält die Breite. Bei 700 px „Breit“ für die Seitenleiste, bei 900 px für den Inspektor: der Teil bleibt zu, „Breit“ ist angehakt, der Fokus steht auf „Menü“.",
    "example_hint": "Fenster mit fokussierter Trennlinie und Breitenwahl im Menü; falsch: dicker farbiger Griff ohne Tastatur.",
    "note": "Die Breiten stehen als Tokens bereit (--sb-x-sebaro-pane-sidebar, -min, -max und für den Inspektor), aus denen sb-window.js die Grenzen liest.",
-   "changed": "2026-11-21"
+   "changed": "2026-12-14"
   },
   {
    "id": "DSK-08",
@@ -3852,12 +3852,12 @@
    "id": "DSK-11",
    "area": "plattform-desktop",
    "title": "Ziehen und Ablegen: das Ziel in Kobalt",
-   "rule": "Zeig beim Ziehen, was gezogen wird, wo es landet und ob es dort landen darf: Die gezogene Zeile behält einen 2-px-Tintenrand, der Ordner, der sie aufnimmt, einen 3-px-Rahmen in accent, zwischen zwei Zeilen steht eine 3-px-Linie in accent; ein Ziel, das nichts annimmt, bekommt keine Marke und sagt im title, warum. Keine gestrichelten Linien, kein Schatten, keine halbe Deckkraft. Jedes Ziehen hat einen Weg ohne Zeiger: „Verschieben nach …“ im „Mehr“-Menü und in „Bearbeiten“. Ist die Zeile danach nicht mehr zu sehen, sagt eine Kurzmeldung, wohin sie ging, mit „Rückgängig“. Reiter ordnen sich mit derselben Ablagelinie um (DSK-10). „Verschieben nach …“ öffnet einen Ordnerwähler in der Befehlspalette; danach klappt der Zielordner auf und zeigt die Zeile, geht das nicht, sagt eine Kurzmeldung mit „Rückgängig“, wohin sie ging. Befehle wirken auf die Zeile mit dem Fokus, solange der Baum die Tastatur hat.",
-   "rule_en": "Drag and drop shows what is dragged, where it lands and whether it may: the dragged row keeps a 2 px ink frame, a target folder a 3 px accent frame, a line between rows is 3 px accent; a refusing target gets no mark and says why in its title; no dashes, shadow or half opacity; every drag has a way without a pointer („Verschieben nach …“); a toast with „Rückgängig“ only when the row is no longer visible; Tabs reorder with the same drop line (DSK-10); „Verschieben nach …“ opens a folder picker in the palette, then the target folder opens and shows the row, else a toast with „Rückgängig“ says where it went; commands act on the focused row while the tree has the keyboard.",
+   "rule": "Zeig beim Ziehen, was gezogen wird, wo es landet und ob es dort landen darf: Die gezogene Zeile behält einen 2-px-Rand aus der Ebenenlinie, der Ordner, der sie aufnimmt, einen 3-px-Rahmen in accent, zwischen zwei Zeilen steht eine 3-px-Linie in accent; ein Ziel, das nichts annimmt, bekommt keine Marke und sagt im title, warum. Keine gestrichelten Linien, kein Schatten, keine halbe Deckkraft. Jedes Ziehen hat einen Weg ohne Zeiger: „Verschieben nach …“ im „Mehr“-Menü und in „Bearbeiten“. Ist die Zeile danach nicht mehr zu sehen, sagt eine Kurzmeldung, wohin sie ging, mit „Rückgängig“. Reiter ordnen sich mit derselben Ablagelinie um (DSK-10). „Verschieben nach …“ öffnet einen Ordnerwähler in der Befehlspalette; danach klappt der Zielordner auf und zeigt die Zeile, geht das nicht, sagt eine Kurzmeldung mit „Rückgängig“, wohin sie ging. Befehle wirken auf die Zeile mit dem Fokus, solange der Baum die Tastatur hat.",
+   "rule_en": "Drag and drop shows what is dragged, where it lands and whether it may: the dragged row keeps a 2 px layer-line frame, a target folder a 3 px accent frame, a line between rows is 3 px accent; a refusing target gets no mark and says why in its title; no dashes, shadow or half opacity; every drag has a way without a pointer („Verschieben nach …“); a toast with „Rückgängig“ only when the row is no longer visible; Tabs reorder with the same drop line (DSK-10); „Verschieben nach …“ opens a folder picker in the palette, then the target folder opens and shows the row, else a toast with „Rückgängig“ says where it went; commands act on the focused row while the tree has the keyboard.",
    "why": "Kobalt zeigt den Ort, an dem etwas ankommt; WCAG 2.5.7 verlangt einen Weg ohne Ziehen.",
    "do": "data-sb-drag an sb-row; data-sb-state='dragging' | 'drop-into' | 'drop-before' | 'drop-after'; data-sb-drop='none' am Papierkorb; dialog[data-sb-move-dialog]; Ereignis sb-move. Ordnerwähler: <dialog class='sb-command-palette' data-sb-move-palette> mit Optionen data-sb-move-to.",
    "dont": "Ein Geisterbild mit halber Deckkraft; eine gestrichelte Ziellinie; das Ziel als getönte Fläche; Ziehen als einziger Weg; Löschen durch Ziehen in den Papierkorb ohne Dialog; eine Kurzmeldung für eine Verschiebung, die man sieht.",
-   "numbers": "Start nach 4 px; Zielrahmen und Ziellinie 3 px accent (--sb-border-width-strong); gezogene Zeile 2 px Tinte",
+   "numbers": "Start nach 4 px; Zielrahmen und Ziellinie 3 px accent (--sb-border-width-strong); gezogene Zeile 2 px Ebenenlinie",
    "platforms": [
     "desktop",
     "web"
@@ -3865,7 +3865,7 @@
    "status": "entschieden",
    "check": "„Verschieben nach …“ mit der Tastatur; Escape bricht ab; Dateien aus Finder oder Explorer in einem Tauri-Fenster nicht geprüft.",
    "example_hint": "Baum mit gezogener Zeile und Zielordner im Kobaltrahmen; falsch: halb durchsichtiges Geisterbild und gestrichelte Linie.",
-   "changed": "2026-11-21"
+   "changed": "2026-12-14"
   },
   {
    "id": "DSK-12",
@@ -4212,7 +4212,7 @@
    "rule": "Bau das Popup einer Erweiterung als eine Ansicht: oben Kachel und Titel, dann der Inhalt, unten höchstens eine Hauptaktion mit ihrer Zeile zum Datenweg. Keine Navigation, kein Menü „Mehr“, kein Start in der Produktfarbe. Ein Link führt zur Optionsseite, die alles Weitere trägt. Auf einer Seite, auf der die Erweiterung nichts tun kann, zeigt das Popup seinen leeren Zustand, keinen Fehler.",
    "rule_en": "The popup of an extension is one view: tile and title on top, the content, at most one primary action at the bottom with its data-path line. No navigation, no „Mehr“ menu, no start in the product colour. A link leads to the options page, which carries the rest. On a page the extension cannot act on, the popup shows its empty state, not an error.",
    "why": "Das Popup öffnet sich bei jedem Klick auf das Symbol und schließt, sobald man daneben klickt: Es ist ein Blick und ein Handgriff. Ein Start bei jedem Öffnen hielte genau diesen Handgriff auf, ein Rahmen mit Orten passt nicht in rund 380 px.",
-   "do": "Popup auf einer Produktseite: Titel „Diese Seite“, Feld mit dem erkannten Namen, unten „Sichern in Einträge“ und „Bleibt auf diesem Gerät.“; darunter der Link „Alle Einträge“.",
+   "do": "Popup auf einer Produktseite: Titel „Diese Seite“, Feld mit dem erkannten Namen, unten „Sichern in Einträge“ und „Bleibt auf deinen Geräten.“; darunter der Link „Alle Einträge“.",
    "dont": "Eine untere Navigation im Popup; das Menü „Mehr“ im Popup; der Start in der Produktfarbe bei jedem Öffnen; „Fehler“ auf einer Browser-Seite wie dem neuen Tab.",
    "numbers": "Breite des Popups rund 380 px; eine Hauptaktion",
    "platforms": [
@@ -4222,7 +4222,7 @@
    "check": "Das Popup hat genau eine Ansicht mit data-sb-view, keine Navigation und kein .sb-start; der Screens-Test der Vorlage prüft es in Hell bei 390 px und in Dunkel bei 1440 px.",
    "example_hint": "Popup mit Kachel, Titel, zwei Feldern und der Hauptaktion unten; falsch: Popup mit drei Orten unten.",
    "note": "Vorläufig, mit der Produktart browser-extension angelegt; noch kein Produkt veröffentlicht.",
-   "changed": "2026-11-28"
+   "changed": "2026-12-14"
   },
   {
    "id": "ERW-02",

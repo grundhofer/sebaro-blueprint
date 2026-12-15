@@ -10,7 +10,7 @@ Running text: an article, a help page, rendered Markdown. Rows of a list are not
   other; the first block has no space above.
 - Visited links show as visited only here.
 - Rendered Markdown without classes takes the system's look: an image is never wider than the column, a rule is a
-  hairline, a quote carries the ink line at its start, lists indent, and a task item shows its checkbox in the
+  hairline, a quote carries the quote line at its start, lists indent, and a task item shows its checkbox in the
   marker's place.
 - A bare table looks like the table part. The renderer wraps it in a named, focusable region, so it scrolls by
   keyboard when it is wider than the column.

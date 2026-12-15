@@ -8,7 +8,7 @@ A layer from the bottom edge for choosing one of a few options. A question befor
 
 - The head shows the title and the close button „Schließen“; under it stand radio rows or a list. There is no drag
   handle.
-- It opens from below over the scrim and closes without motion. The page behind does not scroll and takes no input.
+- It opens from below over the scrim; on the web it fades out on closing, without moving. The page behind does not scroll and takes no input.
 - It is at most 85 % of the window high; the content scrolls inside. On phones it has the full width, from 640 px of
   window width it is at most 560 px wide and centred at the bottom.
 - Focus starts on the chosen option, else on the first control, and stays inside the sheet. Escape, „Schließen“ and
@@ -22,7 +22,5 @@ A layer from the bottom edge for choosing one of a few options. A question befor
   [EBE-04]
 - Never for evidence: claim rows open in place. [EBE-04]
 - A long list of options opens from a select, not from an action button of another look.
-- The one exception is the iOS form sheet: full height, „Abbrechen“ at the top, the fields scrolling, „Sichern“ as
-  the primary action at its bottom. [EBE-04, MOB-07]
 - On Android the app overrides the screen-reader name of the scrim; the system's German word for it is wrong
   („Tabelle schließen“).

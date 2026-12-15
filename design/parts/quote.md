@@ -6,7 +6,7 @@ Quoted words with their source. A quote written in Markdown inside running prose
 
 ## Behaviour
 
-- The quoted words carry the quote line: an ink line on their start edge that ends with the last quoted line. No
+- The quoted words carry the quote line: a line in the layer line's colour on their start edge that ends with the last quoted line. No
   ground, no radius, no other edge.
 - The source stands under the words in caption and `text-muted`, aligned with them and outside the line. A link
   in the source uses the link style.

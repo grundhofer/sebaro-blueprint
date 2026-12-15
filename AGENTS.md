@@ -5,8 +5,8 @@ for the owner: [README.md](README.md). Site: <https://grundhofer.github.io/sebar
 
 ## Building or converting a product
 
-Start at [`skills/sebaro/SKILL.md`](skills/sebaro/SKILL.md). It names the product kind, what to read here and how to
-fetch the technology plan, the starter and the parts from the private workshop, sebaro Foundry. `skills/sebaro/` is
+Start at [`skills/sebaro/SKILL.md`](skills/sebaro/SKILL.md). It names the product kind and how to fetch its starter
+from the private workshop, sebaro Foundry; the starter's `AGENTS.md` is the reading plan. `skills/sebaro/` is
 an agent skill: link the folder into `~/.claude/skills/` and `~/.agents/skills/`.
 
 | Here | What |
@@ -15,7 +15,7 @@ an agent skill: link the folder into `~/.claude/skills/` and `~/.agents/skills/`
 | `design/views.md` | the 21 view types |
 | `design/platforms/` | rules per product kind |
 | `design/parts/` | one page per part: purpose, states, behaviour, rules |
-| `design/checklist.md` | a review list per screen |
+| `design/checklist.md` | the visual points checked on the contact sheet before a production release |
 | `rules/rules.json` | the catalogue behind citations such as `[AKT-01]`, each rule with its reason |
 
 ## Changing this repository

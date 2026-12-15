@@ -8,7 +8,7 @@ the person always sees which group the rows belong to. A list that does not scro
 ## States
 
 - In its place: the grey word and the count, no line.
-- Standing (rows pass under it): the same head on the ground `bg` with the ink layer line under it, because it
+- Standing (rows pass under it): the same head on the ground `bg` with the layer line under it, because it
   now lies over content. Its height does not change.
 
 ## Behaviour

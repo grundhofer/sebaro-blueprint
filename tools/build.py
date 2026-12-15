@@ -87,7 +87,8 @@ MOVED = [
      [("Website", _BLOB + "design/platforms/website.md"), ("Web-App", _BLOB + "design/platforms/webapp.md"), _HOME]),
     ("app.html", "App", "Was für Handy-Apps über die Kernregeln hinaus gilt, steht auf einer Seite.",
      [("Handy-App", _BLOB + "design/platforms/mobile.md"), _HOME]),
-    ("ios.html", "iOS", "sebaro führt iOS zurzeit nicht weiter.", [_HOME]),
+    ("ios.html", "iOS", "sebaro baut zurzeit keine iOS-App. Die Regeln für iOS (MOB-05 bis MOB-08) sind geparkt und "
+     "gelten erst wieder, wenn iOS zurückkommt.", [("rules/rules.json", _BLOB + "rules/rules.json"), _HOME]),
     ("desktop.html", "Desktop", "Was für Desktop-Apps über die Kernregeln hinaus gilt, steht auf einer Seite.",
      [("Desktop-App", _BLOB + "design/platforms/desktop.md"), _HOME]),
     ("gedanken.html", "Gedanken", "Was gilt, sagen die Kernregeln auf der Startseite. Was sich wann geändert hat, "

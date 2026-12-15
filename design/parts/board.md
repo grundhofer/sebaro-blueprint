@@ -10,7 +10,7 @@ columns; things that only stand under a group head are a list.
 - Every column head shows its name and the count of its cards. An empty column says „Noch keine Karte.“
 - The current card carries the place line. A card someone else is writing shows the pending glyph and
   „<Name> schreibt …“, no content.
-- Dragging: an ink frame on the card and an `accent` line where it would land. No ghost, shadow or half opacity.
+- Dragging: a layer-line frame on the card and an `accent` line where it would land. No ghost, shadow or half opacity.
 
 ## Behaviour
 

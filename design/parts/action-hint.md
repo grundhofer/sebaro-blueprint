@@ -10,7 +10,8 @@ Evidence.
 - The form is „<Auslöser>. Ziel: <Ziel>.“, for example „Nur auf deinen Befehl. Ziel: CSV-Datei an einem Ort deiner
   Wahl.“ or „Nur auf deinen Befehl. Ziel: Server · Helsinki (FI).“
 - A place that cannot be shown reads „<Name> · Ort nicht belegt“.
-- An action whose data stays in the device's own storage gets „Bleibt auf diesem Gerät.“
+- An action whose data stays in the app's own storage gets „Bleibt auf deinen Geräten.“ (English „Stays on your
+  devices.“): a device change takes it along.
 - Where an automatic path to a remote place starts, the hint names it once per screen.
 - It stands directly under its action in caption and `text-muted`: centred under a full-width action, aligned to
   the start otherwise. Under a dialog key at the end of a row the hint ends with its key, also when it wraps.
