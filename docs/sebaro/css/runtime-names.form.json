@@ -41,7 +41,8 @@
       "icons": [
         "check",
         "error--16",
-        "error--filled-16"
+        "error--filled-16",
+        "plus"
       ]
     }
   },

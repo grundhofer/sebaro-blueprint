@@ -750,7 +750,7 @@ html:has(.sb-bottom-block:not(.sb-window > .sb-bottom-block)) {
 }
 .sb-primary-action[aria-busy="true"] .sb-primary-action__bar { opacity: 1; }
 .sb-primary-action__label { display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--sb-spacing-inline); min-inline-size: 0; }
-.sb-primary-action[data-sb-state] > .sb-icon { display: none; }   /* done: the label brings its check icon; retry: „Noch mal versuchen“ alone */
+.sb-primary-action[data-sb-state] > .sb-icon { display: none; }   /* done: the label brings its check icon; retry: its label with its thing alone (D173) */
 .sb-primary-action[data-sb-progress="indeterminate"] .sb-primary-action__bar { transform: none; opacity: 0.4; transition: none; }
 @media (prefers-reduced-motion: no-preference) {
   .sb-primary-action[data-sb-progress="indeterminate"]:not([data-sb-motion="reduce"] *) .sb-primary-action__bar {

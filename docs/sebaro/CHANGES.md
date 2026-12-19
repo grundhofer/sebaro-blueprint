@@ -5,6 +5,70 @@ hand for someone who builds a product; the newest release stands first. Every pr
 release publishes it beside the copies, and `checks/update-copy.mjs` prints the sections between the release a copy
 had and the one it fetched. The headings are the release tags.
 
+## v4.0.0
+
+A major release: the primary action is the last of its group, and a retry names its thing (owner's decision of
+2026-12-19, D173, Blueprint checklist S01; the web parts follow in the same release by the owner's decision of the
+same day). One Compose signature changes: an Android app that relies on the old retry word no longer compiles until it
+names its own. The web scripts have no retry word of their own any more: a page names it, else the console says so.
+
+**What to do**
+
+- Every `SbActionState.Failed(…)` passes `retryLabel`, verb plus thing, in German and English from your strings:
+  `SbActionState.Failed(reason, retryLabel = sbStringResource(R.string.backup_retry))` with „Sicherung noch mal
+  versuchen“ / „Try the backup again“. `Failed(reason)`, `Failed(reason, details = …)` and `retryLabel = null` no
+  longer compile; there is no default any more.
+- Replace every read of `sbMessages().retry` (`SbMessages.retry`) with your own word with its thing: the property is
+  deprecated with level ERROR. An own table built with the `SbMessages(…)` constructor or `copy(…)` keeps passing
+  `retry = …`; nothing reads it.
+- Look at each screen with `secondaryAction` (`SbScreen`, `SbPrimaryActionBar`) and each busy action with an
+  `SbCancelAction`: the secondary action and „Abbrechen“ now stand over the primary action. Draw their render and
+  store pictures anew. A test of your own that expects them under the action (bounds, Tab order, TalkBack order) turns
+  around.
+- A retry label with its thing is longer: look at your large-font pictures, at 1.3 it may take two lines.
+- Web: every form with `data-sb-result` (`sb-form.js`) carries `data-sb-retry` on its submit button, verb plus thing
+  in the page's language: `<button class="sb-primary-action" type="submit" data-sb-retry="Nachricht noch mal
+  senden">`. Without it `sb-form.js` writes a console.error when it starts and on a failure, and the button keeps its
+  own label. A key `retry` in `window.sbMessages["sb-form"]` or `["sb-controls"]` is no longer read: move the words
+  to `data-sb-retry`.
+- Web: a retry of your own (an error view, a callout, a dialog) names its thing too: „Seite noch mal laden“ / „Load
+  the page again“ instead of „Noch mal versuchen“ / „Try again“. Your own tests that look for „Noch mal versuchen“
+  turn with it.
+- The update stops at this major release until you run `node sebaro/checks/update-copy.mjs --release v4.0.0`.
+
+**Every Android app**
+
+- `SbPrimaryActionBar`, and with it `SbScreen(primaryAction, secondaryAction)`: the secondary action, or a busy
+  action's way to cancel in its place, stands 8 dp over the primary action, which is the last of its group for the
+  eye, the Tab key and TalkBack. After a failure the order is: secondary action, the reason with „Details“, the action,
+  its hint. In a window too low for all of it a failure opens at its sentence and a resting bar at its action; what
+  stands over the action lies above and is reached by scrolling, Tab or TalkBack. A busy bar too low for its way to
+  cancel and its action keeps „Abbrechen“ whole and cuts the action at its end.
+- `SbActionState.Failed.retryLabel` is a `String` without a default; the action reads it. A binary compiled against
+  an older copy that passes null fails with a message instead of showing a word without its thing.
+- `SbFeedback`: the retry after a failed send reads „Rückmeldung noch mal senden“ / „Send feedback again“
+  (`SbFeedbackWords.retry`).
+- Pack `templates`: the sample of the error state reads „Gewohnheiten noch mal laden“ / „Load habits again“
+  (`sb_tpl_state_error_action`); a screen copied from it names its own thing.
+- Starter `android-compose`: the backup's action reads „Daten jetzt sichern“ / „Back up data now“ (was „Jetzt
+  sichern“ / „Back up now“), the restore's „Sicherung wiederherstellen“ / „Restore backup“ (was „Wiederherstellen“ /
+  „Restore“); the retry after a failed write reads the same words. An app made from the starter takes the two strings
+  (`backup_now`, `restore_action`) and its test that presses „Wiederherstellen“ by hand.
+
+**Every web product**
+
+- `sb-form.js`: after a network failure or a 5xx the submit button reads its `data-sb-retry`; the script's own
+  „Noch mal versuchen“ / „Try again“ is gone. Without the attribute: console.error at the start and on the failure,
+  and the button keeps its label, never a word without its thing.
+- `sb-controls.js`: the „fail“ run of the specimen `[data-sb-demo-progress]` reads `data-sb-retry` the same way.
+- `sb-feedback.js`: the retry after a failed send reads „Rückmeldung noch mal senden“ / „Send feedback again“, as
+  on Android (`retry` in its table; `window.sbMessages["sb-feedback"]` may still change it).
+- The web bars and forms already put a secondary action („Abbrechen“) before the primary action; the action zone has
+  no secondary action. Nothing to change there.
+- Starters: the error view of `webapp-vite` and `browser-extension` reads „Seite noch mal laden“ / „Load the page
+  again“, the one of `desktop-tauri` „Fenster noch mal laden“ / „Load the window again“ (`error.retry`). A product
+  made from a starter takes the two words and its tests that press „Noch mal versuchen“.
+
 ## v3.7.1
 
 A patch: the local data-path line of web products names this device again (owner's decision of 2026-12-15, D172). No

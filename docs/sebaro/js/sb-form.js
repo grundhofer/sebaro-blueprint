@@ -5,7 +5,9 @@
 // Markup
 //   form.sb-form-grid[data-sb-result="<id>"] with action and method="post"; in its .sb-form-grid__actions an empty
 //   p.sb-form-grid__message[data-sb-form-message] and, last, the submit button .sb-primary-action with
-//   .sb-primary-action__label and .sb-primary-action__bar.
+//   .sb-primary-action__label and .sb-primary-action__bar and data-sb-retry="<verb plus thing>", the label after a
+//   failure in the page's language („Nachricht noch mal senden“; D173: no word without its thing). Without it the
+//   script says so with console.error when it starts and again on a failure, and the button keeps its own label.
 //   .sb-form-result#<id>[hidden]: heading .sb-form-result__title[tabindex="-1"], a sentence, an optional summary with
 //   [data-sb-echo="<field name>"] slots (filled with the sent value as text; a select gives its option's words) and
 //   [data-sb-echo-time] (the time of sending in the form's language), the next step as a link; a link with
@@ -27,7 +29,7 @@
 //        enters with .sb-enter (an action, D80) and focus moves to its heading
 //   4xx: the server found a field error: the script steps aside and submits natively; the server renders the page
 //        with the errors at the fields
-//   network failure or 5xx: data-sb-state="retry", label „Noch mal versuchen“, the reason as a sentence after the
+//   network failure or 5xx: data-sb-state="retry", the label of data-sb-retry, the reason as a sentence after the
 //        error glyph before the button; every field keeps its value. No toast, no tinted box
 // Demo pages without a server: data-sb-demo="ok" | "fail" on the form answers without a request ("fail" fails once,
 // then succeeds), like [data-sb-demo-progress] in sb-controls.js.
@@ -36,13 +38,13 @@
 (function () {
   var MESSAGES = {
     de: {
-      busy: "Wird gesendet …", done: "Gesendet", retry: "Noch mal versuchen",
+      busy: "Wird gesendet …", done: "Gesendet",
       failed: "Senden hat nicht geklappt. Deine Eingaben sind noch da.",
       offline: "Keine Verbindung. Deine Eingaben sind noch da; versuch es gleich noch einmal.",
       missing: "{field} fehlt."
     },
     en: {
-      busy: "Sending …", done: "Sent", retry: "Try again",
+      busy: "Sending …", done: "Sent",
       failed: "Sending did not work. Your entries are still here.",
       offline: "No connection. Your entries are still here; try again in a moment.",
       missing: "{field} is missing."
@@ -100,10 +102,17 @@
     p.button.removeAttribute("aria-busy");
     p.button.removeAttribute("data-sb-progress");
   }
+  // D173: the retry names its thing, and only the page knows it; there is no word of the script's own
+  function retry(form, p) {
+    var words = p.button.getAttribute("data-sb-retry");
+    if (words && words.trim()) return words;
+    console.error("sb-form: the submit button of #" + form.id + " has no data-sb-retry (verb plus thing, e.g. „Nachricht noch mal senden“); it keeps its own label");
+    return p.label.getAttribute("data-sb-idle") || p.label.textContent;
+  }
   function failed(form, p, key) {
     idle(p);
     p.button.setAttribute("data-sb-state", "retry");
-    p.label.textContent = t(form, "retry");
+    p.label.textContent = retry(form, p);
     if (p.message) {
       p.message.textContent = "";
       p.message.appendChild(icon("#error--16", "sb-icon sb-icon--16"));
@@ -276,8 +285,12 @@
 
   // the script shows its own messages for empty required fields, so the browser's bubbles stay off on these forms
   // (the submit handler asks the browser for the other constraints with reportValidity)
+  // A form without data-sb-retry is named at once, not only after a failure no test may reach.
   document.querySelectorAll("form[data-sb-result]").forEach(function (form) {
     var p = parts(form);
     if (p.button && p.label && p.result) form.noValidate = true;
+    if (p.button && !(p.button.getAttribute("data-sb-retry") || "").trim()) {
+      console.error("sb-form: the submit button of #" + form.id + " has no data-sb-retry (verb plus thing, e.g. „Nachricht noch mal senden“)");
+    }
   });
 })();
