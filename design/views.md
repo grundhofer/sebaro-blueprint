@@ -22,7 +22,7 @@ primary action.
 | `about` | Über und Rechtliches | app, sender, legal information | none | only the tile | back |
 | `state-empty` | Zustand: leer | say what is missing and the first step | the first step | yes, as head | as the containing view |
 | `state-loading` | Zustand: lädt | content or act is still loading | stays in place | no | as the containing view |
-| `state-error` | Zustand: Fehler | say what failed, offer recovery | „Noch mal versuchen“; none for an unknown address or missing item | no | as the containing view |
+| `state-error` | Zustand: Fehler | say what failed, offer recovery | the thing again („Gewohnheiten noch mal laden“), never a bare „Noch mal versuchen“; none for an unknown address or missing item | no | as the containing view |
 | `state-permission` | Zustand: keine Erlaubnis | say what the permission is for, lead to the system choice | leads to allowing | no | back |
 | `outside` | Außerhalb der App | widget, notification, share sheet | at most two actions | only the tile | opens the fitting view |
 | `account` | Anmeldung und Konto | sign in, look at the account | „Anmelden“; none on the account | no | back |

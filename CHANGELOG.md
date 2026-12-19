@@ -10,8 +10,18 @@ Regeln, geänderte Werte und neue Seiten; **Korrektur** für Wortlaut, Beispiele
 
 ## Unveröffentlicht
 
-- Website: die sebaro-Kopie `docs/sebaro/` steht auf Foundry v3.7.1 (vorher v3.4.0). Die Beispiele der Bauteile zeigen
-  jetzt die Design-Auffrischung, die die Regeln seit 5.0.0 beschreiben. Keine Regel geändert.
+## 5.0.2 · 2026-12-19
+
+- Geändert (Entscheidung des Inhabers 2026-12-19): AKT-05, WEB-05. Der Wiederholen-Knopf nach einem Fehler nennt sein
+  Ding („Gewohnheit noch mal anlegen“, „Sicherung noch mal versuchen“, „Rückmeldung noch mal senden“ / „Send feedback
+  again“), nie nur „Noch mal versuchen“ / „Try again“. Vorher: „Noch mal versuchen“, das der Regel „Verb + Ding“
+  (AKT-04, Kernregel 12, Sichtpunkt S01) widersprach. Die Seiten `primary-action.md`, `form-result.md`, `views.md`
+  (`state-error`) und die Beispiele der Bauteile-Seite sagen es gleich. Unverändert: Die Hauptaktion ist das Letzte
+  ihrer Gruppe, Nebenaktionen stehen darüber.
+- Website: die sebaro-Kopie `docs/sebaro/` steht auf Foundry v4.0.0 (vorher v3.4.0). Die Beispiele der Bauteile zeigen
+  jetzt die Design-Auffrischung, die die Regeln seit 5.0.0 beschreiben. Mit v4.0.0 nehmen die Web-Skripte das Wort des
+  Wiederholens aus `data-sb-retry`; das Klickbeispiel der unteren Aktionszone zeigt „Gewohnheit noch mal anlegen“.
+  Keine Regel geändert.
 
 ## 5.0.1 · 2026-12-15
 

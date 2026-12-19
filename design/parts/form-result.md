@@ -12,8 +12,8 @@ saves through the primary action of the bottom block instead.
 - Result: a heading of success glyph and word („Nachricht gesendet“), one sentence on what happens now, optionally a
   summary of what was sent, and the next step as a text link („Noch eine Nachricht schreiben“).
 - Missing entry: under each empty required field „<Beschriftung> fehlt.“; focus moves to the first of them.
-- Failure: every field keeps its value, the button reads „Noch mal versuchen“, and the reason stands on its own line
-  right before it: „Senden hat nicht geklappt. Deine Eingaben sind noch da.“ Offline: „Keine Verbindung. Deine
+- Failure: every field keeps its value, the button names its thing again („Nachricht noch mal senden“), never a bare
+  „Noch mal versuchen“, and the reason stands on its own line right before it: „Senden hat nicht geklappt. Deine Eingaben sind noch da.“ Offline: „Keine Verbindung. Deine
   Eingaben sind noch da; versuch es gleich noch einmal.“
 
 ## Behaviour

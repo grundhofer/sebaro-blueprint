@@ -15,7 +15,8 @@
 //                           Each group needs a radio name of its own; a group whose name another radio shares is
 //                           renamed, with a console warning. Inside [data-sb-language-root] (a specimen) it sets that
 //                           element's lang instead and stores nothing
-//   [data-sb-demo-progress] specimen of D48: the primary action shows its own progress („ok“ or „fail“ run)
+//   [data-sb-demo-progress] specimen of D48: the primary action shows its own progress („ok“ or „fail“ run); a „fail“
+//                           run takes its retry label from data-sb-retry, verb plus thing (D173), else console.error
 //   .sb-chip[aria-pressed]  aria-pressed; one chosen chip per [data-sb-single] group (filter "Alle")
 //   [data-sb-opens="id"]    opens <dialog id> as a modal; the dialog's form method="dialog" closes it; a press on the
 //                           scrim of a dialog.sb-dialog cancels it like Escape ("cancel", then close), unless the
@@ -64,8 +65,8 @@
   function closestIn(event, selector) { return event.target instanceof Element ? event.target.closest(selector) : null; }
 
   var MESSAGES = {
-    de: { copied: "Kopiert", busy: "Läuft …", done: "Fertig", retry: "Noch mal versuchen", failed: "Das hat nicht geklappt." },
-    en: { copied: "Copied", busy: "Working …", done: "Done", retry: "Try again", failed: "That did not work." }
+    de: { copied: "Kopiert", busy: "Läuft …", done: "Fertig", failed: "Das hat nicht geklappt." },
+    en: { copied: "Copied", busy: "Working …", done: "Done", failed: "That did not work." }
   };
   var extra = window.sbMessages && window.sbMessages["sb-controls"];
   if (extra) Object.keys(extra).forEach(function (l) { MESSAGES[l.toLowerCase()] = extra[l]; });
@@ -245,7 +246,8 @@
   }
 
   // D48 specimen: label says what runs, the bar grows over 1.8 s, then the check icon and „<done>“ for the dwell time, or the reason in
-  // the bar's message slot and the label „Noch mal versuchen“. The check is the icon, not the character (D10). An app drives the same attributes from its real work.
+  // the bar's message slot and the retry label of data-sb-retry, which names its thing (D173; without it console.error and the
+  // action's own label). The check is the icon, not the character (D10). An app drives the same attributes from its real work.
   function demoProgress(button) {
     if (button.getAttribute("aria-busy") === "true") return;
     var label = button.querySelector(".sb-primary-action__label");
@@ -269,7 +271,9 @@
       button.removeAttribute("aria-busy");
       button.style.removeProperty("--sb-progress");
       if (button.getAttribute("data-sb-demo-progress") === "fail") {
-        label.textContent = t(button, "retry");
+        var retry = (button.getAttribute("data-sb-retry") || "").trim();
+        if (!retry) console.error("sb-controls: a [data-sb-demo-progress] button failed without data-sb-retry (verb plus thing, e.g. „Gewohnheit noch mal anlegen“); it keeps its own label");
+        label.textContent = retry || idle;
         button.setAttribute("data-sb-state", "retry");
         if (message) {
           message.appendChild(icon("#error--16", "sb-icon sb-icon--16"));
