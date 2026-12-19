@@ -1,7 +1,7 @@
 {
  "$schema": "./rules.schema.json",
- "version": "5.0.1",
- "date": "2026-12-15",
+ "version": "5.0.2",
+ "date": "2026-12-19",
  "areas": [
   {
    "id": "haltung",
@@ -1192,8 +1192,8 @@
    "id": "AKT-05",
    "area": "aktionen",
    "title": "Die Hauptaktion zeigt ihren Fortschritt selbst",
-   "rule": "Lass die Hauptaktion während ihrer Arbeit an ihrem Platz: die Beschriftung sagt, was läuft („Wird angelegt …“), unten wächst ein 6-px-Balken in on-primary-action. Danach 1,5 s Haken + Wort („Angelegt“); bei Fehler steht der Grund als Satz in Textfarbe mit der Fehlerglyphe in danger davor, über der Taste (Handy) bzw. am Leistenanfang (breit), die Taste heißt „Noch mal versuchen“. Nur bei Arbeit über etwa 1 s. Ein sofortiges Ergebnis (ein Wurf, eine Ziehung, ein Zähler, der steigt) zeigt keinen Lauf- und keinen Fertig-Zustand und spielt keinen Erfolgsimpuls: Das Ergebnis selbst ist die Antwort.",
-   "rule_en": "Busy primary action stays in place: label says what runs, 6 px ink bar (determinate --sb-progress or 1.1 s sweep), then check + word for 1.5 s; failure = a sentence in text colour with the error--16 glyph in danger before it + „Noch mal versuchen“; no spinner overlay, toast or modal; only for work > ~1 s. An instant result (a roll, a draw, a counter going up) shows no busy or done state and plays no success pulse; the result is the answer.",
+   "rule": "Lass die Hauptaktion während ihrer Arbeit an ihrem Platz: die Beschriftung sagt, was läuft („Wird angelegt …“), unten wächst ein 6-px-Balken in on-primary-action. Danach 1,5 s Haken + Wort („Angelegt“); bei Fehler steht der Grund als Satz in Textfarbe mit der Fehlerglyphe in danger davor, über der Taste (Handy) bzw. am Leistenanfang (breit), und die Taste nennt ihr Ding noch einmal („Gewohnheit noch mal anlegen“, „Sicherung noch mal versuchen“), nie nur „Noch mal versuchen“. Nur bei Arbeit über etwa 1 s. Ein sofortiges Ergebnis (ein Wurf, eine Ziehung, ein Zähler, der steigt) zeigt keinen Lauf- und keinen Fertig-Zustand und spielt keinen Erfolgsimpuls: Das Ergebnis selbst ist die Antwort.",
+   "rule_en": "Busy primary action stays in place: label says what runs, 6 px ink bar (determinate --sb-progress or 1.1 s sweep), then check + word for 1.5 s; failure = a sentence in text colour with the error--16 glyph in danger before it + a retry label that names the thing („Gewohnheit noch mal anlegen“, „Send feedback again“), never a bare „Try again“; no spinner overlay, toast or modal; only for work > ~1 s. An instant result (a roll, a draw, a counter going up) shows no busy or done state and plays no success pulse; the result is the answer.",
    "why": "Das Ergebnis selbst ist die Rückmeldung; Haken und Erfolg gibt es erst bei Arbeit über etwa 1 s. Der Fehlergrund steht in Textfarbe, die Glyphe davor trägt das Rot; so bleibt der Satz voll lesbar (STA-01). Der Balken ist Tinte auf Lindgrün, weil Lindgrün auf hellem Grund nur 1,34 : 1 hat.",
    "do": "<button class='sb-primary-action' aria-busy='true' data-sb-progress='indeterminate'>…</button>; data-sb-state='done|retry'; Fehler: <p class='sb-primary-action-bar__message'><svg class='sb-icon sb-icon--16'><use href='#error--16'/></svg>Keine Verbindung …</p>; Compose SbActionState.Busy/Done/Failed.",
    "dont": "Spinner über der Ansicht, Ergebnis-Toast, modaler Ladedialog, Fortschritt bei lokaler Arbeit; der ganze Fehlersatz in danger; „✓ Gewürfelt“ nach einem Wurf, der sofort dasteht.",
@@ -1204,7 +1204,7 @@
    "status": "entschieden",
    "check": "aria-busy während der Arbeit; bei data-sb-state='retry' ist __status aus und __message gefüllt, Satz in --sb-color-text, Glyphe in --sb-color-danger; kein role=dialog/Toast entsteht; Review unter reduzierter Bewegung.",
    "example_hint": "Klickbare Taste mit data-sb-demo-progress='ok' (bereit → „Wird angelegt …“ → „✓ Angelegt“) und eine mit 'fail' im breiten Fenster; falsch: Vollbild-Spinner + Toast.",
-   "changed": "2026-11-21",
+   "changed": "2026-12-19",
    "note": "Zustände: busy ist aria-busy, fertig und erneut sind data-sb-state (TEC-02)."
   },
   {
@@ -3302,8 +3302,8 @@
    "id": "WEB-05",
    "area": "plattform-web",
    "title": "Formular: das Ergebnis ersetzt das Formular",
-   "rule": "Lass nach dem Senden das Ergebnis an die Stelle des Formulars treten: eine Überschrift aus success-Glyphe und Wort („Nachricht gesendet“), die den Fokus bekommt, ein Satz, was jetzt passiert, auf Wunsch eine Zusammenfassung und der nächste Schritt als Textlink. Das Ergebnis hat keine Hauptaktion und kommt nie als Kurzmeldung. Der Server antwortet mit 303 auf eine Seite mit dem Ergebnis, damit es Neuladen übersteht; sb-form.js macht dasselbe ohne Seitenwechsel. Scheitert das Senden, bleiben alle Eingaben stehen, der Grund steht als Satz vor der Taste, und sie heißt „Noch mal versuchen“.",
-   "rule_en": "After sending, the result replaces the form: heading = success glyph + word („Nachricht gesendet“) that takes focus, one sentence on what happens now, optional summary, the next step as a text link; no primary action, no toast; the server answers 303 to a page with the result (survives reload), sb-form.js does the same in place; on failure every field keeps its value, the reason stands before the button, which reads „Noch mal versuchen“.",
+   "rule": "Lass nach dem Senden das Ergebnis an die Stelle des Formulars treten: eine Überschrift aus success-Glyphe und Wort („Nachricht gesendet“), die den Fokus bekommt, ein Satz, was jetzt passiert, auf Wunsch eine Zusammenfassung und der nächste Schritt als Textlink. Das Ergebnis hat keine Hauptaktion und kommt nie als Kurzmeldung. Der Server antwortet mit 303 auf eine Seite mit dem Ergebnis, damit es Neuladen übersteht; sb-form.js macht dasselbe ohne Seitenwechsel. Scheitert das Senden, bleiben alle Eingaben stehen, der Grund steht als Satz vor der Taste, und sie nennt ihr Ding noch einmal („Nachricht noch mal senden“), nie nur „Noch mal versuchen“.",
+   "rule_en": "After sending, the result replaces the form: heading = success glyph + word („Nachricht gesendet“) that takes focus, one sentence on what happens now, optional summary, the next step as a text link; no primary action, no toast; the server answers 303 to a page with the result (survives reload), sb-form.js does the same in place; on failure every field keeps its value, the reason stands before the button, which names the thing again („Nachricht noch mal senden“), never a bare „Try again“.",
    "why": "So lässt sich nichts zweimal senden, der Fokus landet dort, wo die Antwort steht, und das Ergebnis braucht keinen nächsten Schritt, also keine Hauptaktion.",
    "do": "<form class='sb-form-grid' method='post' data-sb-result='r'>…<button class='sb-primary-action' type='submit'>…Nachricht senden…</button></form><div class='sb-form-result' id='r' hidden><h3 class='sb-form-result__title' tabindex='-1'><svg …success--filled/>Nachricht gesendet</h3><p class='sb-form-result__text'>…</p><a class='sb-text-action'>Noch eine Nachricht schreiben</a></div>",
    "dont": "„Vielen Dank für Ihre Anfrage!“ als Kurzmeldung über dem stehenden Formular; das Ergebnis in einem grünen Kasten; ein Formular, das sich zweimal senden lässt; leere Felder nach einem Fehler; der Formulardienst eines fremden Anbieters.",
@@ -3314,7 +3314,7 @@
    "status": "entschieden",
    "check": "Senden mit der Tastatur: der Fokus steht auf der Überschrift des Ergebnisses; Neuladen zeigt das Ergebnis (Server-Weg); Senden ohne Netz behält die Eingaben.",
    "example_hint": "Formular mit „Nachricht senden“, das durch sein Ergebnis ersetzt wird; falsch: Formular bleibt, oben ein grüner Kasten „Vielen Dank!“.",
-   "changed": "2026-11-21"
+   "changed": "2026-12-19"
   },
   {
    "id": "WEB-06",
