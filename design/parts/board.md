@@ -22,6 +22,7 @@ columns; things that only stand under a group head are a list.
 - Narrow (below 640 of its own width, or at large text): one column at a time is swiped and the start of the next
   stays in view. A bar says „Spalte 2 von 3: <Name>“ between „Vorige Spalte“ and „Nächste Spalte“, so no column
   needs a swipe. The page never scrolls sideways.
+- A column cut at the edge without „…“ shows that the board scrolls. [DAT-13]
 - Every column head has „Mehr“, so Tab also reaches an empty column.
 
 ## Rules

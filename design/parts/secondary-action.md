@@ -19,6 +19,6 @@ action in the same area is a text action.
 
 ## Rules
 
-- At most one per area. [K13]
+- At most one per area; a dialog, which has no lime, may show two or three. [K13]
 - Never filled, never lime. [K13]
 - In a group it stands before the primary action. [K12]

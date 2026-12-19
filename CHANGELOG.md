@@ -10,6 +10,21 @@ Regeln, geänderte Werte und neue Seiten; **Korrektur** für Wortlaut, Beispiele
 
 ## Unveröffentlicht
 
+## 5.1.0 · 2026-12-19
+
+- Geändert (Entscheidung des Inhabers 2026-12-19): TXT-03, AKT-06, ZEI-13, DAT-13, DAT-14. Vier Erlaubnisse:
+  - Ein Formular darf als Verbgruppe heißen („Kauf bearbeiten“, „Import prüfen“), sonst bleiben Titel kurze
+    Substantive (TXT-03, Sichtpunkt S05).
+  - Ein Dialog hat kein Lindgrün und darf zwei oder drei umrandete Aktionen zeigen (SbConfirmDialog,
+    SbUnsavedDialog; AKT-06, Sichtpunkt S01, Seiten `action-levels.md`, `secondary-action.md`). Sonst bleibt
+    höchstens eine umrandete Aktion je Bereich.
+  - Auch ein Spiel trägt in „Über“ den Absender „Ein Werkzeug von“ / „A tool by“ (ZEI-13, Sichtpunkt S15, Seite
+    `sender.md`).
+  - Eine Tafel oder Tabelle, die in ihrem eigenen Kasten seitlich rollt, darf am Rand ohne „…“ angeschnitten sein:
+    Das zeigt, dass sie rollt (DAT-13, DAT-14, Sichtpunkt S09, Seiten `board.md`, `table.md`).
+  - Unverändert: Kernregeln 13 und 26 im Wortlaut (`KERN.md` ist am Wortbudget); die Ausnahmen stehen im Katalog,
+    in den Sichtpunkten und auf den Bauteil-Seiten.
+
 ## 5.0.2 · 2026-12-19
 
 - Geändert (Entscheidung des Inhabers 2026-12-19): AKT-05, WEB-05. Der Wiederholen-Knopf nach einem Fehler nennt sein

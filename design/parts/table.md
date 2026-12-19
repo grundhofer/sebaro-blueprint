@@ -16,6 +16,7 @@ Values in rows and columns that are compared across.
   end-aligned in tabular figures.
 - In a narrow place the table scrolls sideways inside its own named, focusable box. The page never scrolls
   sideways, and rows are not stacked into blocks. [DAT-14]
+- A column cut at the box's edge without „…“ shows that the table scrolls. [DAT-14]
 - The first press on a head sorts numbers and dates descending and words ascending; the next press reverses. A cell
   without a value sorts last both ways. The result is said: „Sortiert nach Betrag, absteigend“. [DAT-14]
 - The sum row stays at the bottom when the table is sorted.

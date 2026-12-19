@@ -25,4 +25,5 @@ How many actions of which weight an area may hold. Read it before you place a se
 - Do not split a task to gain more outlined actions.
 - Not counted: chips and segments (they choose a value), fields, the destructive action (it keeps its outline and
   cut; never demote it to hide it), the one „Abbrechen“ of a dialog, links, icon buttons and tags.
+- A dialog has no lime and may show two or three outlined actions (SbConfirmDialog, SbUnsavedDialog). [K13]
 - There is no floating action button: the primary action has one fixed place at the bottom. [K12]
