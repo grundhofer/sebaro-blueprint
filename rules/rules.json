@@ -1,6 +1,6 @@
 {
  "$schema": "./rules.schema.json",
- "version": "5.0.2",
+ "version": "5.1.0",
  "date": "2026-12-19",
  "areas": [
   {
@@ -1211,8 +1211,8 @@
    "id": "AKT-06",
    "area": "aktionen",
    "title": "Alle anderen Aktionen ungefüllt",
-   "rule": "Füll nur die Hauptaktion. Nebenaktionen sind umrandet (1 px border-strong, transparent, 48 px, Innenabstand 0 24); Wort-Aktionen („Rückgängig“, „Wie geprüft?“) sind <button class='sb-text-action'> im Link-Stil mit 48-px-Ziel. Seitenwechsel sind <a>, keine Textaktion.",
-   "rule_en": "Only the primary action is filled: secondary = 1 px border-strong outline, 48 px; text action = <button> in link style (48 px target); navigation uses <a>.",
+   "rule": "Füll nur die Hauptaktion. Nebenaktionen sind umrandet (1 px border-strong, transparent, 48 px, Innenabstand 0 24); Wort-Aktionen („Rückgängig“, „Wie geprüft?“) sind <button class='sb-text-action'> im Link-Stil mit 48-px-Ziel. Seitenwechsel sind <a>, keine Textaktion. Ein Dialog hat kein Lindgrün und darf zwei oder drei umrandete Aktionen zeigen (SbConfirmDialog, SbUnsavedDialog).",
+   "rule_en": "Only the primary action is filled: secondary = 1 px border-strong outline, 48 px; text action = <button> in link style (48 px target); navigation uses <a>; a dialog has no lime and may show two or three outlined actions (SbConfirmDialog, SbUnsavedDialog).",
    "why": "Nur die Hauptaktion ist eine farbige Fläche; ein Link-Stil überall.",
    "do": "<button class='sb-secondary-action' type='button'>Bearbeiten</button>; <button class='sb-text-action'>Rückgängig</button>",
    "dont": "Grau oder kobalt gefüllte Zweittaste; <button> für einen Seitenwechsel; Stock-M3-Button.",
@@ -1223,7 +1223,7 @@
    "status": "entschieden",
    "check": "Farbprüfung: Nebenaktionen tragen keine Farbe mit Rolle; sb-text-action nur auf <button>.",
    "example_hint": "„Bearbeiten“ (Nebenaktion) und „Rückgängig“ (Textaktion) neben einer Hauptaktion; falsch: drei gefüllte Tasten.",
-   "changed": "2026-11-21"
+   "changed": "2026-12-19"
   },
   {
    "id": "AKT-07",
@@ -2111,8 +2111,8 @@
    "id": "DAT-13",
    "area": "daten",
    "title": "Board: Haarlinien zwischen Spalten, am Handy wischen",
-   "rule": "Trenne die Spalten eines Boards nur durch 1-px-Haarlinien, ohne Rahmen und Grund je Spalte; die Karten (sb-card--item) sind die einzigen Kästen. Jede Spalte ist ein benannter Bereich mit Wort und Anzahl im Kopf. Unter 640 px eigener Breite stehen die Spalten nebeneinander und werden seitlich gewischt: Der Anfang der nächsten Spalte bleibt im Bild, die Leiste „Spalte 2 von 3: Verbessern“ mit „Vorige Spalte“ und „Nächste Spalte“ führt ohne Wischen hin, die Hauptaktion nennt die Spalte („Neue Karte in „Verbessern““), und die Seite scrollt nie seitlich. Die Hauptaktion nennt die Spalte nur, solange gewischt wird; in einer breiten Tafel heißt sie „Neue Karte“. Verschieben geht immer auch ohne Ziehen. Eine App mit fester Hauptaktion behält sie neben der Tafel; jede Spalte endet dann mit der Nebenaktion „Neue Karte in „<Spalte>““. Die kleinste Breite einer Spalte ist ein Token (240 px), breite Fenster verteilen den Rest; eine Karte darf unter ihrem Titel einen Satz tragen (sb-card__text).",
-   "rule_en": "Board columns are divided by 1 px hairlines only (no frame or ground per column), cards are the only boxes; each column is a named region with word and count. Below 640 px of its own width the columns are swiped: the next column's start stays visible, the bar „Spalte 2 von 3: …“ with previous/next buttons reaches each column without swiping, the primary action names the column („Neue Karte in „<Spalte>““) only while the board is swiped, in a wide board it reads „Neue Karte“; the page never scrolls sideways; moving never needs dragging (sb-board, sb-board.js); An app with a fixed primary action keeps it beside the board, and each column ends with the secondary action „Neue Karte in „<Spalte>““; the column's least width is a token (240 px), wide windows share the rest; a card may carry one sentence under its title (sb-card__text).",
+   "rule": "Trenne die Spalten eines Boards nur durch 1-px-Haarlinien, ohne Rahmen und Grund je Spalte; die Karten (sb-card--item) sind die einzigen Kästen. Jede Spalte ist ein benannter Bereich mit Wort und Anzahl im Kopf. Unter 640 px eigener Breite stehen die Spalten nebeneinander und werden seitlich gewischt: Der Anfang der nächsten Spalte bleibt im Bild, die Leiste „Spalte 2 von 3: Verbessern“ mit „Vorige Spalte“ und „Nächste Spalte“ führt ohne Wischen hin, die Hauptaktion nennt die Spalte („Neue Karte in „Verbessern““), und die Seite scrollt nie seitlich. Die Hauptaktion nennt die Spalte nur, solange gewischt wird; in einer breiten Tafel heißt sie „Neue Karte“. Verschieben geht immer auch ohne Ziehen. Eine App mit fester Hauptaktion behält sie neben der Tafel; jede Spalte endet dann mit der Nebenaktion „Neue Karte in „<Spalte>““. Die kleinste Breite einer Spalte ist ein Token (240 px), breite Fenster verteilen den Rest; eine Karte darf unter ihrem Titel einen Satz tragen (sb-card__text). Eine Spalte, die am Rand der Tafel ohne „…“ angeschnitten ist, zeigt, dass die Tafel seitlich rollt.",
+   "rule_en": "Board columns are divided by 1 px hairlines only (no frame or ground per column), cards are the only boxes; each column is a named region with word and count. Below 640 px of its own width the columns are swiped: the next column's start stays visible, the bar „Spalte 2 von 3: …“ with previous/next buttons reaches each column without swiping, the primary action names the column („Neue Karte in „<Spalte>““) only while the board is swiped, in a wide board it reads „Neue Karte“; the page never scrolls sideways; moving never needs dragging (sb-board, sb-board.js); An app with a fixed primary action keeps it beside the board, and each column ends with the secondary action „Neue Karte in „<Spalte>““; the column's least width is a token (240 px), wide windows share the rest; a card may carry one sentence under its title (sb-card__text); a column cut at the board's edge without „…“ shows that the board scrolls sideways.",
    "why": "Wischen hat Schwächen: Wo bin ich, Konflikt mit der Zurück-Geste des Systems, wohin kommt „Neue Karte“, die Tastatur. Die Leiste mit Tasten, die sichtbare Kante der nächsten Spalte und die Hauptaktion mit dem Spaltennamen beantworten sie; die Tasten kollidieren nie mit einer Geste. In einer breiten Tafel sind alle Spalten zu sehen; dort braucht die Hauptaktion keinen Spaltennamen.",
    "do": "<div class='sb-board' id='b'><div class='sb-board__columns'><section class='sb-board__column' aria-labelledby='c1'><div class='sb-board__head'><h3 class='sb-board__title' id='c1'><span class='sb-board__name'>Verbessern</span> <span class='sb-board__count'>2<span class='sb-visually-hidden'> Karten</span></span></h3>…; Hauptaktion „Neue Karte<span data-sb-board-target='b' hidden> in „<span data-sb-board-name='b'>…</span>“</span>“: sb-board.js zeigt den Spaltennamen nur, solange gewischt wird.",
    "dont": "Jede Spalte in einem Rahmen oder auf grauem Grund; Spalten am Handy untereinander; Wischen ohne Positionsleiste; „Neue Karte“ ohne Spalte, solange gewischt wird; die Spalte im Namen der Hauptaktion einer breiten Tafel; Karten nur durch Ziehen verschiebbar; die ganze Seite scrollt seitlich.",
@@ -2124,14 +2124,14 @@
    "check": "Bei 390 px: Positionsleiste da, Tab erreicht jede Spalte, die Seite ist nicht breiter als das Fenster; im Fenster schmaler als 640 px nennt „Neue Karte“ die Spalte, breit heißt die Hauptaktion nur „Neue Karte“.",
    "example_hint": "Board in 390 px mit Positionsleiste und „Neue Karte in …“; falsch: gerahmte Spalten auf grauem Grund.",
    "note": "Die Spaltenbreite ist die kleinste Breite, breite Fenster verteilen den Rest. Vorläufig: die Ränder und das Plus der Nebenaktion je Spalte (das eine schmale Tafel weglässt).",
-   "changed": "2026-12-14"
+   "changed": "2026-12-19"
   },
   {
    "id": "DAT-14",
    "area": "daten",
    "title": "Tabellen: Pfeil nur an der sortierten Spalte, Summe im Fuß",
-   "rule": "Mach einen sortierbaren Spaltenkopf zur Taste (sb-table__sort). Nur die Spalte, nach der sortiert ist, trägt aria-sort, Titelgewicht und den Pfeil arrow-up--16 oder arrow-down--16; die anderen zeigen nur ihr Wort. Der erste Druck sortiert Zahlen und Daten absteigend, Wörter aufsteigend, der nächste kehrt um. Eine Summe steht im Tabellenfuß (tfoot) unter ihrer Spalte, getrennt durch die Linie in border-strong, in body-strong; fehlt ein Wert, heißt die Zeile „Summe der bekannten …“ und die Lücke bleibt „keine Angabe“, nie 0. Am Handy scrollt eine sortierbare Tabelle in ihrem eigenen Kasten (sb-table-wrap) seitlich, nie die Seite; sie stapelt ihre Zeilen nicht zu Blöcken. In Compose gilt dasselbe mit SbSortableTable: Sie sortiert selbst, scrollt bei schmaler Breite in ihrem eigenen Rahmen und nennt TalkBack „Sortiert nach <Spalte>, absteigend“.",
-   "rule_en": "Sortable heads are buttons (sb-table__sort); only the sorted column carries aria-sort, title weight and the arrow icon; the first press sorts numbers and dates descending, words ascending, the next reverses; totals in tfoot below their column (border-strong line, body-strong); with a missing value the row reads „Summe der bekannten …“ and the gap stays „keine Angabe“, never 0. On phones a sortable table scrolls sideways inside its own box (sb-table-wrap), never the page; it does not stack its rows into blocks. Compose: SbSortableTable sorts itself the same way, scrolls inside its own frame when narrow and tells TalkBack „Sortiert nach <Spalte>, absteigend“.",
+   "rule": "Mach einen sortierbaren Spaltenkopf zur Taste (sb-table__sort). Nur die Spalte, nach der sortiert ist, trägt aria-sort, Titelgewicht und den Pfeil arrow-up--16 oder arrow-down--16; die anderen zeigen nur ihr Wort. Der erste Druck sortiert Zahlen und Daten absteigend, Wörter aufsteigend, der nächste kehrt um. Eine Summe steht im Tabellenfuß (tfoot) unter ihrer Spalte, getrennt durch die Linie in border-strong, in body-strong; fehlt ein Wert, heißt die Zeile „Summe der bekannten …“ und die Lücke bleibt „keine Angabe“, nie 0. Am Handy scrollt eine sortierbare Tabelle in ihrem eigenen Kasten (sb-table-wrap) seitlich, nie die Seite; sie stapelt ihre Zeilen nicht zu Blöcken. Eine Spalte, die am Rand des Kastens ohne „…“ angeschnitten ist, zeigt, dass die Tabelle seitlich rollt. In Compose gilt dasselbe mit SbSortableTable: Sie sortiert selbst, scrollt bei schmaler Breite in ihrem eigenen Rahmen und nennt TalkBack „Sortiert nach <Spalte>, absteigend“.",
+   "rule_en": "Sortable heads are buttons (sb-table__sort); only the sorted column carries aria-sort, title weight and the arrow icon; the first press sorts numbers and dates descending, words ascending, the next reverses; totals in tfoot below their column (border-strong line, body-strong); with a missing value the row reads „Summe der bekannten …“ and the gap stays „keine Angabe“, never 0. On phones a sortable table scrolls sideways inside its own box (sb-table-wrap), never the page; it does not stack its rows into blocks; a column cut at the box's edge without „…“ shows that the table scrolls sideways. Compose: SbSortableTable sorts itself the same way, scrolls inside its own frame when narrow and tells TalkBack „Sortiert nach <Spalte>, absteigend“.",
    "why": "Doppelpfeile an jeder Spalte wären Lärm; ein Pfeil sagt, wonach sortiert ist. Eine fehlende Zahl als 0 zu zählen, wäre falsch (TXT-14). Am Handy scrollt die Tabelle in ihrem eigenen Kasten, statt sich zu stapeln; nie die Seite.",
    "do": "<th scope='col' class='sb-num' aria-sort='descending'><button class='sb-table__sort' type='button'><svg …arrow-down--16/>Betrag</button></th>; <tfoot><tr><th scope='row' colspan='2'>Summe</th><td class='sb-num'>1.797,20 €</td></tr></tfoot>; sb-table.js sagt „Sortiert nach Betrag, absteigend“; Compose SbSortableTable(…, sortIndex, sortDescending, onSort), die App hält Spalte und Richtung.",
    "dont": "Doppelpfeile an jeder sortierbaren Spalte; aria-sort an mehreren Spalten; Summe als Kennzahl unter der Tabelle; ein fehlender Wert als 0 in der Summe; Summenzeile mit grauer Fläche; Summenzeile, die beim Sortieren mitwandert; sortierbare Tabelle, die sich am Handy zu Blöcken stapelt; eine Tabelle, die die ganze Seite seitlich scrollen lässt.",
@@ -2143,7 +2143,7 @@
    "check": "axe; genau ein th mit aria-sort je Tabelle; die Summenzeile bleibt beim Sortieren unten; Tab auf den Kopf, Eingabe sortiert. Bei 390 px: die Tabelle scrollt im Kasten, die Seite hat keinen seitlichen Bildlauf.",
    "example_hint": "Ausgaben nach Betrag sortiert mit Summe im Fuß; falsch: Doppelpfeile überall und eine Lücke als 0.",
    "note": "Sortiert wird so: Zahlen und Daten zuerst absteigend, Wörter aufsteigend nach der Sprache, Lücken zuletzt, gleiche Zeilen in ihrer Folge, die Summenzeile unten. Vorläufig: die stehende Bildunterschrift beim Scrollen und der Zustand am Kopf statt einer Statuszeile.",
-   "changed": "2026-11-21"
+   "changed": "2026-12-19"
   },
   {
    "id": "DAT-15",
@@ -2242,8 +2242,8 @@
    "id": "TXT-03",
    "area": "text",
    "title": "Titel sind kurze Substantive",
-   "rule": "Benenne Bildschirme mit kurzen Substantiven. Überschriften in Satzform gibt es nur auf Websites.",
-   "rule_en": "Screen titles are short nouns; sentence headings only on websites.",
+   "rule": "Benenne Bildschirme mit kurzen Substantiven. Ein Formular darf als Verbgruppe heißen („Kauf bearbeiten“, „Import prüfen“). Überschriften in Satzform gibt es nur auf Websites.",
+   "rule_en": "Screen titles are short nouns; a form's title may be a verb group („Kauf bearbeiten“, „Import prüfen“); sentence headings only on websites.",
    "why": "Schnelle Orientierung; Funktion statt Thema.",
    "do": "„Heute“, „Verlauf“, „Statistik“, „Einstellungen“, „Gewohnheit bearbeiten“; Web: „Software, die man versteht.“",
    "dont": "„Dein Dashboard“; Themen-Namen.",
@@ -2254,7 +2254,7 @@
    "status": "entschieden",
    "check": "Review der Bildschirmtitel.",
    "example_hint": "App-Kopf „Statistik“ neben Website-Überschrift in Satzform; falsch: App-Titel „Deine tolle Woche!“.",
-   "changed": "2026-11-21"
+   "changed": "2026-12-19"
   },
   {
    "id": "TXT-04",
@@ -2761,8 +2761,8 @@
    "id": "ZEI-13",
    "area": "zeichen",
    "title": "Kopf der Seite „Über“: Kachel links, Text daneben",
-   "rule": "Setz die 64-px-Kachel an den Anfang des Kopfs der Seite „Über“ und daneben Name (title, eine Überschrift), Einzeiler und die graue Zeile „Version 1.4.0 vom 20.10.2026“ mit der Version in sebaro Mono. Wird der Platz schmaler als Kachel und 12 rem, rutscht der Text unter die Kachel. Die Kachel ist für Screenreader ausgeblendet, weil der Name daneben steht; darunter folgen die Absenderzeile („Ein Werkzeug von“ und das Markenschild von sebaro, englisch „A tool by“) und dann die kurze Zeile der Fakten. Passt eine ihrer Zellen nicht mehr in eine Zeile, wird die Zeile zur Liste: der Name in einer eigenen Zeile, darunter jede Zelle in einer eigenen Zeile, ohne „·“, Schrift und Farbe bleiben. Nie zentriert.",
-   "rule_en": "About head (sb-about-head): the 64 px sign tile at the start, beside it the name (title role, a heading), the one-liner and the grey line „Version 1.4.0 vom 20.10.2026“ (version in sebaro Mono); the text moves under the tile below tile + 12 rem; the tile is aria-hidden because the name stands beside it; the sender row follows („Ein Werkzeug von“ and the sebaro key mark, English „A tool by“), then the compact facts line, which becomes a list once one of its cells no longer fits one line (the name on its own line, each cell on its own line below, no „·“, same type and colours); never centred.",
+   "rule": "Setz die 64-px-Kachel an den Anfang des Kopfs der Seite „Über“ und daneben Name (title, eine Überschrift), Einzeiler und die graue Zeile „Version 1.4.0 vom 20.10.2026“ mit der Version in sebaro Mono. Wird der Platz schmaler als Kachel und 12 rem, rutscht der Text unter die Kachel. Die Kachel ist für Screenreader ausgeblendet, weil der Name daneben steht; darunter folgen die Absenderzeile („Ein Werkzeug von“ und das Markenschild von sebaro, englisch „A tool by“) und dann die kurze Zeile der Fakten. Auch ein Spiel sagt „Ein Werkzeug von“. Passt eine ihrer Zellen nicht mehr in eine Zeile, wird die Zeile zur Liste: der Name in einer eigenen Zeile, darunter jede Zelle in einer eigenen Zeile, ohne „·“, Schrift und Farbe bleiben. Nie zentriert.",
+   "rule_en": "About head (sb-about-head): the 64 px sign tile at the start, beside it the name (title role, a heading), the one-liner and the grey line „Version 1.4.0 vom 20.10.2026“ (version in sebaro Mono); the text moves under the tile below tile + 12 rem; the tile is aria-hidden because the name stands beside it; the sender row follows („Ein Werkzeug von“ and the sebaro key mark, English „A tool by“, in a game too), then the compact facts line, which becomes a list once one of its cells no longer fits one line (the name on its own line, each cell on its own line below, no „·“, same type and colours); never centred.",
    "why": "Eine Leserichtung mit Listen und Zeilen (RAU-04); der Name steht neben dem Zeichen, das ihn trägt (ZEI-06). Bei großer Schrift wird die Faktenzeile zur Liste, weil sie sonst mitten in ihren Zellen bräche. Der Absender ist das Markenschild selbst, nicht der getippte Name: So sieht er in jedem Produkt gleich aus.",
    "do": "<div class='sb-about-head'><span class='sb-sign-tile sb-sign-tile--64' aria-hidden='true'>…</span><div class='sb-about-head__text'><h2 class='sb-about-head__name'>Tagwerk</h2><p class='sb-about-head__line'>Gewohnheiten ohne Konto</p><p class='sb-about-head__meta'>Version <span class='sb-mono'>1.4.0</span> vom <time datetime='2026-10-20'>20.10.2026</time></p></div></div>; darunter sb-sender (Compose SbSenderRow), dann sb-facts-line.",
    "dont": "Gestapelt und zentriert; die Kachel mit eigenem Namen für Screenreader neben dem sichtbaren Namen; die Version in sebaro Sans; eine Kachel kleiner als 64 px; der Absender als getippter Text „von sebaro“; die Fakten vor dem Absender.",
@@ -2774,7 +2774,7 @@
    "check": "Screenreader liest den Namen einmal; unter dem Kopf steht erst die Absenderzeile, dann die Faktenzeile; bei 320 px steht der Text unter der Kachel, nichts wird abgeschnitten; bei 200 % Schrift auf 360 px steht die Faktenzeile als Liste.",
    "example_hint": "Über-Kopf von Tagwerk mit Kachel links; falsch: gestapelt und zentriert.",
    "note": "Ohne Skript bricht eine Zelle in sich um, statt über den Rand zu laufen. Vorläufig: 12 px zwischen den Einträgen, und der Hinweis „Nicht für diese Version geprüft …“ zählt als Zelle, deshalb steht eine veraltete Faktenzeile am Handy schon bei normaler Schrift als Liste.",
-   "changed": "2026-11-21"
+   "changed": "2026-12-19"
   },
   {
    "id": "ICO-03",

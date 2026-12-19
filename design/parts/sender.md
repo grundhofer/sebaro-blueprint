@@ -9,6 +9,7 @@ before the facts line, and it stands in the footer of a product website.
 
 - In „Über“ and in a website footer alike it reads „Ein Werkzeug von“ (English „A tool by“), then the small key
   mark.
+- A game says „Ein Werkzeug von“ too.
 - Words and key may wrap onto two lines.
 - The key mark has a light and a dark form and is named „sebaro“ for screen readers.
 - On Android the app passes the words in its own language.
