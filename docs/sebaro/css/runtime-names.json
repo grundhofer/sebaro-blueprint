@@ -78,6 +78,7 @@
     },
     "js/sb-fit.js": {
       "classes": [
+        "sb-bottom-nav",
         "sb-chart",
         "sb-chart__diverging-head",
         "sb-chart__slots",
@@ -107,6 +108,8 @@
         "sb-visually-hidden"
       ],
       "asked": [
+        "sb-bottom-nav__item",
+        "sb-bottom-nav__label",
         "sb-chart__area",
         "sb-chart__end--series",
         "sb-chart__ends",
@@ -155,6 +158,11 @@
         "svg"
       ],
       "properties": [
+        "--sb-size-icon-sm",
+        "--sb-size-target-touch",
+        "--sb-space-0-5",
+        "--sb-space-1",
+        "--sb-type-mobile-title-weight",
         "--sb-type-title-weight"
       ],
       "icons": [

@@ -18,7 +18,6 @@ edge. It stands in the bottom block, the sticky foot of a view, under the primar
   beside four others. At large text all words of the bar get smaller, never below their size at text size 1.0; a
   word that does not fit its item wraps, and the bar grows. Only as a last resort is a word hyphenated. Five items
   keep this form.
-- The web part keeps equal items and hyphenates a word too long for its item until Foundry v4.2.0.
 - From 840 dp of width the same navigation becomes a rail at the start edge (see the app frame).
 
 ## Rules

@@ -65,8 +65,8 @@
   function closestIn(event, selector) { return event.target instanceof Element ? event.target.closest(selector) : null; }
 
   var MESSAGES = {
-    de: { copied: "Kopiert", busy: "Läuft …", done: "Fertig", failed: "Das hat nicht geklappt." },
-    en: { copied: "Copied", busy: "Working …", done: "Done", failed: "That did not work." }
+    de: { copied: "Kopiert", busy: "Läuft …", done: "Fertig", failed: "Das hat nicht geklappt.", error: "Fehler" },
+    en: { copied: "Copied", busy: "Working …", done: "Done", failed: "That did not work.", error: "Error" }
   };
   var extra = window.sbMessages && window.sbMessages["sb-controls"];
   if (extra) Object.keys(extra).forEach(function (l) { MESSAGES[l.toLowerCase()] = extra[l]; });
@@ -245,7 +245,19 @@
     return svg;
   }
 
-  // D48 specimen: label says what runs, the bar grows over 1.8 s, then the check icon and „<done>“ for the dwell time, or the reason in
+  // S13 (D176 (3), as SbPrimaryActionBar): the sentence of a failure is glyph plus word: the filled error glyph, then
+  // one span with „Fehler:“ in the strong weight before the reason, so a screen reader reads both in one go. A reason
+  // that already starts with the word drops it
+  function failure(el, reason) {
+    var word = t(el, "error"), span = document.createElement("span"), strong = document.createElement("strong");
+    if (reason.indexOf(word + ":") === 0) reason = reason.slice(word.length + 1).replace(/^\s+/, "");
+    strong.textContent = word + ":";
+    span.appendChild(strong);
+    span.appendChild(document.createTextNode(" " + reason));
+    return [icon("#error--filled-16", "sb-icon sb-icon--16"), span];
+  }
+
+  // D48 specimen: label says what runs, the bar grows over 1.8 s, then the check icon and „<done>“ for the dwell time, or „Fehler:“ and the reason in
   // the bar's message slot and the retry label of data-sb-retry, which names its thing (D173; without it console.error and the
   // action's own label). The check is the icon, not the character (D10). An app drives the same attributes from its real work.
   function demoProgress(button) {
@@ -275,12 +287,7 @@
         if (!retry) console.error("sb-controls: a [data-sb-demo-progress] button failed without data-sb-retry (verb plus thing, e.g. „Gewohnheit noch mal anlegen“); it keeps its own label");
         label.textContent = retry || idle;
         button.setAttribute("data-sb-state", "retry");
-        if (message) {
-          message.appendChild(icon("#error--16", "sb-icon sb-icon--16"));
-          var sentence = document.createElement("span");   // the glyph and one span with the sentence
-          sentence.textContent = button.getAttribute("data-sb-fail") || t(button, "failed");
-          message.appendChild(sentence);
-        }
+        if (message) failure(button, button.getAttribute("data-sb-fail") || t(button, "failed")).forEach(function (n) { message.appendChild(n); });
         button.setAttribute("data-sb-demo-progress", "ok");
         return;
       }

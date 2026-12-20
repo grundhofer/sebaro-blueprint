@@ -23,7 +23,7 @@ and inspector uses the window instead.
   question about unsaved changes.
 - In the wide form the action zone puts its sentence at the start and its action at the end. The list pane keeps the
   phone form.
-- A detail's action is an outlined action: full width on a phone, broad at the start when wide (web: at the end).
+- A detail's action is an outlined action: full width on a phone, broad at the start when wide.
 - Keys go start pane, end pane, navigation; F6 walks the same way. Choosing a row never moves focus in the wide
   form.
 - The app owns the phone's drill-in, the way back and the unsaved dialog.

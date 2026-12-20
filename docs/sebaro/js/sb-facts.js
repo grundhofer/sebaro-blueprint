@@ -13,7 +13,8 @@
 //   claim-rows     (b) full form as claim rows; data-sb-refs="accounts,tracking.adIds,…" (default: every fact, in the
 //                  fixed order), data-sb-device (device rows first), data-sb-open="<refs>" (expanded),
 //                  data-sb-for-version (apps: "für 1.4.0"), data-sb-checks-href, data-sb-id (id prefix)
-//   check-summary  counts per state, one per line, + "Wie geprüft?" (data-sb-checks-href)
+//   check-summary  the checks per state, one per line („4 Prüfungen bestanden“, „1 Prüfung offen“), + "Wie geprüft?"
+//                  (data-sb-checks-href)
 //   closing-line   "<Produkt> <Version> · Fakten geprüft am … · Nächste Prüfung fällig am …"
 //   check-list     (c) every check in execution order
 //   notes          website footnotes "Belege": numbered notes data-sb-from..data-sb-to (check_facts --note), back
@@ -66,6 +67,7 @@
       "retention.days": "{n} Tage", "retention.until-deleted": "bis du es löschst", "retention.user-controlled": "liegt bei dir",
       "retention.processor-terms": "nach den Bedingungen von {operator}",
       "state.passed": "bestanden", "state.open": "offen", "state.skipped": "übersprungen", "state.failed": "nicht bestanden",
+      checkCountOne: "{n} Prüfung {state}", checkCountMany: "{n} Prüfungen {state}",
       "jurisdiction.EU": "Rechtsraum EU", "jurisdiction.EEA": "Rechtsraum EWR",
       notVerified: "nicht belegt", placeNotVerified: "Ort nicht belegt", hiddenCount: "{n} nicht belegt",
       onDevice: "Bleibt auf diesem Gerät.", howChecked: "Wie geprüft?", allChecks: "Alle Prüfungen",
@@ -103,6 +105,7 @@
       "retention.days": "{n} days", "retention.until-deleted": "until you delete it", "retention.user-controlled": "yours to keep",
       "retention.processor-terms": "under {operator}'s terms",
       "state.passed": "passed", "state.open": "open", "state.skipped": "skipped", "state.failed": "failed",
+      checkCountOne: "{n} check {state}", checkCountMany: "{n} checks {state}",
       "jurisdiction.EU": "EU jurisdiction", "jurisdiction.EEA": "EEA jurisdiction",
       notVerified: "not verified", placeNotVerified: "location not verified", hiddenCount: "{n} not verified",
       onDevice: "Stays on this device.", howChecked: "How was this checked?", allChecks: "All checks",
@@ -431,7 +434,9 @@
     ["passed", "open", "skipped", "failed"].forEach(function (s) {
       if (!counts[s]) return;
       var p = el("p", "sb-status sb-status--" + STATE_STATUS[s]);
-      append(p, [icon(STATE_GLYPH[s]), document.createTextNode(counts[s] + " " + m("state." + s))]);
+      // the summary counts checks, not claims: „4 Prüfungen bestanden“ (D176 (3), as SbMessages.checkCount)
+      var line = m(counts[s] === 1 ? "checkCountOne" : "checkCountMany", { n: counts[s], state: m("state." + s) });
+      append(p, [icon(STATE_GLYPH[s]), document.createTextNode(line)]);
       out.push(p);
     });
     var href = target.getAttribute("data-sb-checks-href");

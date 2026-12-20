@@ -65,6 +65,7 @@
       ],
       "tags": [
         "span",
+        "strong",
         "svg"
       ],
       "properties": [
@@ -74,7 +75,8 @@
       "icons": [
         "check",
         "close",
-        "error--16",
+        "error",
+        "error--filled-16",
         "plus",
         "share"
       ]

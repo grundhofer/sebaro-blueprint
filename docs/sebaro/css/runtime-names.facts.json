@@ -78,6 +78,7 @@
       ],
       "properties": [],
       "icons": [
+        "check",
         "chevron-down",
         "code",
         "error--filled-16",

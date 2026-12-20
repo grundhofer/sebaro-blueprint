@@ -1,6 +1,6 @@
 {
  "$schema": "./rules.schema.json",
- "version": "5.2.0",
+ "version": "5.2.1",
  "date": "2026-12-20",
  "areas": [
   {
@@ -1192,10 +1192,10 @@
    "id": "AKT-05",
    "area": "aktionen",
    "title": "Die Hauptaktion zeigt ihren Fortschritt selbst",
-   "rule": "Lass die Hauptaktion während ihrer Arbeit an ihrem Platz: die Beschriftung sagt, was läuft („Wird angelegt …“), unten wächst ein 6-px-Balken in on-primary-action. Danach 1,5 s Haken + Wort („Angelegt“); bei Fehler steht der Grund als Satz in Textfarbe mit der Fehlerglyphe in danger und „Fehler:“ („Error:“) davor (im Web bis Foundry v4.2.0 nur die Glyphe), über der Taste (Handy) bzw. am Leistenanfang (breit), und die Taste nennt ihr Ding noch einmal („Gewohnheit noch mal anlegen“, „Sicherung noch mal versuchen“), nie nur „Noch mal versuchen“. Nur bei Arbeit über etwa 1 s. Ein sofortiges Ergebnis (ein Wurf, eine Ziehung, ein Zähler, der steigt) zeigt keinen Lauf- und keinen Fertig-Zustand und spielt keinen Erfolgsimpuls: Das Ergebnis selbst ist die Antwort.",
-   "rule_en": "Busy primary action stays in place: label says what runs, 6 px ink bar (determinate --sb-progress or 1.1 s sweep), then check + word for 1.5 s; failure = a sentence in text colour with the error glyph in danger and „Fehler:“ / „Error:“ before it (web: glyph only until Foundry v4.2.0) + a retry label that names the thing („Gewohnheit noch mal anlegen“, „Send feedback again“), never a bare „Try again“; no spinner overlay, toast or modal; only for work > ~1 s. An instant result (a roll, a draw, a counter going up) shows no busy or done state and plays no success pulse; the result is the answer.",
+   "rule": "Lass die Hauptaktion während ihrer Arbeit an ihrem Platz: die Beschriftung sagt, was läuft („Wird angelegt …“), unten wächst ein 6-px-Balken in on-primary-action. Danach 1,5 s Haken + Wort („Angelegt“); bei Fehler steht der Grund als Satz in Textfarbe mit der Fehlerglyphe in danger und „Fehler:“ („Error:“) davor, über der Taste (Handy) bzw. am Leistenanfang (breit), und die Taste nennt ihr Ding noch einmal („Gewohnheit noch mal anlegen“, „Sicherung noch mal versuchen“), nie nur „Noch mal versuchen“. Nur bei Arbeit über etwa 1 s. Ein sofortiges Ergebnis (ein Wurf, eine Ziehung, ein Zähler, der steigt) zeigt keinen Lauf- und keinen Fertig-Zustand und spielt keinen Erfolgsimpuls: Das Ergebnis selbst ist die Antwort.",
+   "rule_en": "Busy primary action stays in place: label says what runs, 6 px ink bar (determinate --sb-progress or 1.1 s sweep), then check + word for 1.5 s; failure = a sentence in text colour with the error glyph in danger and „Fehler:“ / „Error:“ before it + a retry label that names the thing („Gewohnheit noch mal anlegen“, „Send feedback again“), never a bare „Try again“; no spinner overlay, toast or modal; only for work > ~1 s. An instant result (a roll, a draw, a counter going up) shows no busy or done state and plays no success pulse; the result is the answer.",
    "why": "Das Ergebnis selbst ist die Rückmeldung; Haken und Erfolg gibt es erst bei Arbeit über etwa 1 s. Der Fehlergrund steht in Textfarbe, die Glyphe davor trägt das Rot; so bleibt der Satz voll lesbar (STA-01). Der Balken ist Tinte auf Lindgrün, weil Lindgrün auf hellem Grund nur 1,34 : 1 hat.",
-   "do": "<button class='sb-primary-action' aria-busy='true' data-sb-progress='indeterminate'>…</button>; data-sb-state='done|retry'; Fehler: <p class='sb-primary-action-bar__message'><svg class='sb-icon sb-icon--16'><use href='#error--16'/></svg>Keine Verbindung …</p>; Compose SbActionState.Busy/Done/Failed.",
+   "do": "<button class='sb-primary-action' aria-busy='true' data-sb-progress='indeterminate'>…</button>; data-sb-state='done|retry'; Fehler: <p class='sb-primary-action-bar__message'><svg class='sb-icon sb-icon--16'><use href='#error--filled-16'/></svg><span><strong>Fehler:</strong> Keine Verbindung …</span></p>; Compose SbActionState.Busy/Done/Failed.",
    "dont": "Spinner über der Ansicht, Ergebnis-Toast, modaler Ladedialog, Fortschritt bei lokaler Arbeit; der ganze Fehlersatz in danger; „✓ Gewürfelt“ nach einem Wurf, der sofort dasteht.",
    "numbers": "--sb-x-sebaro-primary-action-progress-height 6px; -progress-period 1100ms; -done-dwell 1500ms; Schwelle ≈ 1 s; reduzierte Bewegung: Balken steht still, volle Breite, 40 % deckend",
    "platforms": [
@@ -2600,7 +2600,7 @@
    "why": "Grenzen gehören gleichwertig dazu (nie gedämpft); gleiche Struktur in allen Produkten.",
    "do": "Zeilen 1–5 in text, Absender in text-muted, Link im Link-Stil; „geprüft am“ = Datum dieser Notiz; Apps ergänzen „für 1.4.0“; Kompaktzeile „Tagwerk · Keine Tracker · … · Beispieldaten“.",
    "dont": "Grenzen in text-muted; Prüf-IDs sichtbar; andere Reihenfolge; Prüfliste als Tabelle bei 390 px.",
-   "numbers": "caption 14; Datum TT.MM.JJJJ; Prüfliste mit 1-px-Haarlinie; Zusammenfassung in der Folge bestanden, offen, übersprungen, nicht bestanden („4 Prüfungen bestanden · 1 Prüfung offen · 1 Prüfung übersprungen“; im Web bis Foundry v4.2.0 „4 bestanden · 1 offen · 1 übersprungen“)",
+   "numbers": "caption 14; Datum TT.MM.JJJJ; Prüfliste mit 1-px-Haarlinie; Zusammenfassung in der Folge bestanden, offen, übersprungen, nicht bestanden („4 Prüfungen bestanden · 1 Prüfung offen · 1 Prüfung übersprungen“)",
    "platforms": [
     "alle"
    ],

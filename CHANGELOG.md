@@ -10,6 +10,19 @@ Regeln, geänderte Werte und neue Seiten; **Korrektur** für Wortlaut, Beispiele
 
 ## Unveröffentlicht
 
+## 5.2.1 · 2026-12-20
+
+- Geändert (Foundry v4.2.0, Entscheidung des Inhabers 2026-12-20): AKT-05, BEL-05. Das Web tut jetzt dasselbe wie
+  Android; die Hinweise „im Web bis Foundry v4.2.0“ entfallen:
+  - Fehlerzeile über der Hauptaktion: gefüllte Fehlerglyphe und „Fehler:“ vor dem Grund auch im Web (AKT-05,
+    `primary-action.md`; das Markup-Beispiel nennt `error--filled-16` und `<strong>Fehler:</strong>`).
+  - Prüfsumme: „4 Prüfungen bestanden“ auch im Web (BEL-05, `check-summary.md`).
+  - Untere Navigation und Schritte: ganze Wörter auch im Web (`bottom-navigation.md`, `steps.md`).
+  - App-Rahmen: Eine Nebenaktion allein steht breit auch im Web am Anfang der Aktionszone (`app-frame.md`).
+- Website: die sebaro-Kopie `docs/sebaro/` steht auf Foundry v4.2.0 (vorher v4.1.0). Die Bauteile-Seite zeigt die
+  Prüfsumme als „3 Prüfungen bestanden“ und die Fehlerzeile mit „Fehler:“; die untere Navigation zeigt ganze Wörter
+  (`sb-fit.js`), und die Schritte nehmen bei 200 % Schrift jetzt auch auf 390 px die kurze Form.
+
 ## 5.2.0 · 2026-12-20
 
 - Geändert (Foundry v4.1.0, Entscheidungen des Inhabers 2026-12-19 und 2026-12-20): MOB-12, TXT-04, AKT-05, BEL-05.
