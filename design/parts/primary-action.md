@@ -11,7 +11,7 @@ The one lime button of a view: the next step. A view without a clear next step h
 - Busy: it stays in place, the label says what runs, an ink bar grows along its bottom edge or sweeps. [K14]
 - Done: a check icon and a word for 1.5 s.
 - Failed: the label names the thing again („Gewohnheit noch mal anlegen“); the reason stands above as a sentence
-  with the error glyph.
+  after the error glyph and „Fehler:“ (web: glyph only until Foundry v4.2.0).
 - Cancelling: still busy, with „Wird abgebrochen …“.
 
 ## Behaviour
