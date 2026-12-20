@@ -21,8 +21,9 @@
 //      Back to the segments only when the words fit 4 px narrower (hysteresis).
 //      The column is measured at the width the control takes when it fills its place (a control as wide as its words
 //      grows with its choice). Without the script the words wrap and an overlong word breaks.
-//   2. Steps (D100 (1), D101 (1), (2)): once a step's word does not fit its column on two lines even
-//      with hyphens (at the title weight for every step, so the form does not change with the current step), the list
+//   2. Steps (D100 (1), D101 (1), (2), D176 (3)): once a step's words do not fit its column whole on two lines,
+//      counted with a done step's check as the step draws it (beside the words on one line, else on a line of its own
+//      above them; at the title weight for every step, so the form does not change with the current step), the list
 //      gets data-sb-fit="short": every bar stays, done steps keep their check, the words are visually hidden (screen
 //      readers still read each step with its state) and the current step's word stands once, aria-hidden, in
 //      p.sb-progress__now on its own line under the bars, start-aligned. 2 to 4 steps, as Compose. Words are
@@ -72,6 +73,15 @@
 //      28.09.“) fits 4.5rem and keeps it; an English one („from 28 Sep“) no longer runs into the first day. Only in the
 //      wide form: in the narrow one (the container query) the heads wrap in their 3.4em by design. Without the script
 //      the column is 4.5rem.
+//  12. Bottom navigation (D176 (3), as SbNavigationBar, D175 (1)): while every word fits whole into an equal share
+//      of the bar (measured at the current item's weight, so the bar does not change when another item is chosen),
+//      nothing changes. Else the bar gets data-sb-fit="words" and each item --sb-nav-need: the room of its widest
+//      word, 4 px at each side and at least the 48 px target; sebaro.css shares the rest equally (flex). When even
+//      that does not hold them (large text), --sb-nav-size draws all words of the bar a step (0.5 px) smaller at a
+//      time, never below their size at 100 % text (the browser's 16 px), and there the room at each side may drop to
+//      2 px; the items then keep their proportions and only a word that does not fit either is hyphenated (5). Not in
+//      the rail of an app frame (a column). Without the script the items share the width equally and an overlong
+//      word breaks without a hyphen.
 (function () {
   "use strict";
   var HYST = 4;   // px: a part goes back to its wide form only when it fits this much narrower
@@ -104,7 +114,11 @@
     p.textContent = text;
     host.appendChild(p);
     var lh = px(getComputedStyle(p).lineHeight) || px(cs.fontSize) * 1.4;
-    var r = { lines: Math.round(p.getBoundingClientRect().height / lh), over: p.scrollWidth > p.clientWidth + 0.5 };
+    var r = { lines: Math.round(p.getBoundingClientRect().height / lh), over: p.scrollWidth > p.clientWidth + 0.5, width: 0 };
+    // the widest line the text takes (the steps count a done step's check beside it)
+    var range = document.createRange();
+    range.selectNodeContents(p);
+    Array.prototype.forEach.call(range.getClientRects(), function (b) { r.width = Math.max(r.width, b.width); });
     host.removeChild(p);
     return r;
   }
@@ -233,13 +247,18 @@
     var spans = steps.map(stepWord);
     if (steps.length >= 5) ol.setAttribute("data-sb-long", ""); else ol.removeAttribute("data-sb-long");
     var now = ol.getAttribute("data-sb-fit") === "short";
-    var col = steps[0].clientWidth - px(getComputedStyle(steps[0]).paddingInlineStart) - px(getComputedStyle(steps[0]).paddingInlineEnd)
-      - hyst(now);
+    var cs0 = getComputedStyle(steps[0]);
+    var col = steps[0].clientWidth - px(cs0.paddingInlineStart) - px(cs0.paddingInlineEnd) - hyst(now);
     var weight = titleWeight();
+    // D176 (3), as SbSteps (D175 (1)): every word whole, never hyphenated, and a done step's check counted as the
+    // step draws it: beside the words while they fit beside it on one line, else on a line of its own above them (the
+    // step wraps its word under the check); for every step, since any may be done, so the form does not change
+    var checkRoom = px(getComputedStyle(document.documentElement).getPropertyValue("--sb-size-icon-sm")) || 16;
+    checkRoom += px(cs0.columnGap);
     var need = steps.length >= 5 || spans.some(function (s, i) {
       if (!s) return false;
-      var r = measure(steps[i], words(s), col, steps[i], weight, "auto");
-      return r.over || r.lines > 2;
+      var r = measure(steps[i], words(s), col, steps[i], weight, "manual");
+      return r.over || r.lines + (r.lines > 1 || checkRoom + r.width > col + 0.5 ? 1 : 0) > 2;
     });
     var line = ol.nextElementSibling && ol.nextElementSibling.classList.contains("sb-progress__now") ? ol.nextElementSibling : null;
     if (need) {
@@ -268,6 +287,69 @@
     } else if (now) {
       ol.removeAttribute("data-sb-fit");
     }
+  }
+
+  // ------------------------------------------------------------------ 12 bottom navigation
+  // a length token as px at 100 % text („0.25rem“ is 4 px), as Compose's dp do not grow with the font scale
+  function tokenPx(name, fallback) {
+    var v = getComputedStyle(document.documentElement).getPropertyValue(name).trim(), n = parseFloat(v);
+    if (!isFinite(n)) return fallback;
+    return /rem$/.test(v) ? n * 16 : n;
+  }
+  // the words of a label: a no-break space joins, a hyphenated compound counts as its parts („E-Mail-“ / „Konto“)
+  function navWords(label) {
+    return words(label).replace(/\u00ad/g, "").replace(/-(?=\S)/g, "-\n").split(/[ \t\n\r\f]+/).filter(Boolean);
+  }
+  function fitNav(nav) {
+    var items = Array.prototype.filter.call(nav.children, function (a) { return a.classList.contains("sb-bottom-nav__item"); });
+    var labels = items.map(function (a) { return a.querySelector(".sb-bottom-nav__label"); });
+    var was = nav.getAttribute("data-sb-fit") === "words";
+    // measured in the plain form: equal shares, the words at their own size
+    nav.removeAttribute("data-sb-fit");
+    nav.style.removeProperty("--sb-nav-size");
+    items.forEach(function (a) { a.style.removeProperty("--sb-nav-need"); });
+    var cs = getComputedStyle(nav), width = nav.clientWidth - px(cs.paddingInlineStart) - px(cs.paddingInlineEnd);
+    if (items.length < 2 || !labels.every(Boolean) || cs.display !== "grid" || width <= 0) return;   // the rail: a column
+    var n = items.length, lcs = getComputedStyle(labels[0]);
+    var drawn = px(lcs.fontSize), spacing = px(lcs.letterSpacing);
+    var scale = px(getComputedStyle(document.documentElement).fontSize) / 16 || 1;
+    var floor = Math.min(drawn, drawn / scale);   // the size at 100 % text
+    var list = labels.map(navWords);
+    var probe = document.createElement("span");
+    probe.className = "sb-fit-probe";
+    probe.style.inlineSize = "max-content";
+    probe.style.whiteSpace = "nowrap";
+    probe.style.fontFamily = lcs.fontFamily;
+    probe.style.fontStyle = lcs.fontStyle;
+    probe.style.fontVariantNumeric = lcs.fontVariantNumeric;
+    probe.style.fontWeight = getComputedStyle(document.documentElement).getPropertyValue("--sb-type-mobile-title-weight").trim() || titleWeight();
+    labels[0].appendChild(probe);
+    function widest(size) {
+      probe.style.fontSize = size + "px";
+      probe.style.letterSpacing = (spacing * size / drawn) + "px";
+      return list.map(function (ws) {
+        return ws.reduce(function (most, w) { probe.textContent = w; return Math.max(most, probe.getBoundingClientRect().width); }, 0);
+      });
+    }
+    var base = widest(drawn);
+    if (Math.max.apply(null, base) <= width / n - hyst(was)) { labels[0].removeChild(probe); return; }
+    var gap = tokenPx("--sb-space-1", 4), narrow = tokenPx("--sb-space-0-5", 2), target = tokenPx("--sb-size-target-touch", 48);
+    var size = drawn, need, total;
+    function needs(ws, side) {
+      need = ws.map(function (w) { return Math.max(Math.ceil(w) + 2 * side, target); });
+      total = need.reduce(function (a, b) { return a + b; }, 0);
+    }
+    for (;;) {
+      var ws = size === drawn ? base : widest(size);
+      needs(ws, gap);
+      if (total > width && size <= floor) needs(ws, narrow);
+      if (total <= width || size <= floor) break;
+      size = Math.max(floor, size - 0.5);
+    }
+    labels[0].removeChild(probe);
+    nav.setAttribute("data-sb-fit", "words");
+    items.forEach(function (a, i) { a.style.setProperty("--sb-nav-need", need[i] + "px"); });
+    if (size < drawn) nav.style.setProperty("--sb-nav-size", size + "px");
   }
 
   // ------------------------------------------------------------------ 3 facts line
@@ -705,7 +787,7 @@
     }],
     [".sb-chart__slots", fitSlots], [".sb-chart__diverging-head", fitHead], [".sb-top-bar", fitTopBar],
     [":is(.sb-primary-action, .sb-secondary-action, .sb-danger-action)", fitAction], [".sb-menu__item", fitMenuKeys],
-    [".sb-dialog__actions", fitDialogActions], [".sb-switch-row", fitSwitchRow]
+    [".sb-dialog__actions", fitDialogActions], [".sb-switch-row", fitSwitchRow], [".sb-bottom-nav", fitNav]
   ];
   var queue = new Set(), whole = false, frame = 0, lastKey = "";
   var ro = typeof ResizeObserver === "function" ? new ResizeObserver(function (entries) {

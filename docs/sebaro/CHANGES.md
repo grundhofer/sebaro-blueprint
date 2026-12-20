@@ -5,6 +5,70 @@ hand for someone who builds a product; the newest release stands first. Every pr
 release publishes it beside the copies, and `checks/update-copy.mjs` prints the sections between the release a copy
 had and the one it fetched. The headings are the release tags.
 
+## v4.2.0
+
+A minor release: the web parts say what the Android parts say since v4.1.0 (owner's decision of 2026-12-20, D176
+(3)). Whole words instead of a hyphen in the bottom navigation and the steps; the check summary of `sb-facts.js`
+counts checks; „Fehler:“ before the reason of a failed action in `sb-form.js`, `sb-controls.js` and `sb-feedback.js`;
+English times in 24 h; and a detail's secondary action alone stands at the start of a wide app frame's zone, as
+`SbScreen` does. New attribute values, custom properties and message keys; no renamed or removed token, class,
+attribute or signature. Web only: the Android parts are unchanged.
+
+**What to do**
+
+- Draw your screenshots anew where a page has `.sb-bottom-nav` with a long word (four or five destinations, a narrow
+  window, large text), `.sb-progress__steps` with a long or two-line step word, a failed form or action, or a check
+  summary. A test of your own that expects the old forms turns with them:
+  - a hyphenated „Einstel-lungen“ (a `span.sb-hyphenate` in a navigation word), or a step word with a hyphen;
+  - „4 bestanden“, „1 offen“ (now „4 Prüfungen bestanden“, „1 Prüfung offen“ / „4 checks passed“, „1 check open“);
+  - a failure sentence by exact text: `p.sb-form-grid__message`, `.sb-primary-action-bar__message` and
+    `.sb-feedback__message` now read „Fehler: <reason>“ / „Error: <reason>“; match a part or the whole new text;
+  - an English time of sending („Oct 24, 2026, 3:07 PM“ is now „Oct 24, 2026, 15:07“).
+- An own message table for a further language (`window.sbMessages`, D87) gives the new keys their words, else they
+  are German: `"sb-facts"` `checkCountOne` and `checkCountMany` („{n} Prüfung {state}“, „{n} Prüfungen {state}“),
+  `"sb-form"`, `"sb-controls"` and `"sb-feedback"` `error` („Fehler“; the script adds the colon).
+- A failure line your product writes itself (as the desktop starter's `ActionZone.tsx` does) gets the same form: the
+  filled glyph `error--filled-16`, then one `<span>` with `<strong>Fehler:</strong>` and the reason. The starter shows
+  it (`zone.error` in its word files). A reason of your own that already starts with „Fehler:“ loses that word in the
+  three scripts, so it is not said twice.
+- `.sb-bottom-nav` now changes its form from its width, as `.sb-progress__steps` already did: while a word does not fit
+  an equal share, sb-fit.js sets `data-sb-fit="words"`, the bar is a flex row and each item carries
+  `--sb-nav-need`. Do not style the bar's `display` or the items' `flex` yourself; a script of your own that replaces
+  the items calls `sbFit.refresh()`.
+- A web app or desktop window with a detail whose zone holds only a secondary action: from 840 px of the frame the key
+  now stands at the start of the zone, no longer at its end. Look at your wide pictures; a test that expects it at the
+  end turns around. With a state sentence beside it nothing changes.
+
+**Every web product**
+
+- Bottom navigation (with `sb-fit.js`, as `SbNavigationBar`): while every word fits whole into an equal share of the
+  bar, nothing changes. Else each item gets the room of its widest word, 4 px at each side and at least the 48 px
+  target, and the rest of the width is shared equally: „Einstellungen“ beside „Heute“ stays whole. When even that does
+  not hold the words (large text), all words of the bar are drawn a step smaller, never below their size at 100 %
+  text (12 px), and there the room at each side may drop to 2 px. Only a word that does not fit then either is still
+  hyphenated (D99 (1)). The words are measured at the current item's weight, so the bar does not change when another
+  item is chosen. At 360 px and 200 % text the four words of a bar now stand whole on one line each, at 18.5 px (were
+  24 px, „Einstel-lungen“ on two lines). The rail of an app frame (from 840 px) is unchanged. Without the script the
+  items share the width equally as before.
+- Steps (with `sb-fit.js`, as `SbSteps`, two to four steps): a done step's check is counted as the step draws it,
+  beside the word on one line or on a line of its own above it, and a word must fit its column whole. A step word that
+  would take a hyphen, or a third line with its check, now moves the steps to the form of D101 (2): every bar and check
+  stays and only the current step's word stands under the bars. Four steps with „Erinnerung“ and three steps with
+  „Gewohnheit“ at 130 % text in 360 px take that form now (they were hyphenated).
+- `sb-facts.js`, check summary (`data-sb-render="check-summary"`): „4 Prüfungen bestanden“, „1 Prüfung offen“ /
+  „4 checks passed“, „1 check open“ (was „4 bestanden“).
+- `sb-form.js`, `sb-controls.js` (`[data-sb-demo-progress]`) and `sb-feedback.js`: the sentence of a failure is glyph
+  plus word (Blueprint checklist S13), as `SbPrimaryActionBar`: the filled error glyph (was the outline one), then one
+  span with „Fehler:“ / „Error:“ in the body-strong weight before the reason, so a screen reader reads both in one go
+  („Fehler: Senden hat nicht geklappt. …“).
+- `sb-form.js`, `[data-sb-echo-time]`: the time is 24 h in every language (`hourCycle: "h23"`); English dates stay US
+  English, month before day („Oct 24, 2026, 15:07“). `sb-calendar.js` and the React `Calendar` write no time and
+  already write US English dates for „en“; nothing changes there.
+- App frame (`.sb-app-frame`, from 840 px): a secondary action alone in a pane's zone (no primary action, no state
+  sentence, no failure) stands at the start of the zone (checklist S08, as `SbScreen` since v4.1.0); beside a sentence
+  the sentence keeps the start and the key the end, as before.
+- Starter `desktop-tauri`: the failure line of its action zone reads „Fehler: <reason>“ with the filled glyph.
+
 ## v4.1.0
 
 A minor release: the parts that gave the same finding in several apps of the v4 round are fixed once, in the part

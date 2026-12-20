@@ -10,7 +10,7 @@
 //   script says so with console.error when it starts and again on a failure, and the button keeps its own label.
 //   .sb-form-result#<id>[hidden]: heading .sb-form-result__title[tabindex="-1"], a sentence, an optional summary with
 //   [data-sb-echo="<field name>"] slots (filled with the sent value as text; a select gives its option's words) and
-//   [data-sb-echo-time] (the time of sending in the form's language), the next step as a link; a link with
+//   [data-sb-echo-time] (the time of sending in the form's language, 24 h also in English), the next step as a link; a link with
 //   [data-sb-form-again] shows the empty form again.
 //   Required is the norm (D99 (3)): every field that must be filled has `required`; a field without it is voluntary
 //   and its label (a radio group: its legend) ends in <span class="sb-optional">(optional)</span>, written by the
@@ -30,7 +30,8 @@
 //   4xx: the server found a field error: the script steps aside and submits natively; the server renders the page
 //        with the errors at the fields
 //   network failure or 5xx: data-sb-state="retry", the label of data-sb-retry, the reason as a sentence after the
-//        error glyph before the button; every field keeps its value. No toast, no tinted box
+//        filled error glyph and the word „Fehler:“ (S13, D176 (3)) before the button; every field keeps its value. No
+//        toast, no tinted box
 // Demo pages without a server: data-sb-demo="ok" | "fail" on the form answers without a request ("fail" fails once,
 // then succeeds), like [data-sb-demo-progress] in sb-controls.js.
 // Messages follow the language of the form (closest [lang], else <html lang>): German default, English built in;
@@ -38,13 +39,13 @@
 (function () {
   var MESSAGES = {
     de: {
-      busy: "Wird gesendet …", done: "Gesendet",
+      busy: "Wird gesendet …", done: "Gesendet", error: "Fehler",
       failed: "Senden hat nicht geklappt. Deine Eingaben sind noch da.",
       offline: "Keine Verbindung. Deine Eingaben sind noch da; versuch es gleich noch einmal.",
       missing: "{field} fehlt."
     },
     en: {
-      busy: "Sending …", done: "Sent",
+      busy: "Sending …", done: "Sent", error: "Error",
       failed: "Sending did not work. Your entries are still here.",
       offline: "No connection. Your entries are still here; try again in a moment.",
       missing: "{field} is missing."
@@ -70,6 +71,17 @@
     var use = document.createElementNS(ns, "use");
     use.setAttribute("href", href); svg.appendChild(use);
     return svg;
+  }
+  // S13 (D176 (3), as SbPrimaryActionBar): the sentence of a failure is glyph plus word: the filled error glyph, then
+  // one span with „Fehler:“ in the strong weight before the reason, so a screen reader reads both in one go. A reason
+  // that already starts with the word drops it
+  function failure(el, reason) {
+    var word = t(el, "error"), span = document.createElement("span"), strong = document.createElement("strong");
+    if (reason.indexOf(word + ":") === 0) reason = reason.slice(word.length + 1).replace(/^\s+/, "");
+    strong.textContent = word + ":";
+    span.appendChild(strong);
+    span.appendChild(document.createTextNode(" " + reason));
+    return [icon("#error--filled-16", "sb-icon sb-icon--16"), span];
   }
   function dwell() {
     var v = getComputedStyle(document.documentElement).getPropertyValue("--sb-x-sebaro-primary-action-done-dwell").trim();
@@ -115,8 +127,7 @@
     p.label.textContent = retry(form, p);
     if (p.message) {
       p.message.textContent = "";
-      p.message.appendChild(icon("#error--16", "sb-icon sb-icon--16"));
-      p.message.appendChild(document.createTextNode(t(form, key)));
+      failure(form, t(form, key)).forEach(function (n) { p.message.appendChild(n); });
     }
   }
   function echo(form, result) {
@@ -128,8 +139,11 @@
     });
     result.querySelectorAll("[data-sb-echo-time]").forEach(function (slot) {
       var now = new Date();
-      try { slot.textContent = nbsp(new Intl.DateTimeFormat(lang(slot), { dateStyle: "medium", timeStyle: "short" }).format(now)); }
-      catch (e) { slot.textContent = now.toLocaleString(); }
+      // 24 h in every language (D176 (3)): Intl's „en“ would write „3:12 PM“; the date stays the language's own (US
+      // English „Oct 24, 2026“)
+      var options = { dateStyle: "medium", timeStyle: "short", hourCycle: "h23" };
+      try { slot.textContent = nbsp(new Intl.DateTimeFormat(lang(slot), options).format(now)); }
+      catch (e) { slot.textContent = now.toLocaleString(undefined, { hourCycle: "h23" }); }
       if (slot.tagName === "TIME") slot.setAttribute("datetime", now.toISOString());
     });
   }
