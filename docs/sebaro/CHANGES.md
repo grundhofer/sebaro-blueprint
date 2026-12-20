@@ -5,6 +5,113 @@ hand for someone who builds a product; the newest release stands first. Every pr
 release publishes it beside the copies, and `checks/update-copy.mjs` prints the sections between the release a copy
 had and the one it fetched. The headings are the release tags.
 
+## v4.1.0
+
+A minor release: the parts that gave the same finding in several apps of the v4 round are fixed once, in the part
+(owner's decision of 2026-12-19, D175 (1)). Whole words in the bottom navigation, the steps and a list row; a notice
+for an empty widget and a unit that stays beside its number; „Fehler:“ before the reason of a failed action; the check
+summary counts checks; US English dates; only the camera's picture is dark, its permission stands at the start; a
+secondary action alone stands at the start when wide. New functions, a new layout and a new `SbMessages` field with a
+default; no renamed or removed token, class or signature. Android only: the web parts are unchanged.
+
+**What to do**
+
+- Draw your render and store pictures anew where a screen has `SbNavigationBar` with a long word (four or five
+  destinations, or any bar at large text), `SbSteps` with a long or two-line step word, or `SbListRow` with a status,
+  value, trail, menu or chevron beside a long name. A test of your own that expects the old forms (a hyphenated
+  „Einstel-lungen“, a word under each step, the status beside the name) turns with it.
+- `SbNavigationBar` now chooses its form from its width (a `BoxWithConstraints`), as `SbSteps` already did: it can no
+  longer stand in a parent that asks for intrinsic sizes (`Modifier.width(IntrinsicSize.Min)` and the like). No part
+  of sebaro does that; an app of its own that does gets an exception at the first layout.
+- Widget: a small or medium widget whose thing is gone or not chosen yet („Gelöscht“, „Noch leer“) builds its views
+  with the new `sbWidgetSmallNotice(context, word, sentence, description, onPress, options)` or
+  `sbWidgetMediumNotice(context, title, word, sentence, description, onPress, options)` instead of `sbWidgetSmall` with
+  an empty number and the word as its unit. Keep the word short (one or two words) and the sentence a short
+  instruction („Termin wählen“ / „Pick an event“); the long form goes into `description`. Draw the notice in your
+  widget test at font scale 1.3 and in the smallest 2 × 1 cell (110 × 40 dp).
+- Look at your widget pictures with a long number and a unit (a balance, a duration „7 h 30“ „min“): the unit now
+  stays and the number shrinks beside it. Draw them anew.
+- Look at the pictures of each failed primary action: its sentence starts with „Fehler:“ / „Error:“ beside the filled
+  error glyph and may take one more line at large text. A test of your own that looks for the sentence with exact text
+  (`hasText(reason)` without `substring = true`) finds „Fehler: <reason>“ now; match a part or the whole new text.
+- A sentence of your own that already starts with „Fehler: …“ in `SbActionState.Failed(reason, …)` drops that word.
+- English: dates of the English table are US English now. A test or a stored expectation of your own with
+  „21 November 2026“, „21 Oct“ or „24 Oct 2026“ turns to „November 21, 2026“, „Oct 21“, „Oct 24, 2026“. Your own
+  English date strings follow the same order (month before day; 24 h times stay).
+- An own `SbMessages` table for a further language gives `checkCount` its words (the default is German).
+- A camera app (`SbCameraFrame`): the frame now draws only its preview dark. Draw your camera's render and store
+  pictures anew in the light mode: top bar, flash, finder's state, the pages taken, the action and the question
+  „Scan sichern?“ are light there now.
+- A camera screen of your own (a magnifier, a code reader without `SbCameraFrame`): do not put the whole screen into
+  `SbDarkArea` any more. Wrap only the live preview and a still picture taken from it, on the dark ground
+  (`SbDarkArea { Box(Modifier.fillMaxSize().background(SebaroTheme.colors.bg)) { … } }`); an error or hint in the
+  picture's place („Kamera nicht verfügbar“, the permission) and the bars around it follow the app's mode. A test of
+  your own that expects the camera dark in the light mode turns around. The full-screen page view (`SbPageView` on
+  its own screen) stays in `SbDarkArea` as before.
+- A screen with `SbScreen(secondaryAction = …)` and no `primaryAction`: from 640 dp of width the key now stands at
+  the start of the bottom block, no longer at its end. Look at your wide and landscape pictures; a test that expects
+  it at the end turns around. With `statusText` beside it nothing changes.
+
+**Every Android app**
+
+- `SbNavigationBar`: while every word fits whole into an equal share of the width, nothing changes. Else each item
+  gets the room of its widest word, 4 dp at each side and at least the 48 dp target, and the rest of the width is
+  shared equally: „Einstellungen“ beside „Heute“ stays whole with five items at font scale 1.0. When even that does
+  not hold the words (a large font scale), all words of the bar are drawn a step smaller, never below their size at
+  font scale 1.0 (12 dp), and there the room at each side may drop to 2 dp. Only a word that does not fit then either
+  is still hyphenated (D99 (1)). The words are measured at the current item's weight, so the bar does not change
+  when another item is chosen. TalkBack reads every word as before.
+- `SbSteps` (two to four steps): a done step's check is counted as the segment draws it, beside the word or on a line
+  of its own above it, and a word must fit its column whole. A step word that would take a hyphen („Willkom-men“),
+  or a third line with its check, now moves the steps to the form of D101 (2): every bar and check stays and only the
+  current step's word stands under the bars, start-aligned. Four steps with „Erinnerung“ at font scale 1.3 and three
+  steps with „Gewohnheit“ at 1.3 take that form now.
+- `SbListRow`: the end part (a status, a value, a trail, the menu or the chevron) goes under the name as soon as the
+  widest word of the title, meta or text no longer fits beside it, not only when fewer than about six characters are
+  left: „Familienordner“ with „Missing“ at font scale 2.0 no longer breaks into „Familienordne“ / „r“.
+- `SbPrimaryActionBar`, and with it `SbScreen(primaryAction)`: the sentence of a failure is glyph plus word (Blueprint
+  checklist S13): the filled error glyph (was the outline one) and „Fehler:“ / „Error:“ in the strong weight before the
+  reason, one text for TalkBack („Fehler: Der QR-Code ließ sich nicht sichern. …“), as a callout of one sentence. The
+  word is `SbMessages.calloutError`.
+- `SbClaimRows`: the check summary counts checks, not claims: „4 Prüfungen bestanden“, „1 Prüfung offen“ / „4 checks
+  passed“, „1 check open“ (was „4 bestanden“ under ten claims). New word `SbMessages.checkCount(count, formatted,
+  state)`, with a default, so an own table built with the constructor still compiles.
+- `SbMessages.En` writes US English dates, month before day, in every form: `shortDate` „Sep 28“ (was „28 Sep“),
+  `dayDate` „Wednesday, Oct 21“ (was „Wednesday, 21 Oct“), `dayDateWithYear` „Saturday, November 21, 2026“ (was
+  „Saturday, 21 November 2026“), with it `weekFrom` „from Sep 28“; month and day stay joined by U+00A0. `sbPlainDate`
+  for every language but German: „Oct 24, 2026“ (was „24 Oct 2026“), plain spaces, so a document's default title or a
+  file name made from it reads the new way from the update on; names made before stay as they are. German and the
+  24 h `timeOfDay` stay.
+- Pack `widget`: new layout `res/layout/sb_widget_notice.xml` and the functions `sbWidgetSmallNotice` and
+  `sbWidgetMediumNotice` (each with `widthDp`/`heightDp` and with the launcher's `options`). The word stands flush with
+  the sentence (the old unit stood 4 dp in), and the sentence stays also above 100 % font size and wraps. What gives
+  way in a cell too small, in this order: the text scale back towards 100 % as far as the sentence needs it, then the
+  word (at 130 % in the medium 250 × 110 dp cell; the description still names it), then the end of the sentence
+  („…“). The fit measures both texts in sebaro Sans and in the system's font, the wider one counts.
+- `sbWidgetSmall`, `sbWidgetMedium`: a number too wide with its unit shrinks beside the unit, down to the unit's size,
+  before the unit goes. „7 h 30“ keeps its „min“ in a phone's 2 × 1 cell, „−860,47“ its „€“ in 130 dp. Only when the
+  number at the unit's size still leaves no room the unit goes and the number alone shrinks to 14 dp, as before.
+  Above 100 % the small widget still drops its sentence and the medium one its list (D106 (10)).
+- `SbCameraFrame`: only the preview (with the found page's outline) lies in `SbDarkArea`, on the dark mode's ground;
+  everything else follows the app's mode, also „Kamera nicht verfügbar“ with its hint, details and action (checklist
+  S07). In the dark mode nothing changes.
+- `SbCameraFrame`, permission not asked or denied: the sentence and „Aus Galerie importieren“ stand at the start
+  and the top of the preview's place, 16 dp in, the sentence start-aligned; they were centred both ways (checklist
+  S08). The primary action is unchanged.
+- `SbScreen` with a secondary action and no primary action: from 640 dp the key (232 dp wide) stands at the start
+  of the bottom block; with a `statusText` the sentence keeps the start and the key the end, as before (checklist
+  S08). Below 640 dp nothing changes.
+- Pack `templates`: the English samples write US dates („Saturday, October 10“, „October 24“, „Since March 3, 2026“,
+  „Oct 20, 2026“ in the about head).
+- Starter `android-compose`: its recipe `CAMERA.md` says „Dark only for the picture“ instead of „Always dark“, and
+  `WIDGET.md` names the notice.
+
+**Every web product**
+
+- Nothing changes. The web parts keep their forms: `sb-bottom-nav__label` and the web steps still hyphenate an
+  overlong word (D101 (9)), the check summary of `sb-facts.js` still reads „4 bestanden“, the failure sentence of
+  `sb-form.js` has no status word, and English times still follow `Intl` for „en“ (12 h).
+
 ## v4.0.0
 
 A major release: the primary action is the last of its group, and a retry names its thing (owner's decision of

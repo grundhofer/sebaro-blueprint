@@ -10,6 +10,28 @@ Regeln, geänderte Werte und neue Seiten; **Korrektur** für Wortlaut, Beispiele
 
 ## Unveröffentlicht
 
+## 5.2.0 · 2026-12-20
+
+- Geändert (Foundry v4.1.0, Entscheidungen des Inhabers 2026-12-19 und 2026-12-20): MOB-12, TXT-04, AKT-05, BEL-05.
+  Die Seiten beschreiben, was die Bausteine seit v4.1.0 tun:
+  - Kamera: Dunkel sind nur die Vorschau, ein Standbild daraus und die Seitenansicht im Vollbild; Leisten, Fehler,
+    Hinweise und Knöpfe folgen Hell und Dunkel (MOB-12, `camera-and-photos.md`, `mobile.md`). Vorher: Kamera immer
+    dunkel.
+  - Englische Daten wie in den USA: „Sep 28“, „Wednesday, Oct 21“ statt „28 Sep“, „Wednesday, 21 Oct“ (TXT-04).
+  - Fehlerzeile über der Hauptaktion: Glyphe und „Fehler:“ vor dem Grund (AKT-05, `primary-action.md`).
+  - Prüfsumme: „4 Prüfungen bestanden“ / „4 checks passed“ statt „4 bestanden“ (BEL-05, `check-summary.md`).
+  - Untere Navigation: kein Trennstrich mehr; jedes Ziel bekommt den Platz seines breitesten Worts, bei großer
+    Schrift werden die Wörter der Leiste kleiner, nie kleiner als bei Schrift 1,0; getrennt wird nur als letzter
+    Ausweg (`bottom-navigation.md`).
+  - Schritte: kein Trennstrich mitten im Wort; der Haken zählt beim Messen mit; passt ein Wort nicht, steht nur das
+    Wort des aktuellen Schritts unter den Balken (`steps.md`).
+  - App-Rahmen: Eine Nebenaktion ohne Hauptaktion steht breit am Anfang der Aktionszone (`app-frame.md`).
+  - Widget: Hinweis-Zustand mit Wort und Anleitung bündig, die Anleitung bleibt bei großer Schrift; eine zu breite
+    Zahl schrumpft neben ihrer Einheit, die Einheit bleibt (`home-screen-widget.md`).
+  - Im Web bleiben Navigation, Schritte, Prüfsumme, Fehlerzeile und Nebenaktion bis Foundry v4.2.0 wie vorher; die
+    Seiten sagen es.
+- Website: die sebaro-Kopie `docs/sebaro/` steht auf Foundry v4.1.0 (vorher v4.0.0). Die Web-Teile sind unverändert.
+
 ## 5.1.0 · 2026-12-19
 
 - Geändert (Entscheidung des Inhabers 2026-12-19): TXT-03, AKT-06, ZEI-13, DAT-13, DAT-14. Vier Erlaubnisse:

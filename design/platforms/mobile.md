@@ -28,5 +28,5 @@ What holds for a phone app beyond the core rules and the view types.
 
 ## Camera
 
-- A page camera and the full-screen page view are always dark:
-  [camera-and-photos](../parts/camera-and-photos.md). [MOB-12]
+- Only a page camera's preview and stills and the full-screen page view are dark; bars, errors, hints and keys
+  follow the mode: [camera-and-photos](../parts/camera-and-photos.md). [MOB-12]

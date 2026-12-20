@@ -31,7 +31,7 @@ finding and image processing stay the app's.
 
 - Draw the person's photo unchanged, no filter, no text on it. Put the screen of `SbPageView` into `SbDarkArea`
   yourself. The camera gets at most five outlines a second. [BIL-08, MOB-12]
-- Camera and full-screen page view always take the dark mode's values; a page view in a pane follows the mode.
-  Never a list or a form in the dark area. [MOB-12]
+- Dark only: preview, stills and full-screen page view; bars, errors, hints, keys and a pane's page view follow
+  the mode. Never a list or a form in the dark area. [MOB-12]
 - Never a round shutter without a word; no flash, sound or pulse on capture. [MOB-12]
 - A screen reader hears the page's name, never a guessed description. [BIL-08]

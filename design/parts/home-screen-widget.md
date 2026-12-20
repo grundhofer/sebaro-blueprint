@@ -1,6 +1,6 @@
 # Home-screen widget
 
-Android only · `sbWidgetSmall`, `sbWidgetMedium`
+Android only · `sbWidgetSmall`, `sbWidgetMedium`, `sbWidgetSmallNotice`, `sbWidgetMediumNotice`
 
 Shows one thing of an app on the phone's home screen. There is nothing to edit in it.
 
@@ -19,6 +19,11 @@ Shows one thing of an app on the phone's home screen. There is nothing to edit i
 - Large text: the widget keeps its cells, and the text grows up to 125 % and stops. Above 100 % the small widget
   drops its sentence and the medium one its list. In a cell smaller than the content the rows go first, from the
   last one up, then the sentence.
+- A number too wide for its cell shrinks beside its unit, down to the unit's size; the unit stays. Only then does
+  the unit go.
+- Notice, when the thing is gone or not chosen yet: a short word and an instruction, flush („Noch leer“, „Termin
+  wählen“). The instruction stays at large text and wraps. In a cell too small, first the text scale goes back
+  towards 100 %, then the word goes, then the instruction ends in „…“.
 - One description for screen readers names everything, also what was dropped. The app shows it all.
 
 ## Rules
