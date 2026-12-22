@@ -55,7 +55,7 @@
 .g-daten-dot { display: inline-block; inline-size: 10px; block-size: 10px; border-radius: var(--sb-radius-pill); background: var(--sb-color-success); vertical-align: middle; }
 
 
-/* ------------------------------------------------------------------ code tones under the code block (FAR-11) */
+/* ------------------------------------------------------------------ code tones under the code block (TXT-08) */
 .g-daten-tones { margin-block-start: var(--sb-space-4); }
 .g-daten-tones li { grid-template-columns: 6rem minmax(0, 1fr); }
 @container g-daten-samples (width < 22em) { .g-daten-tones li { grid-template-columns: minmax(0, 1fr); gap: 0; } }

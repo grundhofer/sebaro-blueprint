@@ -13,7 +13,7 @@
 .g-footer code { font-size: 0.875em; }
 /* a flex item takes its longest word as its minimum; the version line wraps instead */
 .g-footer > p { min-inline-size: 0; }
-/* NAV-07 order is lockup, navigation, theme button (no language switch: the guide is German only). Lockup plus
+/* NAV-06 order is lockup, navigation, theme button (no language switch: the guide is German only). Lockup plus
  * "Blueprint" (206 px in dark) and the button (163 px) need 409 px with the gutters; on narrower pages the button label
  * wraps onto two lines instead of pushing the page sideways. At 6.5rem the header keeps one row down to 360 px; at
  * 320 px the button goes under the lockup (measured 320 to 440 px, light and dark). */

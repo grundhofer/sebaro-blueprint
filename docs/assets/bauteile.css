@@ -40,7 +40,7 @@
 .g-bauteile-state > .demo-view-frame--520 { max-inline-size: min(100%, 520px); }
 .g-bauteile-state > .demo-window-frame--narrow { max-inline-size: min(100%, 680px); }
 
-/* one frame = one view: holds at most one lime primary action */
+/* one frame = one view: holds at most one main action */
 .g-bauteile-frame { box-sizing: border-box; max-inline-size: 100%; }
 .g-bauteile-state--wide > .g-bauteile-frame, .g-bauteile-state--full > .g-bauteile-frame { inline-size: 100%; }
 .g-bauteile-flat.sb-section { padding-block: var(--sb-space-2); border: 0; }

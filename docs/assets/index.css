@@ -1,6 +1,6 @@
 /* index.css: start page of the guide. Token-only, classes g-index-* and g-kern-* (the core rules, guide:kern). */
 
-/* the 31 core rules: the intro of design/KERN.de.md, then each of its sections with one numbered list */
+/* the core rules: the intro of design/KERN.de.md, then each of its sections with one numbered list */
 .g-kern-all, .g-kern-all + .sb-section { border-block-start: var(--sb-border-width-hairline) solid var(--sb-color-border); }
 .g-kern-all { padding-block-start: var(--sb-spacing-section); }
 .g-kern__intro { margin: 0; max-inline-size: 42em; color: var(--sb-color-text-muted); }

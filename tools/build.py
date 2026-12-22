@@ -14,7 +14,7 @@ Pages in docs/*.html are hand-written. Shared parts sit between marker comments 
                                                                docs/sebaro-product/sign/tile[-small].svg
     <!-- guide:tile id="tagwerk" form="sign" --> … <!-- /guide:tile -->   sign-<id>.svg there, the bare sign
                                                                (currentColor) the start shows
-    <!-- guide:kern -->            … <!-- /guide:kern -->      index.html: the 31 core rules from design/KERN.de.md
+    <!-- guide:kern -->            … <!-- /guide:kern -->      index.html: the core rules from design/KERN.de.md
 
 Markers may nest at any depth: open and close markers are paired with a stack, and markers inside generated output
 are filled as well. An unclosed or crossed marker stops the build.
@@ -64,7 +64,7 @@ OG_MISSING: list[str] = []               # pages whose snippet is missing (build
 
 # file, label, icon (sprite id), one line for llms.txt
 PAGES = [
-    ("index.html", "Start", "home", "Einstieg: was sebaro ist, die 31 Kernregeln auf Deutsch, was je Produktart dazukommt"),
+    ("index.html", "Start", "home", "Einstieg: was sebaro ist, die Kernregeln auf Deutsch, was je Produktart dazukommt"),
     ("bauteile.html", "Bauteile", "copy", "Alle Komponenten mit Zuständen und Markup"),
     ("daten.html", "Daten", "chart-bar", "Jede Datenart einmal dargestellt: Text, Zahlen, Zeit, Status, Listen, Tabellen, Diagramme, Code …"),
 ]
@@ -74,12 +74,12 @@ PAGES = [
 _BLOB = f"{REPO_URL}/blob/main/"
 _HOME = ("Zur Startseite", "index.html")
 MOVED = [
-    ("regeln.html", "Regeln", "Die 31 Kernregeln stehen auf der Startseite. Den ganzen Katalog mit Begründung und "
-     "Prüfung jeder Regel findest du in rules/rules.json.",
-     [("Die 31 Kernregeln", "index.html#kern"), ("rules/rules.json", _BLOB + "rules/rules.json"), _HOME]),
+    ("regeln.html", "Regeln", "Die Kernregeln stehen auf der Startseite. Den ganzen Katalog mit dem Grund jeder "
+     "Regel findest du in rules/rules.json.",
+     [("Die Kernregeln", "index.html#kern"), ("rules/rules.json", _BLOB + "rules/rules.json"), _HOME]),
     ("grundlagen.html", "Grundlagen", "Farben, Schrift, Raum und Form kommen als Tokens aus der sebaro-Kopie in "
      "deinem Projekt. Was du davon im Kopf haben musst, sagen die Kernregeln auf der Startseite.",
-     [("Die 31 Kernregeln", "index.html#kern"), _HOME]),
+     [("Die Kernregeln", "index.html#kern"), _HOME]),
     ("plattformen.html", "Plattformen", "Was für eine Produktart über die Kernregeln hinaus gilt, steht auf der "
      "Startseite. Baupläne und Startvorlagen liegen in der privaten Werkstatt.",
      [("Produktarten", "index.html#produktarten"), _HOME]),
@@ -87,13 +87,13 @@ MOVED = [
      [("Website", _BLOB + "design/platforms/website.md"), ("Web-App", _BLOB + "design/platforms/webapp.md"), _HOME]),
     ("app.html", "App", "Was für Handy-Apps über die Kernregeln hinaus gilt, steht auf einer Seite.",
      [("Handy-App", _BLOB + "design/platforms/mobile.md"), _HOME]),
-    ("ios.html", "iOS", "sebaro baut zurzeit keine iOS-App. Die Regeln für iOS (MOB-05 bis MOB-08) sind geparkt und "
-     "gelten erst wieder, wenn iOS zurückkommt.", [("rules/rules.json", _BLOB + "rules/rules.json"), _HOME]),
+    ("ios.html", "iOS", "sebaro baut zurzeit keine iOS-App. Kommt iOS zurück, "
+     "gelten die Kernregeln auch dort.", [("Die Kernregeln", "index.html#kern"), _HOME]),
     ("desktop.html", "Desktop", "Was für Desktop-Apps über die Kernregeln hinaus gilt, steht auf einer Seite.",
      [("Desktop-App", _BLOB + "design/platforms/desktop.md"), _HOME]),
     ("gedanken.html", "Gedanken", "Was gilt, sagen die Kernregeln auf der Startseite. Was sich wann geändert hat, "
      "steht im Änderungsprotokoll.",
-     [("Die 31 Kernregeln", "index.html#kern"), ("Änderungsprotokoll", _BLOB + "CHANGELOG.md"), _HOME]),
+     [("Die Kernregeln", "index.html#kern"), ("Änderungsprotokoll", _BLOB + "CHANGELOG.md"), _HOME]),
     ("ausblick.html", "Ausblick", "Was sich geändert hat, steht im Änderungsprotokoll.",
      [("Änderungsprotokoll", _BLOB + "CHANGELOG.md"), _HOME]),
 ]
@@ -105,7 +105,7 @@ def esc(s: str) -> str:
 
 # Characters the shipped font subsets do not contain: rendering them would pull in a system font.
 # The sources keep the exact characters; the HTML gets words or icons instead. Key glyphs (⌘ ⇧ ⌥ ⌃ ↩ ⎋ ⌫
-# ⇥) are real characters of sebaro Sans/Mono and stay. Arrows in prose stay icons (ICO-06).
+# ⇥) are real characters of sebaro Sans/Mono and stay. Arrows in prose stay icons (ICO-03).
 GLYPH_WORDS = {"≥": "ab", "≤": "bis", "Δ": "Delta-", "↗": "U+2197"}
 GLYPH_ICONS = {"→": ("arrow-right--16", "zu"), "←": ("arrow-left--16", "links"), "↑": ("arrow-up--16", "hoch"),
                "↓": ("arrow-down--16", "runter")}
@@ -269,7 +269,7 @@ def block_head(_attrs: dict) -> str:
         '<link rel="icon" href="sebaro-product/web/favicon.ico" sizes="32x32">',
         '<link rel="icon" href="sebaro-product/web/icon.svg" type="image/svg+xml">',
         '<script defer src="sebaro/js/theme-button.js"></script>',
-        # the footer choice „Farbton: Kühl · Warm“; paper is always light (theme-init.js applies a
+        # the footer choice of the checked-in copy (goes with its next update); paper is always light (theme-init.js applies a
         # stored tone before first paint)
         '<script defer src="sebaro/js/sb-tone.js"></script>',
         '<script defer src="sebaro/js/sb-print.js"></script>',
@@ -311,7 +311,7 @@ def block_header(attrs: dict) -> str:
         # at 200 % text on 320 px „Blueprint“ goes under „sebaro“ instead of pushing the page sideways
         '    <span class="g-header__name"><span class="sb-wordmark">sebaro</span><span class="g-header__suffix">Blueprint</span></span>',
         '  </a>',
-        # NAV-07: DOM order lockup, navigation, language, theme button; the guide is German only, so no language switch
+        # NAV-06: DOM order lockup, navigation, language, theme button; the guide is German only, so no language switch
         '  <div class="sb-site-header__links">',
         '    <nav class="sb-site-nav g-nav" aria-label="Hauptmenü">',
         "      " + " ".join(links),
@@ -347,7 +347,7 @@ def block_footer(_attrs: dict) -> str:
         f'    <li><a href="{REPO_URL}">GitHub{icon("external-link--16")}</a></li>',
         f'    <li><a href="{REPO_URL}/blob/main/AGENTS.md">Für Agenten{icon("external-link--16")}</a></li>',
         '  </ul>',
-        # websites put „Farbton“ in the footer under „Darstellung“ (sb-tone.js shows the hidden group). The
+        # the tone choice of the checked-in copy (goes with its next update; sb-tone.js shows the hidden group). The
         # <form> keeps these radios a group of their own: examples on bauteile.html carry name="sb-tone" too.
         '  <section class="sb-site-footer__display" aria-labelledby="g-footer-display-h" data-sb-tone-choice hidden>',
         '    <h2 id="g-footer-display-h">Darstellung</h2>',
@@ -369,14 +369,14 @@ def block_footer(_attrs: dict) -> str:
 
 # ------------------------------------------------------------------ the core rules (guide:kern)
 
-# TXT-04 (core rule 26): a number and its unit stay on one line; KERN.de.md writes a plain space, the page U+00A0
+# TXT-04 (core rule 21): a number and its unit stay on one line; KERN.de.md writes a plain space, the page U+00A0
 _UNIT = re.compile(r"(\d) ((?:px|dp|ms|s|%|€)(?!\w))")
 _SLUG = str.maketrans({"ä": "ae", "ö": "oe", "ü": "ue", "ß": "ss"})
 
 
 def _kern_inline(s: str) -> str:
     """One paragraph of KERN.de.md as HTML: `code` as inline code (a file name breaks after - . _ /), a markdown link
-    [text](file) as a link to that file on GitHub with the external-link icon (LNK-02), the rest through text()."""
+    [text](file) as a link to that file on GitHub with the external-link icon (LNK-01), the rest through text()."""
     out, pos = [], 0
     for m in re.finditer(r"`([^`]+)`|\[([^\]]+)\]\(([^)\s]+)\)", s):
         out.append(text(s[pos:m.start()]))
@@ -394,7 +394,7 @@ def _kern_inline(s: str) -> str:
 
 def kern_doc() -> tuple[list[str], list[tuple[str, list[dict]]]]:
     """(intro paragraphs, [(section heading, [rule])]) of KERN.de.md; a rule is {"n", "text", "items"}: its number, its
-    text with the bracketed references at the end, and the lines of its nested list (rule 30). The # title is left
+    text with the bracketed references at the end, and the lines of its nested list (rule 23). The # title is left
     out: the page has its own <h1>."""
     intro: list[list[str]] = [[]]
     sections: list[tuple[str, list[dict]]] = []
@@ -544,13 +544,13 @@ def moved_page(name: str, sentences: str, links: list[tuple[str, str]]) -> str:
 
 def llms_txt() -> str:
     lines = ["# sebaro Blueprint", "",
-             "> The design guide of every sebaro app, website, web app, desktop app and browser extension: the 31 core "
+             "> The design guide of every sebaro app, website, web app, desktop app and browser extension: the core "
              "rules, the view types, one concept page per part, the rules per platform type, components and data "
              "display. German UI language (du). Technology plans and starters live in the private workshop.", "",
              f"Machine-readable rules: {SITE_URL}rules.json · Agent entry: {REPO_URL}/blob/main/AGENTS.md", "",
              "## Building a product", "",
              f"- [Core rules]({REPO_URL}/blob/main/design/KERN.md) and [view types]({REPO_URL}/blob/main/design/views.md): "
-             "the 31 rules and 21 view types to read before any UI work",
+             "the core rules and 21 view types to read before any UI work",
              f"- [Platform types]({REPO_URL}/tree/main/design/platforms): what holds for a phone app, a website, a web "
              "app, a desktop app or a browser extension beyond the core rules",
              f"- [Parts]({REPO_URL}/tree/main/design/parts): one concept page per part",
