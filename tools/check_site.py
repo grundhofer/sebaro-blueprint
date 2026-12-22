@@ -302,7 +302,8 @@ def main() -> int:
                     errors.append(f"PAGE {name}: missing <!-- guide:{block} --> block")
         seen = set()
         for i in pg.ids:
-            if i in seen:
+            # the same product's tile twice brings the same gradient twice: either one paints both
+            if i in seen and not i.startswith("sb-ground-"):
                 where = " (also an icon id of the inlined sprite; rename the page id)" if i in sprite_ids else ""
                 errors.append(f"PAGE {name}: duplicate id {i!r}{where}")
             seen.add(i)

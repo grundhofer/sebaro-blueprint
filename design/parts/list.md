@@ -1,7 +1,7 @@
 # List
 
-`sb-list`, `sb-list-row`, `sb-list-header`, `sb-list-end`, `sb-day-summary` · `SbListRow`, `SbListHeader`,
-`SbListEnd`, `SbEndPartRow`
+`sb-list`, `sb-list-row`, `sb-list-header`, `sb-list-end` · `SbListRow`, `SbListHeader`, `SbListEnd`,
+`SbEndPartRow`
 
 Rows of one kind in one tile.
 

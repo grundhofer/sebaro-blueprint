@@ -1,15 +1,15 @@
 # Range
 
-`sb-range` · React `Range` · `SbSlider`; two thumbs: Material `RangeSlider` with `SbControlColors.slider()`
+Android only · `SbSlider`; two thumbs: Material `RangeSlider` with `SbControlColors.slider()`
 
 A value, or a span between two values, on a continuous scale or in steps.
 
 ## States
 
-- Rest: the rail in `track`, the chosen part and the round thumb in `place-fill`.
+- Rest: the rail in `track`, the chosen part and the round thumb in `place-fill`. `RangeSlider` keeps the platform's
+  bars.
 - The focus ring stands on the thumb.
 - Disabled: rail, fill and thumb in `border`, the label in `text-muted`.
-- Forced colours: the rail in the text colour, the chosen part in the highlight colour.
 
 ## Behaviour
 
@@ -20,10 +20,9 @@ A value, or a span between two values, on a continuous scale or in steps.
 - Work too heavy for every value, such as a new picture, waits for the end of a drag.
 - A span has two thumbs, named „Beginn“ and „Ende“; each reads its value with the unit.
 - The track is 48 high as a target.
-- On Android the thumb is the platform's bar instead of a ring, in the same colours, and there are no tick marks.
+- There are no tick marks.
 
 ## Rules
 
 - The chosen part is `place-fill`, never `primary-action` or the app colour. [K3]
 - The value always stands as text beside the control.
-- On the web the thumb is round. [K9]

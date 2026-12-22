@@ -1,14 +1,13 @@
 # Form result
 
-`sb-form-result`, `sb-form-grid__message`, `sb-form-grid--measure` · web only
+`sb-form-grid__message`, `sb-form-grid--measure` · web only
 
-A website form whose result takes its place after sending, for a contact form or a sign-up. A form in an app view
+A website form and the page that shows its result, for a contact form or a sign-up. A form in an app view
 saves through the main action at the bottom instead.
 
 ## States
 
-- Sending: the submit button shows its own progress and reads „Wird gesendet …“, then for a moment the check and
-  „Gesendet“.
+- Sending: the submit button shows its own progress and reads „Wird gesendet …“.
 - Result: a heading of success glyph and word („Nachricht gesendet“), one sentence on what happens now, optionally a
   summary of what was sent, and the next step as a text link („Noch eine Nachricht schreiben“).
 - Missing entry: under each empty required field „<Beschriftung> fehlt.“; focus moves to the first of them.
@@ -18,9 +17,8 @@ saves through the main action at the bottom instead.
 
 ## Behaviour
 
-- The result replaces the form at the same place and its heading takes focus. Nothing can be sent twice.
-- Server first: the form posts, and the server answers with a page that shows the result. So the result survives a
-  reload, and the pattern works without scripts.
+- The form posts, and the server answers with a page that shows the result. So the result survives a reload, nothing
+  is sent twice, and the pattern works without scripts.
 - While required fields are empty the submit button waits with its words („Erst Nachricht schreiben“); a press then
   sends nothing, marks the empty fields and leads to the first. Without scripts it is an ordinary button.
 - On a page the form keeps the reading measure.

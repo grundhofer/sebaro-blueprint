@@ -14,7 +14,7 @@ Running text: an article, a help page, rendered Markdown. Rows of a list are not
   marker's place.
 - A bare table looks like the table part. The renderer wraps it in a named, focusable region, so it scrolls by
   keyboard when it is wider than the column.
-- Jump target: the block that a link inside the page jumps to carries a 3 px `accent` line before its text
+- Jump target: the block that a link inside the page jumps to carries a 2 px `accent` line before its text
   until the next key or press. The text does not move. A code block gets no line.
 - Markdown footnotes become the system's footnotes only where the product's renderer supports them: the digit
   leads to its note and puts focus there, the back link returns focus to the digit. Otherwise a text has none.

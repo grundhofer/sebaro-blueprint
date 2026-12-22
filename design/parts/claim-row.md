@@ -1,9 +1,8 @@
 # Claim row and check list
 
-`sb-claims-block`, `sb-claim-rows`, `sb-claim-row`, `sb-check-summary`, `sb-check-list`, `sb-stale-notice`,
-`sb-facts-closing` · `SbClaimRows`, `SbClaimRow`, `SbCheckList`, `SbStaleNotice`
+Android only · `SbClaimRows`, `SbClaimRow`, `SbCheckList`, `SbStaleNotice`
 
-The full form of a product's facts in an app or on a facts page, for example in „Über“. Shared rules:
+The full form of a product's facts in an app, for example in „Über“. Shared rules:
 [Evidence](evidence.md).
 
 ## States
@@ -17,12 +16,10 @@ The full form of a product's facts in an app or on a facts page, for example in 
 ## Behaviour
 
 - The rows stand in one tile; the whole row is the target, at least 56 high.
-- First comes „Auf diesem Gerät“: one plain row per place, each with „Bleibt auf diesem Gerät.“ (Android: „Bleibt auf
-  deinen Geräten.“)
+- First comes „Auf diesem Gerät“: one plain row per place, each with „Bleibt auf deinen Geräten.“
 - Then a fixed order: account, tracking, remote places (with the pin icon), data paths, backup, permissions and
   libraries, licence and source.
-- Below: the counts per check state („4 Prüfungen bestanden“, „1 Prüfung offen“), „Wie geprüft?“, and on the web the
-  line „<Produkt> <Version> · Fakten geprüft am <Datum> · Nächste Prüfung fällig am <Datum>“.
+- Below: the counts per check state („4 Prüfungen bestanden“, „1 Prüfung offen“), and „Wie geprüft?“.
 - „Wie geprüft?“ opens the check list: every check in the order it ran, each with glyph and word, title, date and
   sender, the reason when it was skipped or failed, the limit and the evidence. It is a list at every width.
 

@@ -1,6 +1,6 @@
 # Document tabs
 
-`sb-doc-tabs` · `SbDocTabs` (web and desktop; in Compose under an editor's top bar)
+`sb-doc-tabs` · web and desktop
 
 Several open documents at the top of the content; they open and close. The views of one thing are tabs.
 

@@ -1,6 +1,6 @@
 # Audio row
 
-`sb-audio` · `SbAudioRow`
+Android only · `SbAudioRow`
 
 One recording or sound file that plays in place, as a row among rows.
 
@@ -17,8 +17,7 @@ One recording or sound file that plays in place, as a row among rows.
   reads „0:12 von 0:42“. Fill and thumb are `place-fill`, as on every slider.
 - The length shows before anything loads. Times read m:ss, from one hour h:mm:ss.
 - Several rows share one tile.
-- On the web the browser's own player is the engine; without the script its controls show and everything still
-  plays. On Android the row keeps no state: the app's player plays.
+- The row keeps no state: the app's player plays.
 
 ## Rules
 

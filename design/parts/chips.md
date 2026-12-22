@@ -1,6 +1,6 @@
 # Chips
 
-`sb-chips`, `sb-chip`, `sb-chip--input` · `SbChips`, `SbInputChips`
+`sb-chips`, `sb-chip`, `sb-chip--input` · `SbChips` (input chips: web only)
 
 Filter chips switch filters on and off. Input chips show values the person entered and can remove.
 

@@ -281,16 +281,10 @@ def block_sprite(_attrs: dict) -> str:
     return (SEBARO / "icons" / "sprite.svg").read_text(encoding="utf-8").strip()
 
 
-TILES = {"n": 0}                         # tiles written into the page at hand (fill() starts anew for every page)
-
-
 def tile_svg(product: str, size: str) -> str:
     suffix = "-small" if size == "32" else ""
     file = PRODUCT / "sign" / f"tile{suffix}.svg" if product == PRODUCT_ID else SAMPLES / f"tile-{product}{suffix}.svg"
-    # every tile brings its blue ground as a gradient with the id sb-ground; on a page with several each gets its own id,
-    # because an id stands once and a gradient inside a hidden tile paints no other one
-    TILES["n"] += 1
-    return file.read_text(encoding="utf-8").strip().replace("sb-ground", f"sb-ground-{TILES['n']}")
+    return file.read_text(encoding="utf-8").strip()
 
 
 def block_tile(attrs: dict) -> str:
@@ -456,8 +450,6 @@ def fill(text: str, depth: int = 0) -> str:
     is always regenerated, never kept."""
     if depth > MAX_DEPTH:
         raise SystemExit(f"guide markers nested deeper than {MAX_DEPTH} levels")
-    if depth == 0:
-        TILES["n"] = 0
     out, pos, stack = [], 0, []
     for m in MARKER.finditer(text):
         name = m.group("name")

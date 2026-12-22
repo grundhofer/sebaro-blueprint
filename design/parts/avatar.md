@@ -1,6 +1,6 @@
 # Avatar
 
-`sb-avatar`, `sb-avatars`, `sb-person` · `SbAvatar`, `SbAvatars`, `SbPerson`
+`sb-avatar`, `sb-avatars`, `sb-person` · web only
 
 A person, shown as initials in a small tile.
 
@@ -17,6 +17,6 @@ A person, shown as initials in a small tile.
 
 ## Rules
 
-- Initials on `control-fill`. With person colours it has a 2 px edge in the person's tone (`data-sb-person`, `tone`).
+- Initials on `control-fill`. With person colours it has a 2 px edge in the person's tone (`data-sb-person`).
   Where no avatar fits, `sb-person` puts a small ring before the name. [FAR-16]
 - The app colour never marks a person. [K4]

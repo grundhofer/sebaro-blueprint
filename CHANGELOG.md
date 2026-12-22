@@ -87,11 +87,14 @@ Regeln, geänderte Werte und neue Seiten; **Korrektur** für Wortlaut, Beispiele
   - DSK-02: ohne „Farbton“.
   - WEB-11: ohne Farbton und ohne Licht.
   - FAR-09: ohne Farbton.
-- Gekürzt, gleiche Aussage: HAL-03, HAL-04, HAL-05, HAL-06, HAL-07, HAL-08, HAL-09, FAR-06, FAR-08, FAR-12, SCH-01,
-  SCH-03, SCH-06, RAU-03, RAU-06, AKT-04, LNK-01, STA-01, STA-02, STA-06, STA-07, STA-08, DAT-07, DAT-11, DAT-14,
+  - FAR-12: der aktuelle Treffer hat seine Kante in `text`, ohne eigene Stärke.
+  - DSK-11: ohne feste Stärke der Ziellinie.
+  - DAT-14: ohne Sortieren am Spaltenkopf; die Summe ist die letzte Zeile.
+- Gekürzt, gleiche Aussage: HAL-03, HAL-04, HAL-05, HAL-06, HAL-07, HAL-08, HAL-09, FAR-06, FAR-08, SCH-01,
+  SCH-03, SCH-06, RAU-03, RAU-06, AKT-04, LNK-01, STA-01, STA-02, STA-06, STA-07, STA-08, DAT-07, DAT-11,
   TXT-01, TXT-03, TXT-04, TXT-05, TXT-07, TXT-09, TXT-14, TXT-15, BEL-01, BEL-02, BEL-05, BEL-06, BEL-09, ICO-07,
   BIL-01, BIL-04, BIL-06, ZUG-01, ZUG-02, ZUG-03, ZUG-04, ZUG-05, ZUG-06, ZUG-09, WEB-02, WEB-05, WEB-09, WEB-10,
-  MOB-09, MOB-10, DSK-03, DSK-04, DSK-06, DSK-08, DSK-09, DSK-11, DSK-13, DSK-14, TEC-01, TEC-02, TEC-03, TEC-04,
+  MOB-09, MOB-10, DSK-03, DSK-04, DSK-06, DSK-08, DSK-09, DSK-13, DSK-14, TEC-01, TEC-02, TEC-03, TEC-04,
   TEC-06, TEC-09, TEC-10, TEC-12, TEC-13, TEC-14, TEC-15, ERW-01, ERW-02, ERW-03.
 - Entfallen:
   - durch die neue Gestalt überholt (Kobalt, Linien, 45°-Kante, „Warm“): FAR-03, FAR-05, FAR-15, FOR-02, FOR-04,
@@ -110,6 +113,7 @@ Regeln, geänderte Werte und neue Seiten; **Korrektur** für Wortlaut, Beispiele
   `check-summary.md`, `facts-closing.md` und `stale-notice.md` stehen jetzt in `claim-row.md` und `evidence.md`,
   `claim-list.md`, `note-popover.md` und `notes-list.md` in `note-digit.md`. `diff.md`, `place.md` und
   `signed-number.md` entfallen: Kein Produkt nutzt diese Bauteile bisher.
+  Die Seiten nennen nur noch Klassen und Bauteile, die es gibt, und sagen, was es nur auf Android oder nur im Web gibt.
 - `design/checklist.md`: Licht, Warten und die Leiste sind neue Punkte; die Nummern S01 bis S17 sind neu vergeben.
 - `tools/check_budget.py`: 24 Kernregeln in neun Abschnitten, kleinere Budgets, das Zuhause „parked“ entfällt.
 - Website: Die sebaro-Kopie `docs/sebaro/` hat das neue Aussehen; Regelverweise, Sätze und Vorschaubilder folgen ihm.

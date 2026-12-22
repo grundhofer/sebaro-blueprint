@@ -1,6 +1,6 @@
 # Rating
 
-`sb-rating` · `SbRating`
+`sb-rating` · web only
 
 An average rating together with the number of ratings behind it.
 

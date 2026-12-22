@@ -1,8 +1,8 @@
 # Code
 
-`sb-code`, `sb-code-inline`, `kbd`, `sb-kbd` · `SbCodeBlock`, `SbCodeSpan`, `SbCopyButton`
+`sb-code`, `code`, `kbd` · `SbCodeBlock`, `SbCodeSpan`, `SbCopyButton`
 
-Code and machine values: a block with a copy key, inline code, and keys. 
+Code and machine values: a block with a copy key, inline code, and keys.
 
 ## States
 

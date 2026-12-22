@@ -1,6 +1,6 @@
 # Category
 
-`sb-category`, `sb-category--1` to `--6` · `SbCategory`
+`sb-category`, `sb-category--1` to `--6` · web only
 
 The tone a person gave to a thing they file themselves: a label, a board column, a project.
 

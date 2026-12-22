@@ -1,6 +1,6 @@
 # Mark
 
-`mark`, `sb-mark` · `SbMarkedText`
+`mark`, `sb-mark` · web only
 
 Highlighted words and search hits in rendered text: a page, a preview, a viewer.
 
@@ -8,7 +8,7 @@ Highlighted words and search hits in rendered text: a page, a preview, a viewer.
 
 - Hit: the mark fill behind the words plus an edge at their foot. The edge carries the shape, so the hit does not
   rest on colour.
-- Current hit: a thicker edge in `text` instead.
+- Current hit: the edge in `text` instead.
 
 ## Behaviour
 

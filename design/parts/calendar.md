@@ -1,6 +1,6 @@
 # Calendar
 
-`sb-calendar` · `SbCalendar`
+Android only · `SbCalendar`
 
 A month in which the person chooses a day, with the list of that day's entries.
 
@@ -20,8 +20,7 @@ A month in which the person chooses a day, with the list of that day's entries.
 - Keyboard: one day is in the tab order. Arrows move by a day or a week, Home and End to the ends of the week, PageUp
   and PageDown by a month, with Shift by a year. Enter, Space or a press chooses the day.
 - Weekday heads have two letters and no period; where the columns get too narrow, every second head is left out.
-- Day cells are 48 on phones and under touch, 40 in a window with a pointer. A month that no longer fits at large text
-  scrolls sideways in its own frame.
+- Day cells are 48. A month that no longer fits at large text scrolls sideways in its own frame.
 - Month names, day names and the first day of the week follow the language.
 
 ## Rules

@@ -8,7 +8,7 @@ may land there.
 ## States
 
 - Dragged row: a 2 px `border-strong` frame.
-- Folder that takes it: a 3 px `accent` frame. Place between two rows: a 3 px `accent` line.
+- Folder that takes it: a 2 px `accent` frame. Place between two rows: a 2 px `accent` line.
 - Target that takes nothing (the trash): no mark, the pointer shows „not allowed“, and the row's `title` says why.
 - Free space under the rows: the whole tree gets the frame; the row goes to the top level.
 

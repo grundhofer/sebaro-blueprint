@@ -297,7 +297,7 @@
    "id": "FAR-12",
    "area": "farbe",
    "title": "Kategorie und Markierung",
-   "rule": "A category the person files things under has one of the six category tones, as a dot or glyph beside its word. Never a fill, a text colour or the only cue. The mark (highlighter, search hits) is the mark fill plus a 2 px edge at its foot; the current hit has a 3 px `text` edge, and „Treffer 2 von 5“ stands in words.",
+   "rule": "A category the person files things under has one of the six category tones, as a dot or glyph beside its word. Never a fill, a text colour or the only cue. The mark (highlighter, search hits) is the mark fill plus a 2 px edge at its foot; the current hit has its edge in `text`, and „Treffer 2 von 5“ stands in words.",
    "why": "The tones are close to grey for some eyes, and the mark fill hardly differs from the ground; word and edge carry the meaning.",
    "platforms": [
     "alle"
@@ -987,8 +987,8 @@
   {
    "id": "DAT-14",
    "area": "daten",
-   "title": "Tabellen: scrollen im eigenen Kasten, Summe im Fuß",
-   "rule": "A table keeps its columns and scrolls sideways inside its own named, focusable box; rows are never stacked into blocks. `border` lines between rows, no stripes. Numbers are end-aligned. Only the sorted column shows an arrow; numbers and dates sort descending first, words ascending, gaps last. Sums stand in the foot; with a missing value the row says „Summe der bekannten …“, never counts it as 0.",
+   "title": "Tabellen: scrollen im eigenen Kasten, Summe am Ende",
+   "rule": "A table keeps its columns and scrolls sideways inside its own named, focusable box; rows are never stacked into blocks. `border` lines between rows, no stripes. Numbers are end-aligned. The sum is the last row; with a missing value it says „Summe der bekannten …“, never counts it as 0.",
    "why": "Rows made to be compared need their columns. A gap counted as 0 is a wrong number.",
    "platforms": [
     "alle"
@@ -1678,7 +1678,7 @@
    "id": "DSK-11",
    "area": "plattform-desktop",
    "title": "Ziehen: Ziel zeigen, Weg ohne Zeiger",
-   "rule": "While dragging, the target shows a 3 px `accent` frame or line; a target that refuses shows none and says why. No ghost, no dashes. Every drag has a way without a pointer („Verschieben nach …“). A message with „Rückgängig“ only when the thing is out of sight afterwards.",
+   "rule": "While dragging, the target shows an `accent` frame or line; a target that refuses shows none and says why. No ghost, no dashes. Every drag has a way without a pointer („Verschieben nach …“). A message with „Rückgängig“ only when the thing is out of sight afterwards.",
    "why": "People let go only when they see where it lands, and not everyone can drag.",
    "platforms": [
     "desktop",

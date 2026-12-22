@@ -1,6 +1,6 @@
 # Video
 
-`sb-video` · `SbVideo`
+Android only · `SbVideo`
 
 A video that plays in place after a press on its poster.
 
@@ -8,8 +8,7 @@ A video that plays in place after a press on its poster.
 
 - Before the press: the poster in a frame, and centred on it the button „Abspielen“ (filled play icon plus the
   word) as a quiet key on `surface-raised`, so it stays legible on any picture.
-- Playing, web: the browser's controls with its captions menu; focus moves to the video.
-- Playing, Android: the app's player draws into the frame; the controls of the audio row stand under it with the
+- Playing: the app's player draws into the frame; the controls of the audio row stand under it with the
   chip „Untertitel“.
 - Failed: „Das Video lässt sich nicht abspielen.“, as in the audio row.
 
@@ -18,7 +17,6 @@ A video that plays in place after a press on its poster.
 - Title, length and caption languages stand as text under the frame.
 - The button's name starts with its visible word: „Abspielen: <Titel>, Video, 3 Minuten 42 Sekunden“.
 - The poster loads with the page, and dark mode may have its own poster. The video loads only after the press.
-- Without the script the browser's own controls stand over the poster.
 
 ## Rules
 

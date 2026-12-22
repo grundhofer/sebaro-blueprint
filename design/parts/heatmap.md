@@ -1,6 +1,6 @@
 # Heatmap
 
-`sb-heatmap`, `sb-scale-cell`, `sb-scale-legend` · `SbHeatmap`
+Android only · `SbHeatmap`
 
 Values per day over several weeks, folded into a few steps of one colour scale.
 
@@ -14,10 +14,7 @@ Values per day over several weeks, folded into a few steps of one colour scale.
 ## Behaviour
 
 - The legend above shows one swatch per step with its range, „keine Angabe“ and „Rahmen: heute“.
-- Web keyboard: one tab stop, on today or else the last day with a value. Arrows move by day and by week, Home and End
-  go to the ends of the week, with Ctrl to the first and last day. Days without a value are skipped. A line under the
-  table repeats the focused or pointed day.
-- Android: a tap shows the day's value; under the heatmap stands „Tipp auf einen Tag, um seinen Wert zu sehen.“
+- A tap shows the day's value; under the heatmap stands „Tipp auf einen Tag, um seinen Wert zu sehen.“
 - Narrow place or large text: weekday heads keep two letters and every second one leaves the view („Mo Mi Fr So“).
   Screen readers still hear all.
 

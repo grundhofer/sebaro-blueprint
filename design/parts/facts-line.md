@@ -1,9 +1,8 @@
 # Facts line
 
-`sb-facts-line` · `SbFactsLine`
+Android only · `SbFactsLine`
 
-The compact form of a product's facts: one grey line on an app's tile on a website, in the footer of a product page
-and under the about head. Shared rules: [Evidence](evidence.md).
+The compact form of a product's facts: one grey line under the about head. Shared rules: [Evidence](evidence.md).
 
 ## States
 
