@@ -8,7 +8,7 @@ Rows of one kind in one tile.
 ## States
 
 - A row that opens something: the whole row is the target, `hover-fill`, the focus ring inside the row.
-- Current row beside its detail: filled in `place-fill`.
+- Current row beside its detail: filled in `control-fill`, its title in `link`.
 - Done row: `text-muted`, the success glyph in its icon tile, the time at the end, no visible status word.
 
 ## Behaviour

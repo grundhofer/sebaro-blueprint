@@ -8,7 +8,7 @@ are a list.
 ## States
 
 - Every column head shows its name and the count of its cards. An empty column says „Noch keine Karte.“
-- The current card is filled in `place-fill`. A card someone else is writing shows the pending glyph and „<Name>
+- The current card has a 2 px ring in `place-fill`. A card someone else is writing shows the pending glyph and „<Name>
   schreibt …“, no content.
 - Dragging: a frame in `border-strong` on the card and an `accent` line where it would land. No ghost, no half opacity.
 

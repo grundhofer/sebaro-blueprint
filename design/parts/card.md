@@ -10,8 +10,8 @@ together: a list, settings of one group, figures.
 - Tile: `surface`, radius 28, no line and no shadow. Inside it `control-fill` for icon tiles, fields and quiet keys.
 - A tile that is one link: the link sits in the title and covers the tile; hover is `hover-fill`, the focus ring stands
   on the tile.
-- Item tile, for the cards of a board or a collection: smaller, on `surface-sunken` or `bg`. The current one is filled
-  in `place-fill` with its words in `on-place-fill`.
+- Item tile, for the cards of a board or a collection: smaller, on `surface-sunken` or `bg`. The current one
+  has a 2 px ring in `place-fill`.
 
 ## Rules
 

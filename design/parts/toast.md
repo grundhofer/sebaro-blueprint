@@ -8,8 +8,8 @@ One short sentence for a result that can be taken back, with the action „Rück
 ## Behaviour
 
 - It floats above the bar, in a window above the action zone, and covers neither the bar nor the main action.
-- It stays at least 10 s; the time stops while the pointer or the focus is on it. With a screen reader it stays until
-  it is dismissed. It is announced politely and takes no focus.
+- It stays at least 10 s; the time stops while the pointer or the focus is on it. With TalkBack or VoiceOver in
+  an app it stays until it is dismissed; a browser cannot tell. It is announced politely and takes no focus.
 - „Rückgängig“ restores everything, closes the message and puts the focus on what came back.
 - A second deletion while it stands: one message for both („2 Einträge gelöscht“), and „Rückgängig“ brings back both.
 - When it is gone, the deletion is final. Leaving the view does not end it; closing the app does.

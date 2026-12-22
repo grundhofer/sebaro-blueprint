@@ -11,7 +11,7 @@ and inspector uses the window instead.
 - From 840: the navigation is a rail at the start edge, the app's icon above its items. One pane fills the rest, or
   two: the list at the start, the detail at the end, apart by space and their tiles.
 - Nothing chosen: the end pane shows only „Nichts gewählt. Wähle einen Eintrag aus der Liste.“
-- Chosen row beside its detail: filled in `place-fill`. The phone form shows no mark.
+- Chosen row beside its detail: filled in `control-fill`. The phone form shows no mark.
 
 ## Behaviour
 
