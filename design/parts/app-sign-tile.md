@@ -11,7 +11,7 @@ list show several apps on a website.
 - When the app's name stands next to the icon, the icon is hidden from screen readers; otherwise it speaks the name.
 - App grid: one tile per app with icon, name, one-liner and its tags; one column on a phone, two on a tablet, four on a
   desktop.
-- App list: rows in one tile with the icon at the start, then name, one-liner and a meta line such as „Android ·
+- App list: each app on its own tile with the icon at the start, then name, one-liner and a meta line such as „Android ·
   Verfügbar“.
 
 ## Rules
