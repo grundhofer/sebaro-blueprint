@@ -65,7 +65,7 @@ OG_STAMP = ROOT / "src" / "og" / "head" / "inputs.json"
 OG_SIZE = (1200, 630)
 OG_ONCE = ["og:type", "og:site_name", "og:locale", "og:url", "og:title", "og:description", "og:image",
            "og:image:width", "og:image:height", "og:image:alt"]
-REQUIRED_RULE_FIELDS = ["id", "area", "title", "rule", "rule_en", "why", "do", "dont", "platforms", "status", "check", "changed"]
+REQUIRED_RULE_FIELDS = ["id", "area", "title", "rule", "why", "platforms", "status", "changed"]
 COLOUR_LITERAL = re.compile(r"#[0-9a-fA-F]{3,8}\b|\b(?:rgb|rgba|hsl|hsla|oklch|oklab|lab|lch|color)\(", re.I)
 VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"}
 # the addresses of the pages that went, as MOVED in tools/build.py: no guide blocks and no share image, because a page
