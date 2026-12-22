@@ -2,12 +2,13 @@
  * Only var(--sb-*) tokens, no raw colours, no shadows. Classes start with "g-bauteile-". Load after the guide:head block. */
 
 /* ------------------------------------------------------------------ entries */
-.g-bauteile-entry { padding-block: var(--sb-space-10); border-block-start: var(--sb-border-width-hairline) solid var(--sb-color-border); scroll-margin-block-start: var(--sb-space-4); min-inline-size: 0; }
-.g-bauteile-entry:first-of-type { border-block-start: 0; padding-block-start: var(--sb-space-2); }
-.g-bauteile-entry:target { border-block-start: var(--sb-border-width-strong) solid var(--sb-color-accent); padding-block-start: var(--sb-space-10); }
+.g-bauteile-entry { padding-block: var(--sb-space-10); scroll-margin-block-start: var(--sb-space-4); min-inline-size: 0; }
+.g-bauteile-entry:first-of-type { padding-block-start: var(--sb-space-2); }
 .g-bauteile-entry__title { margin: 0; font: var(--sb-type-title); letter-spacing: var(--sb-type-title-tracking); }
+/* the entry a link jumped to: its title is filled, as every place */
+.g-bauteile-entry:target > .g-bauteile-entry__title { justify-self: start; inline-size: fit-content; padding: var(--sb-space-1) var(--sb-space-3); border-radius: var(--sb-x-sebaro-shape-inner); background: var(--sb-color-place-fill); color: var(--sb-color-on-place-fill); }
 .g-bauteile-entry__classes { display: flex; flex-wrap: wrap; gap: var(--sb-space-1) var(--sb-space-2); margin: var(--sb-space-2) 0 0; max-inline-size: none; }
-.g-bauteile-entry__classes .sb-code-inline { overflow-wrap: anywhere; }
+.g-bauteile-entry__classes code { overflow-wrap: anywhere; }
 .g-bauteile-entry__purpose { margin: var(--sb-space-3) 0 var(--sb-space-6); max-inline-size: 42em; }
 
 /* specimens: a grid of state cells, each with its label */
@@ -18,7 +19,7 @@
 .g-bauteile-state > .demo-label { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sb-space-1) var(--sb-space-2); }
 .g-bauteile-state--wide { grid-column: span 2; }
 /* controls and boxes fill their cell; buttons and words keep their natural width */
-.g-bauteile-state > :is(.sb-field, .sb-field__row, .sb-range, .sb-progress, .sb-skeleton, .sb-switch-row, .sb-segmented, .demo-box, .sb-chart) { justify-self: stretch; }
+.g-bauteile-state > :is(.sb-field, .sb-field__row, .sb-progress, .sb-skeleton, .sb-switch-row, .sb-segmented, .demo-box, .sb-chart) { justify-self: stretch; }
 /* primary action states: wider cells, frames of equal width */
 .g-bauteile-states--pa { grid-template-columns: repeat(auto-fill, minmax(min(100%, max(260px, 16.25rem)), 1fr)); }
 .g-bauteile-states--pa > .g-bauteile-state > .g-bauteile-frame { justify-self: stretch; }
@@ -29,9 +30,9 @@
 .g-bauteile-states--wide > .g-bauteile-state > .demo-sheet-host,
 .g-bauteile-states--wide > .g-bauteile-state > .sb-secondary-action,
 .g-bauteile-states--wide > .g-bauteile-state > .sb-danger-action,
-.g-bauteile-states--wide > .g-bauteile-state > .demo-anchor,
 .g-bauteile-states--wide > .g-bauteile-state > .sb-progress-ring,
 .g-bauteile-start { justify-self: start; }
+.g-bauteile-state > .sb-theme-button { grid-area: auto; }   /* its place in a site header does not count here */
 
 /* fixed-width demo frames (demo.css) keep their width in a state cell; the generic max 100 % above would win.
    The widths repeat demo.css: 390 page, 720 page, 520 view, 680 narrow window */
@@ -97,20 +98,10 @@
 .g-bauteile-toklist { max-inline-size: 42em; }
 .g-bauteile-tokval { color: var(--sb-color-text-muted); font: var(--sb-type-code); letter-spacing: var(--sb-type-code-tracking); }
 
-/* a live specimen right after a do/don't pair (Kurzmeldung) */
+/* a live specimen right after a do/don't pair */
 .g-examples + .g-bauteile-states { margin-block-start: var(--sb-space-6); }
 
 /* ------------------------------------------------------------------ further entries */
-/* footer „Darstellung“: the system styles an h2 there; on this page it is a paragraph so the outline stays intact */
-/* a form of its own keeps the specimen radios apart from the footer of this page (same name="sb-tone") */
-.g-bauteile-tone-form { display: contents; }
-.g-bauteile-disphead { margin: 0; font: var(--sb-type-label); letter-spacing: var(--sb-type-label-tracking); color: var(--sb-color-text); }
-/* media rows and the video keep a readable width in a full-width state cell */
-.g-bauteile-media { display: grid; gap: var(--sb-space-4); inline-size: 100%; max-inline-size: 560px; }
-.g-bauteile-video { inline-size: 100%; max-inline-size: 560px; margin: 0; }
-.g-bauteile-place { inline-size: 100%; max-inline-size: 360px; }
-
-/* ------------------------------------------------------------------ 2.14.0 entries */
 /* the web app without a window (demo.css) bleeds to the screen edge below 640 px with negative margins; the
    generic max 100 % of a state cell would cap it and shift it, and at 200 % text sebaro's switch row would not fit */
 .g-bauteile-state > .demo-webapp { max-inline-size: none; }

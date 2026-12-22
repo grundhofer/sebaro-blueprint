@@ -256,25 +256,22 @@ def block_head(_attrs: dict) -> str:
         '<script src="sebaro/js/theme-init.js"></script>',
         '<link rel="stylesheet" href="sebaro/fonts/fonts.css">',
         '<link rel="stylesheet" href="sebaro/tokens.css">',
-        # the product scopes (tile colours by product id), after tokens.css, which lists no product: the Blueprint's
+        # the product scopes (the Spur's colour by product id), after tokens.css, which lists no product: the Blueprint's
         # own from the product kit, then those of the sample products the pages show
         '<link rel="stylesheet" href="sebaro-product/sign/product.css">',
         '<link rel="stylesheet" href="assets/products.css">',
         '<link rel="stylesheet" href="sebaro/icons/sprite.css">',
         '<link rel="stylesheet" href="sebaro/css/sebaro.css">',
         '<link rel="stylesheet" href="assets/demo.css">',
-        '<link rel="stylesheet" href="assets/pages.css">',
         '<link rel="stylesheet" href="assets/guide.css">',
         # the guide's own files from the product kit (sebaro.product.json)
         '<link rel="icon" href="sebaro-product/web/favicon.ico" sizes="32x32">',
         '<link rel="icon" href="sebaro-product/web/icon.svg" type="image/svg+xml">',
         '<script defer src="sebaro/js/theme-button.js"></script>',
-        # the footer choice of the checked-in copy (goes with its next update); paper is always light (theme-init.js applies a
-        # stored tone before first paint)
-        '<script defer src="sebaro/js/sb-tone.js"></script>',
+        # paper is always light
         '<script defer src="sebaro/js/sb-print.js"></script>',
         '<script defer src="assets/guide.js"></script>',
-        # large text (segments to a select, short steps, facts list, series legend,
+        # large text (segments to a select, short steps, series legend,
         # a hyphen only for an overlong word); deferred after guide.js, so it measures the finished chrome
         '<script defer src="sebaro/js/sb-fit.js"></script>',
     ])
@@ -284,10 +281,16 @@ def block_sprite(_attrs: dict) -> str:
     return (SEBARO / "icons" / "sprite.svg").read_text(encoding="utf-8").strip()
 
 
+TILES = {"n": 0}                         # tiles written into the page at hand (fill() starts anew for every page)
+
+
 def tile_svg(product: str, size: str) -> str:
     suffix = "-small" if size == "32" else ""
     file = PRODUCT / "sign" / f"tile{suffix}.svg" if product == PRODUCT_ID else SAMPLES / f"tile-{product}{suffix}.svg"
-    return file.read_text(encoding="utf-8").strip()
+    # every tile brings its blue ground as a gradient with the id sb-ground; on a page with several each gets its own id,
+    # because an id stands once and a gradient inside a hidden tile paints no other one
+    TILES["n"] += 1
+    return file.read_text(encoding="utf-8").strip().replace("sb-ground", f"sb-ground-{TILES['n']}")
 
 
 def block_tile(attrs: dict) -> str:
@@ -325,7 +328,8 @@ def block_header(attrs: dict) -> str:
 
 def block_footer(_attrs: dict) -> str:
     record = copy_record()
-    release = (record.get("release") or {}).get("tag") or "?"
+    # a copy of a commit (before a release) has no tag: its short commit stands there instead
+    release = (record.get("release") or {}).get("tag") or ((record.get("sebaroDesign") or {}).get("commit") or "?")[:7]
     contracts = record.get("contracts") or {}
     pages = [f'    <li><a href="{file}">{esc(label)}</a></li>' for file, label, _icon, _desc in PAGES]
     return "\n".join([
@@ -337,7 +341,7 @@ def block_footer(_attrs: dict) -> str:
         '  </nav>',
         f'  <p>sebaro Blueprint <a href="{REPO_URL}/blob/main/CHANGELOG.md">Version {esc(rules_data().get("version", "?"))}{icon("external-link--16")}</a> · '
         f'System sebaro, Token-Vertrag {esc(str(contracts.get("tokens", "?")))} · '
-        f'aus sebaro Foundry <code class="sb-code-inline">{esc(release)}</code> · '
+        f'aus sebaro Foundry <code>{esc(release)}</code> · '
         # WEB-09: the share images end with the host; the page says it too (no text the page lacks)
         # the host is a name: it breaks at the line end without a hyphen, here after the slash first
         f'online unter <span translate="no">{esc(SITE_URL.split("://", 1)[1].rstrip("/")).replace("/", "/<wbr>")}</span></p>',
@@ -347,22 +351,6 @@ def block_footer(_attrs: dict) -> str:
         f'    <li><a href="{REPO_URL}">GitHub{icon("external-link--16")}</a></li>',
         f'    <li><a href="{REPO_URL}/blob/main/AGENTS.md">Für Agenten{icon("external-link--16")}</a></li>',
         '  </ul>',
-        # the tone choice of the checked-in copy (goes with its next update; sb-tone.js shows the hidden group). The
-        # <form> keeps these radios a group of their own: examples on bauteile.html carry name="sb-tone" too.
-        '  <section class="sb-site-footer__display" aria-labelledby="g-footer-display-h" data-sb-tone-choice hidden>',
-        '    <h2 id="g-footer-display-h">Darstellung</h2>',
-        '    <form class="g-footer__tone">',
-        '      <fieldset class="sb-segmented"><legend>Farbton</legend>',
-        '        <div class="sb-segmented__options">',
-        f'          <label class="sb-segmented__option"><input type="radio" name="sb-tone" value="cool" checked>'
-        f'<span class="sb-segmented__face">{icon("check--16")}Kühl</span></label>',
-        f'          <label class="sb-segmented__option"><input type="radio" name="sb-tone" value="warm">'
-        f'<span class="sb-segmented__face">{icon("check--16")}Warm</span></label>',
-        '        </div>',
-        '      </fieldset>',
-        '    </form>',
-        '  </section>',
-        '  <p class="sb-visually-hidden" role="status" data-sb-tone-status></p>',
         '</footer>',
     ])
 
@@ -382,8 +370,8 @@ def _kern_inline(s: str) -> str:
         out.append(text(s[pos:m.start()]))
         code, label, target = m.groups()
         if code is not None:
-            out.append(_file_name(code, "sb-code-inline sb-file-name") if re.fullmatch(_FILE_RE, code)
-                       else f'<code class="sb-code-inline">{esc(code)}</code>')
+            out.append(_file_name(code) if re.fullmatch(_FILE_RE, code)
+                       else f'<code>{esc(code)}</code>')
         else:
             href = urljoin(f"{REPO_URL}/blob/main/{KERN_DE.parent.relative_to(ROOT).as_posix()}/", target)
             out.append(f'<a href="{esc(href)}">{text(label)}{icon("external-link--16")}</a>')
@@ -468,6 +456,8 @@ def fill(text: str, depth: int = 0) -> str:
     is always regenerated, never kept."""
     if depth > MAX_DEPTH:
         raise SystemExit(f"guide markers nested deeper than {MAX_DEPTH} levels")
+    if depth == 0:
+        TILES["n"] = 0
     out, pos, stack = [], 0, []
     for m in MARKER.finditer(text):
         name = m.group("name")

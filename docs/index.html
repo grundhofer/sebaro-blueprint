@@ -30,12 +30,10 @@
 <link rel="stylesheet" href="sebaro/icons/sprite.css">
 <link rel="stylesheet" href="sebaro/css/sebaro.css">
 <link rel="stylesheet" href="assets/demo.css">
-<link rel="stylesheet" href="assets/pages.css">
 <link rel="stylesheet" href="assets/guide.css">
 <link rel="icon" href="sebaro-product/web/favicon.ico" sizes="32x32">
 <link rel="icon" href="sebaro-product/web/icon.svg" type="image/svg+xml">
 <script defer src="sebaro/js/theme-button.js"></script>
-<script defer src="sebaro/js/sb-tone.js"></script>
 <script defer src="sebaro/js/sb-print.js"></script>
 <script defer src="assets/guide.js"></script>
 <script defer src="sebaro/js/sb-fit.js"></script>
@@ -235,7 +233,7 @@
 <a class="sb-skip-link" href="#inhalt">Zum Inhalt</a>
 <header class="sb-site-header g-header">
   <a class="sb-lockup" href="index.html">
-    <span class="sb-sign-tile sb-sign-tile--32" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72 72" width="72" height="72" role="img"><title>sebaro</title><rect width="72" height="72" rx="12.0024" fill="#3057B1"/><rect y="54" width="72" height="5" fill="#1C1E22"/><path d="M0 58.5H72V59.998A12.002 12.002 0 0 1 59.998 72H12.002A12.002 12.002 0 0 1 0 59.998Z" fill="#A9E773"/><g transform="translate(16.2 6.9) scale(1.65)"><path d="M1.6 11.5 L12 3 L22.4 11.5" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M2 18.5 A2.5 2.5 0 1 1 7 18.5 A2.5 2.5 0 1 1 2 18.5 Z" fill="#FFFFFF"/><path d="M9.5 18.5 A2.5 2.5 0 1 1 14.5 18.5 A2.5 2.5 0 1 1 9.5 18.5 Z" fill="#FFFFFF"/><path d="M17 18.5 A2.5 2.5 0 1 1 22 18.5 A2.5 2.5 0 1 1 17 18.5 Z" fill="#FFFFFF"/></g></svg></span>
+    <span class="sb-sign-tile sb-sign-tile--32" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72 72" width="72" height="72" role="img"><title>sebaro</title><defs><radialGradient id="sb-ground-1" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(36 80.64) scale(86.4 64.8)"><stop offset="0" stop-color="#4F78FF"/><stop offset="0.46" stop-color="#2A48CE"/><stop offset="1" stop-color="#1D319B"/></radialGradient></defs><rect width="72" height="72" rx="21.6" fill="url(#sb-ground-1) #2A48CE"/><g transform="translate(9 9) scale(2.25)"><path d="M1.6 11.5 L12 3 L22.4 11.5" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M2 18.5 A2.5 2.5 0 1 1 7 18.5 A2.5 2.5 0 1 1 2 18.5 Z" fill="#FFFFFF"/><path d="M9.5 18.5 A2.5 2.5 0 1 1 14.5 18.5 A2.5 2.5 0 1 1 9.5 18.5 Z" fill="#FFFFFF"/><path d="M17 18.5 A2.5 2.5 0 1 1 22 18.5 A2.5 2.5 0 1 1 17 18.5 Z" fill="#FFFFFF"/></g></svg></span>
     <span class="g-header__name"><span class="sb-wordmark">sebaro</span><span class="g-header__suffix">Blueprint</span></span>
   </a>
   <div class="sb-site-header__links">
@@ -256,18 +254,18 @@
 
     <div class="g-kern-all" id="kern">
 <!-- guide:kern -->
-<p class="g-kern__intro">Die 24 Regeln, die du im Kopf haben musst, wenn du einen Bildschirm in sebaro baust oder änderst. <code class="sb-code-inline">[AKT-01]</code> verweist auf den Grund im Katalog <code class="sb-code-inline sb-file-name">rules/<wbr>rules.json</code>; wo er etwas anderes sagt, gelten diese Regeln. Eine Marke nennt, was eine Regel trägt: ein Bauteil oder Lint der Kopie (L: <code class="sb-code-inline sb-file-name">checks/<wbr>lint-<wbr>web.sh</code>, A: <code class="sb-code-inline sb-file-name">checks/<wbr>lint-<wbr>android.sh</code>); [du]: nur du. Die Regel gilt so oder so. Sie sagen dasselbe wie die englische Fassung <a href="https://github.com/grundhofer/sebaro-blueprint/blob/main/design/KERN.md"><code class="sb-file-name">KERN.md</code><svg class="sb-icon sb-icon--16" aria-hidden="true" focusable="false"><use href="#external-link--16"/></svg></a>.</p>
+<p class="g-kern__intro">Die 24 Regeln, die du im Kopf haben musst, wenn du einen Bildschirm in sebaro baust oder änderst. <code>[AKT-01]</code> verweist auf den Grund im Katalog <code class="sb-file-name">rules/<wbr>rules.json</code>; wo er etwas anderes sagt, gelten diese Regeln. Eine Marke nennt, was eine Regel trägt: ein Bauteil oder Lint der Kopie (L: <code class="sb-file-name">checks/<wbr>lint-<wbr>web.sh</code>, A: <code class="sb-file-name">checks/<wbr>lint-<wbr>android.sh</code>); [du]: nur du. Die Regel gilt so oder so. Sie sagen dasselbe wie die englische Fassung <a href="https://github.com/grundhofer/sebaro-blueprint/blob/main/design/KERN.md"><code class="sb-file-name">KERN.md</code><svg class="sb-icon sb-icon--16" aria-hidden="true" focusable="false"><use href="#external-link--16"/></svg></a>.</p>
 <section class="sb-section g-kern" id="kern-das-system" aria-labelledby="kern-das-system-h">
 <h2 class="sb-section__title" id="kern-das-system-h">Das System</h2>
 <ol class="g-kern__rules" start="1">
-<li id="regel-1">[du] Nimm die Bauteile und Tokens deiner sebaro-Kopie und ändere sie nie. Keine rohen Farben, Größen oder Schriften, kein zweites Designsystem. Ein fehlendes Bauteil baust du neben der Kopie aus Tokens und vorhandenen Bauteilen; es bekommt eine Zeile mit seiner <code class="sb-code-inline">[kennung]</code> in der Lückenliste des Projekts. Eine Abweichung wird im Produkt entschieden und festgehalten. <span class="g-kern__refs">[<span class="sb-id">HAL-07</span>, <span class="sb-id">TEC-01</span>]</span></li>
-<li id="regel-2">[du] Bau jeden Bildschirm aus einem Ansichtstyp (<code class="sb-code-inline sb-file-name">views.md</code>). Füll seine Plätze; seine festen Punkte änderst du nur für die eine Ansicht, für die es die App gibt.</li>
+<li id="regel-1">[du] Nimm die Bauteile und Tokens deiner sebaro-Kopie und ändere sie nie. Keine rohen Farben, Größen oder Schriften, kein zweites Designsystem. Ein fehlendes Bauteil baust du neben der Kopie aus Tokens und vorhandenen Bauteilen; es bekommt eine Zeile mit seiner <code>[kennung]</code> in der Lückenliste des Projekts. Eine Abweichung wird im Produkt entschieden und festgehalten. <span class="g-kern__refs">[<span class="sb-id">HAL-07</span>, <span class="sb-id">TEC-01</span>]</span></li>
+<li id="regel-2">[du] Bau jeden Bildschirm aus einem Ansichtstyp (<code class="sb-file-name">views.md</code>). Füll seine Plätze; seine festen Punkte änderst du nur für die eine Ansicht, für die es die App gibt.</li>
 </ol>
 </section>
 <section class="sb-section g-kern" id="kern-farbe-und-licht" aria-labelledby="kern-farbe-und-licht-h">
 <h2 class="sb-section__title" id="kern-farbe-und-licht-h">Farbe und Licht</h2>
 <ol class="g-kern__rules" start="3">
-<li id="regel-3">[Lint L1/L2/L4/A3/A5] Blau ist die eine Familienfarbe. Nur die Hauptaktion ist mit <code class="sb-code-inline">primary-action</code> gefüllt. Der aktuelle Ort und eine gewählte Möglichkeit sind mit <code class="sb-code-inline">place-fill</code> gefüllt. Links, Fokus und kleine Zeichen nehmen <code class="sb-code-inline">accent</code>. Statusfarben: nur als Glyphe mit Wort. Alles andere ist neutral, und keine weitere farbige Fläche steht hinter Text. <span class="g-kern__refs">[<span class="sb-id">FAR-01</span>, <span class="sb-id">FAR-02</span>, <span class="sb-id">NAV-01</span>]</span></li>
+<li id="regel-3">[Lint L1/L2/L4/A3/A5] Blau ist die eine Familienfarbe. Nur die Hauptaktion ist mit <code>primary-action</code> gefüllt. Der aktuelle Ort und eine gewählte Möglichkeit sind mit <code>place-fill</code> gefüllt. Links, Fokus und kleine Zeichen nehmen <code>accent</code>. Statusfarben: nur als Glyphe mit Wort. Alles andere ist neutral, und keine weitere farbige Fläche steht hinter Text. <span class="g-kern__refs">[<span class="sb-id">FAR-01</span>, <span class="sb-id">FAR-02</span>, <span class="sb-id">NAV-01</span>]</span></li>
 <li id="regel-4">[du] Die App-Farbe steht in einem Teil des App-Icons und im gefüllten Teil der Spur, sonst nirgends. Die Spur ist die dünne Linie unter der einen Hauptzahl einer Ansicht: höchstens eine je Ansicht, nur wo das Produkt „x von y“ sagt und y feststeht. Sie zeigt dieselbe Größe wie die Zahl, wechselt nie die Farbe und urteilt nie. <span class="g-kern__refs">[<span class="sb-id">ZEI-01</span>]</span></li>
 <li id="regel-5">[du] Hell und Dunkel sind gleichwertig: Jede Ansicht funktioniert in beiden, und jedes Produkt bietet die Wahl „Hell oder Dunkel“ an. <span class="g-kern__refs">[<span class="sb-id">FAR-09</span>, <span class="sb-id">AKT-09</span>]</span></li>
 <li id="regel-6">[Bauteil SbPrimaryAction] Blau heißt: geht. Licht heißt: jetzt. Das eine Licht liegt hinter der Hauptaktion: ruhig, bereit, wenn es weitergehen kann, und kurz nach dem Erfolg geschafft. Es liegt nie über Kacheln oder Text, pulsiert nie und sagt nie etwas allein. Keine Hauptaktion, kein Licht. Man kann es abschalten; Nachtansichten haben keins. Sonst keine Verläufe, kein Leuchten, kein Schmuck. <span class="g-kern__refs">[<span class="sb-id">FOR-03</span>, <span class="sb-id">HAL-06</span>]</span></li>
@@ -284,7 +282,7 @@
 <section class="sb-section g-kern" id="kern-aktionen" aria-labelledby="kern-aktionen-h">
 <h2 class="sb-section__title" id="kern-aktionen-h">Aktionen</h2>
 <ol class="g-kern__rules" start="10">
-<li id="regel-10">[Lint A8] Höchstens eine Hauptaktion je Ansicht (ein Rahmen mit zwei Spalten ist eine Ansicht). Sie ist das unterste Bedienelement, steht abgesetzt unten am Ende, als letzte ihrer Gruppe, und sagt Ding und Verb („Eintrag anlegen“); ein bloßes Zeichen nur für „hinzufügen“. Keine, wo es keinen klaren nächsten Schritt gibt, keine in einer Detailansicht, keine in einem Dialog. Alles andere ist leiser: höchstens eine ruhige Taste je Bereich (<code class="sb-code-inline">control-fill</code>), dann Textaktionen. <span class="g-kern__refs">[<span class="sb-id">AKT-01</span>, <span class="sb-id">AKT-02</span>, <span class="sb-id">AKT-04</span>, <span class="sb-id">AKT-06</span>, <span class="sb-id">AKT-11</span>]</span></li>
+<li id="regel-10">[Lint A8] Höchstens eine Hauptaktion je Ansicht (ein Rahmen mit zwei Spalten ist eine Ansicht). Sie ist das unterste Bedienelement, steht abgesetzt unten am Ende, als letzte ihrer Gruppe, und sagt Ding und Verb („Eintrag anlegen“); ein bloßes Zeichen nur für „hinzufügen“. Keine, wo es keinen klaren nächsten Schritt gibt, keine in einer Detailansicht, keine in einem Dialog. Alles andere ist leiser: höchstens eine ruhige Taste je Bereich (<code>control-fill</code>), dann Textaktionen. <span class="g-kern__refs">[<span class="sb-id">AKT-01</span>, <span class="sb-id">AKT-02</span>, <span class="sb-id">AKT-04</span>, <span class="sb-id">AKT-06</span>, <span class="sb-id">AKT-11</span>]</span></li>
 <li id="regel-11">[Bauteil SbPrimaryAction] Solange etwas fehlt, wartet die Hauptaktion: eine blasse Taste, deren eigene Wörter es nennen („Erst Betrag eingeben“); ein Druck führt dorthin. Sie zeigt ihren Fortschritt und ihr Ergebnis selbst. Kein Ladekreis über der Ansicht. <span class="g-kern__refs">[<span class="sb-id">STA-03</span>, <span class="sb-id">AKT-05</span>]</span></li>
 <li id="regel-12">[Bauteil SbToast] Ein gespeicherter Eintrag wird sofort gelöscht, und eine Meldung mit „Rückgängig“ holt alles zurück, auch Anhänge und Verknüpfungen. Ein Dialog fragt nur bei mehreren Einträgen auf einmal, einem Behälter mit Inhalt, allen Daten, einem Konto, einer Wiederherstellung, die überschreibt, oder wo das Produkt einen Eintrag nicht vollständig zurückholen kann. Er nennt, was verloren geht. Wer ein Formular mit ungesicherten Eingaben verwirft, bekommt auch „Rückgängig“ oder wird gefragt. Eine Meldung trägt nie einen Fehler. <span class="g-kern__refs">[<span class="sb-id">AKT-08</span>, <span class="sb-id">EBE-05</span>]</span></li>
 <li id="regel-13">[du] Wo etwas das Gerät verlässt, sagt eine Zeile bei dieser Aktion, wohin. Was auf dem Gerät bleibt, bekommt keine. <span class="g-kern__refs">[<span class="sb-id">BEL-10</span>]</span></li>
@@ -396,25 +394,13 @@
     <li><a href="daten.html">Daten</a></li>
   </ul>
   </nav>
-  <p>sebaro Blueprint <a href="https://github.com/grundhofer/sebaro-blueprint/blob/main/CHANGELOG.md">Version 5.2.1<svg class="sb-icon sb-icon--16" aria-hidden="true" focusable="false"><use href="#external-link--16"/></svg></a> · System sebaro, Token-Vertrag 2.1 · aus sebaro Foundry <code class="sb-code-inline">v4.2.0</code> · online unter <span translate="no">grundhofer.github.io/<wbr>sebaro-blueprint</span></p>
+  <p>sebaro Blueprint <a href="https://github.com/grundhofer/sebaro-blueprint/blob/main/CHANGELOG.md">Version 5.2.1<svg class="sb-icon sb-icon--16" aria-hidden="true" focusable="false"><use href="#external-link--16"/></svg></a> · System sebaro, Token-Vertrag 2.1 · aus sebaro Foundry <code>7fef439</code> · online unter <span translate="no">grundhofer.github.io/<wbr>sebaro-blueprint</span></p>
   <ul class="sb-site-footer__links">
     <li><a href="rules.json">rules.json</a></li>
     <li><a href="llms.txt">llms.txt</a></li>
     <li><a href="https://github.com/grundhofer/sebaro-blueprint">GitHub<svg class="sb-icon sb-icon--16" aria-hidden="true" focusable="false"><use href="#external-link--16"/></svg></a></li>
     <li><a href="https://github.com/grundhofer/sebaro-blueprint/blob/main/AGENTS.md">Für Agenten<svg class="sb-icon sb-icon--16" aria-hidden="true" focusable="false"><use href="#external-link--16"/></svg></a></li>
   </ul>
-  <section class="sb-site-footer__display" aria-labelledby="g-footer-display-h" data-sb-tone-choice hidden>
-    <h2 id="g-footer-display-h">Darstellung</h2>
-    <form class="g-footer__tone">
-      <fieldset class="sb-segmented"><legend>Farbton</legend>
-        <div class="sb-segmented__options">
-          <label class="sb-segmented__option"><input type="radio" name="sb-tone" value="cool" checked><span class="sb-segmented__face"><svg class="sb-icon sb-icon--16" aria-hidden="true" focusable="false"><use href="#check--16"/></svg>Kühl</span></label>
-          <label class="sb-segmented__option"><input type="radio" name="sb-tone" value="warm"><span class="sb-segmented__face"><svg class="sb-icon sb-icon--16" aria-hidden="true" focusable="false"><use href="#check--16"/></svg>Warm</span></label>
-        </div>
-      </fieldset>
-    </form>
-  </section>
-  <p class="sb-visually-hidden" role="status" data-sb-tone-status></p>
 </footer>
 <!-- /guide:footer -->
 </body>

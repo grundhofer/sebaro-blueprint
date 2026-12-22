@@ -47,7 +47,7 @@ python3 tools/build.py && node tools/og.mjs && python3 tools/build.py
 
 Then read the new sections of `docs/sebaro/CHANGES.md` (the updater prints them), run the checks and look at the
 pages. What the copy does not hold is the Blueprint's own, kept by hand in `docs/assets/`: the specimen frames
-(`demo.css`, `pages.css`) and the sample products the pages show (`products.css`, `products/`).
+(`demo.css`) and the sample products the pages show (`products.css`, `products/`).
 
 ## Checks
 

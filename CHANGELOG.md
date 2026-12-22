@@ -112,8 +112,10 @@ Regeln, geänderte Werte und neue Seiten; **Korrektur** für Wortlaut, Beispiele
   `signed-number.md` entfallen: Kein Produkt nutzt diese Bauteile bisher.
 - `design/checklist.md`: Licht, Warten und die Leiste sind neue Punkte; die Nummern S01 bis S17 sind neu vergeben.
 - `tools/check_budget.py`: 24 Kernregeln in neun Abschnitten, kleinere Budgets, das Zuhause „parked“ entfällt.
-- Website: Regelverweise und Sätze folgen den neuen Regeln. Die Muster zeigen noch die eingecheckte Kopie des Systems
-  im bisherigen Aussehen; die Seite „Bauteile“ sagt das.
+- Website: Die sebaro-Kopie `docs/sebaro/` hat das neue Aussehen; Regelverweise, Sätze und Vorschaubilder folgen ihm.
+  - Neu gezeigt: Spur, das Licht in drei Stärken, die wartende Hauptaktion, die Leiste mit „Menü“ und Seitenmenü,
+    Kachelgruppen, Löschen mit „Rückgängig“, Schritte als gefüllte Leiste.
+  - Entfallen: die Wahl „Farbton“ im Fuß und die Muster der Bauteile, die es nicht mehr gibt.
 
 ## 5.2.1 · 2026-12-20
 
