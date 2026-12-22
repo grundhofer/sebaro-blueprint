@@ -13,8 +13,8 @@ floating bar of core rule 14.
 | `list` | Liste | scan and open a collection | create something new | no | bar; a row opens the detail or checks its item off |
 | `detail` | Detail | look at one item | none; „Bearbeiten“ is a quiet key, „<Ding> löschen“ stands at the end | as `overview` | back to the collection |
 | `form` | Formular | edit a draft, then save | „Sichern“; waits while something is missing | no | back; asks about unsaved input or offers „Rückgängig“ |
-| `flow` | Ablauf in Schritten | a finite task, one step at a time | „Weiter: <nächster Schritt>“ | no | steps above the content; back through the steps |
-| `tool` | Werkzeug | a repeatable act with visible input and output | the tool's one act | no | bar when it is a main place, else back |
+| `flow` | Ablauf in Schritten | a finite task, one step at a time | „Weiter: <nächster Schritt>“ | as `overview` | steps above the content; back through the steps |
+| `tool` | Werkzeug | a repeatable act with visible input and output | the tool's one act | as `overview` | bar when it is a main place, else back |
 | `result` | Ergebnis | confirm an outcome, offer the next act | what one does with the result | as `overview` | back to the list |
 | `read` | Lesen | read content, tools stay quiet | none | no | back; tools in the head |
 | `history` | Verlauf und Statistik | past activity and its distribution | none of its own | no | bar |

@@ -21,8 +21,8 @@ places. The main action stands set apart beside it.
 - The content scrolls under the bar and fades out over 32 px above it.
 - An app with fewer than two places has no bar; „Menü“ then stands in the top bar.
 - With the main action on the left, bar and key swap sides.
-- From about 130 % text the bar shows symbols and only the current place's word, or the main action moves above the
-  bar. A screen reader still hears every name.
+- Where the text is large for the width (width ÷ text scale under 304) the main action moves above the bar, so every
+  place keeps its 48 px and its word.
 - From 840 dp the places become a rail at the start edge ([app-frame](app-frame.md)).
 
 ## Rules

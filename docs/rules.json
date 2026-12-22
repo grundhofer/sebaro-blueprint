@@ -589,7 +589,7 @@
    "title": "Ort und Form der Hauptaktion",
    "rule": "The main action is the lowest control. On a phone it stands set apart at the end of the bar, or in full width where there is no bar; on the web at the bottom end. Three forms: a bare symbol (66 × 66) only for „add“; verb and thing with or without a symbol; full width, alone or with a second key above or beside it. A setting puts it on the other side for the left hand.",
    "why": "It is found without looking, under the thumb. A lone plus is understood only for adding.",
-   "except": "From 130 % text it may move above the bar.",
+   "except": "At large text it moves above the bar.",
    "platforms": [
     "alle"
    ],
@@ -716,7 +716,7 @@
    "title": "Orte mit Icon und Wort",
    "rule": "Whatever opens a place shows icon and word, always. A tool that acts in place may be icon-only, with a name and, in a window, a tooltip.",
    "why": "Nobody should have to guess where a sign leads.",
-   "except": "From about 130 % text the bar shows symbols with the word of the current place only; screen readers still hear every name. A website's navigation is words alone.",
+   "except": "A website's navigation is words alone.",
    "platforms": [
     "alle"
    ],
