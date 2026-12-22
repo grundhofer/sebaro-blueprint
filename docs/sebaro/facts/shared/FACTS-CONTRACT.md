@@ -285,8 +285,7 @@ is the contract; the label is a default.
 ### 6.5 Fixed state words (not draft-specific)
 
 Unlike the labels above, these words are the same in every draft, so a user who knows one sebaro product reads
-the facts of the next one without learning new terms. `tools/check_demo.py` checks them on `demo/facts.html`
-(`shared/reference-strings/facts.txt`). The check-state words of §6.3 are fixed in the same way.
+the facts of the next one without learning new terms. The check-state words of §6.3 are fixed in the same way.
 
 | Meaning (§8.1, §8.3, §8.5) | de | en |
 |---|---|---|
@@ -294,7 +293,7 @@ the facts of the next one without learning new terms. `tools/check_demo.py` chec
 | unverified remote place | Ort nicht belegt | location not verified |
 | compact-form cell when n values are hidden | n nicht belegt | n not verified |
 | stale notice | Nicht für diese Version geprüft (geprüft für 1.3.0 am 01.09.2026) | Not verified for this version (verified for 1.3.0 on 2026-09-01) |
-| on-device data at an action | Bleibt auf diesem Gerät. | Stays on this device. |
+| on-device data, in „Über“ and the settings' data section | Bleibt auf diesem Gerät. | Stays on this device. |
 | the same in an Android app, whose normal data moves to a new phone | Bleibt auf deinen Geräten. | Stays on your devices. |
 | demo marker | Beispieldaten | Demo data |
 
@@ -387,7 +386,7 @@ following on Android (Compose) and web (CSS/HTML), fed only from `facts.json`, n
 | a | **Compact form**: one line or one badge row | the shown tracking counters, accounts, network level, countries (`City (CC)` where verified); when ≥ 1 compact value is hidden, one extra cell "n not verified" that links to the full form; the demo marker when `meta.demo` | app card, footer, store graphic, OG image |
 | b | **Full form**: about/settings page | every fact of §4 in a fixed order the draft documents; places with display form §5.5; every path with data, trigger, transport, retention; hidden facts as label + "— not verified"; product version and `freshness.checkedOn` | about screen, Einstellungen › Daten, Datenschutz page |
 | c | **Check list** | every check in execution order with title, state word, date, reason for skipped/failed, evidence link; the four states distinguishable **without colour** (shape or glyph **and** word); skipped visibly different from failed and from open | behind „Wie geprüft?“ / "How was this checked?" in the full form |
-| d | **Per-action hint** | under every UI action named in a path's `action`, and once per screen where an automatic path to a remote place starts: destination (display form, or label + "location not verified"), trigger, and for on-device data „Bleibt auf diesem Gerät.“ / "Stays on this device." (in an Android app „Bleibt auf deinen Geräten.“ / "Stays on your devices.") | export button, share dialog, sync toggle, toast after the action |
+| d | **Per-action hint** | under every UI action named in a path's `action` whose data leaves the device, and once per screen where an automatic path to a remote place starts: destination (display form, or label + "location not verified"), trigger; nothing where the data stays on the device | export button, share dialog, sync toggle, toast after the action |
 | e | **Hidden / unverified / stale states** | the three non-shown states of §8.1 and the stale notice of §8.3 as designed, tested states, including the disclosure marker for unverified outflows | everywhere a fact can appear |
 | f | **Demo marker** | a visible „Beispieldaten“ / "Demo data" label on every rendering of a file with `meta.demo: true` | all forms above |
 

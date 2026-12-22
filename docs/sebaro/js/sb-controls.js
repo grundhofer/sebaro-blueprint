@@ -2,11 +2,12 @@
 // Classic script (pages open from file://), CSP-safe: no inline handlers, no eval, styles only through the CSSOM.
 // Every part works on markup that already carries its ARIA state, so a page without this script still shows the
 // right state; the script only makes it change.
-//   .sb-claim-row__toggle   aria-expanded + hidden on the controlled note (claim rows, D40)
 //   .sb-switch              aria-checked; with data-sb-motion-setting it is „Bewegung immer reduzieren“ (D46): it
 //                           sets html[data-sb-motion="reduce"] and stores sb-motion (read again by theme-init.js);
 //                           a menuitemcheckbox with data-sb-motion-setting (window menu „Darstellung“, F4b) is the
-//                           same setting, and every control of it keeps the same aria-checked
+//                           same setting, and every control of it keeps the same aria-checked. In the same way
+//                           data-sb-light-setting is „Licht am Hauptknopf“ (off = html[data-sb-light="off"], sb-light)
+//                           and data-sb-hand-setting „Hauptknopf links“ (html[data-sb-hand="left"], sb-left-hand)
 //   [data-sb-language-choice] the language of a page without a language URL (D102 (50)): a
 //                           group of radios (one per language, value = the language code) that looks like „DE / EN“;
 //                           a choice sets <html lang> without a reload, stores sb-lang (theme-init.js applies it before
@@ -21,10 +22,6 @@
 //   [data-sb-opens="id"]    opens <dialog id> as a modal; the dialog's form method="dialog" closes it; a press on the
 //                           scrim of a dialog.sb-dialog cancels it like Escape ("cancel", then close), unless the
 //                           press began inside it or a field of it has changed since it opened
-//   .sb-range__track        keeps the accent fill between the handles (--sb-range-from / --sb-range-to, 0..1); a
-//                           handle with data-sb-value="{} Gläser" gets its aria-valuetext from it on every change ({} =
-//                           the value as a number of the element's language), and a range with one handle shows the
-//                           same words in its .sb-range__value
 //   [data-sb-indeterminate] sets checkbox.indeterminate (no HTML attribute exists for it)
 //   .sb-tabs [role="tab"]   aria-selected + hidden on the tab panels (not for aria-disabled="true")
 //   .sb-code__copy          copies the code of its block; the label says „Kopiert“ for 2 s
@@ -50,7 +47,7 @@
 //                           size change of it or a notice in it, and for areas and notices added later; the same for
 //                           the scrolling body of a dialog, .sb-dialog__body (D142)
 //   .sb-toast               sbToast.show(toast) / sbToast.hide(toast) and [data-sb-toast-show="id"]: the toast enters
-//                           (.sb-enter), stays 6 s, pauses while the pointer is over it or focus is inside (only a toast
+//                           (.sb-enter), stays 10 s, pauses while the pointer is over it or focus is inside (only a toast
 //                           with an action can hold focus), Escape closes it from anywhere on the page, without taking
 //                           the key from what has focus, unless a modal dialog, an open popover (menu, contents) or
 //                           the palette has it; show() unhides the toast empty and writes its sentence two
@@ -77,24 +74,23 @@
     return table[key] != null ? table[key] : MESSAGES.de[key];
   }
 
+  var SETTINGS = [
+    { mark: "data-sb-motion-setting", attribute: "data-sb-motion", value: "reduce", key: "sb-motion", stored: "reduce", when: true },
+    { mark: "data-sb-light-setting", attribute: "data-sb-light", value: "off", key: "sb-light", stored: "off", when: false },
+    { mark: "data-sb-hand-setting", attribute: "data-sb-hand", value: "left", key: "sb-left-hand", stored: "true", when: true }
+  ];
+
   document.addEventListener("click", function (event) {
-    var toggle = closestIn(event, ".sb-claim-row__toggle");
-    if (toggle) {
-      var open = toggle.getAttribute("aria-expanded") !== "true";
-      toggle.setAttribute("aria-expanded", String(open));
-      var note = document.getElementById(toggle.getAttribute("aria-controls") || "");
-      if (note) note.hidden = !open;
-      return;
-    }
     var sw = closestIn(event, ".sb-switch");
     if (sw && !sw.disabled) {
       var on = sw.getAttribute("aria-checked") !== "true";
       sw.setAttribute("aria-checked", String(on));
-      if (sw.hasAttribute("data-sb-motion-setting")) setMotion(on);
+      SETTINGS.forEach(function (s) { if (sw.hasAttribute(s.mark)) setSetting(s, on); });
       return;
     }
-    var motionItem = closestIn(event, "[role='menuitemcheckbox'][data-sb-motion-setting]");
-    if (motionItem) { setMotion(motionItem.getAttribute("aria-checked") !== "true"); return; }
+    var item = closestIn(event, "[role='menuitemcheckbox']");
+    var setting = item && SETTINGS.filter(function (s) { return item.hasAttribute(s.mark); })[0];
+    if (setting) { setSetting(setting, item.getAttribute("aria-checked") !== "true"); return; }
     var demo = closestIn(event, "[data-sb-demo-progress]");
     if (demo) { demoProgress(demo); return; }
 
@@ -190,11 +186,16 @@
     } catch (e) { /* no clipboard in this context: nothing to do */ }
   }
 
-  function setMotion(reduce) {
-    var root = document.documentElement;
-    if (reduce) root.dataset.sbMotion = "reduce"; else delete root.dataset.sbMotion;
-    try { if (reduce) localStorage.setItem("sb-motion", "reduce"); else localStorage.removeItem("sb-motion"); } catch (e) {}
-    document.querySelectorAll("[data-sb-motion-setting]").forEach(function (s) { s.setAttribute("aria-checked", String(reduce)); });
+  // one setting of the appearance on every control that carries it: the attribute of <html>, the stored key
+  function setSetting(s, on) {
+    var root = document.documentElement, set = on === s.when;   // the attribute stands for the choice that is not the default
+    if (set) root.setAttribute(s.attribute, s.value); else root.removeAttribute(s.attribute);
+    try { if (set) localStorage.setItem(s.key, s.stored); else localStorage.removeItem(s.key); } catch (e) {}
+    showSetting(s);
+  }
+  function showSetting(s) {
+    var set = document.documentElement.getAttribute(s.attribute) === s.value;
+    document.querySelectorAll("[" + s.mark + "]").forEach(function (c) { c.setAttribute("aria-checked", String(set === s.when)); });
   }
 
   // D102 (50): the language as a stored choice
@@ -380,7 +381,7 @@
     });
   }).observe(document.documentElement, { childList: true, subtree: true });
 
-  // D78: the toast's lifetime. 6 s, the same for every toast; never used for errors, which stay next to
+  // D78: the toast's lifetime. 10 s, the same for every toast; never used for errors, which stay next to
   // what failed. The timer stops while the pointer is over the toast or focus is inside it and runs on with the time
   // that was left; Escape closes it; focus that was inside goes back to where it came from.
   // a live region that enters the accessibility tree together with its text is often not
@@ -388,7 +389,7 @@
   // sentence back two animation frames later, when the empty region is already in the tree. The toast keeps its size
   // meanwhile (the sentence's box stays, only its text is out), and its action stays in place. Not checked with
   // VoiceOver here.
-  var TOAST_MS = 6000;
+  var TOAST_MS = 10000;
   function toastSentence(toast) { return toast.querySelector("p, .sb-toast__text"); }
   window.sbToast = {
     show: function (toast) {
@@ -482,34 +483,6 @@
     var shown = document.querySelectorAll(".sb-toast:not([hidden])");
     for (var i = 0; i < shown.length; i++) if (shown[i]._sbToast) window.sbToast.hide(shown[i]);
   }, true);
-
-  function syncRange(track) {
-    var inputs = track.querySelectorAll("input[type='range']");
-    if (!inputs.length) return;
-    function frac(input) {
-      var min = parseFloat(input.min || "0"), max = parseFloat(input.max || "100"), v = parseFloat(input.value);
-      return max > min ? (v - min) / (max - min) : 0;
-    }
-    var from = inputs.length > 1 ? Math.min(frac(inputs[0]), frac(inputs[1])) : 0;
-    var to = inputs.length > 1 ? Math.max(frac(inputs[0]), frac(inputs[1])) : frac(inputs[0]);
-    track.style.setProperty("--sb-range-from", String(from));
-    track.style.setProperty("--sb-range-to", String(to));
-    for (var i = 0; i < inputs.length; i++) {
-      var form = inputs[i].getAttribute("data-sb-value");
-      if (form == null) continue;
-      var holder = inputs[i].closest("[lang]");
-      var number = parseFloat(inputs[i].value), shown;
-      try { shown = new Intl.NumberFormat((holder || document.documentElement).getAttribute("lang") || "de").format(number); } catch (e) { shown = String(number); }
-      var words = form.split("{}").join(shown);
-      inputs[i].setAttribute("aria-valuetext", words);
-      var value = inputs.length === 1 && track.parentElement && track.parentElement.querySelector(".sb-range__value");
-      if (value) value.textContent = words;
-    }
-  }
-  document.addEventListener("input", function (event) {
-    var track = closestIn(event, ".sb-range__track");
-    if (track) syncRange(track);
-  });
 
   function followToc(toc) {
     var links = Array.prototype.slice.call(toc.querySelectorAll('a[href^="#"]'));
@@ -659,10 +632,8 @@
 
   function init() {
     document.querySelectorAll(".sb-toc[data-sb-follow]:not(.sb-toc--overlay)").forEach(followToc);
-    document.querySelectorAll(".sb-range__track").forEach(syncRange);
     document.querySelectorAll("[data-sb-indeterminate]").forEach(function (box) { box.indeterminate = true; });
-    var reduceSet = document.documentElement.getAttribute("data-sb-motion") === "reduce";
-    document.querySelectorAll("[data-sb-motion-setting]").forEach(function (s) { s.setAttribute("aria-checked", String(reduceSet)); });
+    SETTINGS.forEach(showSetting);
     var roots = [];
     document.querySelectorAll("[data-sb-language-choice]").forEach(function (g) { var r = languageRoot(g); if (roots.indexOf(r) < 0) roots.push(r); });
     roots.forEach(syncLanguage);

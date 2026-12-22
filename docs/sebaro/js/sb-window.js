@@ -69,7 +69,7 @@
 //                                 palette moves the current tab without a pointer ("sb-move", cancelable)
 //   [data-sb-drag] rows (F8a)     drag with the pointer (pointer events, not HTML drag and drop: Tauri's file drop
 //                                 would swallow it on Windows): the dragged row keeps an ink frame, a folder target
-//                                 gets the cobalt frame, between rows a cobalt line; [data-sb-drop="none"] refuses
+//                                 gets a blue frame, between rows a blue line; [data-sb-drop="none"] refuses
 //                                 (no frame, the forbidden cursor); Escape cancels. "sb-move" (cancelable) is fired
 //                                 on the row; by default the row moves in the tree; the free space under a tree's
 //                                 rows takes it into the top level. The same move runs from
