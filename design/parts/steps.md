@@ -2,7 +2,7 @@
 
 `sb-progress__steps` · `SbSteps`
 
-Where the person stands in a fixed flow of two to eight steps, and the phases of a process at the top of a web app.
+Where the person stands in a fixed flow of two to nine steps, and the phases of a process at the top of a web app.
 
 ## States
 
