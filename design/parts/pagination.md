@@ -6,7 +6,7 @@ Page numbers under a long list on a website.
 
 ## States
 
-- Current page: text, not a link, with the 3 px `accent` line under it, `link` colour and strong weight.
+- Current page: text, not a link, filled in `place-fill`.
 - Other pages: links in the look of the site navigation, each a 48 target.
 - Gap: an unlinked „…“.
 
@@ -21,7 +21,7 @@ Page numbers under a long list on a website.
 
 ## Rules
 
-- First, last, the current page and its neighbours, at most five numbers; a gap is an unlinked „…“. [WEB-06]
-- It is navigation, never lime. [WEB-06]
-- No endless loading. [WEB-06]
-- The current page is never told by colour alone: line and weight mark it. [K17]
+- First, last, the current page and its neighbours, at most five numbers; a gap is an unlinked „…“.
+- It is navigation, never `primary-action`.
+- No endless loading.
+- The current page is filled and is no link. [K3]

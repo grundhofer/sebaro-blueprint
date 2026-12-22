@@ -14,4 +14,4 @@ An average rating together with the number of ratings behind it.
 ## Rules
 
 - One star icon, then „4,2 von 5 · 38 Bewertungen“ as text. Never five stars as the value, half stars, a yellow
-  star or a star without its number. [DAT-09]
+  star or a star without its number.

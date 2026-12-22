@@ -7,9 +7,9 @@ the person always sees which group the rows belong to. A list that does not scro
 
 ## States
 
-- In its place: the grey word and the count, no line.
-- Standing (rows pass under it): the same head on the ground `bg` with the layer line under it, because it
-  now lies over content. Its height does not change.
+- In its place: the grey word and the count above its tile.
+- Standing (rows pass under it): the same head on the ground `bg`; the rows fade out under it. Its height does not
+  change.
 
 ## Behaviour
 
@@ -20,5 +20,5 @@ the person always sees which group the rows belong to. A list that does not scro
 
 ## Rules
 
-- The standing head's ground is never tinted, and the line shows only while it stands. [DAT-15]
-- The count stands in the head, never as a badge elsewhere. [K23]
+- The standing head's ground is never tinted and has no line and no shadow. [K9]
+- The count stands in the head, never as a badge elsewhere. [K19]

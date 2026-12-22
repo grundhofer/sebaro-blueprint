@@ -19,6 +19,7 @@ The screenshots of a product on its website, all visible at once.
 
 ## Rules
 
-- Each one has an alt text that says what the screen shows, a caption, and a light and a dark image. [WEB-08]
-- No device frame and no shadow around a picture. [WEB-08]
-- Pictures come only from the site's own server. [K27]
+- Each one has an alt text that says what the screen shows, a caption, and a light and a dark image.
+- No device frame and no shadow around a picture; radius 28, a thin `border` where the picture has the ground's
+  colour.
+- Pictures come only from the site's own server. [K22]

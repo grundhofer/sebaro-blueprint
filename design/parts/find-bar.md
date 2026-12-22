@@ -23,7 +23,7 @@ documents is the full-text search.
   the bar and gives focus back.
 - The bar pushes the text down and covers nothing. Typing never changes its height; at large text it wraps into a
   second line.
-- A code editor draws its own hits, as a frame without fill, and uses only the bar.
+- A code editor draws its own hits, as a frame without a fill, and uses only the bar.
 
 ## Rules
 

@@ -6,8 +6,8 @@ A value, or a span between two values, on a continuous scale or in steps.
 
 ## States
 
-- Rest: the rail in `border-strong`, the chosen part in `accent`, the thumb a ring in `accent`.
-- Hover thickens the thumb's ring; the focus ring stands on the thumb.
+- Rest: the rail in `track`, the chosen part and the round thumb in `place-fill`.
+- The focus ring stands on the thumb.
 - Disabled: rail, fill and thumb in `border`, the label in `text-muted`.
 - Forced colours: the rail in the text colour, the chosen part in the highlight colour.
 
@@ -24,6 +24,6 @@ A value, or a span between two values, on a continuous scale or in steps.
 
 ## Rules
 
-- The chosen part is the `accent` mark, never lime. [K4]
+- The chosen part is `place-fill`, never `primary-action` or the app colour. [K3]
 - The value always stands as text beside the control.
-- On the web the thumb is round; rail and fill have square ends. [FOR-06]
+- On the web the thumb is round. [K9]

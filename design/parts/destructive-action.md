@@ -1,28 +1,32 @@
 # Destructive action
 
-`sb-danger-action`, `sb-danger-action--outlined` · `SbDangerAction`
+`sb-danger-action` · `SbDangerAction`
 
 The action that deletes something saved, or ends something for good.
 
 ## States
 
-- Rest: the trash icon and the danger word in `danger`, inside a `danger` outline with the 45° cut at the top end
-  corner. Icon, word and cut tell it apart without colour.
-- Hover `hover-fill`; pressed `pressed-fill` plus an inner `danger` ring; focus ring.
-- Disabled: `border` outline and `text-muted`.
+- Rest: a quiet key (`control-fill`) with the trash icon and „<Ding> löschen“ in `danger`. Icon and word say it
+  without the colour.
+- Hover, pressed, focus as every part. Disabled: `text-muted`.
 
 ## Behaviour
 
-- A press always opens the confirmation dialog first. The dialog's confirm key carries the word alone, with the
-  cut.
-- On a phone, confirming plays the double haptic pulse. [MOB-03]
+- One saved entry: a press deletes it at once. The view goes back to the collection, the row is gone, and the message
+  „„Zahnarzt“ gelöscht“ with „Rückgängig“ stands above the bar ([toast](toast.md)). „Rückgängig“ brings back all of
+  it, attachments, links and its place in the list.
+- Remove files and links for good only when the message is gone. Until then keep them.
+- In a list the focus goes to the next row, else to the list's head.
+- It asks in a [dialog](dialog.md) first: several entries at once, a container with its contents, all data, an
+  account, a restore that overwrites, and everything the product cannot bring back completely.
+- With a trash the words are „In den Papierkorb legen“, and the message comes all the same.
+- On a phone, a confirmed deletion in a dialog plays the double haptic pulse. [MOB-03]
 
 ## Rules
 
-- Never filled and never beside the primary action bar. A detail view and a form show it as „<Ding> löschen“ at
-  the end of their content, a window at the end of its inspector. [K15]
-- It is the only control with the 45° cut. The cut means „final“. [K11]
-- A final step that deletes nothing is the same action without the trash icon. [K11]
-- It is not counted among the outlined actions and is never demoted to hide it. [K13]
-- Only a view with several rare actions has a „Mehr“ menu. There the delete row comes last, after a separator and
-  without the cut, and opens the same dialog; the view shows no danger action besides. [AKT-10]
+- At the end of the content it acts on (a detail view, a form, an inspector), never beside the main action, never
+  filled. [AKT-07]
+- No question for one entry that „Rückgängig“ brings back; always one where it does not. [K12]
+- A final step that deletes nothing („Retro beenden“) looks the same without the trash icon and asks. [AKT-07]
+- It does not count as the quiet key of its area. [K10]
+- A view with several rare actions keeps it in „Mehr“, last after a divider, with the same behaviour. [AKT-10]

@@ -7,7 +7,7 @@ Folders and files in the sidebar of a window. A flat set of rows to select from 
 ## States
 
 - Folder: closed or open, its chevron turned while open. A leaf keeps the empty slot, so icons align.
-- Chosen row: one per tree; it is the current place.
+- Chosen row: one per tree; it is the current place, filled in `place-fill`.
 
 ## Behaviour
 
@@ -26,6 +26,6 @@ Folders and files in the sidebar of a window. A flat set of rows to select from 
 
 ## Rules
 
-- Selection never follows focus: the arrows only move, or a file tree would open every file on the way. [NAV-11]
-- The whole tree is one Tab stop. [NAV-11]
-- The pressed sort switch shows the edge, `link` colour and title weight, never a fill. [EIN-04]
+- Selection never follows focus: the arrows only move, or a file tree would open every file on the way.
+- The whole tree is one Tab stop.
+- The pressed sort switch is a choice and filled like one. [EIN-03]

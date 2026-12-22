@@ -18,5 +18,5 @@ before the facts line, and it stands in the footer of a product website.
 
 - It is a sender: no action, no link.
 - Use the generated mark unchanged. Never type the name into a key drawn in code.
-- The key is brand paint, never another primary action. [K4]
-- „Über“ shows tile, name, version and the sender. [K29]
+- The key is brand paint, never a key to press. [K3]
+- „Über“ shows app icon, name, version and the sender. [ZEI-13]

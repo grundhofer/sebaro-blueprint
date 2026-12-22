@@ -18,12 +18,12 @@ wraps, a form grid for fields.
 - The switch to two columns measures the grid, not the screen: the same form has one column in a narrow pane and two
   in a wide one.
 - Fields fill the rows in the order they are written. The visual order is the written order everywhere.
-- While the row of actions is narrow, every action takes the full width, and the primary action is the lowest line.
+- While the row of actions is narrow, every action takes the full width, and the main action is the lowest line.
 - Compose uses spaced arrangements in a column or a wrapping row. It has no form grid: a phone uses one column.
 
 ## Rules
 
-- Space siblings with these, never with margins or padding on the children. [RAU-07]
-- Actions come last, the primary action last of all; on Android they go into `SbScreen`. [K12, RAU-07]
-- In an app view the primary action stays in the bottom block, not in the form. [K12]
-- Every gap is a spacing step of the scale. [K9]
+- Space siblings with these, never with margins or padding on the children. [K8]
+- Actions come last, the main action last of all; on Android they go into `SbScreen`. [K10, K8]
+- In an app view the main action stays at the bottom, not in the form. [K10]
+- Every gap is a spacing step of the scale. [K8]

@@ -15,7 +15,7 @@ a phone; a wide window on a small screen acts like a window.
 - A window and an app frame ask their own width for their panes.
 - Narrow-column parts (list, claim rows, changelog, chart rows, notes, calendar entries, heatmap, board) ask
   themselves and switch with the text size: an end part goes under or above the text.
-- The table of contents and the footnote popover switch with the screen at 1024 px.
+- The table of contents and the note that opens at a digit switch with the screen at 1024 px.
 - A browser without container queries gets the same forms by the screen's width; an app frame stays in its phone
   form.
 

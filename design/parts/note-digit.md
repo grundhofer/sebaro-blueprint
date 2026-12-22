@@ -1,30 +1,30 @@
-# Note digit
+# Note digit and list „Belege“
 
-`sb-note-ref`, `sb-note-refs` · web only
+`sb-note-ref`, `sb-note-refs`, `sb-claim-list`, `sb-notes`, `sb-note`, `sb-note-popover` · web only
 
-The small digit after a claim on a website. It leads to the claim's note in the list „Belege“. Apps use claim
-rows instead. Shared rules: Evidence.
+The small digit after a claim on a website and the list of notes it leads to. Shared rules: [Evidence](evidence.md).
 
 ## States
 
-- At rest: the digit as real text, small and raised, in the link style, underlined in both modes.
-- While its popover is open (narrow screens) it reports that it is expanded.
+- Digit: real text, small and raised, in the link style.
+- Note that was jumped to: an `accent` line before its text, no fill.
 
 ## Behaviour
 
-- It stands directly after the word, without a space, and after the punctuation when the note covers the whole
-  sentence. Several digits are divided by commas.
-- A press jumps to the note and puts focus on it. Below 1024 wide it may open the note popover instead. The
-  note's back link returns focus to the digit.
-- A screen reader hears „Beleg n“. The target is at least 24 × 24, larger than the glyph.
-- Because it is real text, it survives reader mode, print and missing styles.
-- Footnotes written in Markdown use the same digit, named „Fußnote n“.
+- The digit stands directly after the word, after the punctuation when the note covers the sentence. Several are
+  divided by commas. A screen reader hears „Beleg n“; the target is at least 24 by 24, 48 under touch.
+- A press jumps to the note and focuses it. Below 1024 px it may open the note at the bottom edge instead: not modal,
+  with the claim, the note and „Schließen“; Escape, a press outside or back close it.
+- A claim list shows several claims in one tile, one per row, each with its digit at the end.
+- The list „Belege“ ends the section of its first digit: one note below the other, 1 to n, at most 70 characters wide.
+  Each starts with its number, the way back („Zurück zur Aussage n“); a note cited twice has two („1“, „1b“).
+- Print keeps the list and leaves out what floats.
+- Markdown footnotes use the same digit and list, named „Fußnote n“ and „Fußnoten“.
 
 ## Rules
 
-- One numbering per page, 1 to n in the order of first appearance; a claim backed by the same facts keeps its
-  number. [BEL-06]
-- Never a digit on a claim whose note may not be stated. When the facts are stale, the digits and their sentence
-  are not written at all. [K27]
-- Never lime, never mono, never inside a word. [BEL-02]
+- One numbering per page in the order of first appearance; the same facts keep their number. [BEL-02]
+- The list is always visible, never in columns; what opens at the digit is never the only place of a note. [BEL-02]
+- Never a digit on a claim whose note may not be stated; when the facts are stale, digit and sentence are not written.
+  [K22]
 - Never in an app. [BEL-03]

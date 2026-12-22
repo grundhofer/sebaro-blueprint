@@ -12,7 +12,7 @@ Values in rows and columns that are compared across.
 
 ## Behaviour
 
-- Column heads stand over a `border-strong` line, rows are divided by hairlines, row heads are strong. Numbers are
+- The table stands in one tile. `border` lines divide the rows, column and row heads are strong. Numbers are
   end-aligned in tabular figures.
 - In a narrow place the table scrolls sideways inside its own named, focusable box. The page never scrolls
   sideways, and rows are not stacked into blocks. [DAT-14]
@@ -24,10 +24,10 @@ Values in rows and columns that are compared across.
 
 ## Rules
 
-- No zebra stripes. [DAT-05]
-- Sums stand in the foot, under the same line as the head. With a missing value the row is called „Summe der
+- No zebra stripes. [DAT-14]
+- Sums stand in the foot in the strong weight. With a missing value the row is called „Summe der
   bekannten …“ and the cell says „keine Angabe“, never 0. [DAT-14]
 - On Android the app keeps the sorted column and direction. [DAT-14]
 - Cells wrap. Only a virtualised table of fixed row height may cut a value with an ellipsis, with the full content
   in the cell's title. [TXT-09]
-- Sort heads are 48 high, 32 only in a desktop window. [K30]
+- Sort heads are 48 high, 32 only in a desktop window. [K23]

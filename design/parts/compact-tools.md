@@ -7,10 +7,9 @@ content.
 
 ## States
 
-- A compact action that opens a menu keeps the hover ground while the menu is open, so the way to what is open stays
-  visible. A pane's toggle keeps none.
-- A compact switch (two views of one file, a sort choice): pressed shows the 3 px `accent` bottom edge, `link`
-  colour and title weight.
+- Rest: no ground, or `control-fill` for an action with words. One that opens a menu keeps the hover ground while the
+  menu is open.
+- A compact switch (two views of one file, a sort choice): pressed is filled in `place-fill`.
 
 ## Behaviour
 
@@ -22,7 +21,7 @@ content.
 ## Rules
 
 - A tool that acts in place may be icon-only. Whatever opens a place („Einstellungen“, „Heute“, „Suche“) always
-  shows icon and word. [K17]
-- Pressed is never a fill. [EIN-04]
+  shows icon and word. [K14]
+- Pressed is a choice and filled like one, never in `primary-action`. [EIN-03]
 - An area that takes keys of its own while it has focus, beyond Tab and the arrows of its role, says them once in
   its description, and in the app's keyboard help where there is one.

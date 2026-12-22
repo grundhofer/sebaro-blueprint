@@ -1,20 +1,20 @@
-# Big number and stats
+# Main number and stats
 
 `sb-big-number`, `sb-stats`, `sb-stat` · `SbBigNumber`, `SbStats`
 
-One figure that leads a view, or a few key figures side by side.
+The one figure that leads a view, or a few key figures side by side.
 
 ## Behaviour
 
-- Big number: the value in the display role over its label in `text-muted`.
-- Stats: flat columns, each with a small muted label and its value. A hairline stands between two stats of one row.
-  The first stat of every row, also of a wrapped one, starts at the text edge without a line.
-- A stat column has a least width and grows with the text. On a narrow phone or at large text fewer stats stand in
-  a row; a value such as „31 Tage“ is never cut or broken.
-- A sparkline may follow a stat's number. It never stands without the number.
+- Main number: the largest type role, centred, with its unit; a muted sentence below. Where it is a share of a fixed
+  whole, the [Spur](spur.md) stands between them.
+- Stats: columns in one tile, each with a small muted label and its value, apart by space.
+- A stat column has a least width and grows with the text. On a narrow phone or at large text fewer stats stand in a
+  row; a value such as „31 Tage“ is never cut or broken.
+- A sparkline may follow a stat's number, never without it.
 
 ## Rules
 
-- Stats are flat: no fill, no frame and no radius around a stat. [DAT-03]
-- Numbers use tabular figures of sebaro Sans, never mono. [K8]
-- A no-break space stands between number and unit. [K26]
+- One main number per view; it is the only centred content. [K7, K8]
+- Stats are no tiles of their own and have no frame. [K9]
+- Tabular figures of sebaro Sans, never mono; a no-break space between number and unit. [K7, K21]

@@ -12,7 +12,7 @@ part.
 
 ## Behaviour
 
-- Each question is a row of at least 56 high with hairlines between the rows; the list keeps the reading measure.
+- Each question is a row of at least 56 high, all in one tile; the list keeps the reading measure.
 - It needs no script: Enter and Space open and close, and the open state is the browser's own.
 - The browser's search can open a closed answer.
 - The chevron turns only when the reader opens or closes a row, never on load, and not at all with reduced motion.
@@ -20,5 +20,5 @@ part.
 
 ## Rules
 
-- An answer has at most three sentences, says „du“ and ends in a link. [WEB-07]
-- Hairlines stand between and around the rows; no row gets a fill or a card.
+- An answer has at most three sentences, says „du“ and ends in a link.
+- One tile for the list, never one per question. [K9]

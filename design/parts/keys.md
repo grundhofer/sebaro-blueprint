@@ -18,6 +18,6 @@ is a keycap instead.
 
 ## Rules
 
-- Grey (`text-muted`), without a frame, at the end of the row. [ICO-08]
-- Keycaps only in help text. [ICO-08]
+- Grey (`text-muted`), without a frame, at the end of the row. [K20]
+- Keycaps only in help text. [K20]
 - The shown keys and the shortcut announced to screen readers say the same.

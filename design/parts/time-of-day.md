@@ -15,4 +15,4 @@ A time of day that the person picks from a list of fixed steps.
 
 ## Rules
 
-- A time of day is a time row with its list. No dial, no field to type in, no free time between the steps. [EIN-06]
+- A time of day is a time row with its list. No dial, no field to type in, no free time between the steps.

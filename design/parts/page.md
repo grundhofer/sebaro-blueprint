@@ -10,8 +10,7 @@ on the web uses the view part of the same frame.
 - The page class on the body sets ground, text colour and body type. Container and section depend on it.
 - The container limits the page's width and keeps the side margin, which grows from 1024 px. It never lets the page
   scroll sideways.
-- Sections are padded and set apart by a hairline. A section's actions end its content: secondary actions first, the
-  primary action last.
+- Sections are set apart by space. A section's actions end its content: the quiet key first, the main action last.
 - The page lead is the page title in the display role with a lead paragraph.
 - The skip link „Zum Inhalt“ is the first thing focus reaches. It is out of sight until focused and then stands as a
   chip at the top start.
@@ -23,8 +22,8 @@ on the web uses the view part of the same frame.
 ## Rules
 
 - Container and section need the page class on `body`. The columns of the grid (4, 8, 12 with a 16 or 24 px gutter)
-  you build yourself. [RAU-02]
+  you build yourself.
 - Two breakpoints, 640 and 1024 px; everything else adapts to its own place. [RAU-03]
 - Every page starts with the skip link. [ZUG-06]
-- Headings, landmarks, the page language and alt texts are part of every page. [K30]
-- Compose has no page grid yet. [RAU-02]
+- Headings, landmarks, the page language and alt texts are part of every page. [K23]
+- Compose has no page grid yet.

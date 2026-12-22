@@ -8,8 +8,8 @@ within reach of whoever needs them.
 ## States
 
 - Closed, always at first: a chevron and the word „Details“.
-- Open: the chevron is turned and the text stands below, as the system wrote it, in sebaro Mono. It has no ground
-  and no copy button, because it is no code block.
+- Open: the chevron is turned and the text stands below, as the system wrote it, in sebaro Mono. It has no ground and
+  no copy button.
 
 ## Behaviour
 
@@ -22,6 +22,6 @@ within reach of whoever needs them.
 
 ## Rules
 
-- No code in the main line of an error; code, path and system message go here. [K21]
+- No code in the main line of an error; code, path and system message go here. [K17]
 - Never „Details“ without content, never a sentence in it that repeats the first, never open at first.
 - An error sentence points to the details only where „Details“ follows.

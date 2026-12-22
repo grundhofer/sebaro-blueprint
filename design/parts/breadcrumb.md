@@ -16,7 +16,7 @@ The way from the start to this page as links. It is also the form of a menu path
 
 ## Rules
 
-- A breadcrumb is a named navigation with its current page marked. [NAV-08]
-- The chevrons are icons, never „›“, „>“ or „→“. [K25]
-- In running text a path is a sentence: „Einstellungen, dann Konto, dann Daten exportieren“. [TXT-16]
-- Not in Compose yet. An app that needs one builds it beside the copy. [K3]
+- A breadcrumb is a named navigation with its current page marked.
+- The chevrons are icons, never „›“, „>“ or „→“. [K20]
+- In running text a path is a sentence: „Einstellungen, dann Konto, dann Daten exportieren“. [TXT-05]
+- Web only. An app that needs one builds it beside the copy. [K1]

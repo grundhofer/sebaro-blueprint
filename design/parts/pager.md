@@ -12,11 +12,11 @@ The link to the next page at the end of a page, in documentation or a long text.
 
 ## Behaviour
 
-- It is one link without a box, with a hairline on top and a generous height.
+- It is one link in a tile of its own with a generous height.
 - Under page numbers it follows them.
 
 ## Rules
 
-- It names its goal: the title of the next page, not „Weiter“ alone. [WEB-06]
-- One hairline on top, no box, never lime. [NAV-08, WEB-06]
-- Not in Compose yet. An app that needs one builds it beside the copy. [K3]
+- It names its goal: the title of the next page, not „Weiter“ alone.
+- A link, never the main action.
+- Web only. An app that needs one builds it beside the copy. [K1]

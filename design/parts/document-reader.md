@@ -15,7 +15,7 @@ of their own over the document, first the page, then the zoom.
 - Zoom: „Verkleinern“, the value („100 %“), „Vergrößern“ and „Einpassen“, which is pressed while the page is fitted.
   The steps run from 50 to 400 %.
 - „Schrift größer“ and „Schrift kleiner“ (⌘+ and ⌘−) are the two zoom tools here.
-- The pages stand on a sunken ground, each with a frame. The view scrolls and is a focus stop of its own, named
+- The pages stand on `surface-sunken`. The view scrolls and is a focus stop of its own, named
   after the document.
 - A single image stands in the middle of the view; a larger one starts at the top and scrolls, by keyboard too.
 - At large text the tool row wraps.

@@ -28,4 +28,4 @@ view in the sidebar. Searching inside the open document is the find bar.
 
 - It uses the palette's frame and adds no new part. [NAV-09]
 - A hit is the mark fill plus its edge, on rendered text only. [FAR-12]
-- The foot states counts as a sentence, with the reason for anything skipped. [K27]
+- The foot states counts as a sentence, with the reason for anything skipped. [K22]

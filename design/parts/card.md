@@ -1,20 +1,22 @@
-# Card
+# Tile
 
 `sb-card`, `sb-card--item` · `SbCard`, `SbItemCard`
 
-A framed group of settings or figures. Things of one kind in a list are rows, not cards.
+The one shape that sets a layer apart („Kachel“): a lighter ground with round corners around things that belong
+together: a list, settings of one group, figures.
 
 ## States
 
-- Grouping card: `bg` with the layer line around it, a title, text and actions.
-- A card that is one link: the link sits in the title and covers the card; hover is `hover-fill`, the focus ring
-  stands on the card.
-- Item card, for many alike cards in a board or a collection: a thin `border-strong` edge instead of the layer line.
-  The current card carries the `accent` place line at its start; no other card does.
+- Tile: `surface`, radius 28, no line and no shadow. Inside it `control-fill` for icon tiles, fields and quiet keys.
+- A tile that is one link: the link sits in the title and covers the tile; hover is `hover-fill`, the focus ring stands
+  on the tile.
+- Item tile, for the cards of a board or a collection: smaller, on `surface-sunken` or `bg`. The current one is filled
+  in `place-fill` with its words in `on-place-fill`.
 
 ## Rules
 
-- Cards only group settings or figures. Never for list items, never tinted, never with a shadow. [K10]
-- Item cards only for a board or a collection. Mark the current card as current. Only the grey „Mehr“ button shows
-  all the time. [FOR-05]
-- A card is an area of its own: at most one outlined action inside. [K13]
+- Rows of a list are never tiles of their own. Item tiles only on a board or in a collection. [K9]
+- Never tinted, never with a line or a shadow; only what floats has a shadow. [K9]
+- Inner radius = outer radius minus the padding. No tile inside a tile of the same colour. [K9]
+- A tile is an area of its own: at most one quiet key inside. [K10]
+- Item tiles show only the grey „Mehr“ button all the time.
