@@ -32,17 +32,17 @@ TEC-15); replace its sample area with the product's views. Ask the owner only wh
 questions, at once.
 
 A rule such as `[AKT-01]`, never the whole catalogue:
-`jq '.rules[] | select(.id=="AKT-01") | {rule, do, dont, check}' rules/rules.json`
+`jq '.rules[] | select(.id=="AKT-01") | {rule, why, except}' rules/rules.json`
 
 ## Always
 
 - Never edit the sebaro copy (the folder with `sebaro-export.json`).
 - A missing part is built beside it, with a line in `docs/sebaro-luecken.md` that starts with its `[key]` (core rule
-  3). A deviation is decided with the owner ([`design-exception.md`](design-exception.md)).
+  1). A deviation is decided with the owner ([`design-exception.md`](design-exception.md)).
 
 ## Done
 
-Core rule 31: CI green, every changed view seen, the unchecked named. Before a production release also: CI has made
+Core rule 24: CI green, every changed view seen, the unchecked named. Before a production release also: CI has made
 the contact sheet (the artifact with every view's pictures); a subagent checks each point of `design/checklist.md`
 on it and writes `docs/abnahme.md`, per point and view „erfüllt“, „verletzt“ or „nicht sichtbar“, and what it could
 not check. Fix a „verletzt“ or ask the owner.

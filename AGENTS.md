@@ -11,20 +11,20 @@ an agent skill: link the folder into `~/.claude/skills/` and `~/.agents/skills/`
 
 | Here | What |
 |---|---|
-| `design/KERN.md` (German: `KERN.de.md`) | the 31 core rules |
+| `design/KERN.md` (German: `KERN.de.md`) | the 24 core rules |
 | `design/views.md` | the 21 view types |
 | `design/platforms/` | rules per product kind |
 | `design/parts/` | one page per part: purpose, states, behaviour, rules |
 | `design/checklist.md` | the visual points checked on the contact sheet before a production release |
-| `rules/rules.json` | the catalogue behind citations such as `[AKT-01]`, each rule with its reason |
+| `rules/rules.json` | the catalogue behind citations such as `[AKT-01]`, each rule with its reason and exception |
 
 ## Changing this repository
 
 Build, checks and releases: [MAINTAINING.md](MAINTAINING.md). For the texts an agent reads:
 
 - **Budgets in words**, checked by `tools/check_budget.py`. To add something, remove something.
-- **A new rule goes into a part, a starter or a check first.** It becomes a core rule only when none of those can
-  carry it.
+- **A new rule replaces an old one.** It goes into a part, a starter or a check first; it becomes a core rule only when
+  none of those can carry it.
 - **No history in these files**, and nothing a part, a starter or a check already enforces.
 - **Two products.** Something enters sebaro when a second product needs it. Until then it lives in the product.
 - **Public repository:** no personal data, local paths, accounts, decision numbers or names of unreleased products.

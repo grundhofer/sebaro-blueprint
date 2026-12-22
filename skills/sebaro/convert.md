@@ -8,7 +8,7 @@ change. One stage is one pull request; the app works after every stage.
 Unpack the kind's starter in a scratch folder (`SKILL.md`, step 2); read what its `AGENTS.md` names. Write down, in
 the project (`docs/sebaro-umbau.md`):
 
-- every screen or page, and for each its view type from `design/views.md`, its primary action, and what does
+- every screen or page, and for each its view type from `design/views.md`, its main action, and what does
   not fit the type;
 - the one view that is the product's reason to exist (it may take its own form);
 - what the project has today: theme and tokens, component library, fonts, icons, tests, CI, release, update bot;
@@ -23,12 +23,12 @@ Wait for the OK.
 
 1. **Foundation.** Bring the sebaro copy into the project (`gh release download -R grundhofer/sebaro-foundry -p update-copy.mjs`,
    then `node update-copy.mjs --profile <android|website|webapp|desktop> --out <folder>`) and wire fonts, tokens and
-   the theme with light, dark and the two tones. Remove the old theme. Rename the project's own tokens to sebaro's
-   names; do not keep an alias layer. The app may look half old after this stage.
-2. **Frame.** Navigation, top bar, the action zone at the bottom, the start (none on a website), the place of
-   „Hell oder Dunkel“.
+   the theme with light and dark. Remove the old theme. Rename the project's own tokens to sebaro's
+   names; do not keep an alias layer. 
+2. **Frame.** Navigation, top bar, the main action with its light at the bottom, the start (none on a website), the
+   place of „Hell oder Dunkel“.
 3. **Standard views**, the most used first, one type at a time: list, detail, form, the four states, settings,
-   about. Start from the type's template and fill its slots.
+   about. Deleting one entry gets „Rückgängig“ here. Start from the type's template and fill its slots.
 4. **The core view.** Build it from sebaro's parts. Its form is decided with the owner, not derived from a type.
 5. **Technology.** What the blueprint of the kind asks for and the project lacks: structure, tests, CI and
    release, the update bot. Nothing beyond that.

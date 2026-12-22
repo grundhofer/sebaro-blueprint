@@ -10,8 +10,10 @@ How this repository is built, checked and released. Building a product starts at
   addresses (`MOVED` in `tools/build.py`), `docs/rules.json`, `docs/llms.txt`, `src/og/`, `docs/og/`.
 - The sebaro copy, never edited: `docs/sebaro/` and `docs/sebaro-product/` (section *The sebaro copy*).
   `LICENSE.md` stays byte-identical to `docs/sebaro/LICENSE.md`.
-- Rules change only in `rules/rules.json`; `rules/home.json` gives every rule its home. Never renumber an id; retire
-  a rule with `"status": "offen"` and a `note`, or remove it with a changelog entry. Only an owner decision makes a
+- Rules change only in `rules/rules.json`; `rules/home.json` gives every rule its home. A rule
+  has a statement, a reason and, where needed, an exception (`except`), in English; a behaviour of one part stands only
+  on the part's page, without an id. Never renumber an id; remove
+  a rule that no longer holds, with a changelog entry. Only an owner decision makes a
   rule `entschieden`; an agent adds it as `vorläufig` and says so. `design/KERN.de.md` follows `design/KERN.md`.
 
 ## Build
