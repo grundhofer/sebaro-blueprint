@@ -611,7 +611,7 @@ html:has(.sb-bottom-block:not(.sb-window > .sb-bottom-block)) {
   font: var(--sb-type-body-strong); letter-spacing: var(--sb-type-body-strong-tracking);
   transition: background-color var(--sb-motion-duration-short) var(--sb-motion-easing-standard);
 }
-.sb-theme-button:hover, .sb-theme-button.is-hover { background: color-mix(in oklab, var(--sb-color-control-fill), var(--sb-color-link) 10%); }
+.sb-theme-button:hover, .sb-theme-button.is-hover { background: var(--sb-color-pressed-fill); }
 .sb-theme-button:active, .sb-theme-button.is-pressed { background: color-mix(in oklab, var(--sb-color-control-fill), var(--sb-color-link) 18%); }
 /* the header follows the width of its page (NAV-07), so a header in a 390 px frame on a wide screen keeps its phone
    rows (D83 (4) measured at 390 px) */
@@ -724,7 +724,7 @@ html:has(.sb-bottom-block:not(.sb-window > .sb-bottom-block)) {
   --sb-light-core: var(--sb-color-light-ready-core); --sb-light-halo: var(--sb-color-light-ready-halo);
   box-shadow:
     0 0 var(--sb-x-sebaro-light-ready-core-blur) var(--sb-x-sebaro-light-ready-core-spread) var(--sb-light-core),
-    0 0 var(--sb-x-sebaro-light-ready-halo-blur) var(--sb-x-sebaro-light-ready-halo-spread) var(--sb-light-halo),
+    0 0 calc(var(--sb-x-sebaro-light-ready-halo-blur) * var(--sb-light-far, 1)) calc(var(--sb-x-sebaro-light-ready-halo-spread) * var(--sb-light-far, 1)) color-mix(in srgb, var(--sb-light-halo) var(--sb-light-strength, 100%), transparent),
     var(--sb-under-action, 0 0 transparent);
   transition: background-color var(--sb-motion-duration-short) var(--sb-motion-easing-standard), box-shadow var(--sb-motion-duration-long) var(--sb-motion-easing-standard);
 }
@@ -733,26 +733,29 @@ html:has(.sb-bottom-block:not(.sb-window > .sb-bottom-block)) {
 .sb-primary-action[data-sb-light="calm"] {
   box-shadow:
     0 0 var(--sb-x-sebaro-light-calm-core-blur) var(--sb-x-sebaro-light-calm-core-spread) var(--sb-color-light-calm-core),
-    0 0 var(--sb-x-sebaro-light-calm-halo-blur) var(--sb-x-sebaro-light-calm-halo-spread) var(--sb-color-light-calm-halo),
+    0 0 calc(var(--sb-x-sebaro-light-calm-halo-blur) * var(--sb-light-far, 1)) calc(var(--sb-x-sebaro-light-calm-halo-spread) * var(--sb-light-far, 1)) color-mix(in srgb, var(--sb-color-light-calm-halo) var(--sb-light-strength, 100%), transparent),
     var(--sb-under-action, 0 0 transparent);
 }
 .sb-primary-action:is([data-sb-light="done"], [data-sb-state="done"]) {
   box-shadow:
     0 0 var(--sb-x-sebaro-light-done-core-blur) var(--sb-x-sebaro-light-done-core-spread) var(--sb-color-light-done-core),
-    0 0 var(--sb-x-sebaro-light-done-halo-blur) var(--sb-x-sebaro-light-done-halo-spread) var(--sb-color-light-done-halo),
+    0 0 calc(var(--sb-x-sebaro-light-done-halo-blur) * var(--sb-light-far, 1)) calc(var(--sb-x-sebaro-light-done-halo-spread) * var(--sb-light-far, 1)) color-mix(in srgb, var(--sb-color-light-done-halo) var(--sb-light-strength, 100%), transparent),
     var(--sb-under-action, 0 0 transparent);
 }
 /* the wide light belongs to the ground of the view, so it can never lie over a tile. It stands under the action:
    in the middle on a phone, at the end of a wide view */
 :is(.sb-view, .sb-app-frame__pane):has(.sb-primary-action:not([data-sb-light="off"], [data-sb-waiting], :disabled, [aria-disabled="true"])) {
   --sb-light-reach: var(--sb-x-sebaro-light-ready-reach); --sb-light-colour: var(--sb-color-light-ready-reach);
-  --sb-ground-light-image: radial-gradient(circle min(var(--sb-light-most, 100vw), var(--sb-light-reach) + var(--sb-x-sebaro-primary-action-height)) at var(--sb-light-x, 50%) calc(100% - 45px), var(--sb-light-colour), transparent);   /* 45 px: 12 px and half the action's height */
+  --sb-ground-light-image: radial-gradient(circle min(var(--sb-light-most, 100vw), var(--sb-light-reach) * var(--sb-light-far, 1) + var(--sb-x-sebaro-primary-action-height)) at var(--sb-light-x, 50%) calc(100% - 45px), color-mix(in srgb, var(--sb-light-colour) var(--sb-light-strength, 100%), transparent), transparent);   /* 45 px: 12 px and half the action's height */
   /* what follows the block (a site footer) moves the light up with the action; sb-fit.js measures it */
-  background-image: radial-gradient(circle min(var(--sb-light-most, 100vw), var(--sb-light-reach) + var(--sb-x-sebaro-primary-action-height)) at var(--sb-light-x, 50%) calc(100% - 45px - var(--sb-after-action, 0px)), var(--sb-light-colour), transparent);
+  background-image: radial-gradient(circle min(var(--sb-light-most, 100vw), var(--sb-light-reach) * var(--sb-light-far, 1) + var(--sb-x-sebaro-primary-action-height)) at var(--sb-light-x, 50%) calc(100% - 45px - var(--sb-after-action, 0px)), color-mix(in srgb, var(--sb-light-colour) var(--sb-light-strength, 100%), transparent), transparent);
   background-repeat: no-repeat;
 }
 :is(.sb-view, .sb-app-frame__pane):has(.sb-primary-action[data-sb-light="calm"]) { --sb-light-reach: var(--sb-x-sebaro-light-calm-reach); --sb-light-colour: var(--sb-color-light-calm-reach); }
 :is(.sb-view, .sb-app-frame__pane):has(.sb-primary-action:is([data-sb-light="done"], [data-sb-state="done"])) { --sb-light-reach: var(--sb-x-sebaro-light-done-reach); --sb-light-colour: var(--sb-color-light-done-reach); }
+/* on a phone, upright or on its side, the light reaches about half as far and is weaker: the same reach would fill the
+   narrow screen. The core at the action keeps its strength; same values as SbPrimaryAction.kt */
+@media (width < 600px), (height < 600px) and (pointer: coarse) { :root { --sb-light-far: .55; --sb-light-strength: 65%; } }
 /* the person's choice „Licht am Hauptknopf“ on the root, and one action without light */
 /* where the action stands: at the end beside the bar, at the start for the left hand; at the end of a wide view (from
    640 px: the second value is far below 0 under it, so the middle wins), whose action is about 200 px wide */
@@ -816,7 +819,7 @@ a.sb-primary-action { color: var(--sb-color-on-primary-action); }   /* as strong
   background: var(--sb-color-control-fill); color: var(--sb-color-text); text-decoration: none;
 }
 .sb-secondary-action:visited { color: var(--sb-color-text); }
-.sb-secondary-action:hover, .sb-secondary-action.is-hover { background: color-mix(in oklab, var(--sb-color-control-fill), var(--sb-color-link) 10%); }
+.sb-secondary-action:hover, .sb-secondary-action.is-hover { background: var(--sb-color-pressed-fill); }
 .sb-secondary-action:active, .sb-secondary-action.is-pressed { background: color-mix(in oklab, var(--sb-color-control-fill), var(--sb-color-link) 18%); }
 :where(:is(.sb-primary-action-bar, .sb-section__actions, .sb-form-grid__actions):has(> .sb-primary-action):not(:is(.sb-card, .sb-list, .sb-dialog, .sb-sheet) *)) > .sb-secondary-action { background: var(--sb-color-surface-raised); }
 :is(.sb-primary-action-bar, .sb-section__actions, .sb-form-grid__actions):has(> .sb-primary-action):not(:is(.sb-card, .sb-list, .sb-dialog, .sb-sheet) *) > .sb-secondary-action {
@@ -1077,7 +1080,7 @@ a.sb-primary-action { color: var(--sb-color-on-primary-action); }   /* as strong
   transition: background-color var(--sb-motion-duration-short) var(--sb-motion-easing-standard);
 }
 .sb-chip > .sb-icon { display: none; }
-.sb-chip:hover::before, .sb-chip.is-hover::before { background: color-mix(in oklab, var(--sb-color-control-fill), var(--sb-color-link) 10%); }
+.sb-chip:hover::before, .sb-chip.is-hover::before { background: var(--sb-color-pressed-fill); }
 .sb-chip[aria-pressed="true"] { color: var(--sb-color-on-place-fill); font-weight: var(--sb-type-body-strong-weight); }
 .sb-chip[aria-pressed="true"]::before { background: var(--sb-color-place-fill); }
 .sb-chip[aria-pressed="true"] > .sb-icon { display: block; }
@@ -1601,7 +1604,7 @@ svg .sb-chart__value--current { font-weight: var(--sb-type-title-weight); }
   transition: background-color var(--sb-motion-duration-short) var(--sb-motion-easing-standard);
 }
 .sb-code__copy .sb-icon { color: var(--sb-color-text-muted); }
-.sb-code__copy:hover, .sb-code__copy.is-hover { background: color-mix(in oklab, var(--sb-color-control-fill), var(--sb-color-link) 10%); }
+.sb-code__copy:hover, .sb-code__copy.is-hover { background: var(--sb-color-pressed-fill); }
 .sb-code__copy:focus-visible { outline-offset: calc(-1 * var(--sb-focus-width)); }   /* the ring inside the key: the block's overflow: hidden cut a ring outside it at its top and end */
 .sb-code pre, :where(pre.sb-code) { margin: 0; }
 .sb-code pre, pre.sb-code { box-sizing: border-box; max-inline-size: 100%; padding: var(--sb-space-4); overflow-x: auto; font: var(--sb-type-code); letter-spacing: var(--sb-type-code-tracking); tab-size: 4; }
@@ -2534,8 +2537,9 @@ html.sb-starting > body > .sb-start, .sb-starting > .sb-start {
    from the frame, so only the ground moves in */
 .sb-menu {
   display: grid; grid-template-columns: minmax(0, 1fr); min-inline-size: 200px; max-inline-size: 320px; margin: 0; padding: var(--sb-space-1) min(var(--sb-space-1), 4px); box-sizing: border-box; list-style: none;
-  border: var(--sb-elevation-overlay-border-width) solid var(--sb-elevation-overlay-border-color); border-radius: var(--sb-radius-container);
-  background: var(--sb-elevation-overlay-surface); color: var(--sb-color-text); box-shadow: var(--sb-elevation-overlay-shadow);
+  /* it often opens over a tile: the lighter ground of what floats and a hairline edge, else it vanishes in dark */
+  border: var(--sb-elevation-overlay-border-width) solid var(--sb-color-border); border-radius: var(--sb-radius-container);
+  background: var(--sb-elevation-level-2-surface); color: var(--sb-color-text); box-shadow: var(--sb-elevation-overlay-shadow);
 }
 .sb-menu__item {
   display: flex; align-items: center; gap: var(--sb-space-3); inline-size: 100%;
@@ -3702,7 +3706,7 @@ div.sb-side-nav__head { display: flex; align-items: center; gap: var(--sb-space-
   transition: background-color var(--sb-motion-duration-short) var(--sb-motion-easing-standard);
 }
 .sb-feedback__kind > input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
-.sb-feedback__kind:hover, .sb-feedback__kind.is-hover { background: color-mix(in oklab, var(--sb-color-control-fill), var(--sb-color-link) 10%); }
+.sb-feedback__kind:hover, .sb-feedback__kind.is-hover { background: var(--sb-color-pressed-fill); }
 .sb-feedback__kind:has(> input:checked) { background: var(--sb-color-place-fill); color: var(--sb-color-on-place-fill); font-weight: var(--sb-type-title-weight); }
 .sb-feedback__kind:has(> input:checked) :is(.sb-feedback__kind-hint, .sb-feedback__kind-go) { color: inherit; }
 .sb-feedback__kind:has(> input:focus-visible), .sb-feedback__kind.is-focus { outline: var(--sb-focus-ring); outline-offset: var(--sb-focus-offset); }

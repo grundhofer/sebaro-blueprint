@@ -45,10 +45,11 @@ nennt, was eine Regel trägt: ein Bauteil oder Lint der Kopie (L: `checks/lint-w
 
 ## Aktionen
 
-10. [Lint A8] Höchstens eine Hauptaktion je Ansicht (ein Rahmen mit zwei Spalten ist eine Ansicht). Sie ist das
+10. [Lint A8] Höchstens eine Hauptaktion je Ansicht (zwei Spalten sind eine Ansicht). Sie ist das
     unterste Bedienelement, steht abgesetzt unten am Ende, als letzte ihrer Gruppe, und sagt Ding und Verb („Eintrag
-    anlegen“); ein bloßes Zeichen nur für „hinzufügen“. Keine, wo es keinen klaren nächsten Schritt gibt, keine in
-    einer Detailansicht, keine in einem Dialog. Alles andere ist leiser: höchstens eine ruhige Taste je Bereich
+    anlegen“); ein bloßes Zeichen nur für „hinzufügen“. Keine, wo es keinen klaren nächsten Schritt gibt, und
+    keine in einem Dialog; in einer Detailansicht nur der nächste Schritt der Sache selbst („Abspielen“), nie das
+    Bearbeiten. Alles andere ist leiser: höchstens eine ruhige Taste je Bereich
     (`control-fill`), dann Textaktionen. [AKT-01, AKT-02, AKT-04, AKT-06, AKT-11]
 11. [Bauteil SbPrimaryAction] Solange etwas fehlt, wartet die Hauptaktion: eine blasse Taste, deren eigene Wörter es
     nennen („Erst Betrag eingeben“); ein Druck führt dorthin. Sie zeigt ihren Fortschritt und ihr Ergebnis selbst.

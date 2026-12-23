@@ -575,7 +575,7 @@
    "id": "AKT-01",
    "area": "aktionen",
    "title": "Höchstens eine Hauptaktion",
-   "rule": "At most one main action per view, for the clear next step; two panes are one view. None on a detail view, in a dialog or a sheet, and none that deletes. In the main places of an app the same main action stays where it is, as long as it is valid in all of them. A phone editor shows „Sichern“ only while something is unsaved.",
+   "rule": "At most one main action per view, for the clear next step; two panes are one view. None in a dialog or a sheet, and none that deletes. On a detail view only the item's own next step („Abspielen“), never editing. In the main places of an app the same main action stays where it is, as long as it is valid in all of them. A phone editor shows „Sichern“ only while something is unsaved.",
    "why": "One key at one place: in every view it is clear where to go on.",
    "platforms": [
     "alle"

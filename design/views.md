@@ -11,7 +11,7 @@ floating bar of core rule 14.
 | `entry` | Einstieg | introduce the app and the next setup step | „Weiter: <Ziel>“ | no; a picture per step | steps only, no bar |
 | `overview` | Übersicht | the current situation and the usual next act | the app's most frequent act | under the one number, if it is „x of y“ | bar |
 | `list` | Liste | scan and open a collection | create something new | no | bar; a row opens the detail or checks its item off |
-| `detail` | Detail | look at one item | none; „Bearbeiten“ is a quiet key, „<Ding> löschen“ stands at the end | as `overview` | back to the collection |
+| `detail` | Detail | look at one item | its next step, if any; „Bearbeiten“ quiet, „<Ding> löschen“ stands at the end | as `overview` | back to the collection |
 | `form` | Formular | edit a draft, then save | „Sichern“; waits while something is missing | no | back; asks about unsaved input or offers „Rückgängig“ |
 | `flow` | Ablauf in Schritten | a finite task, one step at a time | „Weiter: <nächster Schritt>“ | as `overview` | steps above the content; back through the steps |
 | `tool` | Werkzeug | a repeatable act with visible input and output | the tool's one act | as `overview` | bar when it is a main place, else back |

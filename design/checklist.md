@@ -10,7 +10,7 @@ keyboard, motion, screen reader, a real device) as unchecked.
 
 | ID | Question |
 |---|---|
-| S01 | Main action: at most one shape in the action blue, the lowest control, verb plus thing (a bare symbol only for „add“), last in its group; none on a detail view, in a dialog or without a clear next step? (K10) |
+| S01 | Main action: at most one shape in the action blue, the lowest control, verb plus thing (a bare symbol only for „add“), last in its group; none in a dialog or without a clear next step, on a detail view only the item's own next step („Abspielen“), never editing? (K10) |
 | S02 | Light: only behind the main action, never over tiles or text, none while it waits and none where no main action is? (K6) |
 | S03 | Waiting: where something is missing, is the key pale and do its words name what is missing? (K11) |
 | S04 | Empty: does every list, overview and search show „Noch keine …“ with one sentence on how it fills, the action still at the bottom? (K18) |

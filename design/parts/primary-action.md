@@ -27,8 +27,8 @@ The next step of a view: the only shape filled in `primary-action` and the only 
 
 ## Rules
 
-- At most one per view, the lowest control; the same one in all main places where it is valid. None without a clear
-  next step, none in the top bar, a dialog, a sheet or a detail view. [K10, K15]
+- At most one per view, the lowest control; the same one in all main places where it is valid. None without a next
+  step, in the top bar, a dialog or a sheet; in a detail only its own („Abspielen“). [K10, K15]
 - The label is verb plus thing, never „OK“ or a bare „Weiter“. A step of a fixed flow reads „Weiter: <Ziel>“. [K10]
 - The light never pulses, never lies over text and never says anything the words do not say. [K6]
 - On Android pass it to the screen.

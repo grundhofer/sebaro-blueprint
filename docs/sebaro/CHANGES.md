@@ -5,7 +5,7 @@ hand for someone who builds a product; the newest release stands first. Every pr
 release publishes it beside the copies, and `checks/update-copy.mjs` prints the sections between the release a copy
 had and the one it fetched. The headings are the release tags.
 
-## v5.0.0 (in Arbeit)
+## v5.0.0
 
 A major release. First step (2026-12-22): the parts no product used and the bridges for binaries compiled earlier are
 gone, on Android, in React and on the web. No product of the family needs a change of its code for this step; a copy
@@ -118,6 +118,23 @@ parts come with the copy; what a product changes in its own code:
 - **A key beside the main action** (`secondaryAction` of `SbScreen`, „Abbrechen“ of a busy action) takes the action's
   height and a lighter fill by itself: take an own colour or height out.
 - `SbTemplateHairline` of the sample templates is gone: an app that copied a template puts the rows in `SbGroup`.
+- **A list row keeps its chevron or ⋮ at the end** also where its value stands under its title. An app does nothing for it.
+- **A word with a hyphen** ("Akku-Optimierung") that is wider than its line breaks after the hyphen, no longer in the
+  middle of a word. An app that put a zero-width space there can remove it.
+- **The medium widget** has no lines between its rows any more.
+- **A title of several lines** in the top bar keeps 8 dp to the top and bottom.
+- **The recorder's delete key** says "Delete" without dots: it deletes at once, with "Undo".
+- **A secondary action that stands alone in a wide window** is as wide as its words, at most half the window.
+- **A locked chosen row keeps its check**: `SbCheckRow(checked = true, enabled = false)` showed an empty box in light. A
+  product that calls Material's `Checkbox` itself with `enabled` passes it on: `SbControlColors.checkbox(enabled)`.
+- **A field's help beside its counter** keeps its words whole at large text: the counter goes below when a word has no
+  room.
+- **Small pictures keep their corners**: a page in the camera's strip and a narrow picture tile round at most a quarter
+  of their shorter side.
+- **A long question fades into its own card**, no longer into the page's ground.
+- **A menu has an edge** and the lighter ground of the bar, so it stands out over a tile. An app does nothing for it.
+- **The light on a phone** reaches about half as far and is weaker than in a wide window, and an `add` action beside the
+  bar stays calm until it is done. An app does nothing for it.
 
 **What to do on the web**
 
@@ -128,6 +145,7 @@ parts come with the copy; what a product changes in its own code:
   children of the `sb-view`.
 - **The tone is gone**: `sb-tone.js`, `data-sb-tone` and its choice. Take the script and the attribute out.
 - `data-sb-light="off"` and `data-sb-hand="left"` on the root carry the two new choices.
+- **In a window under 600 px** the light reaches about half as far and is weaker, as on Android. A site does nothing for it.
 - A line between `sb-section`s, between the rows of `sb-list`, `sb-meta-list`, `sb-stats`, `sb-faq`, `sb-changelog`,
   `sb-timeline` and `sb-app-list` is gone; each stands on a tile, in an app list every app on its own. In a card, a
   dialog, a sheet, a menu or a pane of a window the last two have no tile of their own.
@@ -164,6 +182,55 @@ parts come with the copy; what a product changes in its own code:
 
 - „Bleibt auf diesem Gerät“ leaves the views. It stands in „Über“ and in the data section of the settings. In a view
   stands only where data goes when it leaves the device.
+
+## v4.5.0
+
+Never released on its own; it comes with v5.0.0.
+
+A minor release: gaps the fourth app round found in two Android parts. The camera's key „Optionen“ moves from the head
+into the finder's row and the options row no longer stands where anything scrolls with it (D178, addition of
+2026-12-21); a list row's value that wraps does so beside its keys, which stay at the row's end; and a list can decide
+once for all its rows where their end parts stand (new `SbListArrangement`). No renamed or removed token, string key or
+signature.
+
+Web: nothing changes. A web list is already one container (`sb-list`) whose rows all move their end parts under the
+text at the same width.
+
+**What to do on Android**
+
+- A camera screen that passes its own controls as `options` (a chip „Automatisch“, a countdown ring) and still has a
+  rule of its own that hides them in a low window drops that rule (D178). A test of your own that finds the key
+  „Optionen“ in the head, or expects the head's title in a second row beside it, turns: the key stands at the end of
+  the finder's row („Blatt erkannt“), and the head, the preview, „Fertig (n)“ and the capture action stand as without
+  options. Draw your camera pictures anew: in landscape at the usual font size a window lower than 360 dp shows the
+  key instead of the row.
+- A list whose app measured its rows itself to decide whether a value fits at the end (and put the value elsewhere,
+  in `meta` or `text`, in every row once one did not fit) drops that measuring: wrap the list (the Column or the
+  LazyColumn of its rows) in `SbListArrangement { … }` and pass the value as `value` in every row. Once one row needs
+  its end part under its title, all rows of the list put it there. In a LazyColumn the list decides from the rows it
+  has shown: it turns at most once, when such a row first scrolls into view; an app that knows the answer passes
+  `SbListArrangement(endBelow = true)`.
+- A row whose app kept a long word result out of `value` (in `text`), because the value wrapped over the whole width
+  and its trail button stood alone under it, passes it as `value` again: it now wraps beside the trail. Draw the
+  pictures of such rows anew.
+
+**Every Android app**
+
+- `SbCameraFrame(options = …)` (D178, addition): where the options row has no room, the key „Optionen“ (glyph
+  `settings`, 48 dp) stands at the end of the finder's row, no longer at the end of the head; the row keeps the
+  finder's height and the key's 48 dp reach into the gaps around it (never into „Fertig“). The head stays as without
+  options, so the flash keeps its word and the title its row as there. The finder's row stands whenever options can
+  (permission granted and the camera available), so the key always has its place; where the controls scroll even
+  without options (320 × 320 dp at 200 %), it scrolls with them. The options row stands only where nothing scrolls
+  with it, not even by a pixel (v4.4.0 let 4 dp pass). Unchanged: the form stays while the window keeps its size.
+- `SbListRow`: while the end part (status, value, trail, menu, chevron) fits in one line it draws as before. Where it
+  does not, the status and the value wrap in the width beside the trail, the menu and the chevron, which stay in one
+  line at the end, centred on the value (v4.4.0: the value wrapped over the whole width and the keys stood alone in a
+  line under it, at the start). Where the value would keep less than about six characters' width there, everything
+  wraps as before.
+- `SbListArrangement(endBelow: Boolean? = null, content)`, new: one arrangement for the rows of one list (the owner's
+  rule of 2026-11-01). Null decides from the rows, true or false sets it. It lays out nothing itself; rows outside it
+  decide alone, as before.
 
 ## v4.4.0
 

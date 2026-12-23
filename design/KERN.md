@@ -43,9 +43,9 @@ A: `checks/lint-android.sh`); [du]: only you. The rule holds either way.
 
 ## Actions
 
-10. [Lint A8] At most one main action per view (a frame with two panes is one view). It is the lowest control, set
-    apart at the bottom end, last in its group, and says verb plus thing; a bare symbol only for „add“. None without a
-    clear next step, on a detail view or in a dialog. Everything else is quieter: at most one quiet key per area
+10. [Lint A8] At most one main action per view (two panes are one view): the lowest control, set apart at the bottom
+    end, saying verb plus thing; a bare symbol only for „add“. None without a clear next step or in a dialog; on a
+    detail view only the item's own next step, never editing. Everything else is quieter: at most one quiet key per area
     (`control-fill`), then text actions. [AKT-01, AKT-02, AKT-04, AKT-06, AKT-11]
 11. [Bauteil SbPrimaryAction] While something is missing, the main action waits: a pale key whose own words name it
     („Erst Betrag eingeben“); a press leads there. It shows its own progress and result. No spinner over the view.
