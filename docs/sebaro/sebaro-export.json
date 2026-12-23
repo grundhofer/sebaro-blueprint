@@ -53,14 +53,14 @@
     "share-images"
   ],
   "release": {
-    "tag": "v5.0.1",
+    "tag": "v5.0.2",
     "asset": "sebaro-webapp.tar.gz",
-    "sha256": "6115f5ac97cd2a4d3616b5735f40c0c6a327e4d11a9b4c269957eb85f5177d54",
+    "sha256": "9fb7e6d8ad9a51252ada133a88bb9fa728baaabacb6e84e217200006c317ce6a",
     "updater": "update-copy.mjs 2.1.0",
     "from": "https://github.com/grundhofer/sebaro-foundry/releases"
   },
   "sebaroDesign": {
-    "commit": "af00bcceb9eaf5d98f6a518e95b722659ff78a40",
+    "commit": "5e10c91da011a734c3fd94a94a33273d87aed369",
     "uncommittedChanges": false,
     "fromCommit": true
   },
@@ -124,15 +124,15 @@
     {
       "path": "tokens.css",
       "source": "systems/sebaro/dist/tokens.css",
-      "sourceSha256": "be95e6c2ccdd9561e6a134d091267f9dcb6cb447b9f628c965eca6337ca52338",
-      "sha256": "be95e6c2ccdd9561e6a134d091267f9dcb6cb447b9f628c965eca6337ca52338",
+      "sourceSha256": "d9627a77b4a71690c502b29ebd1fb7555a7e6bcd9a7f7dac4bf4f87460b168dd",
+      "sha256": "d9627a77b4a71690c502b29ebd1fb7555a7e6bcd9a7f7dac4bf4f87460b168dd",
       "bytes": 46302
     },
     {
       "path": "tokens.tailwind.css",
       "source": "systems/sebaro/dist/tokens.tailwind.css",
-      "sourceSha256": "2280bb70c5b960e4b0aec5c23b1848dd0bc44134f0e603f50126d1fdcda8846e",
-      "sha256": "2280bb70c5b960e4b0aec5c23b1848dd0bc44134f0e603f50126d1fdcda8846e",
+      "sourceSha256": "b60ac946a094cf3e34adc0dee9a4dcd6b1edbdea477292a6ea61ac67bd0827f4",
+      "sha256": "b60ac946a094cf3e34adc0dee9a4dcd6b1edbdea477292a6ea61ac67bd0827f4",
       "bytes": 10393
     },
     {
@@ -842,7 +842,7 @@
     {
       "path": "product/tiles.json",
       "source": "systems/sebaro/dist/tokens.json",
-      "sourceSha256": "0536ae86de3eb5616d6bc9ff61b1c59c7bf6174712b4446881bba796d35b4a4a",
+      "sourceSha256": "2e5e627f91bb3a31be207653958c78269069942ca29796752a1c4021fdba043a",
       "sha256": "323a08740dfa534b85216af1350bbe181aecfa64f298a71428bbee35f41a625f",
       "bytes": 32183,
       "transform": "generated: what the product kit needs of the system (tools/product_kit.py tiles, from dist/tokens.json, brand/brand.config.json, brand/signs.json and fonts/): app colours, the icon's ground, page grounds, stroke masters, raster measures, the name font; no product"
@@ -890,9 +890,9 @@
     {
       "path": "CHANGES.md",
       "source": "systems/sebaro/CHANGES.md",
-      "sourceSha256": "1ba04adc6942e84b3aabfabdbb9fe08f0fd823a4edaa7046a170986eaf1cb4ff",
-      "sha256": "1ba04adc6942e84b3aabfabdbb9fe08f0fd823a4edaa7046a170986eaf1cb4ff",
-      "bytes": 148298
+      "sourceSha256": "a8a8a32485e4ff35d09364c98b692aadbc4b5f1aecf087a2d58d8d93a9763721",
+      "sha256": "a8a8a32485e4ff35d09364c98b692aadbc4b5f1aecf087a2d58d8d93a9763721",
+      "bytes": 149071
     },
     {
       "path": "LICENSE.md",
@@ -1067,7 +1067,7 @@
       {
         "path": "tokens.css",
         "bytes": 46302,
-        "gzipBytes": 6568,
+        "gzipBytes": 6567,
         "minifiedBytes": 39441,
         "minifiedGzipBytes": 4287
       }

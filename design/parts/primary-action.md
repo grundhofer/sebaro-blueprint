@@ -6,7 +6,7 @@ The next step of a view: the only shape filled in `primary-action` and the only 
 
 ## States
 
-- Calm: nothing presses, the weakest light. Ready: everything is there, a stronger light.
+- Calm: start pages, nothing presses; weakest light. Ready: everything is there, stronger light.
 - Waiting: something is missing. `control-fill`, `text-muted` words that name it („Erst Betrag eingeben“), no light.
   A press leads there.
 - Busy: the words say what runs („Wird gesichert …“), a bar runs along its foot.
