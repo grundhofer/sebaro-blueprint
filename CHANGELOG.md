@@ -10,6 +10,8 @@ Regeln, geänderte Werte und neue Seiten; **Korrektur** für Wortlaut, Beispiele
 
 ## Unveröffentlicht
 
+## 6.0.0 · 2026-12-23
+
 - Neue Gestalt: eine Familienfarbe Blau (Blau heißt „geht“, Licht heißt „jetzt“), die Kachel als eine Form, eine
   Hauptaktion mit einem Licht, eine App-Farbe je Produkt nur im App-Icon und in der Spur. Lindgrün, Kobalt als zweite
   Farbe, der Farbton „Warm“, die 45°-Kante, die Ebenenlinie und die Produktfläche entfallen.

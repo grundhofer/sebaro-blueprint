@@ -1,7 +1,7 @@
 {
  "$schema": "./rules.schema.json",
- "version": "5.2.1",
- "date": "2026-12-20",
+ "version": "6.0.0",
+ "date": "2026-12-23",
  "areas": [
   {
    "id": "haltung",

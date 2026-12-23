@@ -1,0 +1,1901 @@
+{
+ "$schema": "./rules.schema.json",
+ "version": "6.0.0",
+ "date": "2026-12-23",
+ "areas": [
+  {
+   "id": "haltung",
+   "prefix": "HAL",
+   "title": "Haltung"
+  },
+  {
+   "id": "farbe",
+   "prefix": "FAR",
+   "title": "Farbe"
+  },
+  {
+   "id": "schrift",
+   "prefix": "SCH",
+   "title": "Schrift"
+  },
+  {
+   "id": "raum",
+   "prefix": "RAU",
+   "title": "Raum"
+  },
+  {
+   "id": "form",
+   "prefix": "FOR",
+   "title": "Form"
+  },
+  {
+   "id": "ebenen",
+   "prefix": "EBE",
+   "title": "Ebenen"
+  },
+  {
+   "id": "bewegung",
+   "prefix": "BEW",
+   "title": "Bewegung"
+  },
+  {
+   "id": "aktionen",
+   "prefix": "AKT",
+   "title": "Aktionen"
+  },
+  {
+   "id": "navigation",
+   "prefix": "NAV",
+   "title": "Navigation"
+  },
+  {
+   "id": "links",
+   "prefix": "LNK",
+   "title": "Links"
+  },
+  {
+   "id": "status",
+   "prefix": "STA",
+   "title": "Status"
+  },
+  {
+   "id": "eingaben",
+   "prefix": "EIN",
+   "title": "Eingaben"
+  },
+  {
+   "id": "daten",
+   "prefix": "DAT",
+   "title": "Daten"
+  },
+  {
+   "id": "text",
+   "prefix": "TXT",
+   "title": "Text"
+  },
+  {
+   "id": "belege",
+   "prefix": "BEL",
+   "title": "Belege"
+  },
+  {
+   "id": "zeichen",
+   "prefix": "ZEI",
+   "title": "Zeichen"
+  },
+  {
+   "id": "icons",
+   "prefix": "ICO",
+   "title": "Icons"
+  },
+  {
+   "id": "bilder",
+   "prefix": "BIL",
+   "title": "Bilder und Medien"
+  },
+  {
+   "id": "zugang",
+   "prefix": "ZUG",
+   "title": "Zugang"
+  },
+  {
+   "id": "start",
+   "prefix": "STR",
+   "title": "Start"
+  },
+  {
+   "id": "plattform-web",
+   "prefix": "WEB",
+   "title": "Plattform Web"
+  },
+  {
+   "id": "plattform-mobile",
+   "prefix": "MOB",
+   "title": "Plattform Mobil"
+  },
+  {
+   "id": "plattform-desktop",
+   "prefix": "DSK",
+   "title": "Plattform Desktop"
+  },
+  {
+   "id": "plattform-erweiterung",
+   "prefix": "ERW",
+   "title": "Plattform Erweiterung"
+  },
+  {
+   "id": "technik",
+   "prefix": "TEC",
+   "title": "Technik"
+  }
+ ],
+ "rules": [
+  {
+   "id": "HAL-03",
+   "area": "haltung",
+   "title": "Ehrlichkeit vor Schönheit",
+   "rule": "Never claim more than the evidence shows. No seals, no borrowed authority, no reassurance nobody checked. When a nicer and a truer sentence differ, write the truer one.",
+   "why": "„Geprüft“ without a sender sounds like a neutral testing body.",
+   "platforms": [
+    "alle"
+   ],
+   "status": "entschieden",
+   "changed": "2026-12-22"
+  },
+  {
+   "id": "HAL-04",
+   "area": "haltung",
+   "title": "Fehlschläge sichtbar lassen",
+   "rule": "Say a failed or skipped check, an error and a missing value in words. Never hide, smooth or drop them. A check has one of four words: „bestanden“, „offen“, „übersprungen“ (with the reason), „nicht bestanden“.",
+   "why": "A product that shows only what passed looks better than it is.",
+   "platforms": [
+    "alle"
+   ],
+   "status": "entschieden",
+   "changed": "2026-12-22"
+  },
+  {
+   "id": "HAL-05",
+   "area": "haltung",
+   "title": "Leise gestalten, laut ist nur eins",
+   "rule": "One loud element per view: the main action. No numbers or red dots on navigation, tabs or icons; a count stands in the list head or in a sentence. No exclamation marks, hype, pressure, guilt or emoji in interface text. Reminders and sounds only when the person turned them on.",
+   "why": "Quiet surroundings let the one next step stand out. Badges and pressure take attention without helping.",
+   "except": "A timebox the people started themselves shows its rest calmly („noch 3 Min.“): whole minutes, no colour, no pulse. A reaction people choose may be an emoji, with its count and its name in words.",
+   "platforms": [
+    "alle"
+   ],
+   "status": "entschieden",
+   "changed": "2026-12-22"
+  },
+  {
+   "id": "HAL-06",
+   "area": "haltung",
+   "title": "Kein Schmuck ohne Aufgabe",
+   "rule": "Every recurring element carries a value or a function. No ornament, no texture, no picture that only decorates.",
+   "why": "What decorates competes with what informs, and it ages first.",
+   "platforms": [
+    "alle"
+   ],
+   "status": "entschieden",
+   "changed": "2026-12-22"
+  },
+  {
+   "id": "HAL-07",
+   "area": "haltung",
+   "title": "Ein System für alle Produkte",
+   "rule": "Every product uses sebaro and nothing beside it: values and parts come from its copy of a release. Never copy values by hand or mix in another system.",
+   "why": "Mixed systems turn every product into a special case; one copy can be updated.",
+   "platforms": [
+    "alle"
+   ],
+   "status": "entschieden",
+   "changed": "2026-12-22"
+  },
+  {
+   "id": "HAL-08",
+   "area": "haltung",
+   "title": "Skizze vor Ausbau",
+   "rule": "Before you build a new look or an unclear view, show the owner rendered sketches: at least two ways per question, one marked as your proposal. Build only what they picked.",
+   "why": "Two rendered ways make a choice quick and concrete; a finished build nobody saw misses the wish.",
+   "platforms": [
+    "alle"
+   ],
+   "status": "entschieden",
+   "changed": "2026-12-22"
+  },
+  {
+   "id": "HAL-09",
+   "area": "haltung",
+   "title": "Nichts von fremden Servern",
+   "rule": "No request to a third-party server: no font service, no CDN, no analytics. Fonts, icons, scripts and media come with the product, under licences that allow it.",
+   "why": "Every such request hands data about the person to someone else.",
+   "except": "A connection the product's purpose needs, named openly (TEC-14).",
+   "platforms": [
+    "alle"
+   ],
+   "status": "entschieden",
+   "changed": "2026-12-22"
+  },
+  {
+   "id": "FAR-01",
+   "area": "farbe",
+   "title": "Blau ist die eine Familienfarbe",
+   "rule": "Blue is the only family colour, in three roles that never swap. `primary-action`: the fill of the one main action. `place-fill`: the fill of the current place and of a chosen option. `accent`: links, focus and small glyphs. Status colours (`success`, `warning`, `danger`, `info`) stand only on a glyph beside its word, `danger` also on an error sentence and on the word of a deletion. Everything else is neutral, tinted blue.",
+   "why": "Whoever sees a filled blue shape knows it: bright means press, dark (by day) means you are here. One family colour keeps all products alike.",
+   "except": "Colours of content stay inside their part: code tones in code, category and mark (FAR-12), people (FAR-16), colour scales (DAT-11). The app colour: ZEI-01.",
+   "platforms": [
+    "alle"
+   ],
+   "status": "entschieden",
+   "changed": "2026-12-22"
+  },
+  {
+   "id": "FAR-02",
+   "area": "farbe",
+   "title": "Keine weitere farbige Fläche hinter Text",
+   "rule": "Text stands on neutral grounds. The only coloured fills behind text are the main action and the place fill, each with its own `on-` colour. Never tint a ground to say „error“, „new“ or „important“. No text on a picture.",
+   "why": "Two fills with one meaning each can be read at a glance; a third makes all of them noise and has to be measured in every mode.",
+   "except": "The mark on search hits (FAR-12). The icon circles of feedback carry an icon, never text.",
+   "platforms": [
+    "alle"
+   ],
+   "status": "entschieden",
+   "changed": "2026-12-22"
+  },
+  {
+   "id": "FAR-06",
+   "area": "farbe",
+   "title": "Zwei Textfarben, eine nur für Verzichtbares",
+   "rule": "`text` for content, `text-muted` for secondary text (at least 4.5:1 on every ground). `text-subtle` only from 24 px (18.66 px bold) or for text nobody needs to read.",
+   "why": "`text-subtle` stays under 4.5:1.",
+   "platforms": [
+    "alle"
+   ],
+   "status": "entschieden",
+   "changed": "2026-12-22"
+  },
+  {
+   "id": "FAR-07",
+   "area": "farbe",
+   "title": "Trennlinie und Bedienrand",
+   "rule": "`border` divides inside a tile: table rows, the parts of a long tile. `border-strong` (at least 3:1) is the edge of a control that its words alone do not show, such as an empty field, a checkbox, a radio or a switch, and the axis of a chart. `border` is never a control's only edge.",
+   "why": "`border` is far under 3:1 on every ground, and so is a neutral fill on a tile. WCAG 1.4.11 asks for 3:1 where the edge is needed to find a control.",
+   "except": "A key whose word or icon shows it needs no edge.",
+   "platforms": [
+    "alle"
+   ],
+   "status": "vorläufig",
+   "changed": "2026-12-22"
+  },
+  {
+   "id": "FAR-08",
+   "area": "farbe",
+   "title": "Zeiger und Druck ändern nur die Füllung",
+   "rule": "Hover takes `hover-fill`, pressed `pressed-fill`, in 120 ms. Never a tint of another role, a shadow, a ripple or a movement as a state.",
+   "why": "The same short answer on every platform. A darker hover looks like a hole in dark mode, so the tokens go lighter there.",
+   "except": "Main action and place fill change to the hover and pressed tone of their own role.",
+   "platforms": [
+    "alle"
+   ],
+   "status": "entschieden",
+   "changed": "2026-12-22"
+  },
+  {
+   "id": "FAR-09",
+   "area": "farbe",
+   "title": "Hell und Dunkel sind gleichwertig",
+   "rule": "Light and dark have the same roles and equal rank. Every view works in both; only token values differ. Look at both before a view is done.",
+   "why": "Each mode has its own measured palette; neither is derived from the other.",
+   "except": "An image a machine reads (a QR or bar code) stays dark on light in dark mode too, in the light theme's colours with a light margin: scanners read inverted codes badly.",
+   "platforms": [
+    "alle"
+   ],
+   "status": "entschieden",
+   "changed": "2026-12-22"
+  },
+  {
+   "id": "FAR-12",
+   "area": "farbe",
+   "title": "Kategorie und Markierung",
+   "rule": "A category the person files things under has one of the six category tones, as a dot or glyph beside its word. Never a fill, a text colour or the only cue. The mark (highlighter, search hits) is the mark fill plus a 2 px edge at its foot; the current hit has its edge in `text`, and „Treffer 2 von 5“ stands in words.",
+   "why": "The tones are close to grey for some eyes, and the mark fill hardly differs from the ground; word and edge carry the meaning.",
+   "platforms": [
+    "alle"
+   ],
+   "status": "entschieden",
+   "changed": "2026-12-22"
+  },
+  {
+   "id": "FAR-16",
+   "area": "farbe",
+   "title": "Person: ein Ton, immer mit Namen",
+   "rule": "Where several people work together, each may have one fixed person tone from the tokens: a 2 px edge around the initials or a small ring before the name. Never a fill, a text colour or the only cue; the name always stands beside it.",
+   "why": "People find their own cards faster by a tone, and a tone without a name says nothing.",
+   "except": "No tone where no person is named (anonymous cards).",
+   "platforms": [
+    "alle"
+   ],
+   "status": "entschieden",
+   "changed": "2026-12-22"
+  },
+  {
+   "id": "SCH-01",
+   "area": "schrift",
+   "title": "Zwei Schriften",
+   "rule": "sebaro Sans for everything, sebaro Mono only for code, IDs, versions and commands. No third family. Both ship with the product, with their licence texts.",
+   "why": "One very legible face keeps the products alike; mono says „this is code“.",
+   "platforms": [
+    "alle"
+   ],
+   "status": "entschieden",
+   "changed": "2026-12-22"
+  },
+  {
+   "id": "SCH-03",
+   "area": "schrift",
+   "title": "Zahlen mit Tabellenziffern",
+   "rule": "Numbers in tables, counters, timers, amounts and dates use the tabular figures of sebaro Sans, never mono.",
+   "why": "Digits of one width keep columns and running values still.",
+   "platforms": [
+    "alle"
+   ],
+   "status": "entschieden",
+   "changed": "2026-12-22"
+  },
+  {
+   "id": "SCH-04",
+   "area": "schrift",
+   "title": "Wenige feste Schriftrollen",
+   "rule": "Only the type roles of the tokens: 12, 14, 16, 18, 24, 38 and 60 px with the weights 400, 570 and 670. 60 is only for the one main number of a view, 12 only for words in the bar and small labels. Running text is never under 16, help text never under 14. No italic in the interface.",
+   "why": "Few steps make the order of a view plain.",
+   "platforms": [
+    "alle"
+   ],
+   "status": "entschieden",
+   "changed": "2026-12-22"
+  },
+  {
+   "id": "SCH-06",
+   "area": "schrift",
+   "title": "Überschriften umbrechen, nie abschneiden",
+   "rule": "Headings wrap and never end in „…“. They hyphenate only at a soft hyphen you set; only a word that alone does not fit its line is hyphenated by the part. Names and code break without a hyphen. A heading takes the look of its role, not of its level.",
+   "why": "A cut heading hides content, and automatic hyphens tear product names.",
+   "platforms": [
+    "alle"
+   ],
+   "status": "entschieden",
+   "changed": "2026-12-22"
+  },
+  {
+   "id": "RAU-01",
+   "area": "raum",
+   "title": "Abstände aus der Skala",
+   "rule": "Spacing only from 4, 8, 12, 16, 24 and 32. The block owns the space between its children (stack, row, form grid); children have no margins of their own.",
+   "why": "One rhythm on every platform, and a value nobody has to choose.",
+   "except": "Between the sections of a website the tokens hold larger section steps.",
+   "platforms": [
+    "alle"
+   ],
+   "status": "entschieden",
+   "changed": "2026-12-22"
+  },
+  {
+   "id": "RAU-03",
+   "area": "raum",
+   "title": "Zwei Breakpoints, sonst der eigene Platz",
+   "rule": "A page has two breakpoints, 640 and 1024 px. Parts adapt to the width of their own place through container queries, never to the screen.",
+   "why": "A narrow column on a wide screen acts like a phone.",
+   "platforms": [
+    "web",
+    "desktop"
+   ],
+   "status": "entschieden",
+   "changed": "2026-12-22"
+  },
+  {
+   "id": "RAU-04",
+   "area": "raum",
+   "title": "Anfangsbündig",
+   "rule": "Text, lists, forms and empty states start at the start edge. Centred are only the one main number with its Spur and the title in a phone's top bar.",
+   "why": "One reading edge is calm to scan; the main number is looked at, not read along.",
+   "except": "The one line under a full-width action, the label inside a key.",
+   "platforms": [
+    "alle"
+   ],
+   "status": "entschieden",
+   "changed": "2026-12-22"
+  },
+  {
+   "id": "RAU-05",
+   "area": "raum",
+   "title": "Feste Höhen, eine Dichte",
+   "rule": "Controls are 48, 56 or 66 high: 48 the smallest target, 56 keys and fields that lead, 66 the bar and the main action. Rows are at least 48, with an icon tile 64, and grow with their text. There is no density switch.",
+   "why": "Few heights keep views alike and tests short.",
+   "except": "Windows: RAU-06.",
+   "platforms": [
+    "alle"
+   ],
+   "status": "entschieden",
+   "changed": "2026-12-22"
+  },
+  {
+   "id": "RAU-06",
+   "area": "raum",
+   "title": "Zeilen im Fenster",
+   "rule": "In desktop apps and web apps with a window, rows of trees, lists, menus and the palette are 32 px (one line), 48 (two) or 64 (three). Under touch every target is 48 again. The main action keeps its full height.",
+   "why": "That is what people know from macOS and Windows with a mouse; at 40 px a tree of 30 notes needs a quarter more height.",
+   "platforms": [
+    "desktop",
+    "web"
+   ],
+   "status": "entschieden",
+   "changed": "2026-12-22"
+  },
+  {
+   "id": "FOR-01",
+   "area": "form",
+   "title": "Ein Radius je Klasse",
+   "rule": "Radii 4, 12, 17, 22 and 28: 4 for small things (tag, checkbox, Spur, bars), 12 for inner shapes such as the icon tile, 17 for controls and the place fill, 22 for the bar and the main action, 28 for tile, sheet and dialog. Inner radius = outer radius minus the padding.",
+   "why": "Nested corners that follow this rule look like one shape; one class per kind of thing makes things recognisable.",
+   "except": "The pill belongs to the switch alone. A radio and the thumb of a slider are round.",
+   "platforms": [
+    "alle"
+   ],
+   "status": "entschieden",
+   "changed": "2026-12-22"
+  },
+  {
+   "id": "FOR-03",
+   "area": "form",
+   "title": "Das eine Licht",
+   "rule": "The light lies behind the main action, and only there: a core in the shape of the key and a soft round spread. Three strengths: calm (nothing presses), ready (everything is there, now it goes on), done (about 1.2 s after success). It lies behind tiles and text, never over them; the scroll area fades out over 32 px above the bar. Without a main action, and while it waits, there is no light. It never pulses. No other gradient, glow or texture anywhere, except the ground of an app icon (ZEI-07).",
+   "why": "Blue says „this works“, the light says „now“. A second light would take the meaning from both, and text over a glow loses contrast.",
+   "except": "Night views have none. The setting „Licht am Hauptknopf“ turns it off. Under reduced motion the strengths change without a transition. Words always say the same as the light.",
+   "platforms": [
+    "alle"
+   ],
+   "status": "entschieden",
+   "changed": "2026-12-22"
+  },
+  {
+   "id": "EBE-01",
+   "area": "ebenen",
+   "title": "Ebenen durch die Kachel",
+   "rule": "Layers separate by a lighter ground and the tile shape. `bg` is the ground of a view, `surface` a tile, a sheet or a dialog, `surface-raised` what floats, `surface-sunken` a sidebar, `control-fill` a quiet key, an icon tile or a field. No layer lines, no tints. A soft shadow lies only under what floats: the bar, a message, a menu. Things of one kind and settings of one group share one tile.",
+   "why": "One shape is learned once. A shadow under everything says nothing; under the bar it says „this stays while the rest moves“.",
+   "platforms": [
+    "alle"
+   ],
+   "status": "entschieden",
+   "changed": "2026-12-22"
+  },
+  {
+   "id": "EBE-03",
+   "area": "ebenen",
+   "title": "Dialog",
+   "rule": "A modal question on a tile over the scrim, at most 560 px wide, radius 28. The title is the question, the text the consequence, the confirm key repeats the verb and is never „OK“. „Abbrechen“ comes first and has the focus; Escape, back and a press on the scrim cancel. No main action and no light inside; two or three quiet keys may stand there. Unsaved input: „Abbrechen“ · „Verwerfen“ · „Sichern“, in this order.",
+   "why": "A question holds everything up, so it is rare (AKT-08), and the safe answer comes first.",
+   "platforms": [
+    "alle"
+   ],
+   "status": "entschieden",
+   "changed": "2026-12-22"
+  },
+  {
+   "id": "EBE-04",
+   "area": "ebenen",
+   "title": "Blatt von unten nur zum Auswählen",
+   "rule": "A sheet rises from the bottom, is joined to the bottom edge and has radius 28 at the top. It shows a title, „Schließen“ and a few options. At most 85 % of the height; from 640 px at most 560 px wide. Never for evidence, never a form.",
+   "why": "Choosing is short and near the thumb. What needs reading or typing needs a view.",
+   "except": "The feedback form on a phone (EIN-07).",
+   "platforms": [
+    "mobile",
+    "web"
+   ],
+   "status": "entschieden",
+   "changed": "2026-12-22"
+  },
+  {
+   "id": "EBE-05",
+   "area": "ebenen",
+   "title": "Meldung mit „Rückgängig“",
+   "rule": "A message is one sentence for a result that can be taken back, with the one action „Rückgängig“: a deleted entry, a discarded form, something hidden, archived or moved out of sight. It stands above the bar and covers neither the bar nor the main action. It stays at least 10 s and longer while pointer or focus is on it; with a screen reader until it is dismissed. Never for an error, for the main action's own result or for what the view already shows.",
+   "why": "The message is the only way back after a deletion, so there must be time to read it and to reach it.",
+   "except": "One message has no action: a copy from a menu or the palette, where no copy key stays visible. A copy key says „Kopiert“ in itself for 2 s. From Android 13 the system confirms a copy: no message.",
+   "platforms": [
+    "alle"
+   ],
+   "status": "entschieden",
+   "changed": "2026-12-22"
+  },
+  {
+   "id": "EBE-07",
+   "area": "ebenen",
+   "title": "Menü nach dem Standardmuster",
+   "rule": "A menu follows the ARIA menu pattern: named, arrow keys, typed letters, Escape closes and returns the focus. It floats (`surface-raised`, soft shadow) and stays inside the window. A submenu opens on a press or →, never on hover; without room it replaces its parent with a back row first. An item without a target is disabled, never hidden. „…“ ends a row that opens a question or a view.",
+   "why": "Keyboard and screen reader know the pattern, and what is hidden cannot be learned.",
+   "platforms": [
+    "alle"
+   ],
+   "status": "entschieden",
+   "changed": "2026-12-22"
+  },
+  {
+   "id": "EBE-08",
+   "area": "ebenen",
+   "title": "Aktionszone über die ganze Fensterbreite",
+   "rule": "In a window the action zone spans the whole width under sidebar and content: the state sentence at the start, the main action at the end. Below 480 px the sentence stands above the key.",
+   "why": "The key stays where it is when a pane opens or closes.",
+   "platforms": [
+    "desktop",
+    "web"
+   ],
+   "status": "entschieden",
+   "changed": "2026-12-22"
+  },
+  {
+   "id": "BEW-01",
+   "area": "bewegung",
+   "title": "Bewegung nur als Antwort",
+   "rule": "Something moves only because the person did something. Nothing moves on load, nothing loops.",
+   "why": "Movement draws the eye; without a cause it only distracts.",
+   "except": "The start fades into the app. The light changes its strength when things can go on. On a shared canvas the pointers of the others glide; a wheel turns once to its result. Under reduced motion both jump.",
+   "platforms": [
+    "alle"
+   ],
+   "status": "entschieden",
+   "changed": "2026-12-22"
+  },
+  {
+   "id": "BEW-02",
+   "area": "bewegung",
+   "title": "Neues kommt von unten",
+   "rule": "What opens or is inserted enters from 8 px below in at most 200 ms, with transform and opacity only. Closing fades in 120 ms without moving. Only the three durations (120, 160, 200 ms) and the three curves of the tokens.",
+   "why": "One direction for everything new, short enough to feel like an answer.",
+   "except": "The phone's „Menü“ comes from the left edge it is joined to.",
+   "platforms": [
+    "alle"
+   ],
+   "status": "entschieden",
+   "changed": "2026-12-22"
+  },
+  {
+   "id": "BEW-04",
+   "area": "bewegung",
+   "title": "Bewegung reduzieren",
+   "rule": "Reduced motion holds when the system asks for it or the app's setting „Bewegung immer reduzieren“ is on. New things then only fade, spinner and bar stand still, the light switches without a transition.",
+   "why": "People who get sick from movement need it off everywhere, also where the system has no such setting.",
+   "platforms": [
+    "alle"
+   ],
+   "status": "entschieden",
+   "changed": "2026-12-22"
+  },
+  {
+   "id": "AKT-01",
+   "area": "aktionen",
+   "title": "Höchstens eine Hauptaktion",
+   "rule": "At most one main action per view, for the clear next step; two panes are one view. None in a dialog or a sheet, and none that deletes. On a detail view only the item's own next step („Abspielen“), never editing. In the main places of an app the same main action stays where it is, as long as it is valid in all of them. A phone editor shows „Sichern“ only while something is unsaved.",
+   "why": "One key at one place: in every view it is clear where to go on.",
+   "platforms": [
+    "alle"
+   ],
+   "status": "entschieden",
+   "changed": "2026-12-22"
+  },
+  {
+   "id": "AKT-02",
+   "area": "aktionen",
+   "title": "Ort und Form der Hauptaktion",
+   "rule": "The main action is the lowest control. On a phone it stands set apart at the end of the bar, or in full width where there is no bar; on the web at the bottom end. Three forms: a bare symbol (66 × 66) only for „add“; verb and thing with or without a symbol; full width, alone or with a second key above or beside it. A setting puts it on the other side for the left hand.",
+   "why": "It is found without looking, under the thumb. A lone plus is understood only for adding.",
+   "except": "At large text it moves above the bar.",
+   "platforms": [
+    "alle"
+   ],
+   "status": "entschieden",
+   "changed": "2026-12-22"
+  },
+  {
+   "id": "AKT-04",
+   "area": "aktionen",
+   "title": "Beschriftung: Verb plus Ding",
+   "rule": "A key says verb plus thing („Eintrag anlegen“), never „OK“, „Ja“ or a bare „Weiter“. A step of a fixed flow may read „Weiter: <Ziel>“. A retry names its thing too („Sicherung noch mal versuchen“). A bare symbol carries the same words as its name for screen readers.",
+   "why": "The label says what happens next, also to someone who did not read the view.",
+   "platforms": [
+    "alle"
+   ],
+   "status": "entschieden",
+   "changed": "2026-12-22"
+  },
+  {
+   "id": "AKT-05",
+   "area": "aktionen",
+   "title": "Die Hauptaktion zeigt Fortschritt und Ergebnis selbst",
+   "rule": "Work over about 1 s: the key stays in place, its words say what runs, a bar runs along its foot. Then a check and a word („Gesichert“) for about 1.2 s, with the strongest light. A failure is a sentence above the key after the error glyph and „Fehler:“, and the key offers the thing again. No spinner over the view, no message, no dialog.",
+   "why": "The answer stands where the person just pressed.",
+   "except": "A result that is there at once (a roll, a counter) shows neither busy nor done.",
+   "platforms": [
+    "alle"
+   ],
+   "status": "entschieden",
+   "changed": "2026-12-22"
+  },
+  {
+   "id": "AKT-06",
+   "area": "aktionen",
+   "title": "Drei Stufen",
+   "rule": "1: the main action. 2: at most one quiet key per area, `control-fill` without an outline, `surface-raised` and the same height beside the main action. 3: everything else is a text action or, where it acts in place, an icon button. Do not split an area to gain a second quiet key.",
+   "why": "Three levels can be told apart at a glance.",
+   "except": "A dialog has no main action and may show two or three quiet keys. Chips, segments and fields choose a value and are not counted.",
+   "platforms": [
+    "alle"
+   ],
+   "status": "entschieden",
+   "changed": "2026-12-22"
+  },
+  {
+   "id": "AKT-07",
+   "area": "aktionen",
+   "title": "Löschen: Wort und Papierkorb",
+   "rule": "A deletion is a quiet key with the trash icon and „<Ding> löschen“ in `danger`, at the end of the content it acts on, never beside the main action. A final step that deletes nothing („Retro beenden“) looks the same without the trash and asks in a dialog.",
+   "why": "Icon and word say it without the colour. At the end of the content it is found when wanted and not hit by chance.",
+   "except": "A view with several rare actions keeps it in „Mehr“, last after a divider (AKT-10).",
+   "platforms": [
+    "alle"
+   ],
+   "status": "vorläufig",
+   "changed": "2026-12-22"
+  },
+  {
+   "id": "AKT-08",
+   "area": "aktionen",
+   "title": "Löschen: sofort, mit „Rückgängig“",
+   "rule": "One saved entry is deleted at once, without a question. A message with „Rückgängig“ (EBE-05) brings back all of it, attachments and links included. A dialog asks first only for: several entries at once, a container with its contents, all data, an account, a restore that overwrites. If the product cannot bring an entry back completely, it asks too. The dialog names what is lost, with numbers („Alle 214 Buchungen löschen?“). Discarding a form with unsaved input offers „Rückgängig“ too, or asks; it never loses the input silently.",
+   "why": "A question on every deletion gets clicked away and protects nobody. Undo protects after the mistake, when it is noticed. Where much is lost at once, or nothing brings it back, the question is worth the stop.",
+   "except": "With a real trash the words name it („In den Papierkorb legen“), and the message comes all the same. A final step that deletes nothing but cannot be undone asks.",
+   "platforms": [
+    "alle"
+   ],
+   "status": "entschieden",
+   "changed": "2026-12-22"
+  },
+  {
+   "id": "AKT-09",
+   "area": "aktionen",
+   "title": "„Hell oder Dunkel“: ein Name, der Ort je Produktart",
+   "rule": "The choice is always called „Hell oder Dunkel“ (English „Light or dark“) with „Wie das System“, „Hell“, „Dunkel“, and follows the system at first. Website: a labelled button in the header. Phone app: a group in the settings. Web app: the menu „Mehr“. Desktop: the menu „Darstellung“ and the settings. Never a sun or moon, never „Dark Mode“.",
+   "why": "One name everywhere, at the place where each kind of product keeps its choices.",
+   "platforms": [
+    "alle"
+   ],
+   "status": "entschieden",
+   "changed": "2026-12-22"
+  },
+  {
+   "id": "AKT-10",
+   "area": "aktionen",
+   "title": "„Mehr“ erst bei mehreren seltenen Aktionen",
+   "rule": "A view gets a „Mehr“ menu only for several rare actions; deleting comes last after a divider. Deleting alone stands visibly at the end of the content. Context menus hold the same items in the same order.",
+   "why": "A menu for one action is a detour.",
+   "except": "On macOS a desktop app uses the native context menu; there only order, divider and „…“ hold.",
+   "platforms": [
+    "desktop",
+    "web"
+   ],
+   "status": "entschieden",
+   "changed": "2026-12-22"
+  },
+  {
+   "id": "AKT-11",
+   "area": "aktionen",
+   "title": "Hauptaktion zuletzt",
+   "rule": "In every group of actions the most important one is last, in reading, focus and visual order: text actions, quiet key, main action. Never reorder visually. On narrow places every key takes the full width in the same order.",
+   "why": "Whoever goes through with Tab or a screen reader meets the alternatives before the commitment.",
+   "platforms": [
+    "alle"
+   ],
+   "status": "entschieden",
+   "changed": "2026-12-22"
+  },
+  {
+   "id": "NAV-01",
+   "area": "navigation",
+   "title": "Der aktuelle Ort ist gefüllt",
+   "rule": "The current place and a chosen option are filled in `place-fill` with their words in `on-place-fill`, in every navigation: bar, rail, sidebar, tabs, phases, trees, lists. A place with an icon also shows the filled icon. Never `primary-action`, never a line or bold type alone.",
+   "why": "One sign for „you are here“ on every platform. On the bar, a tile and the sidebar the fill differs from its ground by at least 3:1, so it holds without colour, and its tone keeps it apart from the main action.",
+   "platforms": [
+    "alle"
+   ],
+   "status": "entschieden",
+   "changed": "2026-12-22"
+  },
+  {
+   "id": "NAV-02",
+   "area": "navigation",
+   "title": "Orte mit Icon und Wort",
+   "rule": "Whatever opens a place shows icon and word, always. A tool that acts in place may be icon-only, with a name and, in a window, a tooltip.",
+   "why": "Nobody should have to guess where a sign leads.",
+   "except": "A website's navigation is words alone.",
+   "platforms": [
+    "alle"
+   ],
+   "status": "entschieden",
+   "changed": "2026-12-22"
+  },
+  {
+   "id": "NAV-03",
+   "area": "navigation",
+   "title": "Leiste am Handy: „Menü“ und höchstens drei Orte",
+   "rule": "One floating bar: „Menü“ first, then at most three top-level places, each at least 48 px wide. „Menü“ opens from the left, flush with the top, bottom and left edge, and lists only what the bar does not show. An app with fewer than two places has no bar. A sub-screen shows „back“ and no bar.",
+   "why": "Three places fit beside the main action with whole words. A fourth makes targets too small or words too short; „Menü“ takes the rest without repeating anything.",
+   "platforms": [
+    "mobile",
+    "web"
+   ],
+   "status": "entschieden",
+   "changed": "2026-12-22"
+  },
+  {
+   "id": "NAV-04",
+   "area": "navigation",
+   "title": "Ab 840 dp: Leiste am Rand und zwei Spalten",
+   "rule": "From 840 dp of its own width an app shows its places in a rail at the start edge and two panes, list at the start, detail at the end. A desktop window has a sidebar instead; „Einstellungen“ stands in its foot, which never scrolls. A form stands alone.",
+   "why": "A wide place has room for list and detail; the way back between them is no longer needed.",
+   "except": "A website, and a process in the browser that shows its phases, has its navigation at the top.",
+   "platforms": [
+    "alle"
+   ],
+   "status": "entschieden",
+   "changed": "2026-12-22"
+  },
+  {
+   "id": "NAV-05",
+   "area": "navigation",
+   "title": "Kopfleiste ohne Hauptaktion",
+   "rule": "The top bar names the view and holds the way back and a few tools, on the ground of the view. Never the main action, never „Sichern“. On a phone the title is centred.",
+   "why": "The main action is always at the bottom; at the top it would be out of reach and a second place to look.",
+   "platforms": [
+    "alle"
+   ],
+   "status": "entschieden",
+   "changed": "2026-12-22"
+  },
+  {
+   "id": "NAV-06",
+   "area": "navigation",
+   "title": "Kopf der Website, Rahmen der Web-App",
+   "rule": "Website header: app icon and name, the site's own few words, „DE / EN“, „Hell oder Dunkel“; at 390 px all of it stays visible in two rows, without a menu button. A web app has no website header: its frame is the app frame (NAV-03, NAV-04), and „Mehr“ in the top bar holds „Hell oder Dunkel“ and „Sprache“.",
+   "why": "A website is read, an app is used; each gets the frame people know from it.",
+   "platforms": [
+    "web"
+   ],
+   "status": "entschieden",
+   "changed": "2026-12-22"
+  },
+  {
+   "id": "NAV-09",
+   "area": "navigation",
+   "title": "Befehlspalette mit ⌘K",
+   "rule": "Every desktop app and web app opens the command palette with ⌘K (Strg+K). It holds every command and setting in fixed groups, shows a set choice by a check and the shortcut at the row's end. It also carries „Schnell öffnen“, „Verschieben nach …“ and the full-text search.",
+   "why": "One shortcut for everything in every app, also for what has no key of its own.",
+   "platforms": [
+    "desktop",
+    "web"
+   ],
+   "status": "entschieden",
+   "changed": "2026-12-22"
+  },
+  {
+   "id": "LNK-01",
+   "area": "links",
+   "title": "Ein Link-Stil",
+   "rule": "A link is the word in text colour with a 2 px underline in `accent`; on hover the word turns `accent`. Always underlined. A link that leaves the app or site ends in the external-link icon (16 px).",
+   "why": "The two colours differ too little to tell a link by colour alone (WCAG 1.4.1).",
+   "except": "Places in a navigation and the title of a row that opens as a whole carry no underline.",
+   "platforms": [
+    "alle"
+   ],
+   "status": "entschieden",
+   "changed": "2026-12-22"
+  },
+  {
+   "id": "STA-01",
+   "area": "status",
+   "title": "Zustand ist Glyphe plus Wort",
+   "rule": "A status is a glyph of its own shape in the status colour plus a word in `text`. Never colour alone, never a coloured word or a filled badge. The glyph is hidden from screen readers.",
+   "why": "The state must survive the loss of colour.",
+   "platforms": [
+    "alle"
+   ],
+   "status": "entschieden",
+   "changed": "2026-12-22"
+  },
+  {
+   "id": "STA-02",
+   "area": "status",
+   "title": "Feste Zustandswörter",
+   "rule": "The same words with the same glyphs in every product: „läuft“, „geplant“, „erledigt“, „Fehler“, „offen“, „übersprungen“, „bestanden“, „nicht bestanden“, „nicht belegt“. For anything else an app writes its own words with these glyphs. Only an error has the octagon.",
+   "why": "Whoever knows one product reads the next.",
+   "platforms": [
+    "alle"
+   ],
+   "status": "entschieden",
+   "changed": "2026-12-22"
+  },
+  {
+   "id": "STA-03",
+   "area": "status",
+   "title": "Wartend statt gesperrt",
+   "rule": "While something is missing, the main action waits: `control-fill`, `text-muted` words that name what is missing („Erst Betrag eingeben“), no light. It can be pressed and leads to the missing thing, and the field says „<Beschriftung> fehlt.“ after such a press. Disable a control only when it cannot work at all: `text-muted`, never opacity, never blue.",
+   "why": "A dead key does not say what it waits for. Opacity pushes the words under the contrast limit.",
+   "platforms": [
+    "alle"
+   ],
+   "status": "entschieden",
+   "changed": "2026-12-22"
+  },
+  {
+   "id": "STA-06",
+   "area": "status",
+   "title": "Laden: lokal still, entfernt benannt",
+   "rule": "Work on the device shows nothing under about 1 s; longer, a short sentence stands where the result will stand („Wird gesichert …“), without a spinner. Remote work over 1 s says „Wird geladen …“; after 10 s a longer sentence says what happens. A skeleton is static, always with words. A bar or ring shows its value as text.",
+   "why": "A short spinner only flickers; long silence looks broken.",
+   "platforms": [
+    "alle"
+   ],
+   "status": "entschieden",
+   "changed": "2026-12-22"
+  },
+  {
+   "id": "STA-07",
+   "area": "status",
+   "title": "Die Summe steht einmal, in der Aktionszone",
+   "rule": "In a window the total of what is open stands once, as the state sentence at the start of the action zone („1 Notiz nicht gesichert.“). Never at the foot of the sidebar. A failed command gives its reason there until the next key or press.",
+   "why": "One place for what is going on, and the zone does not jump.",
+   "platforms": [
+    "desktop",
+    "web"
+   ],
+   "status": "entschieden",
+   "changed": "2026-12-22"
+  },
+  {
+   "id": "STA-08",
+   "area": "status",
+   "title": "Status in Zeilen: kurz",
+   "rule": "In a row a status is glyph and at most two words, never abbreviated. Grey informs, the warning glyph asks for something; „Konflikt“ always asks. Partly done is counted: „2 offen“, never „teilweise“ or a percentage alone.",
+   "why": "A number says more than „partly“, and two words fit beside a name.",
+   "platforms": [
+    "alle"
+   ],
+   "status": "entschieden",
+   "changed": "2026-12-22"
+  },
+  {
+   "id": "EIN-01",
+   "area": "eingaben",
+   "title": "Feld mit Beschriftung darüber",
+   "rule": "A visible label above the field, help below it, both linked for screen readers. The field is a `control-fill` ground with a visible edge (FAR-07), at least 48 high. Required is the norm and carries no mark; a voluntary field ends its label in „(optional)“. A placeholder is never the only name. A long value scrolls inside the field.",
+   "why": "A placeholder vanishes on typing, and asterisks need a legend.",
+   "except": "The inspector of a window puts the label at the start of a 32 px field; changes there apply at once.",
+   "platforms": [
+    "alle"
+   ],
+   "status": "entschieden",
+   "changed": "2026-12-22"
+  },
+  {
+   "id": "EIN-02",
+   "area": "eingaben",
+   "title": "Fehler im Feld",
+   "rule": "The field gets a 2 px `danger` edge; under it stand the error glyph and a sentence in `danger`, linked to the field and marked as invalid for screen readers. No red fill. The error leaves with the first change.",
+   "why": "Edge, glyph and words each say it without the colour.",
+   "platforms": [
+    "alle"
+   ],
+   "status": "entschieden",
+   "changed": "2026-12-22"
+  },
+  {
+   "id": "EIN-03",
+   "area": "eingaben",
+   "title": "Gewählt ist gefüllt",
+   "rule": "A chosen chip, segment, checkbox, radio or switch is filled in `place-fill`; words on the fill use `on-place-fill` and the stronger weight. A checkbox shows a check, a radio its dot, a switch its thumb at the end with a check. Segments are for two to four short options; when a word no longer fits, the control becomes a select. The whole row is the target.",
+   "why": "Choosing and being somewhere are the same thought: this one, not the others.",
+   "platforms": [
+    "alle"
+   ],
+   "status": "vorläufig",
+   "changed": "2026-12-22"
+  },
+  {
+   "id": "EIN-07",
+   "area": "eingaben",
+   "title": "Rückmeldung: ein Textfeld, ein Bild erst nach dem Blick",
+   "rule": "„Rückmeldung geben“ stands in the menu of every view, on a website in the footer, on an error page with the error filled in; never as a floating button. Only the text is required, the kind („Fehler“, „Wunsch“, „Frage“) helps. A picture of the own view hides everything marked private and goes along only after the person looked at it. What goes along by itself can be read before sending. The form says that the report is public and carries no name. A product with sensitive data (TEC-12) sends no picture unless it allows it on purpose.",
+   "why": "The report becomes a public issue; what the product forgot to mark would be public too.",
+   "platforms": [
+    "alle"
+   ],
+   "status": "vorläufig",
+   "changed": "2026-12-22"
+  },
+  {
+   "id": "DAT-01",
+   "area": "daten",
+   "title": "Liste in einer Kachel",
+   "rule": "A list stands in one tile. A row has an icon tile (40, radius 12), a title, one muted line and a value at the end; the whole row is the target. No lines between rows, no tile per row. The group's name and count stand above the tile. No endless scrolling: a list ends, or offers „Ältere zeigen“.",
+   "why": "One quiet shape per group; the icon tiles keep the rows apart. An end says „that is all“.",
+   "except": "Cards of a board that people move by hand are tiles in a sunken column (DAT-13).",
+   "platforms": [
+    "alle"
+   ],
+   "status": "vorläufig",
+   "changed": "2026-12-22"
+  },
+  {
+   "id": "DAT-04",
+   "area": "daten",
+   "title": "Diagramme: neutral, das Jetzt in Blau",
+   "rule": "Bars and lines are grey; only the current period or the latest point takes `place-fill` and the stronger weight. Every word and number is real text of at least 14 px, never part of the picture. A caption says what, unit and period, and the values can be read as text. A target is a dashed line with its word. From two series on each has its name at its line's end, from three also a line style. Never a pie, an area fill or a colour that judges.",
+   "why": "Blue says „now“, as everywhere. Text inside a picture shrinks with it and stays silent for screen readers.",
+   "platforms": [
+    "alle"
+   ],
+   "status": "entschieden",
+   "changed": "2026-12-22"
+  },
+  {
+   "id": "DAT-07",
+   "area": "daten",
+   "title": "Leerer Zustand",
+   "rule": "The title „Noch keine <Ding>“, one sentence how it fills, start-aligned; the action stays at the bottom. No mascot, no joke, no blame.",
+   "why": "Emptiness is a state, not a mistake, and the way out is where the way on always is.",
+   "except": "„Nichts gefunden“ after a search names the search word.",
+   "platforms": [
+    "alle"
+   ],
+   "status": "entschieden",
+   "changed": "2026-12-22"
+  },
+  {
+   "id": "DAT-11",
+   "area": "daten",
+   "title": "Farbskala in unterscheidbaren Stufen",
+   "rule": "A colour scale has at most four steps, one with a middle five, never a gradient. The lowest step has at least 3:1 to the ground, neighbours at least 1.6:1. More is farther from the ground in both modes. „keine Angabe“ is an empty framed cell, never the first step. Every cell has its value as text, and the legend names each step's range. Today is an `accent` frame that is part of the cell, apart from the focus ring outside it.",
+   "why": "Steps nobody can tell apart show nothing: seven steps were only 1.4:1 apart.",
+   "platforms": [
+    "alle"
+   ],
+   "status": "entschieden",
+   "changed": "2026-12-22"
+  },
+  {
+   "id": "DAT-13",
+   "area": "daten",
+   "title": "Tafel: Spalten und Karten",
+   "rule": "A board has sunken columns with name and count and cards as tiles. Below 640 px of its own width one column shows at a time, the next one peeks in, and two keys with „Spalte 2 von 3: <Name>“ change it without swiping. The page itself never scrolls sideways. Every move also works without dragging („Verschieben nach …“).",
+   "why": "Swiping hides where you are and fights the system's back gesture; keys and words answer both.",
+   "except": "A column cut at the board's edge shows that the board scrolls.",
+   "platforms": [
+    "alle"
+   ],
+   "status": "entschieden",
+   "changed": "2026-12-22"
+  },
+  {
+   "id": "DAT-14",
+   "area": "daten",
+   "title": "Tabellen: scrollen im eigenen Kasten, Summe am Ende",
+   "rule": "A table keeps its columns and scrolls sideways inside its own named, focusable box; rows are never stacked into blocks. `border` lines between rows, no stripes. Numbers are end-aligned. The sum is the last row; with a missing value it says „Summe der bekannten …“, never counts it as 0.",
+   "why": "Rows made to be compared need their columns. A gap counted as 0 is a wrong number.",
+   "platforms": [
+    "alle"
+   ],
+   "status": "entschieden",
+   "changed": "2026-12-22"
+  },
+  {
+   "id": "TXT-01",
+   "area": "text",
+   "title": "Sprich mit du",
+   "rule": "The interface says „du“ in lower case, never „Sie“ or „wir“. No English words in a German interface unless they stand in the product's glossary.",
+   "why": "One person makes these products and speaks to one person.",
+   "platforms": [
+    "alle"
+   ],
+   "status": "entschieden",
+   "changed": "2026-12-22"
+  },
+  {
+   "id": "TXT-03",
+   "area": "text",
+   "title": "Titel sind kurze Substantive",
+   "rule": "A view's title is a short noun. A form's title may be a verb group („Kauf bearbeiten“). Sentences as headings only on websites.",
+   "why": "A title is read to know where you are.",
+   "platforms": [
+    "alle"
+   ],
+   "status": "entschieden",
+   "changed": "2026-12-22"
+  },
+  {
+   "id": "TXT-04",
+   "area": "text",
+   "title": "Zahlen, Einheiten, Datum, Geld",
+   "rule": "U+00A0 between number and unit; never U+202F or U+2009, also not from `Intl`. „10.000“, ranges „08:00–22:00“, shares „5 / 8“, 24-hour times. Money has two decimals and a real minus (U+2212): „−12,90 €“, „1.249,00 €“, English „€12.90“. A date never stands only relative; next to „heute“ or „noch 61 Tage“ stands the day. English dates as in the US („Wednesday, Oct 21“). Everything formatted per language.",
+   "why": "The fonts have no narrow spaces; a missing sign pulls in a system font. Full dates can be checked.",
+   "except": "Line numbers in an editor have no thousands separator.",
+   "platforms": [
+    "alle"
+   ],
+   "status": "entschieden",
+   "changed": "2026-12-22"
+  },
+  {
+   "id": "TXT-05",
+   "area": "text",
+   "title": "Satzzeichen, Versalien, Menschen",
+   "rule": "German quotes „…“, en dash for ranges and as a dash, „…“ as one character after a space. No capitals for emphasis. Address groups neutrally („Teilnehmende“) or with both forms, no sign inside a word. Only „Std.“, „Min.“ and two-letter weekdays are abbreviated. A menu path in a text reads „Einstellungen, dann Über“.",
+   "why": "Calm, correct German that also reads well aloud.",
+   "platforms": [
+    "alle"
+   ],
+   "status": "entschieden",
+   "changed": "2026-12-22"
+  },
+  {
+   "id": "TXT-07",
+   "area": "text",
+   "title": "Fehlermeldung: was falsch ist, was hilft",
+   "rule": "An error says what is wrong and what to do, with the number where there is a limit. No blame, no code in the sentence; code, path and system message stand under „Details“, closed at first. For an unknown error: „Das hat nicht geklappt. <Was sicher ist>. Versuch es noch einmal.“",
+   "why": "A message without a way out leaves the person alone.",
+   "platforms": [
+    "alle"
+   ],
+   "status": "entschieden",
+   "changed": "2026-12-22"
+  },
+  {
+   "id": "TXT-08",
+   "area": "text",
+   "title": "Code in sebaro Mono, drei Töne",
+   "rule": "Code stands in sebaro Mono on `control-fill`. Every highlighter maps to five looks: keyword, string, constant (the three syntax tones), comment (`text-muted`), plain. No bold, no italic. Wire highlighters only through the pieces the copy ships. A copy key says „Kopiert“ for 2 s. An error in code is a wavy underline plus its message in a line of its own. A changed line is told by + or − (U+2212), never by colour alone.",
+   "why": "One mapping keeps code alike in every product, and it stays readable without colour.",
+   "platforms": [
+    "alle"
+   ],
+   "status": "entschieden",
+   "changed": "2026-12-22"
+  },
+  {
+   "id": "TXT-09",
+   "area": "text",
+   "title": "Lange Namen umbrechen",
+   "rule": "Long names wrap. Only a virtualised list or table with a fixed row height cuts a name at the end, with the full name in its `title` and accessible name. Never cut a status, a number or a heading.",
+   "why": "At large text no name may vanish.",
+   "platforms": [
+    "desktop",
+    "web"
+   ],
+   "status": "entschieden",
+   "changed": "2026-12-22"
+  },
+  {
+   "id": "TXT-14",
+   "area": "text",
+   "title": "„keine“ ist ein Fakt, „keine Angabe“ eine Lücke",
+   "rule": "„keine“, „0“ or „Noch keine …“ when it is known that there is none; „keine Angabe“ (English „not given“) when the value is unknown; „nicht belegt“ for an unchecked claim. Never „–“, „null“, „n/a“ or an empty cell. An estimate says „etwa“ or „rund“, never „~“ or „ca.“; a rank says „Platz 2 von 14“.",
+   "why": "A gap passed off as „none“ is a false statement.",
+   "platforms": [
+    "alle"
+   ],
+   "status": "entschieden",
+   "changed": "2026-12-22"
+  },
+  {
+   "id": "TXT-15",
+   "area": "text",
+   "title": "Fließtext: 70 Zeichen, kein automatischer Trennstrich",
+   "rule": "Running text has at most 70 characters per line, ragged right, without automatic hyphens. Set a soft hyphen in long compounds. Never break between number and unit or inside an identifier; a file name breaks only after - . _ and /.",
+   "why": "Automatic hyphens tear product names, and long lines lose the eye.",
+   "except": "A word that alone does not fit its line is hyphenated by the part.",
+   "platforms": [
+    "alle"
+   ],
+   "status": "entschieden",
+   "changed": "2026-12-22"
+  },
+  {
+   "id": "BEL-01",
+   "area": "belege",
+   "title": "Beruhigendes nur belegt, Abflüsse immer",
+   "rule": "A reassuring claim about data, privacy or licence stands only with a passed, current check. Data that leaves is always named, with „nicht belegt“ when the check is missing. Name facts, not slogans: „ohne Analyse-Skripte, ohne Werbe-IDs, ohne Cookies“, not „ohne Tracking“. An app without ads says „Keine Werbe-SDKs · Keine Werbe-ID“, never „werbefrei“.",
+   "why": "Otherwise a product whose data flow nobody checked looks more private than it is.",
+   "platforms": [
+    "alle"
+   ],
+   "status": "entschieden",
+   "changed": "2026-12-22"
+  },
+  {
+   "id": "BEL-02",
+   "area": "belege",
+   "title": "Websites: Ziffer und Liste „Belege“",
+   "rule": "A claim on a website carries a digit in the link style; it leads to its note in the list „Belege“ at the end of the section, numbered by first appearance, one below the other, never hidden. Each citation has a way back that returns the focus. The digit's target is 24 px, under touch 48.",
+   "why": "Evidence is read from top to bottom, and it survives print and reader mode.",
+   "platforms": [
+    "web",
+    "desktop"
+   ],
+   "status": "entschieden",
+   "changed": "2026-12-22"
+  },
+  {
+   "id": "BEL-03",
+   "area": "belege",
+   "title": "Apps: Aussage-Zeilen, die aufklappen",
+   "rule": "In an app a claim is a row of at least 56 that opens in place to its note. Never digits, never a sheet or a view of its own.",
+   "why": "The claim stays in sight while its evidence is read.",
+   "platforms": [
+    "alle"
+   ],
+   "status": "entschieden",
+   "changed": "2026-12-22"
+  },
+  {
+   "id": "BEL-05",
+   "area": "belege",
+   "title": "Aufbau einer Notiz",
+   "rule": "Result, method, proof or reasons, what flows out, limits („Nicht geprüft: …“), sender („Eigene Prüfung, automatisch“ or „von Hand“), link. Caption size, limits never muted, no internal ids. Never „zertifiziert“ or „unabhängig geprüft“. All forms of the same facts say the same.",
+   "why": "The limits belong to the result, and an own check is no neutral one.",
+   "platforms": [
+    "alle"
+   ],
+   "status": "entschieden",
+   "changed": "2026-12-22"
+  },
+  {
+   "id": "BEL-06",
+   "area": "belege",
+   "title": "Belegtext generiert, nie getippt",
+   "rule": "Showing evidence is optional. A product that shows it keeps its own facts, checks them before every build and generates the note texts from them; a claim states exactly the value of its fact. Never ship invented sample facts.",
+   "why": "With one source, claim and check cannot drift apart.",
+   "platforms": [
+    "alle"
+   ],
+   "status": "entschieden",
+   "changed": "2026-12-22"
+  },
+  {
+   "id": "BEL-09",
+   "area": "belege",
+   "title": "Veraltetes und Beispieldaten kennzeichnen",
+   "rule": "Facts checked for another version are replaced by a notice, not shown beside it. Invented data carries the marker „Beispieldaten“.",
+   "why": "The product says nothing it cannot back.",
+   "platforms": [
+    "alle"
+   ],
+   "status": "entschieden",
+   "changed": "2026-12-22"
+  },
+  {
+   "id": "BEL-10",
+   "area": "belege",
+   "title": "Eine Zeile, wo Daten das Gerät verlassen",
+   "rule": "Where something leaves the device, one line at that action says where it goes: „Ziel: Server · Helsinki (FI).“ A place that cannot be shown reads „Ort nicht belegt“. Never in a tooltip, never as a second line of a menu row; an action from a menu opens a dialog or sheet where the line stands. Data that stays on the device gets no line in the views; „Bleibt auf diesem Gerät.“ (Android: „Bleibt auf deinen Geräten.“) stands in „Über“ and in the data section of the settings.",
+   "why": "The line is read where it means something. Under every „Sichern“ it was noise, and noise hides the one case that matters.",
+   "platforms": [
+    "alle"
+   ],
+   "status": "entschieden",
+   "changed": "2026-12-22"
+  },
+  {
+   "id": "ZEI-01",
+   "area": "zeichen",
+   "title": "App-Farbe: ein Teil im Icon und die Spur",
+   "rule": "Each app has one of six app colours, by purpose: green money and home, pink body, orange play and learning, violet sound and TV, turquoise writing and team, yellow tools. It stands in one part of the app icon and in the filled part of the Spur, nowhere else: no theme, no ground, no control, no start screen. The Spur is a 4 px line, 240 wide, centred under the one main number, on `track`. At most one per view, only where the product says „x of y“ and y is fixed. It shows the same quantity as the number: „übrig“ shrinks, over the limit it is empty and the words say so. It never changes colour and never judges.",
+   "why": "The colour tells the apps apart at two fixed places and competes with nothing. A line that shows something else than its number is wrong information.",
+   "except": "Charts, progress bars and other shares stay blue and grey.",
+   "platforms": [
+    "alle"
+   ],
+   "status": "entschieden",
+   "changed": "2026-12-22"
+  },
+  {
+   "id": "ZEI-07",
+   "area": "zeichen",
+   "title": "App-Icon: blaue Kachel, weißes Zeichen",
+   "rule": "An app icon is a blue tile with light from below, a white sign and one part in the app colour: white shows the thing, the colour the moment it is about. The sign works in one colour alone and at 32 px. The product kit builds every size; never recolour, rotate, outline or redraw it, never put words on it or lay it on a photo. In a product it stands beside the app's name.",
+   "why": "Unchanged it is the same sign on every surface. This ground is the one gradient besides the light.",
+   "platforms": [
+    "alle"
+   ],
+   "status": "entschieden",
+   "changed": "2026-12-22"
+  },
+  {
+   "id": "ZEI-13",
+   "area": "zeichen",
+   "title": "„Über“: Kopf, Absender, Rechtliches",
+   "rule": "„Über“ starts with the app icon, beside it name, one line on what it does and „Version 1.4.0 vom 20.10.2026“; then „Ein Werkzeug von“ (English „A tool by“) and the sebaro key mark, in a game too. Below them the data section, „Datenschutz“, „Impressum“ and the licences.",
+   "why": "One place answers who made this, which version runs and what it does with data.",
+   "platforms": [
+    "alle"
+   ],
+   "status": "entschieden",
+   "changed": "2026-12-22"
+  },
+  {
+   "id": "ICO-03",
+   "area": "icons",
+   "title": "Icons zeigen eine Funktion",
+   "rule": "Icons only from the set, one function each, one colour, in 20, 24 or 28 (16 beside small text). They keep their size at large text. Arrows, chevrons and the external-link sign are icons, never characters. The filled form stands only for the current place, an on-state and the status glyphs. An icon that informs has at least 3:1.",
+   "why": "A character the font lacks pulls in a system font. Filled keeps its meaning only while it is rare.",
+   "except": "Key signs (⌘ ⇧ ⌥) in shortcuts are characters of the fonts.",
+   "platforms": [
+    "alle"
+   ],
+   "status": "entschieden",
+   "changed": "2026-12-22"
+  },
+  {
+   "id": "ICO-07",
+   "area": "icons",
+   "title": "Zeichnungen nur für Zustand und Einführung",
+   "rule": "The set's spots (128 × 96, line only, two neutral tones) illustrate one state. A product draws its own only for the steps of its introduction, in the same style. Nothing reassuring, no figure, no scene.",
+   "why": "Title and sentence carry an empty view; what a product does only the product can show.",
+   "platforms": [
+    "alle"
+   ],
+   "status": "entschieden",
+   "changed": "2026-12-22"
+  },
+  {
+   "id": "BIL-01",
+   "area": "bilder",
+   "title": "Erzeugte Bilder: selten und ohne Text",
+   "rule": "Generated images are optional and explain content. One line style: an even outline without fills, shadows or faces, in the two text colours. No text, digits, logos or interface in them, none in the place of an icon or app icon, no brand figure. Both modes get a fitting version from the own server.",
+   "why": "Broken letters give a generated picture away, and a picture without text works in every language.",
+   "platforms": [
+    "alle"
+   ],
+   "status": "entschieden",
+   "changed": "2026-12-22"
+  },
+  {
+   "id": "BIL-04",
+   "area": "bilder",
+   "title": "Herkunft und Kennzeichnung",
+   "rule": "Keep the origin of every generated image beside it and in its metadata; caption it „KI-generiert, nachbearbeitet“. Decorative images have an empty alt text, content images a short one.",
+   "why": "Readers may know what they look at, and so may the next person who edits it.",
+   "except": "Whether the caption is enough by law is checked before the first release that needs it.",
+   "platforms": [
+    "alle"
+   ],
+   "status": "vorläufig",
+   "changed": "2026-12-22"
+  },
+  {
+   "id": "BIL-06",
+   "area": "bilder",
+   "title": "Ton und Video erst nach dem Druck",
+   "rule": "Nothing plays or loads by itself; a second medium pauses the first. The play key has its word or name, the time stands as text, a slider seeks. A video has a poster from the own server, a one-sentence description and captions. Before the first recording one sentence says why the app needs the microphone; while it records „Stopp“ stands as a word, without a red dot.",
+   "why": "Sound that starts by itself drives people away, and foreign players pass on their data.",
+   "platforms": [
+    "alle"
+   ],
+   "status": "entschieden",
+   "changed": "2026-12-22"
+  },
+  {
+   "id": "BIL-08",
+   "area": "bilder",
+   "title": "Fotos der Person bleiben, wie sie sind",
+   "rule": "Never dim, tint or crop the person's photo on your own, and put no text on it. Marks on it (a found edge, handles) are a 2 px `accent` line with a 2 px `bg` seam on both sides. Screen readers hear its name, never a guessed description.",
+   "why": "Without the seam the line falls under 3:1 on some photos.",
+   "platforms": [
+    "mobile"
+   ],
+   "status": "entschieden",
+   "changed": "2026-12-22"
+  },
+  {
+   "id": "ZUG-01",
+   "area": "zugang",
+   "title": "WCAG 2.2 AA",
+   "rule": "Text at least 4.5:1, large text (24 px, or 18.66 bold) and shapes that carry meaning at least 3:1, in both modes, measured on the ground they really stand on. Cut ratios to two decimals, never round up.",
+   "why": "4.496 rounded to 4.50 hides a failure. Client work may fall under the law.",
+   "except": "Beyond the floor of core rule 23 the simpler form wins.",
+   "platforms": [
+    "alle"
+   ],
+   "status": "entschieden",
+   "changed": "2026-12-22"
+  },
+  {
+   "id": "ZUG-02",
+   "area": "zugang",
+   "title": "Ein Fokusring",
+   "rule": "One focus ring everywhere: 2 px in `focus`, 2 px outside the control, visible for keyboard use, never removed, recoloured or animated.",
+   "why": "Whoever uses the keyboard is lost without it.",
+   "platforms": [
+    "alle"
+   ],
+   "status": "entschieden",
+   "changed": "2026-12-22"
+  },
+  {
+   "id": "ZUG-03",
+   "area": "zugang",
+   "title": "Ziele mindestens 48",
+   "rule": "Every target is at least 48 × 48 dp or px. With a mouse, links in running text may be 24 px and compact rows and tools of a window 32; under touch they are 48 again.",
+   "why": "Fingers miss small targets.",
+   "platforms": [
+    "alle"
+   ],
+   "status": "entschieden",
+   "changed": "2026-12-22"
+  },
+  {
+   "id": "ZUG-04",
+   "area": "zugang",
+   "title": "Jedes Bedienelement hat einen Namen",
+   "rule": "Every control has a visible label or an accessible name in the language of the page that says what it does; the name contains the visible word. Decorative icons are hidden. Focus order is reading order.",
+   "why": "Without a name a control is silent for screen readers.",
+   "platforms": [
+    "alle"
+   ],
+   "status": "entschieden",
+   "changed": "2026-12-22"
+  },
+  {
+   "id": "ZUG-05",
+   "area": "zugang",
+   "title": "Erzwungene Farben",
+   "rule": "In forced-colour mode edges that carry meaning, the current place and the focus stay visible in system colours. sebaro builds no high-contrast theme of its own.",
+   "why": "The system removes fills and shadows there; place and choice must not vanish with them.",
+   "platforms": [
+    "web",
+    "desktop"
+   ],
+   "status": "entschieden",
+   "changed": "2026-12-22"
+  },
+  {
+   "id": "ZUG-06",
+   "area": "zugang",
+   "title": "Sprunglink und Tastaturweg",
+   "rule": "The first focus stop of a page is „Zum Inhalt“. Everything that opens closes with Escape and gives the focus back.",
+   "why": "Keyboard users skip the header and never get stuck.",
+   "platforms": [
+    "web",
+    "desktop"
+   ],
+   "status": "entschieden",
+   "changed": "2026-12-22"
+  },
+  {
+   "id": "ZUG-08",
+   "area": "zugang",
+   "title": "Vier Aufgaben nur mit der Tastatur",
+   "rule": "Check on every platform without a pointer: create an entry, delete it and take it back with „Rückgängig“, open a detail or note, switch „Hell oder Dunkel“. What was not run on a real device or screen reader stays „offen“.",
+   "why": "Automatic checks pass on pages nobody can use.",
+   "platforms": [
+    "alle"
+   ],
+   "status": "entschieden",
+   "changed": "2026-12-22"
+  },
+  {
+   "id": "ZUG-09",
+   "area": "zugang",
+   "title": "Große Schrift",
+   "rule": "Text follows the system size. Check each screen once at Android 1.3 and web 200 % at desktop width: usable, nothing overlaps. Words wrap at spaces; the main number shrinks to stay on one line; a value moves under its name; the bar keeps the word of the current place. Icons keep their size.",
+   "why": "It costs little and helps many. More than usable is not required.",
+   "platforms": [
+    "alle"
+   ],
+   "status": "entschieden",
+   "changed": "2026-12-22"
+  },
+  {
+   "id": "STR-01",
+   "area": "start",
+   "title": "Gleicher Start",
+   "rule": "An app starts with its icon in the middle of the plain ground `bg` of the chosen mode, only while it really loads, then fades into the first view in 200 ms. In a web app only on the first visit per tab. A website and an extension's popup have no start.",
+   "why": "Every app starts alike, without a flash of the wrong mode, and a website is there to be read at once.",
+   "platforms": [
+    "alle"
+   ],
+   "status": "vorläufig",
+   "changed": "2026-12-22"
+  },
+  {
+   "id": "STR-03",
+   "area": "start",
+   "title": "Einführung: höchstens drei Schritte",
+   "rule": "At most three steps, no account. Each has its own picture, a title, one or two sentences and „Einführung überspringen“; the main action reads „Weiter: <Ziel>“.",
+   "why": "People want to use the app, not read about it.",
+   "platforms": [
+    "alle"
+   ],
+   "status": "entschieden",
+   "changed": "2026-12-22"
+  },
+  {
+   "id": "WEB-02",
+   "area": "plattform-web",
+   "title": "Modus der Website",
+   "rule": "A website follows the system at first. The header button toggles and stores the choice; choosing what the system shows clears it. The stored mode applies before the first paint. The change is announced.",
+   "why": "Two presses always lead back to the system, and no page flashes.",
+   "platforms": [
+    "web"
+   ],
+   "status": "entschieden",
+   "changed": "2026-12-22"
+  },
+  {
+   "id": "WEB-03",
+   "area": "plattform-web",
+   "title": "Fußzeile mit den Pflichtlinks",
+   "rule": "The footer always links „Impressum“ and „Datenschutz“, on a website also „Lizenzen“, „Barrierefreiheit“ where the page exists, „GitHub“ only with a public repository and always under the AGPL. A web app reaches its licences through „Über“.",
+   "why": "Required links stand where people look for them; the AGPL asks a network service to offer its source.",
+   "platforms": [
+    "web"
+   ],
+   "status": "entschieden",
+   "changed": "2026-12-22"
+  },
+  {
+   "id": "WEB-05",
+   "area": "plattform-web",
+   "title": "Das Ergebnis ersetzt das Formular",
+   "rule": "After sending, the result takes the form's place, its heading gets the focus, and no main action follows. The server answers with a page that survives a reload. On failure every field keeps its value and the reason stands at the key.",
+   "why": "Nothing can be sent twice, and the answer stands where the person looks.",
+   "platforms": [
+    "web"
+   ],
+   "status": "entschieden",
+   "changed": "2026-12-22"
+  },
+  {
+   "id": "WEB-09",
+   "area": "plattform-web",
+   "title": "Ein Vorschaubild je Seite",
+   "rule": "Every page with its own title has its own share image, 1200 × 630, light, built from title and description by the kit's template. A title that does not fit fails the build.",
+   "why": "Whoever shares a link sees which page comes.",
+   "except": "An app with one shell needs only the image of its start page; a private access link has none.",
+   "platforms": [
+    "web"
+   ],
+   "status": "entschieden",
+   "changed": "2026-12-22"
+  },
+  {
+   "id": "WEB-10",
+   "area": "plattform-web",
+   "title": "Sprachwechsel: dieselbe Seite oder kein Link",
+   "rule": "„DE / EN“ leads to the same page in the other language; a page that does not exist shows its code without a link. No redirect by the browser's language, no flags. Each version names its language and lists the others with `hreflang`.",
+   "why": "A link to the other start page loses the place.",
+   "except": "A site with one address for both languages stores the choice instead.",
+   "platforms": [
+    "web"
+   ],
+   "status": "entschieden",
+   "changed": "2026-12-22"
+  },
+  {
+   "id": "WEB-11",
+   "area": "plattform-web",
+   "title": "Druck: hell und nur der Inhalt",
+   "rule": "Print is always light and shows only the content: no navigation, bars, keys or light. Closed details open, external links show their address.",
+   "why": "Paper is white and cannot be clicked.",
+   "platforms": [
+    "web"
+   ],
+   "status": "entschieden",
+   "changed": "2026-12-22"
+  },
+  {
+   "id": "MOB-01",
+   "area": "plattform-mobile",
+   "title": "Theme und Rahmen",
+   "rule": "Every Compose screen stands in the sebaro theme and the screen frame of the copy, edge to edge. Mode, reduced motion and light come from the app's settings. The system's dynamic colour stays off.",
+   "why": "Dynamic colour would replace the colours that have a job.",
+   "platforms": [
+    "mobile"
+   ],
+   "status": "entschieden",
+   "changed": "2026-12-22"
+  },
+  {
+   "id": "MOB-02",
+   "area": "plattform-mobile",
+   "title": "Keine Bedienteile von Material",
+   "rule": "No stock Material button, floating button, bar, badge, text field or dialog; sebaro's parts replace them. Tonal elevation is off.",
+   "why": "They bring their own colours, shapes and shadows and would be a second system.",
+   "platforms": [
+    "mobile"
+   ],
+   "status": "entschieden",
+   "changed": "2026-12-22"
+  },
+  {
+   "id": "MOB-03",
+   "area": "plattform-mobile",
+   "title": "Haptik nur zweimal",
+   "rule": "Only under touch and only twice: a short light pulse when the main action succeeded, a stronger double pulse when a deletion was confirmed in a dialog. It follows the system's setting and may have a switch of the app.",
+   "why": "Touch that answers everything says nothing.",
+   "except": "A result that is there at once plays none.",
+   "platforms": [
+    "mobile"
+   ],
+   "status": "entschieden",
+   "changed": "2026-12-22"
+  },
+  {
+   "id": "MOB-09",
+   "area": "plattform-mobile",
+   "title": "Mitteilung: die Sache, ein Satz",
+   "rule": "The title is the thing in the words of the app, without the app's name; the text one calm sentence or none. At most two actions, each a verb or a time, never „OK“, „Später“ or a deletion. Private content (a thought, a health value) carries only its title. A tap opens the thing.",
+   "why": "A private text could stand on the lock screen for anyone to read.",
+   "platforms": [
+    "mobile"
+   ],
+   "status": "entschieden",
+   "changed": "2026-12-22"
+  },
+  {
+   "id": "MOB-10",
+   "area": "plattform-mobile",
+   "title": "Schütteln nur als zusätzlicher Weg",
+   "rule": "A shake may trigger the main action only in addition to its key, can be switched off, and never deletes or sends.",
+   "why": "A gesture nobody sees and not everybody can make replaces no key.",
+   "platforms": [
+    "mobile"
+   ],
+   "status": "entschieden",
+   "changed": "2026-12-22"
+  },
+  {
+   "id": "MOB-11",
+   "area": "plattform-mobile",
+   "title": "Widget: eine Sache, ein Ziel",
+   "rule": "A widget shows one thing of the app and opens it as a whole. It is a tile in the light or dark values, never the system's surface. Two sizes: small with number, unit and one sentence; medium with a title, the number and at most three rows. At large text it drops the sentence or the rows first, never the number. Nothing under 14, no state by colour alone.",
+   "why": "On a home screen people glance; what has to be read belongs in the app.",
+   "platforms": [
+    "mobile"
+   ],
+   "status": "entschieden",
+   "changed": "2026-12-22"
+  },
+  {
+   "id": "MOB-12",
+   "area": "plattform-mobile",
+   "title": "Kamera: dunkel nur, wo das Bild steht",
+   "rule": "Only the preview, a still from it and the full-screen page view are dark; bars, errors and keys follow the mode. The capture key carries its words („Seite aufnehmen“), the finder says in glyph and word what it sees, the flash names its state. Handles are 48 and can be moved without dragging. No flash, sound or pulse of the interface on capture.",
+   "why": "A picture is judged best on dark; a second mode around it would look broken.",
+   "platforms": [
+    "mobile"
+   ],
+   "status": "entschieden",
+   "changed": "2026-12-22"
+  },
+  {
+   "id": "DSK-01",
+   "area": "plattform-desktop",
+   "title": "Aufbau des Fensters",
+   "rule": "Title bar, sidebar, content, inspector and one action zone, as named regions. The parts separate by their grounds: the sidebar `surface-sunken`, the content on `bg` with its tiles. Simple apps use one wide view.",
+   "why": "The same frame in every desktop app, with the classes of the web.",
+   "platforms": [
+    "desktop"
+   ],
+   "status": "vorläufig",
+   "changed": "2026-12-22"
+  },
+  {
+   "id": "DSK-02",
+   "area": "plattform-desktop",
+   "title": "Einstellungen im Hauptfenster",
+   "rule": "Settings are a view in the main window (⌘,), never a window of their own. Every setting has a help sentence and applies at once, so there is no action zone. „Hell oder Dunkel“ stands there and in the menu „Darstellung“.",
+   "why": "People expect it there on every system, and the way back is one key.",
+   "platforms": [
+    "desktop"
+   ],
+   "status": "entschieden",
+   "changed": "2026-12-22"
+  },
+  {
+   "id": "DSK-03",
+   "area": "plattform-desktop",
+   "title": "Editor: Quelltext ruhig setzen",
+   "rule": "Markdown source stands in sebaro Sans with grey signs, code in sebaro Mono. The caret is 2 px `accent`, hits and other occurrences are frames without a fill, the current line takes `hover-fill`. Nothing covers selected text. The text size is a setting of its own.",
+   "why": "In an editor the text is the interface.",
+   "platforms": [
+    "mobile",
+    "desktop",
+    "web"
+   ],
+   "status": "entschieden",
+   "changed": "2026-12-22"
+  },
+  {
+   "id": "DSK-04",
+   "area": "plattform-desktop",
+   "title": "Fensterteile ausblenden und ziehen",
+   "rule": "Sidebar and inspector can be hidden and dragged wider; the content keeps at least 480 px. When the window narrows, first the inspector, then the sidebar becomes a closed overlay. The smallest window is 480 × 400. Every width can also be set without dragging, by keyboard and in the menu „Darstellung“.",
+   "why": "The text needs its room, and WCAG 2.5.7 asks for a way without a drag.",
+   "platforms": [
+    "desktop",
+    "web"
+   ],
+   "status": "entschieden",
+   "changed": "2026-12-22"
+  },
+  {
+   "id": "DSK-06",
+   "area": "plattform-desktop",
+   "title": "Titelleiste je System",
+   "rule": "On macOS our bar is the title bar with room for the system's window buttons. On Windows and Linux the system's frame stays and our bar stands below it. The path in the bar is text, not a navigation.",
+   "why": "Own window buttons break snapping, window managers and screen readers.",
+   "platforms": [
+    "desktop"
+   ],
+   "status": "entschieden",
+   "changed": "2026-12-22"
+  },
+  {
+   "id": "DSK-08",
+   "area": "plattform-desktop",
+   "title": "Menü mit fünf Gruppen",
+   "rule": "„Datei“, „Bearbeiten“, „Darstellung“, „Fenster“, „Hilfe“: in the native menu bar on macOS, behind the button „Menü“ elsewhere. An app's own items stand in one group between dividers. An item without a target is disabled, never hidden. The app bundle names its languages.",
+   "why": "Every command has one known place, on every system.",
+   "platforms": [
+    "desktop",
+    "web"
+   ],
+   "status": "entschieden",
+   "changed": "2026-12-22"
+  },
+  {
+   "id": "DSK-09",
+   "area": "plattform-desktop",
+   "title": "Feste Kürzel",
+   "rule": "The fixed shortcuts mean the same in every app and nothing else. They mean characters, not physical keys; none needs ⌥ or AltGr on a German keyboard. F6 goes through the window's areas. „Schrift größer“ changes only the content.",
+   "why": "Learned once, valid everywhere.",
+   "platforms": [
+    "desktop",
+    "web"
+   ],
+   "status": "entschieden",
+   "changed": "2026-12-22"
+  },
+  {
+   "id": "DSK-11",
+   "area": "plattform-desktop",
+   "title": "Ziehen: Ziel zeigen, Weg ohne Zeiger",
+   "rule": "While dragging, the target shows an `accent` frame or line; a target that refuses shows none and says why. No ghost, no dashes. Every drag has a way without a pointer („Verschieben nach …“). A message with „Rückgängig“ only when the thing is out of sight afterwards.",
+   "why": "People let go only when they see where it lands, and not everyone can drag.",
+   "platforms": [
+    "desktop",
+    "web"
+   ],
+   "status": "entschieden",
+   "changed": "2026-12-22"
+  },
+  {
+   "id": "DSK-12",
+   "area": "plattform-desktop",
+   "title": "Mehrere Fenster",
+   "rule": "Each window is a full view with its own action zone and stored widths. Mode, motion and light apply to all of them at once. The window not in front mutes its place and has no light.",
+   "why": "Two notes side by side are a real task.",
+   "platforms": [
+    "desktop"
+   ],
+   "status": "entschieden",
+   "changed": "2026-12-22"
+  },
+  {
+   "id": "DSK-13",
+   "area": "plattform-desktop",
+   "title": "Systemmeldung nur im Hintergrund",
+   "rule": "A system notification only while no window of the app is in front: one sentence, a click leads there. Ask for the permission at the first occasion, after a sentence of your own. An update shows „Update bereit“ as a text action; nothing restarts without a press.",
+   "why": "Whoever sits at the window sees it there.",
+   "platforms": [
+    "desktop"
+   ],
+   "status": "entschieden",
+   "changed": "2026-12-22"
+  },
+  {
+   "id": "DSK-14",
+   "area": "plattform-desktop",
+   "title": "Fenstergrund aus der gespeicherten Wahl",
+   "rule": "Create the window in the app's core with the `bg` of the stored mode, and hand the mode to the page before its scripts run. The colours come from the copy's tokens at build time.",
+   "why": "The window shows its ground until the page has painted; a dark app would flash white.",
+   "platforms": [
+    "desktop"
+   ],
+   "status": "entschieden",
+   "changed": "2026-12-22"
+  },
+  {
+   "id": "TEC-01",
+   "area": "technik",
+   "title": "Nur Tokens",
+   "rule": "Colours, sizes, radii and fonts only through the tokens of the copy. No raw value in product code.",
+   "why": "One source per value; copied values age.",
+   "platforms": [
+    "alle"
+   ],
+   "status": "entschieden",
+   "changed": "2026-12-22"
+  },
+  {
+   "id": "TEC-02",
+   "area": "technik",
+   "title": "Zustand im Markup",
+   "rule": "A state lives in ARIA or the native attribute, never in a parallel class; what ARIA lacks is `data-sb-state`. A website works without scripts; scripts only add to it.",
+   "why": "Screen reader and style read the same truth.",
+   "platforms": [
+    "web",
+    "desktop"
+   ],
+   "status": "entschieden",
+   "changed": "2026-12-22"
+  },
+  {
+   "id": "TEC-03",
+   "area": "technik",
+   "title": "Farbprüfung je Ansicht",
+   "rule": "The colour count of the copy runs on every view in light and dark, narrow and wide: at most one filled main action, no colour without a role, no text on another colour. A view without a main action says so in its markup.",
+   "why": "It makes the colour rules measurable.",
+   "platforms": [
+    "web",
+    "desktop"
+   ],
+   "status": "entschieden",
+   "changed": "2026-12-22"
+  },
+  {
+   "id": "TEC-04",
+   "area": "technik",
+   "title": "Nichts aus Musterseiten ausliefern",
+   "rule": "Styles, scripts, classes and data of the demo pages never ship in a product.",
+   "why": "They freeze states a product must reach by real use.",
+   "platforms": [
+    "alle"
+   ],
+   "status": "entschieden",
+   "changed": "2026-12-22"
+  },
+  {
+   "id": "TEC-06",
+   "area": "technik",
+   "title": "Fertig heißt geprüft und angesehen",
+   "rule": "Done means every check ran green and you looked at every changed view in both modes, narrow and wide. Never skip or weaken a check silently. Name what no check sees and you could not see.",
+   "why": "A green check does not prove that a view looks right.",
+   "platforms": [
+    "alle"
+   ],
+   "status": "entschieden",
+   "changed": "2026-12-22"
+  },
+  {
+   "id": "TEC-09",
+   "area": "technik",
+   "title": "Lizenztexte und Anbieter",
+   "rule": "The copy's licence file ships unchanged: code, icons, tokens and rules under MIT, the fonts under the SIL OFL, name, logo and app icons reserved. A product ships the licence texts of everything it contains. The provider text („Impressum“) of a starter is a placeholder and blocks every release until it is replaced.",
+   "why": "Whoever passes on other people's work passes on its terms, and an invented provider must never go public.",
+   "platforms": [
+    "alle"
+   ],
+   "status": "entschieden",
+   "changed": "2026-12-22"
+  },
+  {
+   "id": "TEC-10",
+   "area": "technik",
+   "title": "Mehrere Sprachen von Anfang an",
+   "rule": "Every app and website ships in German and English from its first version: one file or folder per language, the languages named in one place, no text built in code. A check fails when a language lacks a string. Numbers and dates come from `Intl` or the locale.",
+   "why": "A further language is then its files plus one entry, not a rebuild.",
+   "except": "A content site with articles stays in its one language.",
+   "platforms": [
+    "alle"
+   ],
+   "status": "entschieden",
+   "changed": "2026-12-22"
+  },
+  {
+   "id": "TEC-12",
+   "area": "technik",
+   "title": "Gespeichertes in drei Klassen",
+   "rule": "Every stored item has a class. Sensitive: the special categories of GDPR Art. 9 (health with cycle, pregnancy and symptoms, sex life, religion, biometrics), credentials, tokens and pairing keys, precise location histories, and anything they can be derived from, even one mode switch or a notification text; stored by TEC-13. Normal: the person's other content, in app-private storage; shared storage only by the person's own act. Technical: interface settings that say nothing about the person; plaintext allowed. No cloud backup for any class. Normal and technical data move to a new device by direct transfer, sensitive data does not. Android: `allowBackup=\"true\"`; `dataExtractionRules` exclude everything from `cloud-backup` and only the sensitive store from `device-transfer`; for Android 11 and older `fullBackupContent` excludes everything.",
+   "why": "What gives a fact away needs the protection of the fact: a plain switch „Schwangerschaft“ beside an encrypted database reveals what the database protects. A cloud copy carries data out without the person knowing. Without the transfer people lose their content with every new phone.",
+   "except": "`allowBackup=\"false\"` does not stop the transfer on some devices; the rules file decides. On Android 11 and older one file covers cloud and transfer, so everything stays on the device.",
+   "platforms": [
+    "alle"
+   ],
+   "status": "entschieden",
+   "changed": "2026-12-22"
+  },
+  {
+   "id": "TEC-13",
+   "area": "technik",
+   "title": "Sensible Daten nur verschlüsselt, in einem Speicher",
+   "rule": "Sensitive data (TEC-12) only encrypted under a hardware-backed key, in one encrypted store per app. Beside it only, each sealed by a key of its own: the access lock's secrets (PIN and recovery code, slowly hashed with a salt) and the key of the automatic backup (TEC-15). Android: Room over SQLCipher with a passphrase sealed by the Android Keystore, sensitive settings as rows of that database; without a database, DataStore with an AES-GCM serializer under a Keystore key. Never `androidx.security:security-crypto`. Never plaintext in DataStore, SharedPreferences, files, logs, crash texts, notifications, widgets or file names. A backup is encrypted; a readable export only when the person chooses it, with a note what it holds. No cloud backup and no device transfer: exclude store, sealed passphrase and lock secrets by name. A missing key or a broken file is an error state, never a silent deletion. A screen with sensitive content offers `FLAG_SECURE` as a setting, never without a switch. A test proves that no plaintext is stored. Web app: IndexedDB encrypted with a non-extractable WebCrypto key, nothing sensitive in localStorage. Desktop: the key in the system's keychain, window content protection on Windows and macOS with the same switch. A website stores no sensitive data.",
+   "why": "Devices get lost, backed up and read out; a key that never leaves the hardware keeps a copy of the files unreadable, and one store leaves no second, weaker place. The lock must work when the database cannot be read. Silent deletion destroys health data without a word. A screenshot can be the legitimate way to keep a recovery code, so the person decides.",
+   "except": "Limits to say openly: a running app holds its database key in memory; the browser's key lies in the same profile as the data and does not protect against a script in the page; on Linux there is no content protection, and without a running keychain the error state applies. `security-crypto` is deprecated in all parts, Stronghold is not recommended by its maintainers.",
+   "platforms": [
+    "alle"
+   ],
+   "status": "entschieden",
+   "changed": "2026-12-22"
+  },
+  {
+   "id": "TEC-14",
+   "area": "technik",
+   "title": "So wenige Berechtigungen wie möglich",
+   "rule": "Every permission needs a use the person would name, INTERNET above all. Where a connection serves the app's purpose, it is allowed, listed and named in the facts. Permissions of libraries count: WorkManager brings four, so it comes only with a real background task.",
+   "why": "Without INTERNET an app cannot send anything, and that can be checked. An openly named connection beats a missing function.",
+   "platforms": [
+    "mobile"
+   ],
+   "status": "entschieden",
+   "changed": "2026-12-22"
+  },
+  {
+   "id": "TEC-15",
+   "area": "technik",
+   "title": "Automatische Sicherung in einen Ordner der Person",
+   "rule": "An app that stores what the person could not recreate in a few minutes backs it up by itself, encrypted, into a folder the person chose once with the system's picker: no storage permission, no INTERNET. The key is derived once from a backup password (PBKDF2-HMAC-SHA256, 600,000 rounds, a salt per series; at least 8 characters) and only that key is stored, sealed by the Keystore, never the password. Each file (AES-256-GCM, a nonce per file) names salt and rounds in its header and opens on a new device with the password alone. Daily or weekly and shortly after a change; keep the newest seven, delete only older files the app made itself; neutral file names. The sealed key and the backup's state never move to a new device; there it is off until turned on. A lost folder, a lost key or an overdue backup shows a calm hint in the settings row and the backup view, never a notification. The empty core view offers „Aus Sicherung wiederherstellen“ beside its main action.",
+   "why": "Sensitive data does not move by itself (TEC-13), and normal data moves only while the old phone still works. Who has to back up by hand never does, and then a broken phone takes everything. A key that asks for the password each time would end the backups.",
+   "except": "An app without such content (settings, a tool's presets) has no backup and none of its permissions. An app with an encrypted format of its own keeps it and seals it with the derived key. Whoever holds the unlocked, rooted device can read every file of the series.",
+   "platforms": [
+    "mobile"
+   ],
+   "status": "entschieden",
+   "changed": "2026-12-22"
+  },
+  {
+   "id": "ERW-01",
+   "area": "plattform-erweiterung",
+   "title": "Popup: eine Ansicht",
+   "rule": "The popup is one view without navigation and without a start: icon and title, content, main action at the bottom, a link to the options page. Where it cannot act it shows its empty state.",
+   "why": "A popup closes with the next click beside it; there is no time for a second level.",
+   "platforms": [
+    "extension"
+   ],
+   "status": "entschieden",
+   "changed": "2026-12-22"
+  },
+  {
+   "id": "ERW-02",
+   "area": "plattform-erweiterung",
+   "title": "Berechtigung erst beim Bedarf",
+   "rule": "Ask for a site when the person acts, only for that page, with one line what for. No permission for all sites.",
+   "why": "People grant what they understand at the moment they need it.",
+   "platforms": [
+    "extension"
+   ],
+   "status": "entschieden",
+   "changed": "2026-12-22"
+  },
+  {
+   "id": "ERW-03",
+   "area": "plattform-erweiterung",
+   "title": "Inhaltsskript bleibt für sich",
+   "rule": "A content script runs only when the person asks. Its interface stands in a closed shadow root, Escape ends it, and the page is as before afterwards.",
+   "why": "The page belongs to someone else.",
+   "platforms": [
+    "extension"
+   ],
+   "status": "entschieden",
+   "changed": "2026-12-22"
+  }
+ ]
+}
