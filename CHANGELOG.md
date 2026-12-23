@@ -10,6 +10,11 @@ Regeln, geänderte Werte und neue Seiten; **Korrektur** für Wortlaut, Beispiele
 
 ## Unveröffentlicht
 
+## 6.0.2 · 2026-12-23
+
+- Kopie auf sebaro v5.0.2: Das Licht am Hauptknopf ist im Dunkeln leiser, die Kante des Knopfs bleibt scharf.
+- Bauteil Hauptaktion: Startseiten haben das ruhige Licht, denn dort drängt nichts.
+
 ## 6.0.1 · 2026-12-23
 
 - Kopie auf sebaro v5.0.1: Kurze gewählte Wörter in Kopfzeile und Sprachwahl sind Kacheln, der Schrägstrich zwischen

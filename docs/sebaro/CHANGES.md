@@ -5,6 +5,23 @@ hand for someone who builds a product; the newest release stands first. Every pr
 release publishes it beside the copies, and `checks/update-copy.mjs` prints the sections between the release a copy
 had and the one it fetched. The headings are the release tags.
 
+## v5.0.2
+
+A quieter light at the main action in dark. No renamed or removed token, class, attribute, key or signature; no
+product needs a change of its code.
+
+**What to do**
+
+- Draw your screenshots anew where dark shows a main action. In light nothing changes.
+- On the web, set `data-sb-light="calm"` at the main action of a start page: nothing presses there. The website starter
+  has it now.
+
+**Every product**
+
+- The nine dark `light-*` colours are deep blue and weaker. The core of „ready“ had almost the colour of the action
+  itself, so its edge blurred and it looked like neon; right beside the action it is now about a fifth as bright, on
+  the phone too. „calm“ and „done“ and the light on the ground go down with it; the order of the three stays.
+
 ## v5.0.1
 
 Small corrections of the new look. No renamed or removed token, class, attribute, key or signature; no product needs a
