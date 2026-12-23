@@ -63,6 +63,7 @@
         "aria-disabled",
         "aria-expanded",
         "aria-haspopup",
+        "aria-hidden",
         "aria-invalid",
         "aria-level",
         "aria-multiselectable",

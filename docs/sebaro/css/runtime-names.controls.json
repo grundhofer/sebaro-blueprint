@@ -44,6 +44,7 @@
         "aria-current",
         "aria-disabled",
         "aria-expanded",
+        "aria-hidden",
         "aria-pressed",
         "aria-selected",
         "class",

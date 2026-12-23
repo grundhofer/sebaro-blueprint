@@ -53,14 +53,14 @@
     "share-images"
   ],
   "release": {
-    "tag": "v5.0.0",
+    "tag": "v5.0.1",
     "asset": "sebaro-webapp.tar.gz",
-    "sha256": "ecb41a608ceb8e6a4b2cd4fade5b248c63e467db053aa89c659edde22e0c21dc",
+    "sha256": "6115f5ac97cd2a4d3616b5735f40c0c6a327e4d11a9b4c269957eb85f5177d54",
     "updater": "update-copy.mjs 2.1.0",
     "from": "https://github.com/grundhofer/sebaro-foundry/releases"
   },
   "sebaroDesign": {
-    "commit": "29d379eb0cf9389ad751d3cdad48147c2c7883d1",
+    "commit": "af00bcceb9eaf5d98f6a518e95b722659ff78a40",
     "uncommittedChanges": false,
     "fromCommit": true
   },
@@ -138,9 +138,9 @@
     {
       "path": "css/sebaro.css",
       "source": "systems/sebaro/css/sebaro.css",
-      "sourceSha256": "cc318ea904474fbe0d6d500b67c665cbc5b2ec4a399a0792167ed57b8c30adba",
-      "sha256": "20537fd0e3a74d5bb3958d1e123b47743613e7bf90ebdb39c3a317b3810b0658",
-      "bytes": 351654,
+      "sourceSha256": "bf44c5b7479457fe98f71504086b509b3f6c983b08b7aefd6f3d576e2ea30e9b",
+      "sha256": "d724c5f442639f027cc0f743359d8e8415973c13c823951d888f501ce3e061e6",
+      "bytes": 353255,
       "transform": "the rules of the profile's core and of the copy's packs (the parts and stretches that export/profiles.json gives them) of css/sebaro.css, in their order there, without the marks"
     },
     {
@@ -548,9 +548,9 @@
     {
       "path": "js/sb-fit.js",
       "source": "systems/sebaro/demo/assets/sb-fit.js",
-      "sourceSha256": "61c0710c1443988b019f840c74f6dc8d2ba66ac8c5eb46cc562c14bc7cbd01fd",
-      "sha256": "61c0710c1443988b019f840c74f6dc8d2ba66ac8c5eb46cc562c14bc7cbd01fd",
-      "bytes": 60526
+      "sourceSha256": "5bfed711f93b0fe782a4bc4b9fab8abb26f27d9bbde33548465fe1dafd9d1d77",
+      "sha256": "5bfed711f93b0fe782a4bc4b9fab8abb26f27d9bbde33548465fe1dafd9d1d77",
+      "bytes": 62127
     },
     {
       "path": "checks/sb-colour-count.js",
@@ -890,9 +890,9 @@
     {
       "path": "CHANGES.md",
       "source": "systems/sebaro/CHANGES.md",
-      "sourceSha256": "dfa3105f64b122dba1d00752057fa8f8dd3b5c44a35e5ecac458d8af6facfd43",
-      "sha256": "dfa3105f64b122dba1d00752057fa8f8dd3b5c44a35e5ecac458d8af6facfd43",
-      "bytes": 145278
+      "sourceSha256": "1ba04adc6942e84b3aabfabdbb9fe08f0fd823a4edaa7046a170986eaf1cb4ff",
+      "sha256": "1ba04adc6942e84b3aabfabdbb9fe08f0fd823a4edaa7046a170986eaf1cb4ff",
+      "bytes": 148298
     },
     {
       "path": "LICENSE.md",
@@ -905,8 +905,8 @@
       "path": "css/runtime-names.json",
       "source": null,
       "sourceSha256": null,
-      "sha256": "453f36dfe5185ba78009d9d13aae77c48ed69a6ab06d8b140a93d4402bdfd7c0",
-      "bytes": 5540,
+      "sha256": "bfd5f8575e5d90157341f5d572074fce1660b5cfdaeecbad5b383378c729c4f8",
+      "bytes": 5619,
       "transform": "generated: the names that exist only at run time (what the scripts of the core set and the state names of its rules), for cutting the stylesheet"
     },
     {
@@ -922,8 +922,8 @@
       "path": "css/runtime-names.board.json",
       "source": null,
       "sourceSha256": null,
-      "sha256": "a2a51f4409d1a6a19af7893570bd2b5e65ab32af70087e4448cfb5b96c1d89ac",
-      "bytes": 2884,
+      "sha256": "1075db143ad74fe2d83de15bb1fb6203797df80986db6daadbb761d17245bf54",
+      "bytes": 2907,
       "pack": "board",
       "transform": "generated: the names that exist only at run time (what the scripts of the pack board set and the state names of its rules), for cutting the stylesheet"
     },
@@ -949,8 +949,8 @@
       "path": "css/runtime-names.feedback.json",
       "source": null,
       "sourceSha256": null,
-      "sha256": "224fc4c5b9cf7c502113f0694384fa3c9269fd3a88d327a76e1c8fd96100111f",
-      "bytes": 3285,
+      "sha256": "51a45736b5804cbc4d20c7a407d77f78c54fc0c985c0432eb4d5a4cce9826812",
+      "bytes": 3308,
       "pack": "feedback",
       "transform": "generated: the names that exist only at run time (what the scripts of the pack feedback set and the state names of its rules), for cutting the stylesheet"
     },
@@ -958,8 +958,8 @@
       "path": "css/runtime-names.menu.json",
       "source": null,
       "sourceSha256": null,
-      "sha256": "c7e183d95408e16f0123fdb1b94089c3bf35a35653718c6530f0633ed81c2c55",
-      "bytes": 2802,
+      "sha256": "0af8745abe1fc32a549e1b4abf48794ff34c629a909d87b0f2c660c0652576a5",
+      "bytes": 2825,
       "pack": "menu",
       "transform": "generated: the names that exist only at run time (what the scripts of the pack menu set and the state names of its rules), for cutting the stylesheet"
     },
@@ -985,8 +985,8 @@
       "path": "css/runtime-names.controls.json",
       "source": null,
       "sourceSha256": null,
-      "sha256": "d06bf8b2c9c502f9145a34d29c7ff57cb0e7be53b4a4551e5203a971c91b0239",
-      "bytes": 3709,
+      "sha256": "534af9ba78d041c82a94e64cfbc8f1195341b2a3ddfb2a1ffe5b4d5af44a4c46",
+      "bytes": 3732,
       "pack": "controls",
       "transform": "generated: the names that exist only at run time (what the scripts of the pack controls set and the state names of its rules), for cutting the stylesheet"
     },
@@ -994,8 +994,8 @@
       "path": "css/runtime-names.search.json",
       "source": null,
       "sourceSha256": null,
-      "sha256": "5d983ae4f395218dcffaf68b54166b053cc2d223cfe4bc425af220b91bf7b03d",
-      "bytes": 2529,
+      "sha256": "912a1ab304fd5e49cdc5bcb31e3d187dfc611f5cbc96dfe402bd0dcdc69abf61",
+      "bytes": 2552,
       "pack": "search",
       "transform": "generated: the names that exist only at run time (what the scripts of the pack search set and the state names of its rules), for cutting the stylesheet"
     },
@@ -1012,8 +1012,8 @@
       "path": "css/runtime-names.sticky.json",
       "source": null,
       "sourceSha256": null,
-      "sha256": "2430ef5b4f238acbe32c06bc4a037619e5c28cd3b44073e33d871a9f0d6b65a5",
-      "bytes": 2441,
+      "sha256": "2f3780e0e2e851a3723c11c9697a81a54aee9323a8ea18e9ef4cb0a20e42317a",
+      "bytes": 2464,
       "pack": "sticky",
       "transform": "generated: the names that exist only at run time (what the scripts of the pack sticky set and the state names of its rules), for cutting the stylesheet"
     },
@@ -1039,8 +1039,8 @@
       "path": "css/runtime-names.window-script.json",
       "source": null,
       "sourceSha256": null,
-      "sha256": "0c9eebc3b199bae7d3e6eec64913fcf29d040ddb97f51ea1855592c2c92e082b",
-      "bytes": 4923,
+      "sha256": "3c2985d7e678e30fa650df7b9bc943c2699b652e4ff90b579ea5ff14916906cc",
+      "bytes": 4946,
       "pack": "window-script",
       "transform": "generated: the names that exist only at run time (what the scripts of the pack window-script set and the state names of its rules), for cutting the stylesheet"
     },
@@ -1048,7 +1048,7 @@
       "path": "README.md",
       "source": null,
       "sourceSha256": null,
-      "sha256": "ef282e59106c2527ac7495e03c54cf80082fd7b8e78bb9e97df5458778981453",
+      "sha256": "015e21b488034751ba2a0c57ee3e3924bef95198e33b31e5386a934baf4244c7",
       "bytes": 68535,
       "transform": "generated"
     }
@@ -1059,10 +1059,10 @@
     "files": [
       {
         "path": "css/sebaro.css",
-        "bytes": 351654,
-        "gzipBytes": 80656,
-        "minifiedBytes": 214050,
-        "minifiedGzipBytes": 30702
+        "bytes": 353255,
+        "gzipBytes": 81060,
+        "minifiedBytes": 214826,
+        "minifiedGzipBytes": 30780
       },
       {
         "path": "tokens.css",

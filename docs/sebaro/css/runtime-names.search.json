@@ -12,6 +12,7 @@
       ],
       "asked": [],
       "attributes": [
+        "aria-hidden",
         "class",
         "hidden",
         "href",
