@@ -11,7 +11,8 @@ Figures over time or across parts. Pick the form by the question. A colour scale
   the shapes or the table „Werte als Tabelle“.
 - A target is a dashed line with its word („Ziel 8“).
 - Line: the latest point is marked, its value at the line's end. A missing value leaves a gap, never bridged.
-- Labels never overlap. Labels under the plot that would collide are dropped from the front, so the latest stay.
+- Labels never overlap. At large text those under the plot shrink first, never below their normal size; then they are
+  dropped from the front, so the latest stay.
 - When series names no longer fit at their line ends, the legend above names them and each end keeps only its value.
 
 ## Rules

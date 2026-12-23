@@ -15,8 +15,8 @@ Where the person stands in a fixed flow of two to nine steps, and the phases of 
 - The head says „Schritt 2 von 3“.
 - Segments of equal width on a quiet track. Two to four steps show their words on up to two lines. At large text the word goes under the check; it is never
   hyphenated.
-- Once a word does not fit its segment whole, every segment keeps its marker and only the current step's word stands
-  below, start-aligned. The form does not change with the current step.
+- Once a word does not fit its segment whole, a done step shows its check, an open one its number, and only the current
+  step's word stands below, start-aligned. The form does not change with the current step.
 - Five to eight steps show their words while each stands whole on one line, else a check for a done step and the
   number for an open one. Below them stands „Schritt 3 von 7 · Vorstellen“.
 - In every form a screen reader hears each step's word and state.

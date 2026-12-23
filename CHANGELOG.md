@@ -10,6 +10,13 @@ Regeln, geänderte Werte und neue Seiten; **Korrektur** für Wortlaut, Beispiele
 
 ## Unveröffentlicht
 
+## 6.0.1 · 2026-12-23
+
+- Kopie auf sebaro v5.0.1: Kurze gewählte Wörter in Kopfzeile und Sprachwahl sind Kacheln, der Schrägstrich zwischen
+  „DE“ und „EN“ entfällt.
+- Diagramme und Schrittleisten: Beschriftungen werden bei großer Schrift erst kleiner, bevor vordere wegfallen; kurze
+  Schrittleisten zeigen Zahlen, wenn die Wörter nicht passen.
+
 ## 6.0.0 · 2026-12-23
 
 - Neue Gestalt: eine Familienfarbe Blau (Blau heißt „geht“, Licht heißt „jetzt“), die Kachel als eine Form, eine
