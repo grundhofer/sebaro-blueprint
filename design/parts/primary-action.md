@@ -1,34 +1,34 @@
-# Primary action
+# Main action
 
 `sb-primary-action`, `sb-primary-action-bar` · `SbScreen(primaryAction = SbPrimaryActionModel(…))`
 
-The one lime button of a view: the next step. A view without a clear next step has none.
+The next step of a view: the only shape filled in `primary-action` and the only lit one.
 
 ## States
 
-- Rest: lime fill with an outline; hover and pressed change only the fill. [AKT-03]
-- Disabled: `surface-sunken` fill, `border-strong` outline, `text-muted` label, no lime. [K20]
-- Busy: it stays in place, the label says what runs, an ink bar grows along its bottom edge or sweeps. [K14]
-- Done: a check icon and a word for 1.5 s.
-- Failed: the label names the thing again („Gewohnheit noch mal anlegen“); the reason stands above as a sentence
-  after the error glyph and „Fehler:“.
-- Cancelling: still busy, with „Wird abgebrochen …“.
+- Calm: nothing presses, the weakest light. Ready: everything is there, a stronger light.
+- Waiting: something is missing. `control-fill`, `text-muted` words that name it („Erst Betrag eingeben“), no light.
+  A press leads there.
+- Busy: the words say what runs („Wird gesichert …“), a bar runs along its foot.
+- Done: a check and a word („Gesichert“) for about 1.2 s, with the strongest light.
+- Failed: the words name the thing again („Gewohnheit noch mal anlegen“); the reason stands above, after the error
+  glyph and „Fehler:“.
 
 ## Behaviour
 
-- 56 high. Full width at the bottom on a phone; in a wide view natural width at the end of the bar, the state
-  sentence at the start.
-- In a group it is the last element in reading, focus and visual order.
-- A result that is there at once (a roll, a counter) shows no busy and no done state.
-- After a field error it keeps its verb; the retry label is only for a failure without a field.
+- Three forms: a bare symbol, 66 by 66, only for „add“; verb and thing, with or without a symbol; full width, alone or
+  with a second key above or beside it.
+- Phone: set apart at the end of the bar, or in full width where the view has no bar. Web: at the bottom end.
+- The light is a core in the shape of the key and a soft round spread, behind tiles and text. The scroll area fades out
+  over 32 px above the bar, so no text stands on it.
+- The setting „Licht am Hauptknopf“ turns the light off, another puts the key on the other side. At large text it may
+  stand above the bar.
+- A result that is there at once (a roll) shows neither busy nor done.
 
 ## Rules
 
-- At most one per view, at the bottom of the area it acts on; never in the top bar or a dialog. [K12, K18, EBE-03]
-- The label is verb plus thing; never icon-only, never a bare „Weiter“ or „OK“. A step of a fixed flow may read
-  „Weiter: <Ziel>“. A retry names its thing too („Sicherung noch mal versuchen“, „Send feedback again“), never a
-  bare „Noch mal versuchen“ or „Try again“. [K12]
-- Under an action that sends data, one line says where it goes. [K16]
-- A phone editor shows „Sichern“ only while something is unsaved.
-- A shake is only an extra way to trigger it: it can be switched off and never deletes or sends. [MOB-10]
-- On Android pass it to the screen; never place the button yourself.
+- At most one per view, the lowest control; the same one in all main places where it is valid. None without a next
+  step, in the top bar, a dialog or a sheet; in a detail only its own („Abspielen“). [K10, K15]
+- The label is verb plus thing, never „OK“ or a bare „Weiter“. A step of a fixed flow reads „Weiter: <Ziel>“. [K10]
+- The light never pulses, never lies over text and never says anything the words do not say. [K6]
+- On Android pass it to the screen.

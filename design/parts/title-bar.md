@@ -2,7 +2,7 @@
 
 `sb-window__titlebar`, `sb-window__path`, `sb-window__tools` · web and desktop
 
-The top row of a window: the app's sign tile, its name, the path of the current place and the window's tools at the
+The top row of a window: the app icon, its name, the path of the current place and the window's tools at the
 end. A phone view has a top bar instead.
 
 ## Behaviour
@@ -22,7 +22,7 @@ end. A phone view has a top bar instead.
 ## Rules
 
 - Places are reached through the sidebar, the tree and the palette; a breadcrumb navigation is for pages. [DSK-06]
-- A tool that acts in place may show only an icon. Whatever opens a place shows icon and word. [K17]
-- No theme button in the title bar. [DSK-05]
-- The update shows no dot, no badge and no lime, never opens a window at start, and nothing restarts without the
+- A tool that acts in place may show only an icon. Whatever opens a place shows icon and word. [K14]
+- No theme button in the title bar. [K5]
+- The update shows no dot and no badge, never opens a window at start, and nothing restarts without the
   press. [DSK-13]

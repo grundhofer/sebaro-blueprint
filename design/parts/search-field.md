@@ -20,4 +20,4 @@ A text field for finding or filtering, with the search icon at its start.
 ## Rules
 
 - The label may be visually hidden when the placeholder names the task („Gewohnheit suchen …“). The label still
-  names the task in full, because the placeholder may end in „…“ at large text. [EIN-05]
+  names the task in full, because the placeholder may end in „…“ at large text.

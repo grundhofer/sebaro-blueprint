@@ -17,4 +17,4 @@ name or path.
 
 - Identifiers and file names get their own class or function; plain text would hyphenate them. [SCH-06, TXT-15]
 - A file name never takes the identifier class: it has to break.
-- Code, ids and versions stand in sebaro Mono. [K8]
+- Code, ids and versions stand in sebaro Mono. [K7]

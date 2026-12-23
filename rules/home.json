@@ -1,21 +1,21 @@
 {
- "$comment": "Where each rule of rules.json lives. core = design/KERN.md (ref = rule number); view = design/views.md (ref = type key); component = carried by a part (design/parts/); words = writing sheet; platform-* = the page of the platform type (design/platforms/) and its starter; check = automatic check; extra-* = optional sheet; playbook = how to start a project; lowered = accessibility rule above the floor of KERN rule 30, kept as built, no longer required. parked = rule of a platform sebaro builds nothing for now (iOS: MOB-05 to MOB-08), kept for its return, not applied. For a 'component' rule, web and android give the finding of an audit of the parts on 2026-11-11 (read from the code, nothing rendered): carried = the part keeps the rule by itself, usage = the author needs the line in the part's page, missing = no part yet, n/a = the rule does not apply there.",
+ "$comment": "Where each rule of rules.json lives. core = design/KERN.md (ref = rule number); view = design/views.md (ref = type key); component = carried by a part (design/parts/), with a finding for web and android: carried = the part keeps the rule by itself, usage = the author needs the line in the part's page, missing = no part yet, n/a = does not apply there; words = writing; platform-* = the page of the product kind (design/platforms/) and its starter; check = automatic check; extra-* = only for products that show evidence or generated images; playbook = how to work; lowered = accessibility above the floor of core rule 23, kept as built, not required.",
  "rules": {
   "HAL-03": {
    "home": "core",
-   "ref": 27
+   "ref": 22
   },
   "HAL-04": {
    "home": "core",
-   "ref": 27
+   "ref": 22
   },
   "HAL-05": {
    "home": "core",
-   "ref": 23
+   "ref": 19
   },
   "HAL-06": {
    "home": "core",
-   "ref": 11
+   "ref": 6
   },
   "HAL-07": {
    "home": "core",
@@ -26,23 +26,15 @@
   },
   "HAL-09": {
    "home": "core",
-   "ref": 27
+   "ref": 22
   },
   "FAR-01": {
    "home": "core",
-   "ref": 4
+   "ref": 3
   },
   "FAR-02": {
    "home": "core",
-   "ref": 6
-  },
-  "FAR-03": {
-   "home": "core",
-   "ref": 4
-  },
-  "FAR-05": {
-   "home": "core",
-   "ref": 6
+   "ref": 3
   },
   "FAR-06": {
    "home": "component",
@@ -61,26 +53,12 @@
   },
   "FAR-09": {
    "home": "core",
-   "ref": 7
-  },
-  "FAR-11": {
-   "home": "component",
-   "web": "carried",
-   "android": "carried"
+   "ref": 5
   },
   "FAR-12": {
    "home": "component",
    "web": "usage",
    "android": "usage"
-  },
-  "FAR-14": {
-   "home": "component",
-   "web": "usage",
-   "android": "usage"
-  },
-  "FAR-15": {
-   "home": "core",
-   "ref": 7
   },
   "FAR-16": {
    "home": "component",
@@ -89,95 +67,50 @@
   },
   "SCH-01": {
    "home": "core",
-   "ref": 8
-  },
-  "SCH-02": {
-   "home": "component",
-   "web": "carried",
-   "android": "carried"
+   "ref": 7
   },
   "SCH-03": {
    "home": "core",
-   "ref": 8
+   "ref": 7
   },
   "SCH-04": {
    "home": "core",
-   "ref": 8
-  },
-  "SCH-05": {
-   "home": "component",
-   "web": "carried",
-   "android": "carried"
+   "ref": 7
   },
   "SCH-06": {
    "home": "component",
    "web": "usage",
    "android": "usage"
   },
-  "SCH-07": {
-   "home": "platform-web"
-  },
   "RAU-01": {
    "home": "core",
-   "ref": 9
-  },
-  "RAU-02": {
-   "home": "component",
-   "web": "usage",
-   "android": "missing"
+   "ref": 8
   },
   "RAU-03": {
    "home": "platform-web"
   },
   "RAU-04": {
    "home": "core",
-   "ref": 9
+   "ref": 8
   },
   "RAU-05": {
    "home": "core",
-   "ref": 9
+   "ref": 8
   },
   "RAU-06": {
    "home": "platform-desktop"
   },
-  "RAU-07": {
-   "home": "component",
-   "web": "usage",
-   "android": "usage"
-  },
   "FOR-01": {
    "home": "core",
-   "ref": 11
-  },
-  "FOR-02": {
-   "home": "core",
-   "ref": 10
+   "ref": 9
   },
   "FOR-03": {
    "home": "core",
-   "ref": 11
-  },
-  "FOR-04": {
-   "home": "core",
-   "ref": 11
-  },
-  "FOR-05": {
-   "home": "component",
-   "web": "usage",
-   "android": "usage"
-  },
-  "FOR-06": {
-   "home": "component",
-   "web": "carried",
-   "android": "carried"
+   "ref": 6
   },
   "EBE-01": {
    "home": "core",
-   "ref": 10
-  },
-  "EBE-02": {
-   "home": "core",
-   "ref": 10
+   "ref": 9
   },
   "EBE-03": {
    "home": "component",
@@ -191,12 +124,7 @@
   },
   "EBE-05": {
    "home": "core",
-   "ref": 14
-  },
-  "EBE-06": {
-   "home": "component",
-   "web": "usage",
-   "android": "n/a"
+   "ref": 12
   },
   "EBE-07": {
    "home": "component",
@@ -208,57 +136,48 @@
   },
   "BEW-01": {
    "home": "core",
-   "ref": 23
+   "ref": 19
   },
   "BEW-02": {
    "home": "core",
-   "ref": 23
-  },
-  "BEW-03": {
-   "home": "component",
-   "web": "carried",
-   "android": "usage"
+   "ref": 19
   },
   "BEW-04": {
    "home": "core",
-   "ref": 23
+   "ref": 19
   },
   "AKT-01": {
    "home": "core",
-   "ref": 12
+   "ref": 10
   },
   "AKT-02": {
    "home": "core",
-   "ref": 12
-  },
-  "AKT-03": {
-   "home": "component",
-   "web": "carried",
-   "android": "carried"
+   "ref": 10
   },
   "AKT-04": {
    "home": "core",
-   "ref": 12
+   "ref": 10
   },
   "AKT-05": {
    "home": "core",
-   "ref": 14
+   "ref": 11
   },
   "AKT-06": {
    "home": "core",
-   "ref": 13
+   "ref": 10
   },
   "AKT-07": {
-   "home": "core",
-   "ref": 15
+   "home": "component",
+   "web": "usage",
+   "android": "usage"
   },
   "AKT-08": {
    "home": "core",
-   "ref": 15
+   "ref": 12
   },
   "AKT-09": {
    "home": "core",
-   "ref": 28
+   "ref": 5
   },
   "AKT-10": {
    "home": "view",
@@ -266,84 +185,54 @@
   },
   "AKT-11": {
    "home": "core",
-   "ref": 12
+   "ref": 10
   },
   "NAV-01": {
    "home": "core",
-   "ref": 17
+   "ref": 3
   },
   "NAV-02": {
    "home": "core",
-   "ref": 17
+   "ref": 14
   },
   "NAV-03": {
    "home": "core",
-   "ref": 18
+   "ref": 14
   },
   "NAV-04": {
    "home": "core",
-   "ref": 18
+   "ref": 15
   },
   "NAV-05": {
    "home": "core",
-   "ref": 18
+   "ref": 15
   },
   "NAV-06": {
    "home": "platform-web"
   },
-  "NAV-07": {
-   "home": "platform-web"
-  },
-  "NAV-08": {
-   "home": "component",
-   "web": "carried",
-   "android": "missing"
-  },
   "NAV-09": {
    "home": "platform-desktop"
   },
-  "NAV-10": {
-   "home": "core",
-   "ref": 17
-  },
-  "NAV-11": {
+  "LNK-01": {
    "home": "component",
    "web": "carried",
-   "android": "n/a"
-  },
-  "LNK-01": {
-   "home": "core",
-   "ref": 19
-  },
-  "LNK-02": {
-   "home": "core",
-   "ref": 19
+   "android": "usage"
   },
   "STA-01": {
    "home": "core",
-   "ref": 20
+   "ref": 16
   },
   "STA-02": {
    "home": "core",
-   "ref": 20
+   "ref": 16
   },
   "STA-03": {
    "home": "core",
-   "ref": 20
-  },
-  "STA-04": {
-   "home": "component",
-   "web": "usage",
-   "android": "carried"
-  },
-  "STA-05": {
-   "home": "component",
-   "web": "usage",
-   "android": "usage"
+   "ref": 11
   },
   "STA-06": {
    "home": "core",
-   "ref": 22
+   "ref": 18
   },
   "STA-07": {
    "home": "platform-desktop"
@@ -353,88 +242,38 @@
    "web": "usage",
    "android": "usage"
   },
-  "STA-09": {
-   "home": "words"
-  },
   "EIN-01": {
    "home": "core",
-   "ref": 21
+   "ref": 17
   },
   "EIN-02": {
    "home": "core",
-   "ref": 21
+   "ref": 17
   },
   "EIN-03": {
-   "home": "core",
-   "ref": 4
-  },
-  "EIN-04": {
    "home": "component",
    "web": "usage",
    "android": "usage"
   },
-  "EIN-05": {
-   "home": "view",
-   "ref": "search"
-  },
-  "EIN-06": {
+  "EIN-07": {
    "home": "component",
-   "web": "n/a",
-   "android": "usage"
+   "web": "missing",
+   "android": "missing"
   },
   "DAT-01": {
    "home": "core",
-   "ref": 10
+   "ref": 9
   },
-  "DAT-02": {
+  "DAT-04": {
    "home": "component",
    "web": "usage",
    "android": "usage"
-  },
-  "DAT-03": {
-   "home": "component",
-   "web": "carried",
-   "android": "carried"
-  },
-  "DAT-04": {
-   "home": "core",
-   "ref": 24
-  },
-  "DAT-05": {
-   "home": "component",
-   "web": "carried",
-   "android": "carried"
-  },
-  "DAT-06": {
-   "home": "component",
-   "web": "carried",
-   "android": "carried"
   },
   "DAT-07": {
    "home": "core",
-   "ref": 22
-  },
-  "DAT-08": {
-   "home": "component",
-   "web": "carried",
-   "android": "n/a"
-  },
-  "DAT-09": {
-   "home": "component",
-   "web": "usage",
-   "android": "carried"
-  },
-  "DAT-10": {
-   "home": "component",
-   "web": "usage",
-   "android": "usage"
+   "ref": 18
   },
   "DAT-11": {
-   "home": "component",
-   "web": "usage",
-   "android": "carried"
-  },
-  "DAT-12": {
    "home": "component",
    "web": "usage",
    "android": "usage"
@@ -449,47 +288,24 @@
    "web": "usage",
    "android": "usage"
   },
-  "DAT-15": {
-   "home": "view",
-   "ref": "history"
-  },
-  "DAT-16": {
-   "home": "component",
-   "web": "carried",
-   "android": "carried"
-  },
-  "DAT-17": {
-   "home": "component",
-   "web": "usage",
-   "android": "usage"
-  },
   "TXT-01": {
    "home": "core",
-   "ref": 26
-  },
-  "TXT-02": {
-   "home": "core",
-   "ref": 27
+   "ref": 21
   },
   "TXT-03": {
    "home": "core",
-   "ref": 26
+   "ref": 21
   },
   "TXT-04": {
    "home": "core",
-   "ref": 26
+   "ref": 21
   },
   "TXT-05": {
    "home": "words"
   },
-  "TXT-06": {
-   "home": "component",
-   "web": "carried",
-   "android": "missing"
-  },
   "TXT-07": {
    "home": "core",
-   "ref": 21
+   "ref": 17
   },
   "TXT-08": {
    "home": "component",
@@ -501,23 +317,6 @@
    "web": "usage",
    "android": "n/a"
   },
-  "TXT-10": {
-   "home": "component",
-   "web": "carried",
-   "android": "usage"
-  },
-  "TXT-11": {
-   "home": "component",
-   "web": "usage",
-   "android": "missing"
-  },
-  "TXT-12": {
-   "home": "core",
-   "ref": 26
-  },
-  "TXT-13": {
-   "home": "words"
-  },
   "TXT-14": {
    "home": "words"
   },
@@ -526,25 +325,14 @@
    "web": "usage",
    "android": "usage"
   },
-  "TXT-16": {
-   "home": "words"
-  },
-  "TXT-17": {
-   "home": "component",
-   "web": "carried",
-   "android": "carried"
-  },
   "BEL-01": {
    "home": "core",
-   "ref": 27
+   "ref": 22
   },
   "BEL-02": {
    "home": "extra-evidence"
   },
   "BEL-03": {
-   "home": "extra-evidence"
-  },
-  "BEL-04": {
    "home": "extra-evidence"
   },
   "BEL-05": {
@@ -553,31 +341,21 @@
   "BEL-06": {
    "home": "extra-evidence"
   },
-  "BEL-07": {
-   "home": "extra-evidence"
-  },
-  "BEL-08": {
-   "home": "extra-evidence"
-  },
   "BEL-09": {
    "home": "core",
-   "ref": 27
+   "ref": 22
   },
   "BEL-10": {
    "home": "core",
-   "ref": 16
+   "ref": 13
   },
   "ZEI-01": {
    "home": "core",
-   "ref": 5
-  },
-  "ZEI-06": {
-   "home": "core",
-   "ref": 25
+   "ref": 4
   },
   "ZEI-07": {
    "home": "core",
-   "ref": 25
+   "ref": 20
   },
   "ZEI-13": {
    "home": "view",
@@ -585,47 +363,19 @@
   },
   "ICO-03": {
    "home": "core",
-   "ref": 25
-  },
-  "ICO-04": {
-   "home": "platform-web"
-  },
-  "ICO-05": {
-   "home": "core",
-   "ref": 25
-  },
-  "ICO-06": {
-   "home": "core",
-   "ref": 25
+   "ref": 20
   },
   "ICO-07": {
    "home": "view",
    "ref": "state-empty"
   },
-  "ICO-08": {
-   "home": "platform-desktop"
-  },
   "BIL-01": {
-   "home": "extra-images"
-  },
-  "BIL-02": {
-   "home": "extra-images"
-  },
-  "BIL-03": {
    "home": "extra-images"
   },
   "BIL-04": {
    "home": "extra-images"
   },
-  "BIL-05": {
-   "home": "extra-images"
-  },
   "BIL-06": {
-   "home": "component",
-   "web": "carried",
-   "android": "usage"
-  },
-  "BIL-07": {
    "home": "component",
    "web": "usage",
    "android": "usage"
@@ -637,19 +387,19 @@
   },
   "ZUG-01": {
    "home": "core",
-   "ref": 30
+   "ref": 23
   },
   "ZUG-02": {
    "home": "core",
-   "ref": 30
+   "ref": 23
   },
   "ZUG-03": {
    "home": "core",
-   "ref": 30
+   "ref": 23
   },
   "ZUG-04": {
    "home": "core",
-   "ref": 30
+   "ref": 23
   },
   "ZUG-05": {
    "home": "lowered"
@@ -664,15 +414,11 @@
    "home": "lowered"
   },
   "STR-01": {
-   "home": "core",
-   "ref": 29
+   "home": "platform-android"
   },
   "STR-03": {
    "home": "view",
    "ref": "entry"
-  },
-  "WEB-01": {
-   "home": "platform-web"
   },
   "WEB-02": {
    "home": "platform-web"
@@ -680,27 +426,9 @@
   "WEB-03": {
    "home": "platform-web"
   },
-  "WEB-04": {
-   "home": "platform-web"
-  },
   "WEB-05": {
    "home": "view",
    "ref": "form"
-  },
-  "WEB-06": {
-   "home": "component",
-   "web": "usage",
-   "android": "n/a"
-  },
-  "WEB-07": {
-   "home": "component",
-   "web": "usage",
-   "android": "n/a"
-  },
-  "WEB-08": {
-   "home": "component",
-   "web": "usage",
-   "android": "n/a"
   },
   "WEB-09": {
    "home": "platform-web"
@@ -719,22 +447,6 @@
   },
   "MOB-03": {
    "home": "platform-android"
-  },
-  "MOB-04": {
-   "home": "view",
-   "ref": "settings"
-  },
-  "MOB-05": {
-   "home": "parked"
-  },
-  "MOB-06": {
-   "home": "parked"
-  },
-  "MOB-07": {
-   "home": "parked"
-  },
-  "MOB-08": {
-   "home": "parked"
   },
   "MOB-09": {
    "home": "view",
@@ -764,22 +476,13 @@
   "DSK-04": {
    "home": "platform-desktop"
   },
-  "DSK-05": {
-   "home": "platform-desktop"
-  },
   "DSK-06": {
-   "home": "platform-desktop"
-  },
-  "DSK-07": {
    "home": "platform-desktop"
   },
   "DSK-08": {
    "home": "platform-desktop"
   },
   "DSK-09": {
-   "home": "platform-desktop"
-  },
-  "DSK-10": {
    "home": "platform-desktop"
   },
   "DSK-11": {
@@ -792,9 +495,6 @@
    "home": "platform-desktop"
   },
   "DSK-14": {
-   "home": "platform-desktop"
-  },
-  "DSK-15": {
    "home": "platform-desktop"
   },
   "TEC-01": {
@@ -810,25 +510,16 @@
   "TEC-04": {
    "home": "check"
   },
-  "TEC-05": {
-   "home": "platform-web"
-  },
   "TEC-06": {
    "home": "core",
-   "ref": 31
-  },
-  "TEC-07": {
-   "home": "platform-web"
-  },
-  "TEC-08": {
-   "home": "platform-web"
+   "ref": 24
   },
   "TEC-09": {
    "home": "check"
   },
   "TEC-10": {
    "home": "core",
-   "ref": 26
+   "ref": 21
   },
   "TEC-12": {
    "home": "playbook"
@@ -836,18 +527,13 @@
   "TEC-13": {
    "home": "check"
   },
-  "NAV-12": {
-   "home": "component",
-   "web": "missing",
-   "android": "missing"
-  },
-  "EIN-07": {
-   "home": "component",
-   "web": "missing",
-   "android": "missing"
-  },
   "TEC-14": {
    "home": "check"
+  },
+  "TEC-15": {
+   "home": "component",
+   "web": "n/a",
+   "android": "usage"
   },
   "ERW-01": {
    "home": "platform-extension"
@@ -857,11 +543,6 @@
   },
   "ERW-03": {
    "home": "platform-extension"
-  },
-  "TEC-15": {
-   "home": "component",
-   "web": "n/a",
-   "android": "usage"
   }
  }
 }

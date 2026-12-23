@@ -4,17 +4,20 @@
 // line the word of the current step. Without it the words still wrap and no demo page scrolls sideways at 200 % text
 // (sebaro.css: segment faces wrap, a series chart narrower than 20em takes the values form by itself, an overlong word
 // breaks without a hyphen),
-// but the parts keep their wide forms (no select, no short steps, no facts list, no legend for two series).
+// but the parts keep their wide forms (no select, no short steps, no legend for two series).
 // What it does, each measured again whenever its part changes size (ResizeObserver; a larger text makes it taller),
-// on a theme or tone change, once the fonts are loaded and on window.sbFit.refresh(). A change of the window's width,
-// the text size, the theme or the tone decides every form afresh, as a fresh load would; the hysteresis below only
+// on a theme change, once the fonts are loaded, on window.sbFit.refresh() and, since v4.3.0 (D177 (3)), when
+// the page changes (MutationObserver): a part that a script or a framework adds later (a React view after a change
+// of route) is measured once it is there, a part whose words change (another language) again, and the words that
+// came in get step 5; what the script changes itself is not counted. A change of the window's width,
+// the text size or the theme decides every form afresh, as a fresh load would; the hysteresis below only
 // holds while a part changes size at the same text size (a scroll bar coming and going, a neighbour growing):
 //   1. Segmented control (D100 (3)): once one option does not fit its column the way Compose measures it
 //      (its widest word at the title weight wider than the column less the 4 px sides, the 16 px check and its gap,
 //      counted for every option, or the words on more than two lines), the fieldset gets data-sb-fit="select" and
 //      shows a select with the same options, the legend as its label, the disabled options disabled. The radios stay
 //      the form's value (hidden, still sent): a choice in the select activates its radio with click(), firing native click, input and change
-//      (also updating controlled framework state); a radio changed with a change event, a form reset or sb-tone-change are read back, and the select reads
+//      (also updating controlled framework state); a radio changed with a change event or a form reset are read back, and the select reads
 //      the radios again on every pass and when it gets focus, a press or a key. A script that sets checked without an event
 //      calls sbFit.refresh(fieldset) to show it at once. Focus moves with the swap. While the select shows, the
 //      fieldset is role="none", so the legend names only the select and is not read twice.
@@ -28,8 +31,7 @@
 //      readers still read each step with its state) and the current step's word stands once, aria-hidden, in
 //      p.sb-progress__now on its own line under the bars, start-aligned. 2 to 4 steps, as Compose. Words are
 //      span.sb-progress__word (the script wraps a bare word in one).
-//   3. Facts line (D101 (11)): once one cell with its „·“ does not fit one line, data-sb-fit="list": the
-//      name on its own line, under it each cell on its own line, no „·“, the same type and colours; links stay links.
+//   3. (was the facts line; removed with it in v5.0.0)
 //   4. Several series (D101 (7), (8)): while every line end „Name 90 %“ stays on one line in half the
 //      plot's width and still covers the height where its line ends after ends that would touch are moved apart, the
 //      names stand at the line ends; else data-sb-fit="values": the legend names the series (a two-series chart writes
@@ -49,6 +51,19 @@
 //      after „/“ that the browser broke only because it gives no break after the slash („kompakt/komfortabel“) first
 //      gets a <wbr data-sb-fit-wbr> after the slash and goes whole onto its own line; hyphens only if it still does
 //      not fit there (the guide's OVF6 request).
+//      A token (D177 (3), as SbListRow and sbFileName on Android): a run without a space that holds „.“, „_“, „@“ or
+//      „+“ between two characters, or „:“ between two characters that are not both digits (v4.4.0) (a web address, a
+//      mail address, a file name, a dice formula „1W20+2W6“, a Maven coordinate
+//      „androidx.customview:poolingcontainer“). One that the browser broke gets a <wbr data-sb-fit-wbr> after each
+//      - . _ / @ + : where a file name may break (not after its last character, not inside a run of these, not after
+//      those it begins with, not after the dot of an extension of one to four letters or digits, not at a colon between
+//      two digits: „07:30“, „16:9“), so it breaks there, and it never gets a hyphen: a piece wider than its line alone
+//      breaks inside itself without one. A token across inline elements gets no hyphen either.
+//      Inside an element marked data-sb-fit-framework (a framework such as React renders into it and keeps its
+//      nodes: the web app starter's body) a text node is only split or wrapped where it is the only child of its
+//      element and that element is no flex or grid box (the framework then replaces the element's whole text); a
+//      word in mixed content there breaks without a hyphen, and no node of the framework is moved. Should a framework
+//      or a script still write into a text node the script split, or take it away, the pieces after it go.
 //   6. Top bar (D102 lane narrow): once a word of the title or subtitle would break
 //      beside the back button and the actions, data-sb-fit="stack" puts the heading on its own line under them (a
 //      large title).
@@ -67,12 +82,7 @@
 //      break beside the icon and the switch, data-sb-fit="stack" gives the label the line beside the icon and puts
 //      the switch on a line of its own, at the end (sebaro.css). Measured in the one-line form, by the width the words
 //      take, not by a count of characters. Without the script the switch wraps below 6em of the label.
-//  11. Heatmap week heads: the column of the week heads is as wide as its widest head
-//      on one line, never narrower than its 4.5rem, as Compose's SbHeatmap measures it: the widest
-//      head in whole px into --sb-heatmap-heads on the table (sebaro.css takes the larger). A German head („ab
-//      28.09.“) fits 4.5rem and keeps it; an English one („from 28 Sep“) no longer runs into the first day. Only in the
-//      wide form: in the narrow one (the container query) the heads wrap in their 3.4em by design. Without the script
-//      the column is 4.5rem.
+//  11. (was the heatmap's week heads; removed with it in v5.0.0)
 //  12. Bottom navigation (D176 (3), as SbNavigationBar, D175 (1)): while every word fits whole into an equal share
 //      of the bar (measured at the current item's weight, so the bar does not change when another item is chosen),
 //      nothing changes. Else the bar gets data-sb-fit="words" and each item --sb-nav-need: the room of its widest
@@ -85,11 +95,11 @@
 (function () {
   "use strict";
   var HYST = 4;   // px: a part goes back to its wide form only when it fits this much narrower
-  var NO_HYPHENS = ".sb-opening__title, .sb-product-area--empty .sb-product-area__line, code, pre, kbd, samp, var, textarea, input, select, option, script, style, svg, math, .sb-id, " +
+  var NO_HYPHENS = ".sb-opening__title, code, pre, kbd, samp, var, textarea, input, select, option, script, style, svg, math, .sb-id, " +
     ".sb-file-name, .sb-visually-hidden, [data-sb-truncate], [translate=\"no\"], .sb-fit-probe";
   var SVGNS = "http://www.w3.org/2000/svg";
   var counter = 0;
-  var fresh = true;   // this pass decides afresh (a new width, text size, theme or tone): no hysteresis
+  var fresh = true;   // this pass decides afresh (a new width, text size or theme): no hysteresis
   function hyst(now) { return now && !fresh ? HYST : 0; }
 
   function px(v) { var n = parseFloat(v); return isFinite(n) ? n : 0; }
@@ -243,7 +253,7 @@
   }
   function fitSteps(ol) {
     var steps = Array.prototype.filter.call(ol.children, function (li) { return li.classList.contains("sb-progress__step"); });
-    if (steps.length < 2 || steps.length > 8 || !ol.clientWidth) return;
+    if (steps.length < 2 || steps.length > 9 || !ol.clientWidth) return;
     var spans = steps.map(stepWord);
     if (steps.length >= 5) ol.setAttribute("data-sb-long", ""); else ol.removeAttribute("data-sb-long");
     var now = ol.getAttribute("data-sb-fit") === "short";
@@ -255,10 +265,12 @@
     // step wraps its word under the check); for every step, since any may be done, so the form does not change
     var checkRoom = px(getComputedStyle(document.documentElement).getPropertyValue("--sb-size-icon-sm")) || 16;
     checkRoom += px(cs0.columnGap);
-    var need = steps.length >= 5 || spans.some(function (s, i) {
+    // five to eight steps keep their words only while each stands on one line; else numbers
+    var most = steps.length >= 5 ? 1 : 2;
+    var need = spans.some(function (s, i) {
       if (!s) return false;
       var r = measure(steps[i], words(s), col, steps[i], weight, "manual");
-      return r.over || r.lines + (r.lines > 1 || checkRoom + r.width > col + 0.5 ? 1 : 0) > 2;
+      return r.over || r.lines + (r.lines > 1 || checkRoom + r.width > col + 0.5 ? 1 : 0) > most;
     });
     var line = ol.nextElementSibling && ol.nextElementSibling.classList.contains("sb-progress__now") ? ol.nextElementSibling : null;
     if (need) {
@@ -352,17 +364,6 @@
     if (size < drawn) nav.style.setProperty("--sb-nav-size", size + "px");
   }
 
-  // ------------------------------------------------------------------ 3 facts line
-  function fitFacts(p) {
-    var cells = p.querySelectorAll(":scope > .sb-facts-line__cell");
-    if (!cells.length || !p.clientWidth) return;
-    var now = p.getAttribute("data-sb-fit") === "list";
-    p.setAttribute("data-sb-fit", "measure");   // cells on one line each, with their „·“ (CSS)
-    var w = p.clientWidth - hyst(now);
-    var need = Array.prototype.some.call(cells, function (c) { return c.getBoundingClientRect().width > w + 0.5; });
-    if (need) p.setAttribute("data-sb-fit", "list"); else p.removeAttribute("data-sb-fit");
-  }
-
   // ------------------------------------------------------------------ 4 several series
   function fitSeries(fig) {
     var plot = fig.querySelector(".sb-chart__plot"), area = plot && plot.querySelector(".sb-chart__area");
@@ -432,22 +433,6 @@
     var touch = boxes.some(function (b, i) { return i > 0 && b.left < boxes[i - 1].right + gap - 0.5; }) ||
       kids.some(function (k) { return k.getClientRects().length > 1 || k.scrollWidth > k.clientWidth + 0.5; });
     if (touch) p.setAttribute("data-sb-fit", "stack");
-  }
-
-  // ------------------------------------------------------------------ 4e the heatmap's week heads (item 11)
-  // Each head's own text box (a range over its words), measured while the heads keep one line (white-space: nowrap,
-  // the wide form); the width does not depend on the column, so setting it changes nothing that is measured.
-  function fitHeatmapHeads(table) {
-    var heads = table.querySelectorAll(":scope > tbody > tr > th");
-    if (!heads.length || !table.clientWidth) return;
-    var widest = 0;
-    Array.prototype.forEach.call(heads, function (th) {
-      if (getComputedStyle(th).whiteSpace !== "nowrap") return;   // the narrow form: the heads wrap there
-      var r = document.createRange(); r.selectNodeContents(th);
-      widest = Math.max(widest, r.getBoundingClientRect().width);
-    });
-    if (widest) table.style.setProperty("--sb-heatmap-heads", Math.ceil(widest) + "px");
-    else table.style.removeProperty("--sb-heatmap-heads");
   }
 
   // ------------------------------------------------------------------ 4d the top bar (D102 lane narrow)
@@ -644,17 +629,76 @@
     if (!root.isConnected) return;
     while (root.matches && root.matches("span[data-sb-fit-word], span[data-sb-fit-text]")) root = root.parentElement;
     unwrapWords(root);
-    var range = document.createRange(), found = measureWords(root, range);
+    var at = { sole: soleTexts(root) };
+    var range = document.createRange(), found = measureWords(root, range, at);
+    // a broken token first gets its breaks after - . _ / @ + (D177 (3)), then the words are measured again
+    var tokens = found.filter(function (f) { return f.token && f.token.node; });
+    if (tokens.length) {
+      var done = [];
+      for (var t = tokens.length - 1; t >= 0; t--) {
+        var tk = tokens[t].token;
+        if (done.some(function (d) { return d.node === tk.node && d.from === tk.from; })) continue;
+        done.push(tk);
+        breakToken(tk);
+      }
+      found = measureWords(root, range, at);
+    }
     // Chromium gives no break after „/“ between letters, so in „kompakt/komfortabel“ break-word cuts the second word
     // although it would fit its own line after the slash (the guide's OVF6 request, review of the D105 lane narrow-
     // tools-docs, NTD-R2): such a piece first gets a <wbr> after the slash and the words are measured again; only a
-    // piece that still does not fit its line then gets hyphens
-    var slashed = found.filter(function (f) { return f.afterSlash; });
+    // piece that still does not fit its line then gets hyphens. Inside a framework only within one text node
+    var slashed = found.filter(function (f) { return f.afterSlash && !f.token && (f.start > 0 || !framework(f.node.parentElement)); });
     if (slashed.length) {
       for (var j = slashed.length - 1; j >= 0; j--) breakAfterSlash(slashed[j]);
-      found = measureWords(root, range);
+      found = measureWords(root, range, at);
     }
-    wrapWords(found, range);
+    wrapWords(found.filter(function (f) { return !f.token; }), range);
+  }
+  // A framework (React) keeps its text nodes and moves them itself: inside [data-sb-fit-framework] a text node is
+  // split or wrapped only where it is its element's only child (the framework then sets the element's whole text, so
+  // it never meets the pieces) and its element is no flex or grid box (whose text would need a carrier span around
+  // the framework's node): the node stays where the framework put it, and no node it made is moved or taken away.
+  // Should the framework still write into such a node or take it away, the pieces after it go (note below)
+  function framework(el) { return !!el && !!el.closest("[data-sb-fit-framework]"); }
+  function soleTexts(root) {
+    var sole = new WeakSet();
+    if (!document.querySelector("[data-sb-fit-framework]")) return sole;
+    var tw = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    for (var t = tw.nextNode(); t; t = tw.nextNode()) if (t.parentNode && t.parentNode.childNodes.length === 1) sole.add(t.parentNode);
+    return sole;
+  }
+  function mayTouch(el, at) {
+    return !framework(el) || at.sole.has(el) && !/(flex|grid)$/.test(getComputedStyle(el).display);
+  }
+  // a token (D177 (3)): a run without a space that holds . _ @ or + between two characters, or (v4.4.0) a colon
+  // between two characters that are not both digits („androidx.customview:poolingcontainer“, never „07:30“)
+  var SEP = "-._/@+:";
+  function isToken(run) { return /[^\s\-._\/@+:][._@+](?=\S)|[^\s\-._\/@+:\d]:(?=\S)|[^\s\-._\/@+:]:(?=[^\s\d])/.test(run); }
+  function digitColon(run, i) { return run.charAt(i) === ":" && /\d/.test(run.charAt(i - 1)) && /\d/.test(run.charAt(i + 1)); }
+  // where a token may break, as sbFileName on Android: after - . _ / @ + :, not after its last character, not inside a
+  // run of them, not after those it begins with, not after the dot of an extension of one to four letters or digits,
+  // not at a colon between two digits
+  function tokenBreaks(run) {
+    var dot = run.lastIndexOf("."), out = [];
+    if (!(dot > 0 && /^[\p{L}\p{N}]{1,4}$/u.test(run.slice(dot + 1)))) dot = -1;
+    for (var i = 0; i < run.length - 1; i++) {
+      if (SEP.indexOf(run.charAt(i)) < 0 || i === dot || SEP.indexOf(run.charAt(i + 1)) >= 0 || digitColon(run, i)) continue;
+      if (/^[\-._\/@+:]*$/.test(run.slice(0, i))) continue;
+      out.push(i + 1);
+    }
+    return out;
+  }
+  var pieces = new WeakSet();   // the text nodes the script split off (the rest after a word span or a <wbr>)
+  function breakToken(tk) {
+    var n = tk.node, cuts = tokenBreaks(tk.run);
+    if (!cuts.length || !n.parentNode) return;
+    carry(n);
+    for (var i = cuts.length - 1; i >= 0; i--) {
+      var rest = n.splitText(tk.from + cuts[i]), wbr = document.createElement("wbr");
+      pieces.add(rest);
+      wbr.setAttribute("data-sb-fit-wbr", "");
+      n.parentNode.insertBefore(wbr, rest);
+    }
   }
   function carry(node) {   // a text run of a flex or grid container stays one item: a carrier span around it
     var host = node.parentNode;
@@ -681,6 +725,7 @@
     if (f.start > 0) {
       carry(n);
       var rest = n.splitText(f.start);
+      pieces.add(rest);
       n.parentNode.insertBefore(wbr, rest);
       return;
     }
@@ -689,7 +734,7 @@
     while (!t.previousSibling && t.parentNode && t.parentNode !== f.box && /^(inline|contents)$/.test(getComputedStyle(t.parentNode).display)) t = t.parentNode;
     if (t.parentNode) t.parentNode.insertBefore(wbr, t);
   }
-  function measureWords(root, range) {
+  function measureWords(root, range, at) {
     var found = [], skip = new WeakMap(), widths = new WeakMap(), boxes = new WeakMap();
     var nodes = [], tw = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
     for (var t0 = tw.nextNode(); t0; t0 = tw.nextNode()) nodes.push(t0);
@@ -703,7 +748,7 @@
     };
     for (var i0 = 0; i0 < nodes.length; i0++) {
       var n = nodes[i0], el = n.parentElement;
-      if (!el || !/\S/.test(n.data) || skipped(el)) continue;
+      if (!el || !/\S/.test(n.data) || skipped(el) || !mayTouch(el, at)) continue;
       var lb = box(el), prev = nodes[i0 - 1], next = nodes[i0 + 1];
       var fs = px(getComputedStyle(el).fontSize), bw = blockWidth(el, widths), m;
       BREAK_AFTER.lastIndex = 0;
@@ -725,11 +770,26 @@
           if (r.width > 0 && !tops.some(function (t) { return Math.abs(t - r.top) < 2; })) tops.push(r.top);
         });
         // break-word breaks inside a word only when it alone does not fit its line: that word, and no other
-        if (tops.length > 1) found.push({ node: n, start: start, endNode: endNode, end: endAt, box: lb,
-          afterSlash: start > 0 ? slashBreak(n.data.slice(0, start)) : !!prev && joins(prev, lb) && slashBreak(prev.data) });
+        if (tops.length < 2 || endNode !== n && framework(el)) continue;
+        found.push({ node: n, start: start, endNode: endNode, end: endAt, box: lb,
+          afterSlash: start > 0 ? slashBreak(n.data.slice(0, start)) : !!prev && joins(prev, lb) && slashBreak(prev.data),
+          token: tokenOf(n, start, endNode, endAt, whole, prev, next, joins, lb) });
       }
     }
     return found;
+  }
+  // the token a broken word belongs to (D177 (3)): null for a word; { node, from, run } for one inside its text node,
+  // which gets its breaks; {} for one that runs on into a neighbour (a piece after a <wbr>, an inline element), which
+  // only keeps its hyphen away
+  function tokenOf(n, start, endNode, endAt, whole, prev, next, joins, lb) {
+    if (endNode !== n) return isToken(whole) ? {} : null;
+    var from = start - /\S*$/.exec(n.data.slice(0, start))[0].length;
+    var to = endAt + /^\S*/.exec(n.data.slice(endAt))[0].length;
+    var run = n.data.slice(from, to), all = run, inside = true;
+    if (from === 0 && joins(prev, lb) && /\S$/.test(prev.data)) { all = /\S*$/.exec(prev.data)[0] + all; inside = false; }
+    if (to === n.data.length && joins(next, lb) && /^\S/.test(next.data)) { all += /^\S*/.exec(next.data)[0]; inside = false; }
+    if (!isToken(all)) return null;
+    return inside ? { node: n, from: from, run: run } : {};
   }
   function wrapWords(found, range) {
     // wrap from the back, so the offsets of earlier words in the same text stay right
@@ -750,6 +810,7 @@
       range.setStart(f.node, f.start);
       range.setEnd(f.node, f.end);
       range.surroundContents(span);
+      if (span.nextSibling && span.nextSibling.nodeType === 3) pieces.add(span.nextSibling);   // the rest of f.node
     }
   }
 
@@ -777,13 +838,9 @@
 
   // ------------------------------------------------------------------ scheduling
   var PARTS = [
-    [".sb-opening__title, .sb-product-area--empty .sb-product-area__line", fitOpening], [".sb-segmented", fitSegmented], [".sb-progress__steps", fitSteps], [".sb-facts-line", fitFacts],
-    // the heatmap is measured with its figure (table.sb-heatmap is a child of figure.sb-chart); its
-    // class is only looked for, so the cut's run-time list does not keep the heatmap's rules for every page (`asked`)
+    [".sb-opening__title", fitOpening], [".sb-segmented", fitSegmented], [".sb-progress__steps", fitSteps],
     [".sb-chart", function (fig) {
       if (fig.querySelector(".sb-chart__end--series")) fitSeries(fig);
-      var heatmap = fig.querySelector(":scope > table.sb-heatmap");
-      if (heatmap) fitHeatmapHeads(heatmap);
     }],
     [".sb-chart__slots", fitSlots], [".sb-chart__diverging-head", fitHead], [".sb-top-bar", fitTopBar],
     [":is(.sb-primary-action, .sb-secondary-action, .sb-danger-action)", fitAction], [".sb-menu__item", fitMenuKeys],
@@ -796,7 +853,7 @@
   }) : null;
   function key() {
     var r = document.documentElement;
-    return [window.innerWidth, getComputedStyle(r).fontSize, r.getAttribute("data-theme"), r.getAttribute("data-sb-tone"),
+    return [window.innerWidth, getComputedStyle(r).fontSize, r.getAttribute("data-theme"),
       matchMedia("(prefers-color-scheme: dark)").matches, document.fonts ? document.fonts.status : ""].join("|");
   }
   function later() { if (!frame) frame = requestAnimationFrame(run); }
@@ -814,7 +871,44 @@
     });
     if (all) { lastKey = key(); hyphenPass(document.body); }
     else todo.forEach(function (el) { if (el.isConnected) hyphenPass(el); });
+    if (mo) mo.takeRecords();   // the changes of this pass are the script's own
   }
+  // the page changed (D177 (3)): a framework rendered a view, a script wrote a message. The parts around a change and
+  // in what came in are measured (and watched for their size), and the words that came in get step 5
+  var OWN = "span[data-sb-fit-word], span[data-sb-fit-text], wbr[data-sb-fit-wbr], .sb-fit-probe";
+  // what the script put after a text node it split: its word span, its <wbr>, the rest it split off
+  function ours(x) { return !!x && (x.nodeType === 3 ? pieces.has(x) : x.nodeType === 1 && x.matches(OWN)); }
+  function dropAfter(x) { while (ours(x)) { var nx = x.nextSibling; x.parentNode.removeChild(x); x = nx; } }
+  function note(r) {
+    // another hand wrote the whole text into a node the script had split, or took that node away: its pieces go
+    // (a framework that holds the node, or a script; the next pass measures the new text)
+    var gone = r.removedNodes.length ? r.removedNodes[r.removedNodes.length - 1] : null;
+    if (r.type === "characterData" && !pieces.has(r.target)) dropAfter(r.target.nextSibling);
+    else if (gone && gone.nodeType === 3 && !pieces.has(gone)) dropAfter(r.nextSibling);
+    var t = r.target.nodeType === 1 ? r.target : r.target.parentElement;
+    if (!t || !t.isConnected || t.closest(OWN)) return;
+    var add = function (x) { if (ro) ro.observe(x); queue.add(x); };
+    PARTS.forEach(function (p) {
+      var around = t.closest(p[0]);
+      if (around) add(around);
+      Array.prototype.forEach.call(r.addedNodes, function (a) {
+        if (a.nodeType !== 1 || a.matches(OWN)) return;
+        if (a.matches(p[0])) add(a);
+        Array.prototype.forEach.call(a.querySelectorAll(p[0]), add);
+      });
+    });
+    // step 5 only where words came in: a changed text, a text or an element added (not the whole element that got
+    // a child, so a helper a script hangs into the body does not measure the page)
+    if (r.type === "characterData") { queue.add(t); return; }
+    Array.prototype.forEach.call(r.addedNodes, function (a) {
+      if (a.nodeType === 3) queue.add(t);
+      else if (a.nodeType === 1 && !a.matches(OWN)) queue.add(a);
+    });
+  }
+  var mo = typeof MutationObserver === "function" ? new MutationObserver(function (records) {
+    records.forEach(note);
+    later();
+  }) : null;
   function refresh(el) {
     PARTS.forEach(function (p) {
       Array.prototype.forEach.call((el || document).querySelectorAll(p[0]), function (x) { if (ro) ro.observe(x); queue.add(x); });
@@ -822,27 +916,56 @@
     if (!el) whole = true; else queue.add(el);
     later();
   }
-  // radios changed elsewhere: a script (sb-tone.js and its event), the user, a form reset
+  // radios changed elsewhere: a script, the user, a form reset
   function syncAll() { Array.prototype.forEach.call(document.querySelectorAll('.sb-segmented[data-sb-fit="select"]'), segSync); }
   document.addEventListener("change", function (e) {
     var t = e.target;
     if (t && t.matches && t.matches('.sb-segmented input[type="radio"]')) segSync(t.closest(".sb-segmented"));
   });
   document.addEventListener("reset", function () { setTimeout(syncAll, 0); });
-  document.addEventListener("sb-tone-change", function () { syncAll(); whole = true; later(); });
 
   function init() {
     // the CSS fallbacks for a page without this script step aside (sebaro.css: the series chart's values form)
     document.documentElement.setAttribute("data-sb-fit-ready", "");
     if (ro) ro.observe(document.body);
+    if (mo) mo.observe(document.body, { childList: true, subtree: true, characterData: true });
     refresh();
     window.addEventListener("resize", function () { whole = true; later(); });
     new MutationObserver(function () { whole = true; later(); })
-      .observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme", "data-sb-tone"] });
+      .observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
     var mq = matchMedia("(prefers-color-scheme: dark)");
     if (mq.addEventListener) mq.addEventListener("change", function () { whole = true; later(); });
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { whole = true; later(); });
   }
   window.sbFit = { refresh: function (el) { refresh(el || null); } };
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
+})();
+
+// What follows the bottom block inside its view (the site footer, which stays last): its height as --sb-after-action on
+// the view, so the light of the main action stands behind the action and not behind the footer.
+(function () {
+  if (!("ResizeObserver" in window)) return;
+  function measure(block) {
+    var after = 0;
+    for (var e = block.nextElementSibling; e; e = e.nextElementSibling) after += e.getBoundingClientRect().height;
+    var view = block.parentElement;
+    if (!view) return;
+    if (after > 0) view.style.setProperty("--sb-after-action", after + "px");
+    else view.style.removeProperty("--sb-after-action");
+  }
+  var sizes = new ResizeObserver(all);
+  var watched = [];
+  function all() { document.querySelectorAll(".sb-view > .sb-bottom-block").forEach(measure); }
+  function find() {
+    var found = Array.prototype.slice.call(document.querySelectorAll(".sb-view > .sb-bottom-block ~ *"));
+    watched.forEach(function (e) { if (found.indexOf(e) < 0) sizes.unobserve(e); });
+    found.forEach(function (e) { if (watched.indexOf(e) < 0) sizes.observe(e); });
+    watched = found;
+    all();
+  }
+  function init() {
+    find();
+    new MutationObserver(find).observe(document.body, { childList: true, subtree: true });
+  }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
 })();

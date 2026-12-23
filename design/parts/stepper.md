@@ -18,4 +18,4 @@ A small number that is set with minus and plus, such as a number of repetitions.
 
 ## Rules
 
-- A small number is a stepper, never a number field. There is no field to type in. [EIN-06]
+- A small number is a stepper, never a number field. There is no field to type in.

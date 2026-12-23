@@ -1,14 +1,14 @@
 # sebaro Blueprint
 
 Der Gestaltungsleitfaden für alles, was sebaro baut: Apps am Handy, Websites, Web-Apps und Desktop-Programme. Er
-sagt, was gilt und warum. Die Website zeigt die 31 Kernregeln auf Deutsch, was je Produktart dazukommt, und zum
+sagt, was gilt und warum. Die Website zeigt die 24 Kernregeln auf Deutsch, was je Produktart dazukommt, und zum
 Nachschlagen Bauteile und Daten.
 
 **Ansehen:** <https://grundhofer.github.io/sebaro-blueprint/>
 
 | Seite | Inhalt |
 |---|---|
-| [Start](https://grundhofer.github.io/sebaro-blueprint/) | kurz, was sebaro ist; die 31 Kernregeln aus `design/KERN.de.md`; die Seiten je Produktart; wo man nachschlägt |
+| [Start](https://grundhofer.github.io/sebaro-blueprint/) | kurz, was sebaro ist; die 24 Kernregeln aus `design/KERN.de.md`; die Seiten je Produktart; wo man nachschlägt |
 | [Bauteile](https://grundhofer.github.io/sebaro-blueprint/bauteile.html) | jede Komponente mit allen Zuständen und Markup |
 | [Daten](https://grundhofer.github.io/sebaro-blueprint/daten.html) | jede Datenart einmal dargestellt |
 
@@ -19,12 +19,12 @@ je eine kleine Seite, die sagt, wo der Inhalt jetzt steht; Suchmaschinen sollen 
 
 | Ort | Inhalt |
 |---|---|
-| [design/KERN.md](design/KERN.md) | die 31 Kernregeln; auf Deutsch in [design/KERN.de.md](design/KERN.de.md), `tools/check_budget.py` hält beide gleich |
+| [design/KERN.md](design/KERN.md) | die 24 Kernregeln; auf Deutsch in [design/KERN.de.md](design/KERN.de.md), `tools/check_budget.py` hält beide gleich |
 | [design/views.md](design/views.md) | die 21 Ansichtstypen |
 | [design/platforms/](design/platforms/) | je Produktart eine Seite: Handy-App, Website, Web-App, Desktop-App, Browser-Erweiterung |
 | [design/parts/](design/parts/) | je Bauteil eine Seite: was es ist, wie es sich verhält, welche Regeln es trägt |
 | [design/checklist.md](design/checklist.md) | Prüfliste je Bildschirm |
-| [rules/rules.json](rules/rules.json) | der ganze Katalog zum Nachschlagen, jede Regel mit ihrem Grund; [rules/home.json](rules/home.json) sagt, wo jede Regel wirkt |
+| [rules/rules.json](rules/rules.json) | der Katalog zum Nachschlagen, auf Englisch: jede Regel mit Grund und Ausnahme; [rules/home.json](rules/home.json) sagt, wo jede Regel wirkt |
 | [skills/sebaro/](skills/sebaro/) | der Skill für Agenten, dazu der Abschnitt für die `AGENTS.md` eines Produkts |
 
 Claude, Codex und andere Agenten beginnen bei [AGENTS.md](AGENTS.md) (`CLAUDE.md` verweist dorthin). Wie man dieses

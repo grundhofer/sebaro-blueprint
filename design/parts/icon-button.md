@@ -8,9 +8,8 @@ shows icon plus word instead.
 ## States
 
 - Rest: the icon in `text-muted`. Hover: `hover-fill` and the icon in `text`. Pressed: `pressed-fill`. Focus ring.
-- Toggle on: the icon in `link`. Where the icon has a filled form, on shows the filled form, so the state does not
-  rest on colour.
-- Disabled: the icon in `text-subtle`, no fills; a disabled toggle loses its `link` colour too.
+- Toggle on: filled in `place-fill` with the filled icon where the set has one.
+- Disabled: the icon in `text-subtle`, no fills.
 
 ## Behaviour
 
@@ -20,7 +19,7 @@ shows icon plus word instead.
 
 ## Rules
 
-- Every icon button has a name, a German verb or noun. [K30]
-- Only tools that act in place may be icon-only. [K17]
-- A filled icon only for the on-state. [K25]
+- Every icon button has a name, a German verb or noun. [K23]
+- Only tools that act in place may be icon-only. [K14]
+- A filled icon only for the on-state. [K20]
 - Prefer an enabled button that explains over a disabled one.

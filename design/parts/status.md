@@ -22,12 +22,12 @@ The state of a thing as a glyph plus a word.
 
 ## Rules
 
-- A glyph plus a word from the fixed words. Never a coloured word, a filled badge or colour alone. [K20]
+- A glyph plus a word from the fixed words. Never a coloured word, a filled badge or colour alone. [K16]
 - In a row the status has at most two words and is never abbreviated. Grey informs, the warning colour asks for an
   act. [STA-08]
 - Partly done is counted with „offen“, not named: the row says „2 offen“, the sentence „Noch 2 offen.“, the meta
   line „3 von 5 beantwortet“. The pending glyph is in the warning colour when the rest asks for something and grey
-  when it goes on by itself. Never „teils offen“, „teilweise“ or a percentage alone. [STA-09]
+  when it goes on by itself. Never „teils offen“, „teilweise“ or a percentage alone. [STA-08]
 - For a state the fixed words do not name, an app writes its own words with the fixed glyphs: the progress glyph
   while it looks for something, the success glyph for what it found. No new glyph, no new colour. Nothing found yet
   stays the running state, never the error glyph.

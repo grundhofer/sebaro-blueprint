@@ -18,7 +18,7 @@ Fifteen shortcuts are the same in every desktop app and web app with a window.
 | Reiter oder Fenster schließen | ⌘W | Strg+W |
 | Neues Fenster | ⇧⌘N | Strg+Umschalt+N |
 | Widerrufen / Wiederholen | ⌘Z / ⇧⌘Z | Strg+Z / Strg+Y |
-| Löschen … | ⌘⌫ | Entf |
+| Löschen | ⌘⌫ | Entf |
 | Schrift größer / kleiner | ⌘+ / ⌘− | Strg++ / Strg+- |
 | Zurück / Vor | ⌘← / ⌘→, in a text field ⌃⌘← / ⌃⌘→ | Alt+← / Alt+→ |
 
@@ -37,4 +37,5 @@ Fifteen shortcuts are the same in every desktop app and web app with a window.
 - No shortcut needs a key that the German keyboard makes only with ⌥ or AltGr (`\ [ ] { } @ | ~`). On Windows, never
   Strg+Alt with a key that gives a character under AltGr. [DSK-09]
 - Never a chord the system keeps, such as ⌘Q, ⌘H, Alt+F4 or any chord with the Windows key.
-- „Löschen …“ always opens the dialog; with a trash it reads „In den Papierkorb legen …“. [K15]
+- „Löschen“ deletes one entry at once, with „Rückgängig“; several at once ask. With a trash it reads „In den
+  Papierkorb legen“. [K12]

@@ -1,8 +1,8 @@
 # Category
 
-`sb-category`, `sb-category--1` to `--6` · `SbCategory`
+`sb-category`, `sb-category--1` to `--6` · web only
 
-The tone a person gave to a thing he files himself: a label, a board column, a project.
+The tone a person gave to a thing they file themselves: a label, a board column, a project.
 
 ## States
 
@@ -13,4 +13,4 @@ The tone a person gave to a thing he files himself: a label, a board column, a p
 
 - Six fixed muted tones. The tone always stands beside its word; never a fill, never a text colour, never the only
   cue. [FAR-12]
-- Only for what the person files himself, never for a state the app assigns. [FAR-12]
+- Only for what people file themselves, never for a state the app assigns. [FAR-12]

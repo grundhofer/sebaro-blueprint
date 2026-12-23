@@ -35,33 +35,9 @@ if str(HERE) not in sys.path:
     sys.path.insert(0, str(HERE))
 import color as C  # noqa: E402
 
-TOOL_VERSION = "3.1.0"   # 3.1.0 (PALETTE-CONTRACT 3.1, FAR-16): persons (H1-H6); 3.0.0 (PALETTE-CONTRACT 3.0, D147 (2)): a palette's sign tiles list no product (signTiles.productMap is gone); major 3 accepts "3.0" alone and has every optional section of 2.1 to 2.7 without a version of its own
-SCHEMA_VERSION = "3.1"   # the current contract version: last entry of palette.schema.json properties.schemaVersion.enum
-# Versions a palette may declare (schema enum). Major 3 starts with "3.0" alone: the 2.x versions left the enum with
-# the change that can fail a passing palette (signTiles.productMap is no key any more), PALETTE-CONTRACT section 15.
-SCHEMA_VERSIONS_ACCEPTED = ("3.0", "3.1")
-# The optional sections that came with a minor version of major 2 (productMap of a palette with productAccents 2.1,
-# signTiles 2.2, tiles only 2.3, syntax 2.4, categories, mark, variants and dataviz.classed 2.5, dataviz.maxClasses
-# 2.6, signTiles.foot 2.7) belong to 3.0 as a whole: their "needs schemaVersion" checks cannot fire in major 3.
-PRODUCT_MAP_SINCE = "3.0"   # productMap of a palette with productAccents (accent families, D34; contract section 8.1)
-SIGN_TILES_SINCE = "3.0"    # signTiles (app-sign tile colours, D50, D51; contract section 8.2)
-TILES_ONLY_SINCE = "3.0"    # a palette without productAccents (D54; contract section 8.3)
-SYNTAX_SINCE = "3.0"        # syntax (code colours, D67; contract section 8.4)
-COLOUR_JOBS_SINCE = "3.0"   # categories, mark, variants and dataviz.classed (D73, D90, D91; sections 8.5-8.7, 9.1)
-MAX_CLASSES_SINCE = "3.0"   # dataviz.maxClasses: a palette's own, lower class limits (D92; section 9.1)
-PERSONS_SINCE = "3.1"       # persons (person tones, FAR-16; section 8.5a)
+TOOL_VERSION = "3.2.0"
+SCHEMA_VERSION = "3.1"   # the one contract version a palette may declare (schema enum)
 SCHEMA_PATH = ROOT / "shared" / "palette.schema.json"
-# What changed per major contract version; appended to the schemaVersion error of an older file.
-MIGRATION_HINTS = {
-    "1.0": ("contract 2.0 adds A5/A5-cvd (core accent vs status), P6 now includes info, new "
-            "P6-cvd (product accent vs status under CVD, error) and accent/status fills vs "
-            "surface and surface-raised (error) and surface-sunken (warning). Set schemaVersion "
-            "to \"2.0\" and re-run the checker (shared/PALETTE-CONTRACT.md section 15)"),
-    **{v: ("contract 3.0 (D147): a palette lists no product. Remove signTiles.productMap (a product names its tile "
-           "group in its own declaration, shared/PRODUCT-CONTRACT.md), set schemaVersion to \"3.0\" and re-run the "
-           "checker; nothing else changed (shared/PALETTE-CONTRACT.md section 15)")
-       for v in ("2.0", "2.1", "2.2", "2.3", "2.4", "2.5", "2.6", "2.7")},
-}
 
 # ----------------------------------------------------------------------------- thresholds
 TEXT_MIN = 4.5          # WCAG 2.2 SC 1.4.3 AA, normal text
@@ -69,43 +45,40 @@ LARGE_MIN = 3.0         # WCAG 2.2 SC 1.4.3 AA, large text
 UI_MIN = 3.0            # WCAG 2.2 SC 1.4.11 AA, non-text
 TILE_GLYPH_MIN = 3.0    # sign on its tile (D50: logo, WCAG 2.2 SC 1.4.11; the app name is the readable text)
 TILE_GROUND_MIN = 2.0   # tile against bg of both modes (D51: the tile stays visible on a dark home screen)
-# syntax (contract 2.4 section 8.4): code text, so TEXT_MIN on every surface; kept apart from the plain code colours
-# (text, text-muted for comments) and from the colours that carry a job elsewhere (D67: no cobalt, no lime, no status)
+# syntax (contract section 8.4): code text, so TEXT_MIN on every surface; kept apart from the plain code colours
+# (text, text-muted for comments) and from the colours that carry a job elsewhere (D67: neither the family blue nor a status colour)
 SYNTAX_PLAIN = ("text", "text-muted")
 SYNTAX_RESERVED = ("accent", "link", "success", "warning", "danger", "info")
 SYNTAX_RESERVED_EXTRAS = ("primary-action",)   # checked when the palette declares it in extras
-DE_DISTINCT = 0.08      # deltaE OK, normal vision: product accents / categorical dataviz
+DE_DISTINCT = 0.08      # deltaE OK, normal vision: accent vs status, tiles, categorical dataviz
 DE_CVD = 0.04           # deltaE OK after CVD simulation
 HUE_SHIFT_WARN = 25.0   # degrees, light <-> dark kinship for accent/status roles
 ACHROMATIC_C = 0.03     # below this OKLCH chroma a hue is not meaningful
 SEQ_MIN_STEP_L = 0.03   # sequential dataviz: minimum OKLCH L step between neighbours
-# categories (contract 2.5 section 8.5, D73, D91 C1b): a dot or glyph next to the word, so UI_MIN on every ground; apart
+# categories (contract section 8.5, D73, D91 C1b): a dot or glyph next to the word, so UI_MIN on every ground; apart
 # from each other, from the colours with a job and from the sign tiles like accents (0.08 / 0.04), from the greys by
 # DE_GREY so a muted dot never reads as a grey (disabled, neutral) one. Tiles under CVD are reported only (section 8.5).
 CATEGORY_JOBS = ("accent", "link", "success", "warning", "danger", "info")
 CATEGORY_JOBS_EXTRAS = ("primary-action",)   # checked when the palette declares it in extras
 CATEGORY_GREYS = ("text", "text-muted", "border-strong")
 DE_GREY = 0.05
-# persons (contract 3.1 section 8.5a, FAR-16): a ring beside the name, so UI_MIN on every ground; apart from each other
+# persons (contract section 8.5a, FAR-16): a ring beside the name, so UI_MIN on every ground; apart from each other
 # and from the colours with a job under normal vision (0.08), from the greys by DE_GREY. Under CVD, and against the
 # categories and the sign tiles, the distances are reported only (section 8.5a says why).
 PERSON_JOBS, PERSON_JOBS_EXTRAS, PERSON_GREYS = CATEGORY_JOBS, CATEGORY_JOBS_EXTRAS, CATEGORY_GREYS
-# mark (contract 2.5 section 8.6, D73, D91 C2a): text on the fill; the edge carries the shape on every ground and must
+# mark (contract section 8.6, D73, D91 C2a): text on the fill; the edge carries the shape on every ground and must
 # not look like a link underline or an error line; the fill stays apart from selection and the primary action.
 MARK_TEXT = ("text", "text-muted", "link")
 MARK_EDGE_APART = ("accent", "link", "danger")
 MARK_FILL_APART_EXTRAS = ("primary-action", "hover-fill", "pressed-fill")   # when declared in extras
-# classed scales (contract 2.5 section 9.1, D91 G6a, G7a, G10a): the ground counts as class 0
+# classed scales (contract section 9.1, D91 G6a, G7a, G10a): the ground counts as class 0
 CLASS_MAX = 5           # classes per scale (a legend is read by matching; more classes cannot be matched reliably)
-# 2.6: dataviz.maxClasses {"sequential": n, "diverging": n} lowers CLASS_MAX per scale for one palette (n 3..5)
+# dataviz.maxClasses {"sequential": n, "diverging": n} lowers CLASS_MAX per scale for one palette (n 3..5, D92)
 CLASS_GROUND_MIN = 3.0  # first class (each class of a diverging arm) vs every ground: WCAG 1.4.11, a cell is a shape
 CLASS_STEP_MIN = 1.6    # WCAG ratio between neighbouring classes (luminance survives every CVD and greyscale print)
 CLASS_DE_MIN = 0.10     # deltaE OK between neighbouring classes, normal vision and each CVD (five JNDs)
 CLASS_APART = ("accent",)            # the place colour stays unique in charts (today's frame, current bar)
 CLASS_APART_EXTRAS = ("primary-action",)
-# variants (contract 2.5 section 8.7, D90): the grey roles a variant may replace; extras roles may be replaced too
-VARIANT_CORE_ROLES = ("bg", "surface", "surface-raised", "surface-sunken", "text", "text-muted", "text-subtle",
-                      "border", "border-strong", "scrim")
 
 # APCA reference levels ("APCA in a Nutshell", Bronze simple mode). Advisory only.
 APCA_BODY, APCA_CONTENT, APCA_LARGE, APCA_NONTEXT, APCA_DIVIDER = 75, 60, 45, 30, 15
@@ -127,8 +100,8 @@ CORE_ROLES = (
 )
 ALPHA_ROLES = ("selection", "scrim")
 KINSHIP_WARN_ROLES = ("accent", "accent-hover", "accent-pressed", "link", "focus", *STATUSES)
-# Fills vs surfaces (A1, P1, S1; contract 7.1/7.2/7.6). A base fill (accent, each product
-# accent, each status) must reach UI_MIN on FILL_ERROR_SURFACES (error) and should on
+# Fills vs surfaces (A1, S1; contract 7.1/7.2). A base fill (accent, each status) must
+# reach UI_MIN on FILL_ERROR_SURFACES (error) and should on
 # FILL_WARN_SURFACES (warning); the STATE_FILLS should reach UI_MIN on FILL_ERROR_SURFACES (warning).
 FILL_ERROR_SURFACES = ("bg", "surface", "surface-raised")
 FILL_WARN_SURFACES = ("surface-sunken",)
@@ -404,23 +377,6 @@ def semantic_findings(pal: dict, file_stem: str | None = None) -> list[Finding]:
         out.append(Finding("warning", "$.meta",
                            "a leading underscore in the slug and status 'example' belong together"))
 
-    if "productAccents" not in pal:      # 2.3: tiles only (D54)
-        if "signTiles" not in pal:
-            out.append(Finding("error", "$", "needs productAccents, or signTiles (section 8.3)"))
-        elif SCHEMA_VERSIONS_ACCEPTED.index(pal["schemaVersion"]) < SCHEMA_VERSIONS_ACCEPTED.index(TILES_ONLY_SINCE):
-            out.append(Finding("error", "$.productAccents", f"a palette without productAccents needs \"schemaVersion\": "
-                                                            f"\"{TILES_ONLY_SINCE}\" (section 8.3); the file declares "
-                                                            f"\"{pal['schemaVersion']}\""))
-        if "productMap" in pal:
-            out.append(Finding("error", "$.productMap", "productMap maps products to productAccents families; a palette "
-                                                        "without productAccents lists no product (section 8.3)"))
-    ids = [pa["id"] for pa in accents_of(pal)]
-    names = [pa["name"] for pa in accents_of(pal)]
-    for label, seq in (("id", ids), ("name", names)):
-        dupes = sorted({x for x in seq if seq.count(x) > 1})
-        if dupes:
-            out.append(Finding("error", "$.productAccents", f"duplicate {label}(s): {dupes}"))
-    out += product_map_findings(pal)
     out += sign_tile_findings(pal)
     out += syntax_findings(pal)
     out += colour_job_findings(pal)
@@ -467,70 +423,19 @@ def semantic_findings(pal: dict, file_stem: str | None = None) -> list[Finding]:
     return out
 
 
-def accents_of(pal: dict) -> list[dict]:
-    """The palette's productAccents ([] for a tiles-only palette, contract 2.3)."""
-    return pal.get("productAccents", [])
 
 
 def _key_ident(key: str) -> str:
-    """camelCase of a product key, as build_tokens.py turns it into a Swift case (Kotlin: PascalCase of it)."""
+    """camelCase of an id, as build_tokens.py turns it into a Kotlin name (enum entries: PascalCase of it)."""
     parts = key.split("-")
     return parts[0] + "".join(p[:1].upper() + p[1:] for p in parts[1:])
 
 
-def product_map_findings(pal: dict) -> list[Finding]:
-    """Contract 2.1, section 8.1: productMap maps product keys to accent families (productAccents ids). The
-    schema checks the shapes; this checks what it cannot: the declared version, the targets, a key that is also a
-    family id, and keys that collide as platform identifiers."""
-    pm = pal.get("productMap")
-    if pm is None or "productAccents" not in pal:
-        return []
-    out: list[Finding] = []
-    if SCHEMA_VERSIONS_ACCEPTED.index(pal["schemaVersion"]) < SCHEMA_VERSIONS_ACCEPTED.index(PRODUCT_MAP_SINCE):
-        out.append(Finding("error", "$.productMap",
-                           f"productMap needs \"schemaVersion\": \"{PRODUCT_MAP_SINCE}\" (accent families, "
-                           f"PALETTE-CONTRACT section 8.1); the file declares \"{pal['schemaVersion']}\""))
-    families = [pa["id"] for pa in pal["productAccents"]]
-    for key, fid in pm.items():
-        if fid not in families:
-            hint = difflib.get_close_matches(fid, families, n=1)
-            out.append(Finding("error", f"$.productMap.{key}",
-                               f"maps to '{fid}', which is not a productAccents id"
-                               + (f" (did you mean '{hint[0]}'?)" if hint else "")
-                               + f"; families: {', '.join(families)}"))
-        elif key in families and fid != key:
-            out.append(Finding("error", f"$.productMap.{key}",
-                               f"'{key}' is also a family id but maps to family '{fid}'; a key that names a family "
-                               "must map to that family (rename the family or the product)"))
-    seen: dict[str, str] = {}
-    for key in pm:
-        ident = _key_ident(key)
-        if ident in seen:
-            out.append(Finding("error", f"$.productMap.{key}",
-                               f"product keys '{seen[ident]}' and '{key}' become the same Kotlin/Swift name "
-                               f"'{ident}'"))
-        else:
-            seen[ident] = key
-    return out
-
-
 def sign_tile_findings(pal: dict) -> list[Finding]:
-    """Contract section 8.2: the signTiles groups. The schema checks the shapes (3.0: no productMap, a palette lists
-    no product); this checks unique ids/names/labels, identifier collisions and the foot's roles."""
-    st = pal.get("signTiles")
-    if st is None:
-        return []
+    """Contract section 8.2: the signTiles groups. The schema checks the shapes; this checks unique ids/names/labels,
+    and identifier collisions."""
+    st = pal["signTiles"]
     out: list[Finding] = []
-    if SCHEMA_VERSIONS_ACCEPTED.index(pal["schemaVersion"]) < SCHEMA_VERSIONS_ACCEPTED.index(SIGN_TILES_SINCE):
-        out.append(Finding("error", "$.signTiles",
-                           f"signTiles needs \"schemaVersion\": \"{SIGN_TILES_SINCE}\" (sign tiles, PALETTE-CONTRACT "
-                           f"section 8.2); the file declares \"{pal['schemaVersion']}\""))
-    foot = st.get("foot")
-    if foot:
-        roles = dict(pal["modes"]["light"], **pal.get("extras", {}).get("light", {}))
-        for k, role in foot.items():
-            if role not in roles or len(roles[role]) != 7:
-                out.append(Finding("error", f"$.signTiles.foot.{k}", "must reference an opaque light colour role"))
     groups = st["groups"]
     for label in ("id", "name", "label"):
         seq = [g[label] for g in groups]
@@ -542,22 +447,18 @@ def sign_tile_findings(pal: dict) -> list[Finding]:
         ident = _key_ident(g["id"])
         if ident in seen and seen[ident] != g["id"]:
             out.append(Finding("error", f"$.signTiles.groups.{g['id']}",
-                               f"group ids '{seen[ident]}' and '{g['id']}' become the same Kotlin/Swift name '{ident}'"))
+                               f"group ids '{seen[ident]}' and '{g['id']}' become the same Kotlin name '{ident}'"))
         seen.setdefault(ident, g["id"])
     return out
 
 
 def syntax_findings(pal: dict) -> list[Finding]:
-    """Contract 2.4, section 8.4: the syntax roles. The schema checks the shapes; this checks the declared version,
-    unique ids/names and identifier collisions."""
+    """Contract section 8.4: the syntax roles. The schema checks the shapes; this checks unique ids/names and
+    identifier collisions."""
     sx = pal.get("syntax")
     if sx is None:
         return []
     out: list[Finding] = []
-    if SCHEMA_VERSIONS_ACCEPTED.index(pal["schemaVersion"]) < SCHEMA_VERSIONS_ACCEPTED.index(SYNTAX_SINCE):
-        out.append(Finding("error", "$.syntax",
-                           f"syntax needs \"schemaVersion\": \"{SYNTAX_SINCE}\" (code colours, PALETTE-CONTRACT "
-                           f"section 8.4); the file declares \"{pal['schemaVersion']}\""))
     roles = sx["roles"]
     for label in ("id", "name"):
         seq = [r[label] for r in roles]
@@ -569,33 +470,27 @@ def syntax_findings(pal: dict) -> list[Finding]:
         ident = _key_ident(r["id"])
         if ident in seen and seen[ident] != r["id"]:
             out.append(Finding("error", f"$.syntax.roles.{r['id']}",
-                               f"role ids '{seen[ident]}' and '{r['id']}' become the same Kotlin/Swift name '{ident}'"))
+                               f"role ids '{seen[ident]}' and '{r['id']}' become the same Kotlin name '{ident}'"))
         seen.setdefault(ident, r["id"])
     return out
 
 
 def class_limits(pal: dict) -> tuple[int, int]:
-    """(sequential, diverging) class limits: CLASS_MAX, or lower per scale with dataviz.maxClasses (2.6)."""
+    """(sequential, diverging) class limits: CLASS_MAX, or lower per scale with dataviz.maxClasses."""
     mc = pal["dataviz"].get("maxClasses", {})
     return min(mc.get("sequential", CLASS_MAX), CLASS_MAX), min(mc.get("diverging", CLASS_MAX), CLASS_MAX)
 
 
-def _since(pal: dict, version: str) -> bool:
-    return SCHEMA_VERSIONS_ACCEPTED.index(pal["schemaVersion"]) >= SCHEMA_VERSIONS_ACCEPTED.index(version)
-
-
 def person_findings(pal: dict) -> list[Finding]:
-    """Contract 3.1, section 8.5a: the declared version, unique names, and no tone taken from another palette."""
+    """Contract section 8.5a: unique names, and no tone taken from another palette."""
     out: list[Finding] = []
-    if not _since(pal, PERSONS_SINCE):
-        out.append(Finding("error", "$.persons", f"persons needs \"schemaVersion\": \"{PERSONS_SINCE}\" (PALETTE-CONTRACT "
-                                                 f"section 8.5a); the file declares \"{pal['schemaVersion']}\""))
     tones = pal["persons"]["tones"]
     names = [t["name"] for t in tones]
     dupes = sorted({x for x in names if names.count(x) > 1})
     if dupes:
         out.append(Finding("error", "$.persons.tones", f"duplicate name(s): {dupes}"))
-    taken = {C.normalize_hex(g["tile"]): f"the tile {g['id']}" for g in pal.get("signTiles", {}).get("groups", [])}
+    taken = {C.normalize_hex(h): f"the app colour {g['id']}" for g in pal["signTiles"]["groups"]
+             for h in g.get("accent", {}).values()}
     for mode in ("light", "dark"):
         for kind in ("categorical", "sequential", "diverging"):
             taken.update({C.normalize_hex(h): f"dataviz.{mode}.{kind}" for h in pal["dataviz"][mode][kind]})
@@ -611,24 +506,12 @@ def person_findings(pal: dict) -> list[Finding]:
 
 
 def colour_job_findings(pal: dict) -> list[Finding]:
-    """Contract 2.5, sections 8.5-8.7 and 9.1: categories, mark, variants and dataviz.classed. The schema checks the
-    shapes; this checks the declared version, unique tone names and the roles a variant may replace."""
+    """Contract sections 8.5-8.7 and 9.1: categories, persons and dataviz.classed. The schema checks the shapes;
+    this checks unique tone names."""
     out: list[Finding] = []
-    keys = [k for k in ("categories", "mark", "variants") if k in pal]
-    if pal["dataviz"].get("classed") is not None:
-        keys.append("dataviz.classed")
-    if keys and not _since(pal, COLOUR_JOBS_SINCE):
-        for k in keys:
-            out.append(Finding("error", f"$.{k}", f"{k} needs \"schemaVersion\": \"{COLOUR_JOBS_SINCE}\" (PALETTE-CONTRACT "
-                                                  f"sections 8.5-8.7, 9.1); the file declares \"{pal['schemaVersion']}\""))
-    if "maxClasses" in pal["dataviz"]:
-        if not _since(pal, MAX_CLASSES_SINCE):
-            out.append(Finding("error", "$.dataviz.maxClasses",
-                               f"dataviz.maxClasses needs \"schemaVersion\": \"{MAX_CLASSES_SINCE}\" (PALETTE-CONTRACT "
-                               f"section 9.1); the file declares \"{pal['schemaVersion']}\""))
-        if pal["dataviz"].get("classed") is not True:
-            out.append(Finding("error", "$.dataviz.maxClasses", "dataviz.maxClasses needs \"classed\": true "
-                                                                "(PALETTE-CONTRACT section 9.1)"))
+    if "maxClasses" in pal["dataviz"] and pal["dataviz"].get("classed") is not True:
+        out.append(Finding("error", "$.dataviz.maxClasses", "dataviz.maxClasses needs \"classed\": true "
+                                                            "(PALETTE-CONTRACT section 9.1)"))
     if "categories" in pal:
         names = [t["name"] for t in pal["categories"]["tones"]]
         dupes = sorted({x for x in names if names.count(x) > 1})
@@ -636,51 +519,8 @@ def colour_job_findings(pal: dict) -> list[Finding]:
             out.append(Finding("error", "$.categories.tones", f"duplicate name(s): {dupes}"))
     if "persons" in pal:
         out += person_findings(pal)
-    extra_roles = set(pal.get("extras", {}).get("light", {}))
-    for vid, var in pal.get("variants", {}).items():
-        lk, dk = set(var["light"]), set(var["dark"])
-        if lk != dk:
-            out.append(Finding("error", f"$.variants.{vid}", f"both modes must replace the same roles; only light: "
-                                                              f"{sorted(lk - dk)}, only dark: {sorted(dk - lk)}"))
-        for mode in ("light", "dark"):
-            for r in var[mode]:
-                if r in VARIANT_CORE_ROLES or r in extra_roles:
-                    if C.has_alpha(var[mode][r]) and r in CORE_ROLES and r not in ALPHA_ROLES:
-                        out.append(Finding("error", f"$.variants.{vid}.{mode}.{r}", "alpha is allowed only for scrim and "
-                                                                                     "extras roles (section 3)"))
-                    continue
-                why = ("a core role with a job (accent, status, link, focus, selection, on-*) stays the same in every "
-                       "variant" if r in CORE_ROLES else "not a core grey role and not declared in extras")
-                out.append(Finding("error", f"$.variants.{vid}.{mode}.{r}", f"a variant may not replace '{r}': {why} "
-                                                                             "(section 8.7)"))
     return out
 
-
-def variant_palette(pal: dict, vid: str) -> dict:
-    """The palette with variant `vid` applied: its core roles replace modes.<mode>, its extras roles extras.<mode>."""
-    out = json.loads(json.dumps(pal))
-    var = pal["variants"][vid]
-    for mode in ("light", "dark"):
-        for r, v in var[mode].items():
-            if r in CORE_ROLES:
-                out["modes"][mode][r] = v
-            else:
-                out["extras"][mode][r] = v
-    out.pop("variants", None)
-    return out
-
-
-def families_of(pal: dict) -> dict[str, list[str]]:
-    """Family id -> product keys mapped to it, in productMap order (every family listed; spare = []).
-    Without a productMap every accent is its own product (contract 2.0 meaning: accent id = product key)."""
-    pm = pal.get("productMap")
-    if pm is None:
-        return {pa["id"]: [pa["id"]] for pa in accents_of(pal)}
-    out: dict[str, list[str]] = {pa["id"]: [] for pa in accents_of(pal)}
-    for key, fid in pm.items():
-        if fid in out:
-            out[fid].append(key)
-    return out
 
 
 # ============================================================================= matrix
@@ -836,77 +676,32 @@ class Matrix:
                       self.eff(mode, "surface-raised"), scrimmed, None, "info", None, "ui",
                       note="dialog against dimmed page")
 
-    # -- product accents ---------------------------------------------------------------
-    def product_accents(self) -> None:
-        pas = accents_of(self.pal)
-        for mode in ("light", "dark"):
-            surf = {sf: self.eff(mode, sf) for sf in SURFACES}
-            group = f"product:{mode}"
-            for pa in pas:
-                s = pa[mode]
-                pid = pa["id"]
-                acc = C.normalize_hex(s["accent"])
-
-                def pc(cid, fg_r, bg_r, fg, bgc, minimum, sev, ref, kind="text"):
-                    c = self.contrast(cid, group, mode, f"{pid}.{fg_r}", bg_r, fg, bgc, minimum,
-                                      sev, ref, kind)
-                    c.data["accentId"] = pid
-                    c.data["slot"] = f"{fg_r}|{bg_r}"
-                    return c
-
-                for sf in FILL_ERROR_SURFACES:
-                    pc("P1", "accent", sf, acc, surf[sf], UI_MIN, "error", APCA_NONTEXT, "ui")
-                for sf in FILL_WARN_SURFACES:
-                    pc("P1", "accent", sf, acc, surf[sf], UI_MIN, "warning", APCA_NONTEXT, "ui")
-                for r in STATE_FILLS:
-                    for sf in FILL_ERROR_SURFACES:
-                        pc("P1", r, sf, C.normalize_hex(s[r]), surf[sf], UI_MIN, "warning",
-                           APCA_NONTEXT, "ui")
-                for r in ("accent", "accent-hover", "accent-pressed"):
-                    pc("P2", "on-accent", f"{pid}.{r}", C.normalize_hex(s["on-accent"]),
-                       C.normalize_hex(s[r]), TEXT_MIN, "error", APCA_CONTENT)
-                pc("P3", "text-on-accent-subtle", f"{pid}.accent-subtle",
-                   C.normalize_hex(s["text-on-accent-subtle"]), C.normalize_hex(s["accent-subtle"]),
-                   TEXT_MIN, "error", APCA_CONTENT)
-                for st in ("danger", "success", "warning", "info"):
-                    self.distinct("P6", group, mode, f"{pid}.accent", st, acc, self.eff(mode, st),
-                                  ("normal",) + CVD_KINDS, DE_DISTINCT, DE_CVD, "warning", "error",
-                                  data={"accentId": pid})
-            for a, b in combinations(pas, 2):
-                self.distinct("P4", group, mode, a["id"], b["id"],
-                              C.normalize_hex(a[mode]["accent"]), C.normalize_hex(b[mode]["accent"]),
-                              ("normal",) + CVD_KINDS, DE_DISTINCT, DE_CVD, "error", "error")
-        # P5 = kinship of product accents (in kinship())
-
-    # -- sign tiles (contract 2.2, section 8.2) --------------------------------------------
+    # -- sign tiles (contract section 8.2) --------------------------------------------
     def sign_tiles(self) -> None:
-        st = self.pal.get("signTiles")
-        if not st:
-            return
+        st = self.pal["signTiles"]
         groups = st["groups"]
-        foot = st.get("foot")
-        if foot:
-            band, line = (self.eff("light", foot[k]) for k in ("band", "line"))
-            self.contrast("G4", "tiles", None, "foot.band", "foot.line", band, line,
-                          3.0, "error", None, "ui", note="fixed foot colours, both modes")
-            for g in groups:
-                # The two adjacent boundaries are alternatives; the stronger one must survive.
-                boundary = max((band, line), key=lambda c: C.wcag_contrast(c, g["tile"]))
-                self.contrast("G5", "tiles", None, "foot.boundary", g["id"], boundary, g["tile"],
-                              3.0, "error", None, "ui", note="stronger of band/tile and line/tile")
-        for g in groups:
-            tile, glyph = C.normalize_hex(g["tile"]), C.normalize_hex(g["glyph"])
-            c = self.contrast("G1", "tiles", None, f"{g['id']}.glyph", f"{g['id']}.tile", glyph, tile,
-                              TILE_GLYPH_MIN, "error", APCA_NONTEXT, "ui",
-                              note="sign on its tile; the same pair in both modes")
+        ground = {k: C.normalize_hex(v) for k, v in st["ground"].items()}
+        for k in ("light", "middle", "edge"):
+            self.contrast("G1", "tiles", None, "sign", f"ground.{k}", "#FFFFFF", ground[k], TILE_GLYPH_MIN, "error",
+                          APCA_NONTEXT, "ui", note="the white sign on the lit ground")
+        for mode in ("light", "dark"):
+            self.contrast("G3", "tiles", mode, "ground.middle", "bg", ground["middle"], self.eff(mode, "bg"),
+                          TILE_GROUND_MIN, "error", None, "ui", note="tile visible on the page")
+        accents = [g for g in groups if g.get("accent")]
+        for g in accents:
+            c = self.contrast("G4", "tiles", None, f"{g['id']}.icon", "ground.middle", C.normalize_hex(g["accent"]["icon"]),
+                              ground["middle"], TILE_GLYPH_MIN, "error", APCA_NONTEXT, "ui", note="the coloured part of the sign")
             c.data["tileGroup"] = g["id"]
             for mode in ("light", "dark"):
-                c = self.contrast("G3", "tiles", mode, f"{g['id']}.tile", "bg", tile, self.eff(mode, "bg"),
-                                  TILE_GROUND_MIN, "error", None, "ui", note="tile visible on the ground")
-                c.data["tileGroup"] = g["id"]
-        for a, b in combinations(groups, 2):
-            self.distinct("G2", "tiles", None, a["id"], b["id"], C.normalize_hex(a["tile"]),
-                          C.normalize_hex(b["tile"]), ("normal",) + CVD_KINDS, DE_DISTINCT, DE_CVD, "error", "error")
+                h = C.normalize_hex(g["accent"][mode])
+                for s in ("bg", "surface") + (("track",) if "track" in self.roles(mode) else ()):
+                    c = self.contrast("G5", "tiles", mode, f"{g['id']}.{mode}", s, h, self.eff(mode, s), UI_MIN, "error",
+                                      APCA_NONTEXT, "ui", note="the filled part of the Spur")
+                    c.data["tileGroup"] = g["id"]
+        # The app colour never tells two products apart on its own (the sign and the name do), so CVD is reported only.
+        for a, b in combinations(accents, 2):
+            self.distinct("G2", "tiles", None, a["id"], b["id"], C.normalize_hex(a["accent"]["icon"]),
+                          C.normalize_hex(b["accent"]["icon"]), ("normal",) + CVD_KINDS, DE_DISTINCT, DE_CVD, "error", "info")
 
     def syntax(self) -> None:
         sx = self.pal.get("syntax")
@@ -937,13 +732,13 @@ class Matrix:
         for r in roles:
             self._kin("Y4", f"syntax.{r['id']}", C.normalize_hex(r["light"]), C.normalize_hex(r["dark"]), False)
 
-    # -- categories (contract 2.5, section 8.5) ---------------------------------------
+    # -- categories (contract section 8.5) ---------------------------------------
     def categories(self) -> None:
         cs = self.pal.get("categories")
         if not cs:
             return
         tones = cs["tones"]
-        tiles = (self.pal.get("signTiles") or {}).get("groups", [])
+        tiles = [g for g in self.pal["signTiles"]["groups"] if g.get("accent")]
         for mode in ("light", "dark"):
             group = f"categories:{mode}"
             rs = self.roles(mode)
@@ -962,8 +757,8 @@ class Matrix:
                     self.distinct("C3", group, mode, lab, j, h, self.eff(mode, j), ("normal",) + CVD_KINDS,
                                   DE_DISTINCT, DE_CVD, "error", "error")
                 for g in tiles:
-                    self.distinct("C4", group, mode, lab, f"tile-{g['id']}", h, C.normalize_hex(g["tile"]),
-                                  ("normal",) + CVD_KINDS, DE_DISTINCT, None, "error", "info")
+                    self.distinct("C4", group, mode, lab, f"app-{g['id']}", h, C.normalize_hex(g["accent"][mode]),
+                                  ("normal",) + CVD_KINDS, None, None, "info", "info")
                 for gr in CATEGORY_GREYS:
                     self.distinct("C5", group, mode, lab, gr, h, self.eff(mode, gr), ("normal",), DE_GREY, None,
                                   "error", "error")
@@ -971,13 +766,13 @@ class Matrix:
             self._kin("C6", f"category-{i} ({t['name']})", C.normalize_hex(t["light"]), C.normalize_hex(t["dark"]),
                       False)
 
-    # -- persons (contract 3.1, section 8.5a) ------------------------------------------
+    # -- persons (contract section 8.5a) ------------------------------------------
     def persons(self) -> None:
         ps = self.pal.get("persons")
         if not ps:
             return
         cats = (self.pal.get("categories") or {}).get("tones", [])
-        tiles = (self.pal.get("signTiles") or {}).get("groups", [])
+        tiles = [g for g in self.pal["signTiles"]["groups"] if g.get("accent")]
         for mode in ("light", "dark"):
             group = f"persons:{mode}"
             rs = self.roles(mode)
@@ -992,7 +787,7 @@ class Matrix:
                               "error", "info")
             jobs = list(PERSON_JOBS) + [x for x in PERSON_JOBS_EXTRAS if x in rs]
             others = [(f"category-{i}", t[mode]) for i, t in enumerate(cats, 1)]
-            others += [(f"tile-{g['id']}", g["tile"]) for g in tiles]
+            others += [(f"app-{g['id']}", g["accent"][mode]) for g in tiles]
             for lab, h in hexes:
                 for j in jobs:
                     self.distinct("H3", group, mode, lab, j, h, self.eff(mode, j), ("normal",) + CVD_KINDS,
@@ -1006,7 +801,7 @@ class Matrix:
         for i, t in enumerate(ps["tones"], 1):
             self._kin("H6", f"person-{i} ({t['name']})", C.normalize_hex(t["light"]), C.normalize_hex(t["dark"]), False)
 
-    # -- mark (contract 2.5, section 8.6) ------------------------------------------------
+    # -- mark (contract section 8.6) ------------------------------------------------
     def mark(self) -> None:
         mk = self.pal.get("mark")
         if not mk:
@@ -1041,7 +836,7 @@ class Matrix:
                           note="the fill alone is not the shape")
             self.contrast("M5", group, mode, "mark.edge", "mark.fill", edge, fill, None, "info", None, "ui")
 
-    # -- classed scales (contract 2.5, section 9.1) ------------------------------------------
+    # -- classed scales (contract section 9.1) ------------------------------------------
     def _class_steps(self, cid: str, group: str, mode: str, labels: list[str], steps: list[str]) -> None:
         """Neighbours along one arm (labels[0]/steps[0] is the inner end): WCAG ratio and deltaE, normal and CVD."""
         for (la, a), (lb, b) in zip(zip(labels, steps), list(zip(labels, steps))[1:]):
@@ -1221,14 +1016,10 @@ class Matrix:
                 continue
             self._kin("K1", role, self.eff("light", role), self.eff("dark", role),
                       role in KINSHIP_WARN_ROLES)
-        for pa in accents_of(self.pal):
-            self._kin("P5", f"{pa['id']}.accent", C.normalize_hex(pa["light"]["accent"]),
-                      C.normalize_hex(pa["dark"]["accent"]), True)
 
     def run(self) -> list[Check]:
         for mode in ("light", "dark"):
             self.core(mode)
-        self.product_accents()
         self.sign_tiles()
         self.syntax()
         self.categories()
@@ -1248,23 +1039,12 @@ def check_palette_data(pal: Any, schema: dict, file_label: str = "<memory>",
     res = PaletteResult(file=file_label, palette=pal if isinstance(pal, dict) else None)
     errs = validate_schema(pal, schema)
     res.findings += [Finding("error", e.split(":", 1)[0], e.split(":", 1)[1].strip()) for e in errs]
-    old = pal.get("schemaVersion") if isinstance(pal, dict) else None
-    for f in res.findings:
-        if f.where == "$.schemaVersion" and old in MIGRATION_HINTS:
-            f.message += f"; {MIGRATION_HINTS[old]}"
     if errs:
         return res
     res.findings += semantic_findings(pal, file_stem)
     if any(f.severity == "error" for f in res.findings):
         return res
     res.checks = Matrix(pal).run()
-    for vid in pal.get("variants", {}):   # contract 2.5 section 8.7: every mode-dependent check again per variant
-        for c in Matrix(variant_palette(pal, vid)).run():
-            if c.mode is None:
-                continue
-            c.group = f"variant:{vid}:{c.group}"
-            c.data["variant"] = vid
-            res.checks.append(c)
     res.matrix_ran = True
     return res
 
@@ -1382,8 +1162,6 @@ def render_markdown(res: PaletteResult) -> str:
                 L.append(f"- `{it.where}`: {_md(it.message)}")
             else:
                 mode = f"[{it.mode}] " if it.mode else ""
-                if it.data.get("variant"):
-                    mode = f"[{it.data['variant']} {it.mode}] "
                 L.append(f"- {it.id} {mode}{_md(it.subject)}: {_val(it)} (min {_thr(it)})"
                          + (f"; {_md(it.note)}" if it.note else ""))
         L.append("")
@@ -1412,102 +1190,24 @@ def render_markdown(res: PaletteResult) -> str:
             L += _distinct_summary(dist)
             L.append("")
 
-    L.append("## 3. Product accents")
+    rows = by("tiles")
+    L.append("## 3. App signs and app colours")
     L.append("")
-    pas = accents_of(pal)
-    if not pas:
-        L.append("None (contract section 8.3): the palette has no product accents; it lists no product, a product "
-                 "names its tile group itself (section 3a).")
-        L.append("")
-    if "productMap" in pal:
-        fams = families_of(pal)
-        L.append(f"Accent families (`productMap`, contract {PRODUCT_MAP_SINCE} section 8.1): every row below is a "
-                 f"family; {len(pal['productMap'])} product(s) share {sum(1 for v in fams.values() if v)} of the "
-                 f"{len(fams)} families. The checks run per family, so P4 compares families only.")
-        L.append("")
-        L.append("| Family | Products | Count |")
-        L.append("|---|---|---|")
-        for pa in pas:
-            keys = fams[pa["id"]]
-            L.append(f"| {_md(pa['name'])} (`{pa['id']}`) | "
-                     + (", ".join(f"`{k}`" for k in keys) if keys else "— (spare)") + f" | {len(keys)} |")
-        L.append("")
-    for mode in (("light", "dark") if pas else ()):
-        rows = by(f"product:{mode}")
-        L.append(f"### {mode}")
-        L.append("")
-        L.append("| Accent | accent | accent/bg | accent/surface | accent/raised | accent/sunken | "
-                 "on/accent | on/hover | on/pressed | subtle text | min ΔE to status | "
-                 "min ΔE to status (CVD) | Result |")
-        L.append("|---|---|---|---|---|---|---|---|---|---|---|---|---|")
-        for pa in pas:
-            pid = pa["id"]
-            mine = [c for c in rows if c.data.get("accentId") == pid]
-            slot = {c.data.get("slot"): c for c in mine if c.metric == "wcag"}
-            g = lambda k: (C.format_ratio(slot[k].value) + ("" if slot[k].outcome in ("pass", "info")
-                                                             else " ✗")) if k in slot else "—"
-
-            def worst_txt(fam: str) -> str:
-                stat = [c for c in mine if c.id == fam]
-                if not stat:
-                    return "—"
-                w = min(stat, key=lambda c: c.value)
-                vision = "" if w.data["vision"] == "normal" else f", {w.data['vision']}"
-                return (f"{_trunc3(w.value)} ({w.data['pair'][1]}{vision})"
-                        + ("" if w.outcome == "pass" else " ✗"))
-            bad = [c for c in mine if c.outcome in ("error", "warning")]
-            res_txt = "pass" if not bad else (
-                "**FAIL**" if any(c.outcome == "error" for c in bad) else "warn")
-            L.append(f"| {_md(pa['name'])} (`{pid}`) | `{C.normalize_hex(pa[mode]['accent'])}` | "
-                     f"{g('accent|bg')} | {g('accent|surface')} | {g('accent|surface-raised')} | "
-                     f"{g('accent|surface-sunken')} | {g(f'on-accent|{pid}.accent')} | "
-                     f"{g(f'on-accent|{pid}.accent-hover')} | {g(f'on-accent|{pid}.accent-pressed')} | "
-                     f"{g(f'text-on-accent-subtle|{pid}.accent-subtle')} | "
-                     f"{worst_txt('P6')} | {worst_txt('P6-cvd')} | {res_txt} |")
-        L.append("")
-        L.append("Hover/pressed fills vs bg, surface, surface-raised (P1, warnings) appear in the "
-                 "Errors/Warnings lists above when they fail.")
-        L.append("")
-        L.append("Pairwise distinctness (P4, all errors):")
-        L.append("")
-        L += _distinct_summary([c for c in rows if c.id.startswith("P4")])
-        L.append("")
-        L.append("Accent vs status (P6 normal vision >= 0.08 is a warning; P6-cvd >= 0.04 is an error):")
-        L.append("")
-        L += _distinct_summary([c for c in rows if c.id.startswith("P6")])
-        L.append("")
-
-    if pal.get("signTiles"):
-        rows = by("tiles")
-        L.append("## 3a. Sign tiles")
-        L.append("")
-        L.append(f"`signTiles` (contract {SIGN_TILES_SINCE} section 8.2): the tile and sign colours of the app signs, one "
-                 "pair for both modes, checked only as sign colours. G1 sign on tile >= 3.0, G3 tile vs bg of each "
-                 "mode >= 2.0, G2 groups pairwise deltaE OK >= 0.08 and >= 0.04 under each CVD (all errors).")
-        L.append("")
-        L.append("| Group | Purpose | tile | glyph | G1 glyph/tile | G3 vs light bg | G3 vs dark bg | Result |")
-        L.append("|---|---|---|---|---|---|---|---|")
-        for g in pal["signTiles"]["groups"]:
-            mine = [c for c in rows if c.data.get("tileGroup") == g["id"]]
-            pick = lambda cid, mode: next((c for c in mine if c.id == cid and c.mode == mode), None)
-
-            def r(c: Check | None) -> str:
-                return "—" if c is None else C.format_ratio(c.value) + ("" if c.outcome == "pass" else " ✗")
-            bad = [c for c in mine if c.outcome == "error"]
-            L.append(f"| {_md(g['name'])} (`{g['id']}`) | {_md(g['label'])} | `{C.normalize_hex(g['tile'])}` | "
-                     f"`{C.normalize_hex(g['glyph'])}` | {r(pick('G1', None))} | {r(pick('G3', 'light'))} | "
-                     f"{r(pick('G3', 'dark'))}"
-                     + f" | {'**FAIL**' if bad else 'pass'} |")
-        L.append("")
-        L.append("Pairwise distinctness (G2, all errors):")
-        L.append("")
-        L += _distinct_summary([c for c in rows if c.id.startswith("G2")])
-        L.append("")
+    L.append("`signTiles` (contract section 8.2). G1 white sign on every stop of the ground >= 3.0, G3 ground vs bg of "
+             "each mode >= 2.0, G4 coloured part on the ground >= 3.0, G5 Spur vs bg, surface and track >= 3.0, G2 app "
+             "colours pairwise deltaE OK >= 0.08 (errors); G2 under CVD is reported.")
+    L.append("")
+    L += _check_table([c for c in rows if c.id in ("G1", "G3", "G4", "G5")])
+    L.append("")
+    L.append("Pairwise distinctness (G2):")
+    L.append("")
+    L += _distinct_summary([c for c in rows if c.id.startswith("G2")])
+    L.append("")
 
     if pal.get("syntax"):
-        L.append("## 3b. Code colours")
+        L.append("## 3a. Code colours")
         L.append("")
-        L.append(f"`syntax` (contract {SYNTAX_SINCE} section 8.4): colours of highlighted code, per mode. Y1 each role on "
+        L.append("`syntax` (contract section 8.4): colours of highlighted code, per mode. Y1 each role on "
                  "every surface >= 4.5, Y2 roles pairwise and against `text` and `text-muted` deltaE OK >= 0.08 and "
                  ">= 0.04 under each CVD, Y3 each role against `accent`, `link`, the status colours and `primary-action` "
                  "deltaE OK >= 0.08 (all errors).")
@@ -1531,9 +1231,9 @@ def render_markdown(res: PaletteResult) -> str:
             L.append("")
 
     if pal.get("categories"):
-        L.append("## 3c. Categories")
+        L.append("## 3b. Categories")
         L.append("")
-        L.append(f"`categories` (contract {COLOUR_JOBS_SINCE} section 8.5): dot or glyph next to the word. C1 each tone on every "
+        L.append("`categories` (contract section 8.5): dot or glyph next to the word. C1 each tone on every "
                  "surface >= 3.0; C2 tones pairwise, C3 vs accent, link, status and primary-action, deltaE OK >= 0.08 and "
                  ">= 0.04 under each CVD; C4 vs the sign tiles >= 0.08 (under CVD reported only); C5 vs text, text-muted, "
                  f"border-strong >= {DE_GREY:g} (all errors unless noted).")
@@ -1558,9 +1258,9 @@ def render_markdown(res: PaletteResult) -> str:
             L.append("")
 
     if pal.get("persons"):
-        L.append("## 3c-2. Persons")
+        L.append("## 3c. Persons")
         L.append("")
-        L.append(f"`persons` (contract {PERSONS_SINCE} section 8.5a): ring beside the name. H1 each tone on every surface >= "
+        L.append("`persons` (contract section 8.5a): ring beside the name. H1 each tone on every surface >= "
                  "3.0; H2 tones pairwise, H3 vs accent, link, status and primary-action, deltaE OK >= 0.08 (under CVD "
                  f"reported only); H5 vs text, text-muted, border-strong >= {DE_GREY:g} (errors); H4 vs categories and sign "
                  "tiles reported only.")
@@ -1587,7 +1287,7 @@ def render_markdown(res: PaletteResult) -> str:
     if pal.get("mark"):
         L.append("## 3d. Mark")
         L.append("")
-        L.append(f"`mark` (contract {COLOUR_JOBS_SINCE} section 8.6): M1 text, text-muted, link and code colours on the fill "
+        L.append("`mark` (contract section 8.6): M1 text, text-muted, link and code colours on the fill "
                  ">= 4.5; M2 edge on every surface >= 3.0; M3 fill vs selection and primary-action (deltaE OK >= 0.08, "
                  ">= 0.04 under CVD) and hover/pressed fills (>= 0.08); M4 edge vs accent, link, danger >= 0.08; M5 info.")
         L.append("")
@@ -1606,9 +1306,8 @@ def render_markdown(res: PaletteResult) -> str:
     if pal["dataviz"].get("classed") is True:
         seq_max, div_max = class_limits(pal)
         lim = (f"at most {CLASS_MAX} classes" if (seq_max, div_max) == (CLASS_MAX, CLASS_MAX) else
-               f"at most {seq_max} sequential and {div_max} diverging classes (dataviz.maxClasses, contract "
-               f"{MAX_CLASSES_SINCE})")
-        L.append(f"`dataviz.classed` (contract {COLOUR_JOBS_SINCE} section 9.1): the ground is class 0. D5 sequential, D6 "
+               f"at most {seq_max} sequential and {div_max} diverging classes (dataviz.maxClasses)")
+        L.append(f"`dataviz.classed` (contract section 9.1): the ground is class 0. D5 sequential, D6 "
                  f"diverging: {lim}; the first class (every class of an arm) >= "
                  f"{CLASS_GROUND_MIN:g} on every surface; neighbours >= {CLASS_STEP_MIN:g}:1 and deltaE OK >= "
                  f"{CLASS_DE_MIN:g} under normal vision and each CVD; more is farther from the ground; >= 0.08 from "
@@ -1641,43 +1340,11 @@ def render_markdown(res: PaletteResult) -> str:
         L.append("None declared (no `extras.checks`, no `scales`).")
     L.append("")
 
-    for vid, var in pal.get("variants", {}).items():
-        vrows = [c for c in res.checks if c.data.get("variant") == vid]
-        L.append(f"## 5a. Variant `{vid}` ({_md(var['name'])}, choice „{_md(var['label'])}“)")
-        L.append("")
-        L.append(f"Contract {COLOUR_JOBS_SINCE} section 8.7: the variant replaces "
-                 + ", ".join(f"`{r}`" for r in var["light"]) + "; every check with a mode ran again with it.")
-        L.append("")
-        L.append("| Mode | Role | base | variant |")
-        L.append("|---|---|---|---|")
-        for mode in ("light", "dark"):
-            for r, v in var[mode].items():
-                base = pal["modes"][mode].get(r) or pal.get("extras", {}).get(mode, {}).get(r, "?")
-                L.append(f"| {mode} | `{r}` | `{C.normalize_hex(base)}` | `{C.normalize_hex(v)}` |")
-        L.append("")
-        L.append("| Group | checks | pass | info | warnings | errors |")
-        L.append("|---|---|---|---|---|---|")
-        groups: list[str] = []
-        for c in vrows:
-            g = c.group.split(":", 2)[2]
-            if g not in groups:
-                groups.append(g)
-        for g in groups:
-            gr = [c for c in vrows if c.group.split(":", 2)[2] == g]
-            n = lambda o: sum(1 for c in gr if c.outcome == o)
-            L.append(f"| {g} | {len(gr)} | {n('pass')} | {n('info')} | {n('warning')} | {n('error')} |")
-        L.append("")
-        tight = sorted((c for c in vrows if c.metric == "wcag" and c.threshold is not None),
-                       key=lambda c: c.value / c.threshold)[:8]
-        L.append("Tightest contrast rows of the variant:")
-        L.append("")
-        L += _check_table(tight)
-        L.append("")
 
     L.append("## 6. Light/dark kinship")
     L.append("")
-    L.append("Hue shift between modes per role (OKLCH). Accent, link, focus, status and product "
-             "accents warn above 25°; other roles are informational. Achromatic = C < 0.03.")
+    L.append("Hue shift between modes per role (OKLCH). Accent, link, focus and status "
+             "roles warn above 25°; other roles are informational. Achromatic = C < 0.03.")
     L.append("")
     L.append("| Role | light | dark | ΔH | ΔL | ΔC | Result | Note |")
     L.append("|---|---|---|---|---|---|---|---|")
@@ -1742,12 +1409,10 @@ def render_json(res: PaletteResult) -> dict:
         "counts": {k: res.count(k) for k in ("error", "warning", "pass", "info")},
         "findings": [asdict(f) for f in res.findings],
         "checks": [_json_check(c) for c in res.checks],
-        **({"families": families_of(pal)} if res.matrix_ran and "productMap" in pal else {}),
-        **({"tileGroups": [g["id"] for g in pal["signTiles"]["groups"]]} if res.matrix_ran and pal.get("signTiles") else {}),
+        **({"tileGroups": [g["id"] for g in pal["signTiles"]["groups"]]} if res.matrix_ran else {}),
         **({"syntaxRoles": [r["id"] for r in pal["syntax"]["roles"]]} if res.matrix_ran and pal.get("syntax") else {}),
         **({"categories": [t["name"] for t in pal["categories"]["tones"]]} if res.matrix_ran and pal.get("categories") else {}),
         **({"persons": [t["name"] for t in pal["persons"]["tones"]]} if res.matrix_ran and pal.get("persons") else {}),
-        **({"variants": list(pal["variants"])} if res.matrix_ran and pal.get("variants") else {}),
     }
 
 
@@ -1892,30 +1557,16 @@ def render_html(res: PaletteResult) -> str:
                 f"<div class=\"meta\" style=\"color:{R['text']}\"><code>{raw}</code><br>"
                 f"<span style=\"color:{R['text-muted']}\">L {Lh:.3f} C {Ch:.3f} H {Hh:.0f}</span><br>{info}</div></div>")
         parts.append("</div>")
-        # product accents (accent families with a productMap, contract 2.1)
-        fams = families_of(pal) if "productMap" in pal else None
-        if accents_of(pal):
-            parts.append(f"<h3>{'Akzentfamilien' if fams is not None else 'Produktakzente'}</h3><div class=\"row\">")
-        for pa in accents_of(pal):
-            s = {k: C.normalize_hex(v) for k, v in pa[mode].items()}
+        # one pair for both modes, shown on this mode's ground
+        parts.append("<h3>Kachelfarben</h3><div class=\"row\">")
+        ground = C.normalize_hex(pal["signTiles"]["ground"]["middle"])
+        for g in pal["signTiles"]["groups"]:
+            ink = C.normalize_hex(g["accent"]["icon"]) if g.get("accent") else "#FFFFFF"
             parts.append(
-                f"<button class=\"btn\" title=\"{_e(pa.get('intent', ''))}\" style=\"background:{s['accent']};color:{s['on-accent']}\">"
-                f"{_e(pa['name'])} {C.format_ratio(C.wcag_contrast(s['on-accent'], s['accent']))}</button>"
-                f"<span class=\"pill\" style=\"background:{s['accent-subtle']};color:{s['text-on-accent-subtle']}\">"
-                f"{C.format_ratio(C.wcag_contrast(s['text-on-accent-subtle'], s['accent-subtle']))}</span>")
-            if fams is not None:
-                parts.append(f"<small style=\"color:{R['text-muted']}\">{_e(', '.join(fams[pa['id']]) or 'frei')}</small>")
-        if accents_of(pal):
-            parts.append("</div>")
-        if pal.get("signTiles"):   # sign tiles (contract 2.2): one pair for both modes, shown on this mode's ground
-            parts.append("<h3>Kachelfarben</h3><div class=\"row\">")
-            for g in pal["signTiles"]["groups"]:
-                t, gl = C.normalize_hex(g["tile"]), C.normalize_hex(g["glyph"])
-                parts.append(
-                    f"<button class=\"btn\" title=\"{_e(g['label'])}\" style=\"background:{t};color:{gl}\">"
-                    f"{_e(g['name'])} {C.format_ratio(C.wcag_contrast(gl, t))}</button>")
-            parts.append("</div>")
-        if pal.get("syntax"):   # code colours (contract 2.4) on this mode's sunken code ground
+                f"<button class=\"btn\" title=\"{_e(g['label'])}\" style=\"background:{ground};color:{ink}\">"
+                f"{_e(g['name'])} {C.format_ratio(C.wcag_contrast(ink, ground))}</button>")
+        parts.append("</div>")
+        if pal.get("syntax"):   # code colours on this mode's sunken code ground
             sunk = R["surface-sunken"]
             parts.append(f"<h3>Codefarben</h3><div class=\"row\" style=\"background:{sunk};padding:6px;border-radius:6px;"
                          "font-family:ui-monospace,monospace\">")
@@ -1924,21 +1575,21 @@ def render_html(res: PaletteResult) -> str:
                 parts.append(f"<span title=\"{_e(r['label'])}\" style=\"color:{h}\">{_e(r['id'])} "
                              f"{C.format_ratio(C.wcag_contrast(h, sunk))}</span>")
             parts.append("</div>")
-        if pal.get("categories"):   # categories (contract 2.5): dots next to the word on this mode's ground
+        if pal.get("categories"):   # categories: dots next to the word on this mode's ground
             parts.append("<h3>Kategorien</h3><div class=\"row\">")
             for t in pal["categories"]["tones"]:
                 h = C.normalize_hex(t[mode])
                 parts.append(f"<span><span style=\"display:inline-block;width:10px;height:10px;border-radius:50%;"
                              f"background:{h}\"></span> {_e(t['name'])} {C.format_ratio(C.wcag_contrast(h, R['bg']))}</span>")
             parts.append("</div>")
-        if pal.get("persons"):   # persons (contract 3.1): rings before the name on this mode's ground
+        if pal.get("persons"):   # persons: rings before the name on this mode's ground
             parts.append("<h3>Personen</h3><div class=\"row\">")
             for t in pal["persons"]["tones"]:
                 h = C.normalize_hex(t[mode])
                 parts.append(f"<span><span style=\"display:inline-block;width:8px;height:8px;border-radius:50%;"
                              f"border:2px solid {h}\"></span> {_e(t['name'])} {C.format_ratio(C.wcag_contrast(h, R['bg']))}</span>")
             parts.append("</div>")
-        if pal.get("mark"):   # mark (contract 2.5): fill with edge behind text
+        if pal.get("mark"):   # mark: fill with edge behind text
             f_, e_ = C.normalize_hex(pal["mark"][mode]["fill"]), C.normalize_hex(pal["mark"][mode]["edge"])
             parts.append(f"<h3>Markierung</h3><p>Ein <span style=\"background:{f_};border-bottom:2px solid {e_}\">"
                          f"markiertes Wort</span> im Satz · Text {C.format_ratio(C.wcag_contrast(R['text'], f_))} · Kante "

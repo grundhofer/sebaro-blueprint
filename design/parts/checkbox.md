@@ -2,14 +2,13 @@
 
 `sb-checkbox` · `SbCheckRow`, `SbChoiceGroup`
 
-A yes or no that is sent with a form, or several picks under one question. A setting that applies at once is a
-switch.
+A yes or no that is sent with a form, or several picks under one question. A setting that applies at once is a switch.
 
 ## States
 
 - Unchecked: an empty box with a `border-strong` edge.
-- Checked: box edge and check mark in `accent`, no fill, and the label in the strong weight.
-- Indeterminate: an `accent` bar in the box.
+- Checked: the box filled in `place-fill` with a check in `on-place-fill`, the label in the strong weight.
+- Indeterminate: a bar in the filled box.
 - Focus ring on the box. Disabled: edge `border`, label `text-muted`.
 
 ## Behaviour
@@ -19,4 +18,4 @@ switch.
 
 ## Rules
 
-- The on-state is an `accent` mark, never lime and never a fill behind text. [K4]
+- The box is filled, the row never. [EIN-03]

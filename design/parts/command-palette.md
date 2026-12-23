@@ -6,7 +6,7 @@ Every command and setting of an app, found by typing: the same in every desktop 
 
 ## States
 
-- Active option: the place line and `link` colour, without a change of weight. The row under the pointer shows the
+- Active option: filled in `place-fill`, words in `on-place-fill`. The row under the pointer shows the
   hover fill.
 - Setting: a check at the start of its row shows that it is on.
 - Nothing found: „Kein Befehl passt zu „xyz“.“

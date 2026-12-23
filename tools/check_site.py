@@ -65,7 +65,7 @@ OG_STAMP = ROOT / "src" / "og" / "head" / "inputs.json"
 OG_SIZE = (1200, 630)
 OG_ONCE = ["og:type", "og:site_name", "og:locale", "og:url", "og:title", "og:description", "og:image",
            "og:image:width", "og:image:height", "og:image:alt"]
-REQUIRED_RULE_FIELDS = ["id", "area", "title", "rule", "rule_en", "why", "do", "dont", "platforms", "status", "check", "changed"]
+REQUIRED_RULE_FIELDS = ["id", "area", "title", "rule", "why", "platforms", "status", "changed"]
 COLOUR_LITERAL = re.compile(r"#[0-9a-fA-F]{3,8}\b|\b(?:rgb|rgba|hsl|hsla|oklch|oklab|lab|lch|color)\(", re.I)
 VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"}
 # the addresses of the pages that went, as MOVED in tools/build.py: no guide blocks and no share image, because a page
@@ -302,7 +302,8 @@ def main() -> int:
                     errors.append(f"PAGE {name}: missing <!-- guide:{block} --> block")
         seen = set()
         for i in pg.ids:
-            if i in seen:
+            # the same product's tile twice brings the same gradient twice: either one paints both
+            if i in seen and not i.startswith("sb-ground-"):
                 where = " (also an icon id of the inlined sprite; rename the page id)" if i in sprite_ids else ""
                 errors.append(f"PAGE {name}: duplicate id {i!r}{where}")
             seen.add(i)

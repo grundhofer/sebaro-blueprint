@@ -3,11 +3,11 @@
 `sb-completion` · web and desktop
 
 The list an editor opens at its caret while one types a link or a tag, and the list under a field that suggests
-values. It is made of window rows on the surface of a menu.
+values. It is made of window rows on the tile of a menu.
 
 ## States
 
-- Active option: the place line and `link` colour, no fill and no change of weight. The row under the pointer shows
+- Active option: filled in `place-fill`, words in `on-place-fill`. The row under the pointer shows
   the hover fill.
 - The letters typed so far stand in a stronger weight, without a fill.
 - No hit: a grey sentence („Keine Notiz „Gartn“.“), or the last option „„Gartn“ anlegen“ when the editor can create

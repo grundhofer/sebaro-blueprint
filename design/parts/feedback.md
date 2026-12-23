@@ -6,9 +6,10 @@ A bug, a wish or a question from inside the product, sent without an account as 
 
 ## States
 
-- Desktop and wide windows: a panel at the bottom end. Phone: a sheet in two steps, first the kind, then the text.
-- Kind: „Fehler“, „Wunsch“, „Frage“, each with its icon in a circle (bug on `danger-subtle`, bulb on
-  `success-subtle`, question mark on `accent-subtle`), the same everywhere. On the desktop the kind may stay empty.
+- Desktop and wide windows: a floating tile at the bottom end. Phone: a sheet in two steps, first the kind, then the
+  text.
+- Kind: „Fehler“, „Wunsch“, „Frage“, each with its icon (bug, bulb, question mark) on `control-fill`, the same
+  everywhere; the chosen one is filled. On the desktop the kind may stay empty.
 - Picture: the own view as it was when the form opened, with every element the product marks private already
   blacked out (web `data-sb-private`, Compose `Modifier.sbPrivate()`). „Bearbeiten“ blacks out and marks more,
   „Weglassen“ drops it; at most three pictures.
@@ -27,8 +28,8 @@ A bug, a wish or a question from inside the product, sent without an account as 
 ## Rules
 
 - The entry is „Rückmeldung geben“ in the „Mehr“ menu of every view, in the second last block before „Hilfe“; on a
-  website in the footer; on an error page with the error filled in. Never a floating button. [NAV-12]
-- Shaking opens it on Android only when the person has switched that on. [NAV-12]
+  website in the footer; on an error page with the error filled in. Never a floating button. [EIN-07]
+- Shaking opens it on Android only when the person has switched that on. [EIN-07]
 - One text field, the kind optional on the desktop, a picture only after a look. [EIN-07]
 - The issue names no person and holds no content of the person beyond what they wrote and the pictures they let
   go. [EIN-07]

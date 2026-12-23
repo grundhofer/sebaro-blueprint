@@ -10,6 +10,119 @@ Regeln, geänderte Werte und neue Seiten; **Korrektur** für Wortlaut, Beispiele
 
 ## Unveröffentlicht
 
+## 6.0.0 · 2026-12-23
+
+- Neue Gestalt: eine Familienfarbe Blau (Blau heißt „geht“, Licht heißt „jetzt“), die Kachel als eine Form, eine
+  Hauptaktion mit einem Licht, eine App-Farbe je Produkt nur im App-Icon und in der Spur. Lindgrün, Kobalt als zweite
+  Farbe, der Farbton „Warm“, die 45°-Kante, die Ebenenlinie und die Produktfläche entfallen.
+- Schlanker: 24 statt 31 Kernregeln (neu gezählt; Verweise wie `[K12]` meinen jetzt andere Nummern), 142 statt 220
+  Regeln im Katalog, 112 statt 123 Bauteil-Seiten.
+- Der Katalog hat eine Sprache und ein Format: Jede Regel hat auf Englisch `rule`, `why` und, wo nötig, `except`. Die
+  Felder `rule_en`, `do`, `dont`, `numbers`, `check`, `example_hint` und `note` und die Einleitungen der Bereiche
+  entfallen (`rules.schema.json`, `check_site.py`). Auf Deutsch stehen die Kernregeln in `design/KERN.de.md`. Werte
+  stehen in den Tokens und auf den Bauteil-Seiten.
+- Umgekehrt:
+  - FAR-01: die Hauptaktion ist blau statt lindgrün, Ort und Gewähltes sind gefüllt, `accent` bleibt für Links, Fokus
+    und kleine Zeichen.
+  - FOR-03: ein Licht hinter der Hauptaktion, in drei Stärken; vorher gar keins.
+  - EBE-01: Ebenen trennt die Kachel, ein hellerer Grund; vorher die 2-px-Ebenenlinie.
+  - DAT-01: eine Liste steht in einer Kachel, ohne Linien zwischen den Zeilen; vorher flache Zeilen mit Haarlinien.
+  - NAV-01: der aktuelle Ort ist gefüllt; vorher die 3-px-Linie.
+  - EIN-03: Gewähltes ist gefüllt; vorher nur eine Marke.
+  - AKT-08: ein einzelner Eintrag wird sofort gelöscht, mit „Rückgängig“; vorher fragte immer ein Dialog.
+  - BEL-10: die Zeile steht nur, wo etwas das Gerät verlässt; vorher unter jeder Aktion mit Daten.
+  - FAR-02: der gefüllte Ort trägt Text; vorher nur die Hauptaktion.
+  - FAR-07: Trennlinien nur noch in einer Kachel, der Bedienrand bleibt.
+- Geändert:
+  - AKT-01: dieselbe Hauptaktion an allen Hauptorten, wo sie gilt.
+  - AKT-02: drei Formen, das unterste Bedienelement, auf Wunsch links.
+  - AKT-05: „fertig“ steht etwa 1,2 s statt 1,5 s, mit dem stärksten Licht.
+  - AKT-06: die zweite Stufe ist eine ruhige Taste ohne Rahmen.
+  - AKT-07: ohne 45°-Kante und ohne Rahmen.
+  - AKT-09: ohne „Farbton“.
+  - STA-03: fehlt etwas, wartet die Hauptaktion und sagt, was fehlt.
+  - EBE-03: Aussehen der Tasten.
+  - EBE-04: Radius 28, mit der Unterkante verbunden.
+  - EBE-05: mindestens 10 s statt 6 s, auch nach dem Löschen.
+  - EBE-07: weicher Schatten unter dem Menü.
+  - NAV-02: ab 130 % Schrift nur das Wort des aktuellen Orts.
+  - NAV-03: „Menü“ und höchstens drei Orte statt drei bis fünf.
+  - NAV-04: eine Website und ein Ablauf im Browser haben die Navigation oben.
+  - NAV-05: Titel am Handy mittig.
+  - NAV-06: ohne „Farbton“.
+  - RAU-01: Skala 4 bis 32.
+  - RAU-04: mittig sind die Hauptzahl und der Titel am Handy.
+  - RAU-05: Höhen 48, 56 und 66.
+  - FOR-01: Radien 4, 12, 17, 22 und 28, die Pille nur am Schalter.
+  - SCH-04: Schriftrollen 12 bis 60.
+  - ZEI-01: App-Farbe nur im App-Icon und in der Spur; vorher Kachel, Start und Produktfläche.
+  - ZEI-07: blaue Kachel, weißes Zeichen, ein Teil in der App-Farbe.
+  - STR-01: Start auf dem Grund der App statt in der Produktfarbe.
+  - DAT-04: das Jetzt in `place-fill`.
+  - DAT-13: Spalten als tiefere Flächen, Karten als Kacheln.
+  - EIN-01: das Feld auf `control-fill`.
+  - EIN-02: der Fehlersatz in `danger`.
+  - FAR-16: Person als kleine Kachel statt Kreis.
+  - ICO-03: Größen 20, 24 und 28.
+  - ZEI-13: mit dem Absatz zu den Daten.
+  - MOB-03: der doppelte Impuls nur nach einem bestätigten Dialog.
+  - MOB-11: das Widget ist eine Kachel.
+  - DSK-01: die Fensterteile trennt ihr Grund.
+  - DSK-12: nur das vordere Fenster hat ein Licht.
+  - WEB-03: ohne „Darstellung“ im Fuß.
+  - ZUG-08: Löschen und Zurückholen gehört zu den vier Aufgaben.
+  - BEW-01: das Licht darf seine Stärke wechseln.
+  - BEW-02: das Menü am Handy kommt von links.
+  - BEW-04: gilt auch für das Licht.
+  - EIN-07: mit dem Ort des Eintrags (vorher NAV-12).
+  - EBE-08: ohne Ebenenlinie.
+  - AKT-10: ohne 45°-Kante im Dialog.
+  - AKT-11: ohne 45°-Kante an „Verwerfen“.
+  - NAV-09: die aktive Zeile folgt NAV-01.
+  - BEL-03: ohne farbige Kante am offenen Beleg.
+  - TXT-08: Code auf `control-fill`.
+  - STR-03: ohne Produktfläche als Kopf.
+  - BIL-08: nur noch, was am Foto gilt; Ecken und Rand stehen auf der Bauteil-Seite.
+  - MOB-01: ohne Farbton, mit „Licht am Hauptknopf“.
+  - MOB-02: ohne Kante am gewählten Chip.
+  - MOB-12: die Hauptaktion ist nicht mehr lindgrün.
+  - DSK-02: ohne „Farbton“.
+  - WEB-11: ohne Farbton und ohne Licht.
+  - FAR-09: ohne Farbton.
+  - FAR-12: der aktuelle Treffer hat seine Kante in `text`, ohne eigene Stärke.
+  - DSK-11: ohne feste Stärke der Ziellinie.
+  - DAT-14: ohne Sortieren am Spaltenkopf; die Summe ist die letzte Zeile.
+- Gekürzt, gleiche Aussage: HAL-03, HAL-04, HAL-05, HAL-06, HAL-07, HAL-08, HAL-09, FAR-06, FAR-08, SCH-01,
+  SCH-03, SCH-06, RAU-03, RAU-06, AKT-04, LNK-01, STA-01, STA-02, STA-06, STA-07, STA-08, DAT-07, DAT-11,
+  TXT-01, TXT-03, TXT-04, TXT-05, TXT-07, TXT-09, TXT-14, TXT-15, BEL-01, BEL-02, BEL-05, BEL-06, BEL-09, ICO-07,
+  BIL-01, BIL-04, BIL-06, ZUG-01, ZUG-02, ZUG-03, ZUG-04, ZUG-05, ZUG-06, ZUG-09, WEB-02, WEB-05, WEB-09, WEB-10,
+  MOB-09, MOB-10, DSK-03, DSK-04, DSK-06, DSK-08, DSK-09, DSK-13, DSK-14, TEC-01, TEC-02, TEC-03, TEC-04,
+  TEC-06, TEC-09, TEC-10, TEC-12, TEC-13, TEC-14, TEC-15, ERW-01, ERW-02, ERW-03.
+- Entfallen:
+  - durch die neue Gestalt überholt (Kobalt, Linien, 45°-Kante, „Warm“): FAR-03, FAR-05, FAR-15, FOR-02, FOR-04,
+    FOR-05, EBE-02, AKT-03, DAT-08, EIN-04.
+  - in eine andere Regel aufgegangen: FAR-11, SCH-07, RAU-07, FOR-06, BEW-03, NAV-08, NAV-10, NAV-12, LNK-02, STA-09,
+    DAT-05, DAT-06, DAT-10, DAT-12, TXT-02, TXT-06, TXT-10, TXT-11, TXT-12, TXT-13, TXT-16, BEL-04, BEL-07, BEL-08,
+    ZEI-06, ICO-04, ICO-05, ICO-06, ICO-08, BIL-02, BIL-03, BIL-05, BIL-07, WEB-04, MOB-04, DSK-05, DSK-07, DSK-15,
+    TEC-08.
+  - steht ganz auf der Seite ihres Bauteils in `design/parts/`: SCH-05, RAU-02, EBE-06, NAV-07, NAV-11, STA-04,
+    STA-05, EIN-05, EIN-06, DAT-02, DAT-03, DAT-09, DAT-15, DAT-16, TXT-17, WEB-06, WEB-07, WEB-08, DSK-10.
+  - Sache der Kopie und der Startvorlagen: SCH-02, WEB-01, TEC-05, TEC-07.
+  - Bauteil ohne Verwendung: FAR-14, DAT-17.
+  - geparkte Regeln für iOS: MOB-05, MOB-06, MOB-07, MOB-08.
+- Bauteil-Seiten: neu `spur.md` (statt `product-area.md`); `primary-action.md` mit Licht und Warten;
+  `destructive-action.md` und `toast.md` mit dem Weg über „Rückgängig“. `check-list.md`, `check-state.md`,
+  `check-summary.md`, `facts-closing.md` und `stale-notice.md` stehen jetzt in `claim-row.md` und `evidence.md`,
+  `claim-list.md`, `note-popover.md` und `notes-list.md` in `note-digit.md`. `diff.md`, `place.md` und
+  `signed-number.md` entfallen: Kein Produkt nutzt diese Bauteile bisher.
+  Die Seiten nennen nur noch Klassen und Bauteile, die es gibt, und sagen, was es nur auf Android oder nur im Web gibt.
+- `design/checklist.md`: Licht, Warten und die Leiste sind neue Punkte; die Nummern S01 bis S17 sind neu vergeben.
+- `tools/check_budget.py`: 24 Kernregeln in neun Abschnitten, kleinere Budgets, das Zuhause „parked“ entfällt.
+- Website: Die sebaro-Kopie `docs/sebaro/` hat das neue Aussehen; Regelverweise, Sätze und Vorschaubilder folgen ihm.
+  - Neu gezeigt: Spur, das Licht in drei Stärken, die wartende Hauptaktion, die Leiste mit „Menü“ und Seitenmenü,
+    Kachelgruppen, Löschen mit „Rückgängig“, Schritte als gefüllte Leiste.
+  - Entfallen: die Wahl „Farbton“ im Fuß und die Muster der Bauteile, die es nicht mehr gibt.
+
 ## 5.2.1 · 2026-12-20
 
 - Geändert (Foundry v4.2.0, Entscheidung des Inhabers 2026-12-20): AKT-05, BEL-05. Das Web tut jetzt dasselbe wie

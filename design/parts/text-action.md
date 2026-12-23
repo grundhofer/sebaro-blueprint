@@ -2,13 +2,13 @@
 
 `sb-text-action` · `SbTextAction`
 
-An action written as a word in the link style, without a frame. Use it for every action below the one outlined
-action of an area. Going to another place is a link, not a text action.
+An action written as a word in the link style. Use it for every action below the one quiet key of an area. Going to
+another place is a link, not a text action.
 
 ## States
 
-- Rest: the label in `text` with the `link` underline. Hover: the label turns `link`. Pressed: `pressed-fill`.
-  Focus ring.
+- Rest: the label in `text` with the `link` underline. Hover: the label turns `link`. Pressed: `pressed-fill`. Focus
+  ring.
 - Disabled: `text-muted`, no underline.
 
 ## Behaviour
@@ -19,6 +19,6 @@ action of an area. Going to another place is a link, not a text action.
 
 ## Rules
 
-- It is level 3 of the action levels; an area may hold several. [K13]
-- It looks like a link and is a button, because it acts in place. [K19]
-- The toast's „Rückgängig“ is the same word.
+- An area may hold several. [K10]
+- It looks like a link and is a button, because it acts in place. [LNK-01]
+- „Rückgängig“ in a message is the same word.

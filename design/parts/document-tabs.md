@@ -1,17 +1,17 @@
 # Document tabs
 
-`sb-doc-tabs` · `SbDocTabs` (web and desktop; in Compose under an editor's top bar)
+`sb-doc-tabs` · web and desktop
 
 Several open documents at the top of the content; they open and close. The views of one thing are tabs.
 
 ## States
 
-- Current: 3 px `accent` bottom edge, `link` colour, title weight; its cross always shows.
+- Current: filled in `place-fill`; its cross always shows.
 - Others: the cross shows on hover and focus, under touch on every tab.
 - Changed: a grey dot before the name and the hidden word „geändert“.
 - Pinned: always first, without a cross, not dragged; the hidden word „angeheftet“, no glyph.
 - None open: „Keine Notiz offen. Wähle eine im Ordner links.“ In an empty collection: „Noch keine <Ding>“ and how
-  it fills. [K22]
+  it fills. [K18]
 
 ## Behaviour
 
@@ -29,5 +29,5 @@ Several open documents at the top of the content; they open and close. The views
 ## Rules
 
 - An app that saves by itself asks nothing when a tab closes. Only an app that cannot save asks first, with the
-  unsaved dialog. [DSK-10]
-- The dot is grey, never a colour of its own; pinned shows no icon. [DSK-10]
+  unsaved dialog.
+- The dot is grey, never a colour of its own; pinned shows no icon.

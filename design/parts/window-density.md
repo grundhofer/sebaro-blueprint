@@ -17,6 +17,6 @@ lines, where a phone or a website uses 48 and more.
 
 ## Rules
 
-- It is a scope for windows, not a setting: there is no density switch for the person. [K9, RAU-06]
-- Compact rows only in desktop windows used with a pointer. [K30]
-- The primary action keeps its full height in a window. [RAU-06]
+- It is a scope for windows, not a setting: there is no density switch for the person. [K8, RAU-06]
+- Compact rows only in desktop windows used with a pointer. [K23]
+- The main action keeps its full height in a window. [RAU-06]

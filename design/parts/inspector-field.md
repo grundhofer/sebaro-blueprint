@@ -16,6 +16,6 @@ and its full height.
 
 ## Rules
 
-- Changes in the inspector apply at once, so the inspector has no primary action. [DSK-15]
-- Use it only in windows; a form on a page or a phone keeps the label above the field. [K21, DSK-15]
-- An error is still a sentence under the field. [K21]
+- Changes in the inspector apply at once, so the inspector has no main action. [K17]
+- Use it only in windows; a form on a page or a phone keeps the label above the field. [K17]
+- An error is still a sentence under the field. [K17]

@@ -69,7 +69,7 @@
 //                                 palette moves the current tab without a pointer ("sb-move", cancelable)
 //   [data-sb-drag] rows (F8a)     drag with the pointer (pointer events, not HTML drag and drop: Tauri's file drop
 //                                 would swallow it on Windows): the dragged row keeps an ink frame, a folder target
-//                                 gets the cobalt frame, between rows a cobalt line; [data-sb-drop="none"] refuses
+//                                 gets a blue frame, between rows a blue line; [data-sb-drop="none"] refuses
 //                                 (no frame, the forbidden cursor); Escape cancels. "sb-move" (cancelable) is fired
 //                                 on the row; by default the row moves in the tree; the free space under a tree's
 //                                 rows takes it into the top level. The same move runs from
@@ -1196,7 +1196,7 @@
     var startEdge = rtl ? lr.right - padStart : lr.left + padStart, endEdge = rtl ? lr.left : lr.right;
     // D108 (4): the pinned tab stays at the row's start (sticky), so another tab is revealed after its end, not under it
     var pin = list.querySelector(".sb-doc-tabs__item--pinned");
-    if (pin && pin !== item) { var pr = pin.getBoundingClientRect(); startEdge = rtl ? Math.min(startEdge, pr.left) : Math.max(startEdge, pr.right); }
+    if (pin && pin !== item) { var pr = pin.getBoundingClientRect(), gap = parseFloat(cs.columnGap) || 0; startEdge = rtl ? Math.min(startEdge, pr.left - gap) : Math.max(startEdge, pr.right + gap); }
     var delta = 0;
     if (!rtl) { if (r.left < startEdge) delta = r.left - startEdge; else if (r.right > endEdge) delta = Math.min(r.right - endEdge, r.left - startEdge); }
     else { if (r.right > startEdge) delta = r.right - startEdge; else if (r.left < endEdge) delta = Math.max(r.left - endEdge, r.right - startEdge); }

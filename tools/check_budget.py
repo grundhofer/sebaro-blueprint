@@ -13,8 +13,8 @@ Groups
         a home "core" names a rule number that design/KERN.md has, a home "view" a type key that design/views.md has
   CORE  every [ID] cited in design/KERN.md exists in rules/rules.json and has the home "core" with the number of
         the rule that cites it
-  KERNDE design/KERN.de.md, the German text for people, keeps step with design/KERN.md: the same ten sections with
-        the same rules in each, the rules 1 to 31 in order, and per rule the same rule ids in its brackets
+  KERNDE design/KERN.de.md, the German text for people, keeps step with design/KERN.md: the same nine sections with
+        the same rules in each, the rules 1 to 24 in order, and per rule the same rule ids in its brackets
   PAGES in design/parts/ and design/platforms/ a core rule is cited as [K<n>] with a number design/KERN.md has, every
         other rule by an id of the catalogue; every rule with the home "component" whose part needs something from
         the author on the web or on Android (finding "usage" or "missing" in rules/home.json) is cited in a page of
@@ -30,12 +30,12 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 # path or glob (relative to the repository root) -> words; the first pattern a file matches counts
 BUDGETS = {
     "AGENTS.md": 300,
-    "design/KERN.md": 1_350,
-    "design/KERN.de.md": 1_400,
-    "design/views.md": 750,
+    "design/KERN.md": 1_300,
+    "design/KERN.de.md": 1_300,
+    "design/views.md": 680,
     "design/platforms/*.md": 300,
     "design/parts/every-part.md": 450,
-    "design/parts/evidence.md": 450,
+    "design/parts/evidence.md": 400,
     "design/parts/shortcuts.md": 450,
     "design/parts/*.md": 350,
     "skills/sebaro/AGENTS-snippet.md": 200,
@@ -48,8 +48,8 @@ READING = 2_650
 READING_FILES = ("skills/sebaro/SKILL.md", "design/KERN.md", "design/views.md")
 READING_LARGEST = "design/platforms/*.md"
 HOMES = {"core", "view", "component", "words", "platform-web", "platform-android", "platform-desktop",
-         "platform-extension", "check", "extra-evidence", "extra-images", "playbook", "lowered", "parked"}
-CORE_SECTIONS, CORE_RULES = 10, 31
+         "platform-extension", "check", "extra-evidence", "extra-images", "playbook", "lowered"}
+CORE_SECTIONS, CORE_RULES = 9, 24
 
 
 def words(path):

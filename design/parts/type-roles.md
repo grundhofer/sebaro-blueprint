@@ -4,13 +4,14 @@
 `SbWrapText`
 
 A heading looks like its role, not like its level. The role classes give that look to any element, for example to an
-`h2` in a card that should read as a title.
+`h2` in a tile that should read as a title.
 
 ## States
 
+- Main number: the largest role, only for the one main number of a view.
 - Display: the page title. On a page narrower than 640 px it takes the smaller mobile size.
 - Headline: page and section titles below the page title.
-- Title: titles of cards, dialogs and groups.
+- Title: titles of tiles, dialogs and groups.
 - Body strong: the level below a title.
 - Label: small group heads („Tagesziel“, „Belege“).
 
@@ -26,5 +27,5 @@ A heading looks like its role, not like its level. The role classes give that lo
 
 - No ellipsis and no `maxLines` on a heading. Soft hyphens in long compounds and no-break spaces before units are
   yours to set. [SCH-06, TXT-15]
-- One look per element: never combine a role class with a part's own title class. [SCH-07]
-- Only the type roles of the tokens, in sebaro Sans. [K8]
+- One look per element: never combine a role class with a part's own title class. [SCH-06]
+- Only the type roles of the tokens, in sebaro Sans. [K7]
