@@ -461,7 +461,7 @@
    "id": "EBE-01",
    "area": "ebenen",
    "title": "Ebenen durch die Kachel",
-   "rule": "Layers separate by a lighter ground and the tile shape. `bg` is the ground of a view, `surface` a tile, a sheet or a dialog, `surface-raised` what floats and the one nearer tile, `surface-sunken` a sidebar, `control-fill` a quiet key, `choice-fill` a select key, `symbol-fill` an icon tile. No layer lines, no tints; the dark's fine light top edge comes with the part. A soft shadow lies only under what floats: the bar, a sheet, a message, a menu. Things of one kind and settings of one group share one tile.",
+   "rule": "Layers separate by a lighter ground and the tile shape. `bg` is the ground of a view, `surface` a tile, a sheet or a dialog, `surface-raised` what floats, the one nearer tile and the cards of a board, `surface-sunken` a sidebar, `control-fill` a quiet key, `choice-fill` a select key, `symbol-fill` an icon tile. No layer lines, no tints; the dark's fine light top edge comes with the part. A soft shadow lies only under what floats: the bar, a sheet, a message, a menu. Things of one kind and settings of one group share one tile.",
    "why": "One shape is learned once.",
    "platforms": [
     "alle"
@@ -938,7 +938,7 @@
    "id": "DAT-04",
    "area": "daten",
    "title": "Diagramme: neutral, das Jetzt in Blau",
-   "rule": "Bars and lines are grey, shares of a whole and events on a time axis blue (`bar-fill`); only the current period or the latest point takes `place-fill` and the stronger weight. Every word and number is real text of at least 14 px, never part of the picture. A caption says what, unit and period, and the values can be read as text. A target is a dashed line with its word. From two series on each has its name at its line's end, from three also a line style. Never a pie, an area fill or a colour that judges.",
+   "rule": "Bars and lines are grey, shares of a whole (on `track`) and events on a time axis blue (`bar-fill`); only the current period or the latest point takes `place-fill` and the stronger weight. Every word and number is real text of at least 14 px, never part of the picture. A caption says what, unit and period, and the values can be read as text. A target is a dashed line with its word. From two series on each has its name at its line's end, from three also a line style. Never a pie, an area fill or a colour that judges.",
    "why": "Blue says „now“, as everywhere.",
    "platforms": [
     "alle"

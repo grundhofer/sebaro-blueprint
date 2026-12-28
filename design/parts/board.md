@@ -14,7 +14,7 @@ are a list.
 
 ## Behaviour
 
-- Columns are `surface-sunken`, cards are tiles on them.
+- Columns are `surface-sunken`, cards are nearer tiles on them (`surface-raised`).
 - A card shows its title, optionally a description that wraps in full, and a grey meta line. „Mehr“ ends its first
   line.
 - Wide: the columns share the width and never get narrower than the column token. If they do not fit, the board scrolls

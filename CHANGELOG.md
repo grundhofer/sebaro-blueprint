@@ -18,9 +18,17 @@ Regeln, geänderte Werte und neue Seiten; **Korrektur** für Wortlaut, Beispiele
     breit statt immer 240.
   - EBE-01, EIN-01, TXT-08: Feld, Icon-Kachel, Code und Auswahltaste haben eigene Gründe; vorher alles `control-fill`.
     Auch ein Blatt wirft einen Schatten, eine Kachel je Ansicht darf näher stehen.
-- Geändert: FAR-01 (das heutige Datum ist gefüllt), RAU-05 und AKT-02 (60 statt 66), AKT-06 (Auswahltasten zählen nicht
-  als Tasten), DAT-01 (Zeichen vorn, starker Wert), BEW-02 (der Ort gleitet, Würfel kommen nacheinander zur Ruhe),
-  MOB-03 (Haptik auch beim Ortswechsel und je Würfel).
+- Geändert: FAR-01 (die heutige Datumskachel ist gefüllt), RAU-05 (60 statt 66; Zeilen mit Icon-Kachel 56 statt 64, erst
+  mit zweiter Zeile 64), AKT-02 (60 statt 66, in Fenstern unter 480 Höhe 56; über der Leiste, wo daneben kein Platz
+  ist), AKT-06 (Auswahltasten zählen nicht als Tasten), DAT-01 (Zeichen vorn, starker Wert), BEW-02 (der Ort gleitet,
+  Würfel kommen nacheinander zur Ruhe), MOB-03 (Haptik auch beim Ortswechsel und je Würfel).
+- Geänderte Farben auf den Bauteil-Seiten:
+  - `bar-fill` statt `place-fill`: die Füllung von Fortschritt, Schieberegler und Tonzeile. Der Griff bleibt `place-fill`.
+  - `choice-fill` statt `control-fill`: der Grund der Löschtaste.
+  - `symbol-fill` statt `control-fill`: Segment, Hinweis, die Icons der Rückmeldung, die gewählte Zeile und der Avatar
+    ohne Personenfarbe. Mit Personenfarbe steht der Avatar auf `surface`.
+  - `surface-raised` statt `surface`: alle Karten einer Tafel.
+- Balken ohne Grund dahinter, die nur vergleichen (Zahlen je Kategorie, Verteilung von Bewertungen), bleiben grau.
 - Entfallen: die Bauteil-Seite „Value tile“. Würfel zeichnet nur noch ein Produkt, und das tut es selbst.
 
 ## 6.0.2 · 2026-12-23

@@ -17,9 +17,9 @@ nennt, was eine Regel trägt: ein Bauteil oder Lint der Kopie (L: `checks/lint-w
 ## Farbe und Licht
 
 3. [Lint L1/L2/L4/A3/A5] Blau ist die eine Familienfarbe. Nur die Hauptaktion ist mit `primary-action` gefüllt. Der
-   aktuelle Ort, eine gewählte Möglichkeit und das heutige Datum sind mit `place-fill` gefüllt. Links, Fokus und kleine
-   Zeichen nehmen `accent`. Statusfarben: nur als Glyphe mit Wort. Alles andere ist neutral, und keine weitere farbige
-   Fläche steht hinter Text. [FAR-01, FAR-02, NAV-01]
+   aktuelle Ort, eine gewählte Möglichkeit und die heutige Datumskachel sind mit `place-fill` gefüllt. Links, Fokus und
+   kleine Zeichen nehmen `accent`. Statusfarben: nur als Glyphe mit Wort. Alles andere ist neutral, und keine weitere
+   farbige Fläche steht hinter Text. [FAR-01, FAR-02, NAV-01]
 4. [du] Die App-Farbe steht in einem Teil des App-Icons und im gefüllten Teil der Spur, sonst nirgends. Die Spur ist die
    dünne Linie unter der einen Hauptzahl einer Ansicht: höchstens eine je Ansicht, nur bei „x von y“ mit festem y. Sie
    zeigt dieselbe Größe wie die Zahl und urteilt nie. Jeder andere Anteil darf einen ruhigen blauen Balken haben.

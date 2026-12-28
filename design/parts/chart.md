@@ -21,8 +21,8 @@ Figures over time or across parts. Pick the form by the question. A colour scale
   latest point. Never the app colour, a status colour, a gradient, an area fill, 3-D or a number on a fill. [DAT-04]
 - Several series: name each at the end of its line. From three series add the legend, with line styles, never colour
   alone. [DAT-04]
-- Shares of a whole: labelled rows on `track`, in a fixed order, never a pie. A deviation: bars with
-  the sign in the words of the value.
+- Shares of a whole: labelled rows on `track`, in a fixed order, never a pie. Rows that only compare (counts per
+  category, ratings) have no `track` and stay grey. A deviation: bars with the sign in the words of the value.
   A goal of up to 12 units: the ring with „5 von 8“ in its middle.
 - Counts against an expected value: share rows with a line at that value, named once in a legend.
 - A sparkline never stands without its number. The goal ring is no button and not the loading ring.
