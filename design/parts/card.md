@@ -7,7 +7,8 @@ together: a list, settings of one group, figures.
 
 ## States
 
-- Tile: `surface`, radius 28, no line and no shadow. Inside it `control-fill` for icon tiles, fields and quiet keys.
+- Tile: `surface`, radius 28, no line and no shadow. Inside it `symbol-fill` for icon tiles, `control-fill` for quiet
+  keys.
 - A tile that is one link: the link sits in the title and covers the tile; hover is `hover-fill`, the focus ring stands
   on the tile.
 - Item tile, for the cards of a board or a collection: smaller, on `surface-sunken` or `bg`. The current one
@@ -16,7 +17,7 @@ together: a list, settings of one group, figures.
 ## Rules
 
 - Rows of a list are never tiles of their own. Item tiles only on a board or in a collection. [K9]
-- Never tinted, never with a line or a shadow; only what floats has a shadow. [K9]
+- Never tinted, never with a line or a shadow. At most one per view stands nearer, on `surface-raised`. [K9]
 - Inner radius = outer radius minus the padding. No tile inside a tile of the same colour. [K9]
 - A tile is an area of its own: at most one quiet key inside. [K10]
 - Item tiles show only the grey „Mehr“ button all the time.

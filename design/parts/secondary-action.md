@@ -13,7 +13,7 @@ text action.
 
 ## Behaviour
 
-- 48 or 56 high, 66 beside the main action.
+- 48 or 56 high, 60 beside the main action.
 - Work on the device that takes longer than about 1 s shows no spinner; its sentence stands where the result will
   appear („Wird exportiert …“). [K18]
 

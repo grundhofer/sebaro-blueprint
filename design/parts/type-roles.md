@@ -9,7 +9,8 @@ A heading looks like its role, not like its level. The role classes give that lo
 ## States
 
 - Main number: the largest role, only for the one main number of a view.
-- Display: the page title. On a page narrower than 640 px it takes the smaller mobile size.
+- Display: the page title, or the one thing people came for („heute“). On a page narrower than 640 px it takes the
+  smaller mobile size.
 - Headline: page and section titles below the page title.
 - Title: titles of tiles, dialogs and groups.
 - Body strong: the level below a title.

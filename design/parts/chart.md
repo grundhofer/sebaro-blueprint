@@ -17,8 +17,8 @@ Figures over time or across parts. Pick the form by the question. A colour scale
 
 ## Rules
 
-- Charts are grey. `place-fill` marks only the current period or the latest point. Never the app colour, a status
-  colour, a gradient, an area fill, 3-D or a number on a fill. [DAT-04]
+- Charts are grey, shares and events on a time axis blue (`bar-fill`). `place-fill` marks only the current period or the
+  latest point. Never the app colour, a status colour, a gradient, an area fill, 3-D or a number on a fill. [DAT-04]
 - Several series: name each at the end of its line. From three series add the legend, with line styles, never colour
   alone. [DAT-04]
 - Shares of a whole: labelled rows on `track`, in a fixed order, never a pie. A deviation: bars with
@@ -26,4 +26,3 @@ Figures over time or across parts. Pick the form by the question. A colour scale
   A goal of up to 12 units: the ring with „5 von 8“ in its middle.
 - Counts against an expected value: share rows with a line at that value, named once in a legend.
 - A sparkline never stands without its number. The goal ring is no button and not the loading ring.
-- The share under a view's one main number is the [Spur](spur.md), not a chart. [K4]

@@ -7,8 +7,8 @@ instead.
 
 ## States
 
-- Phone: the title centred. On a sub-screen a back or close button at the start.
-- Web app and rail layout: the title at the start, the app's icon beside it where no rail shows it.
+- The title at the start. In a main place the app's icon stands before it, unless a rail shows it; on a sub-screen a
+  back or close button.
 - Search view: the search field stands in place of the title and takes its width; the view then gets its name for screen
   readers.
 

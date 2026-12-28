@@ -6,7 +6,7 @@ The action that deletes something saved, or ends something for good.
 
 ## States
 
-- Rest: a quiet key (`control-fill`) with the trash icon and „<Ding> löschen“ in `danger`. Icon and word say it
+- Rest: a quiet key (`choice-fill`) with the trash icon and „<Ding> löschen“ in `danger`. Icon and word say it
   without the colour.
 - Hover, pressed, focus as every part. Disabled: `text-muted`.
 

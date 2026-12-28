@@ -6,7 +6,7 @@ Shows that remote work runs and, where known, how far it is.
 
 ## Behaviour
 
-- Bar: `place-fill` on `track`, under a head that says what happens and the value („60 %“).
+- Bar: `bar-fill` on `track`, under a head that says what happens and the value („60 %“).
 - Ring: the value stands as text in its middle and never touches it.
 - Without a value: the turning loader icon and „Wird geladen …“. After 10 s a longer sentence that says what happens
   replaces the words in the same line.

@@ -15,8 +15,8 @@ What holds for a phone app beyond the core rules and the view types.
 
 ## Touch
 
-- Haptics only under touch and only twice: a short light pulse when the main action succeeded, a stronger double pulse
-  when a deletion was confirmed in a dialog. An instant result plays none. [MOB-03]
+- Haptics only under touch: a light tick for a new place or a die, a short pulse when the main action succeeded, a
+  double one after a deletion in a dialog. [MOB-03]
 - A shake may trigger the main action only in addition to its key: switchable off. [MOB-10]
 
 ## Outside the app

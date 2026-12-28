@@ -16,4 +16,3 @@ list shows several apps on a website.
 
 - The icon stands beside the app's visible name or, in a top bar, the view's title. [K20]
 - Never recolour, rotate, stretch or outline it, put words on it or build another ground like it. [K20]
-- The app colour lives in the icon; it is not used for the list around it. [K4]

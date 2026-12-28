@@ -6,7 +6,7 @@ Typed text, on one line or several, with a visible label above.
 
 ## States
 
-- Empty (the placeholder in `text-muted`) and filled: `control-fill` with a `border-strong` edge.
+- Empty (the placeholder in `text-muted`) and filled: `surface` with a `border-strong` edge.
 - Focus: the focus ring around the whole control.
 - Error: a `danger` edge, the error glyph and a sentence under the field. [K17]
 - Disabled: value and label `text-muted`, edge `border`.

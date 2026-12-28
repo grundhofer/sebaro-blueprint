@@ -6,8 +6,8 @@ A value, or a span between two values, on a continuous scale or in steps.
 
 ## States
 
-- Rest: the rail in `track`, the chosen part and the round thumb in `place-fill`. `RangeSlider` keeps the platform's
-  bars.
+- Rest: the rail in `track`, the chosen part in `bar-fill`, the round thumb in `place-fill`. `RangeSlider` keeps the
+  platform's bars.
 - The focus ring stands on the thumb.
 - Disabled: rail, fill and thumb in `border`, the label in `text-muted`.
 
@@ -24,5 +24,5 @@ A value, or a span between two values, on a continuous scale or in steps.
 
 ## Rules
 
-- The chosen part is `place-fill`, never `primary-action` or the app colour. [K3]
+- The chosen part is `bar-fill`, never `primary-action` or the app colour. [K3]
 - The value always stands as text beside the control.

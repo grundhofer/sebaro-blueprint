@@ -17,12 +17,13 @@ nennt, was eine Regel trägt: ein Bauteil oder Lint der Kopie (L: `checks/lint-w
 ## Farbe und Licht
 
 3. [Lint L1/L2/L4/A3/A5] Blau ist die eine Familienfarbe. Nur die Hauptaktion ist mit `primary-action` gefüllt. Der
-   aktuelle Ort und eine gewählte Möglichkeit sind mit `place-fill` gefüllt. Links, Fokus und kleine Zeichen nehmen
-   `accent`. Statusfarben: nur als Glyphe mit Wort. Alles andere ist neutral, und keine weitere farbige Fläche steht
-   hinter Text. [FAR-01, FAR-02, NAV-01]
-4. [du] Die App-Farbe steht in einem Teil des App-Icons und im gefüllten Teil der Spur, sonst nirgends. Die Spur ist
-   die dünne Linie unter der einen Hauptzahl einer Ansicht: höchstens eine je Ansicht, nur wo das Produkt „x von y“
-   sagt und y feststeht. Sie zeigt dieselbe Größe wie die Zahl, wechselt nie die Farbe und urteilt nie. [ZEI-01]
+   aktuelle Ort, eine gewählte Möglichkeit und das heutige Datum sind mit `place-fill` gefüllt. Links, Fokus und kleine
+   Zeichen nehmen `accent`. Statusfarben: nur als Glyphe mit Wort. Alles andere ist neutral, und keine weitere farbige
+   Fläche steht hinter Text. [FAR-01, FAR-02, NAV-01]
+4. [du] Die App-Farbe steht in einem Teil des App-Icons und im gefüllten Teil der Spur, sonst nirgends. Die Spur ist die
+   dünne Linie unter der einen Hauptzahl einer Ansicht: höchstens eine je Ansicht, nur bei „x von y“ mit festem y. Sie
+   zeigt dieselbe Größe wie die Zahl und urteilt nie. Jeder andere Anteil darf einen ruhigen blauen Balken haben.
+   [ZEI-01]
 5. [du] Hell und Dunkel sind gleichwertig: Jede Ansicht funktioniert in beiden, und jedes Produkt bietet die Wahl
    „Hell oder Dunkel“ an. [FAR-09, AKT-09]
 6. [Bauteil SbPrimaryAction] Blau heißt: geht. Licht heißt: jetzt. Das eine Licht liegt hinter der Hauptaktion: ruhig,
@@ -35,13 +36,12 @@ nennt, was eine Regel trägt: ein Bauteil oder Lint der Kopie (L: `checks/lint-w
 7. [du] Zwei Schriftfamilien: sebaro Sans für alles, sebaro Mono für Code, Kennungen und Versionen. Nur die
    Schriftrollen der Tokens (12, 14, 16, 18, 24, 38, 60); 60 gehört der einen Hauptzahl. Zahlen mit Tabellenziffern,
    nie in Mono. [SCH-01, SCH-03, SCH-04]
-8. [du] Abstände nur aus der Skala (4, 8, 12, 16, 24, 32), Höhen 48, 56 oder 66, eine Dichte. Alles richtet sich am
-   Anfang aus. Mittig stehen nur die eine Hauptzahl mit ihrer Spur und der Titel in der Kopfleiste am Handy. [RAU-01,
-   RAU-04, RAU-05]
+8. [du] Abstände nur aus der Skala (4, 8, 12, 16, 24, 32), Höhen 48, 56 oder 60, eine Dichte. Alles richtet sich am
+   Anfang aus. Mittig darf nur die eine Hauptzahl mit ihrer Spur stehen. [RAU-01, RAU-04, RAU-05]
 9. [Bauteil SbListRow] Eine Form trennt Ebenen: die Kachel, ein hellerer Grund mit runden Ecken, nie eine Linie oder
-   eine Tönung. Eine Liste steht in einer Kachel; ihre Zeilen sind nie eigene Kacheln und haben keine Linien zwischen
-   sich. Ein weicher Schatten liegt nur unter dem, was schwebt: Leiste, Meldung, Menü. Radien 4, 12, 17, 22, 28;
-   innerer Radius = äußerer Radius minus Innenabstand. [EBE-01, DAT-01, FOR-01]
+   eine Tönung. Eine Liste steht in einer Kachel, ohne Linien zwischen den Zeilen; nur, was jetzt zählt, darf davor in
+   einer näheren Kachel stehen. Nur Schwebendes hat einen weichen Schatten: Leiste, Blatt, Meldung, Menü. Radien 4, 12,
+   17, 22, 28; innerer Radius = äußerer Radius minus Innenabstand. [EBE-01, DAT-01, FOR-01]
 
 ## Aktionen
 

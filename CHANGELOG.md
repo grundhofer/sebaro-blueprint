@@ -10,6 +10,19 @@ Regeln, geänderte Werte und neue Seiten; **Korrektur** für Wortlaut, Beispiele
 
 ## Unveröffentlicht
 
+- Neue Gestalt „Die Mischung“: Marineblau als dunkler Grund, Zeichen vor jedem Eintrag, ruhige blaue Balken für Anteile,
+  Leiste und Hauptaktion 60 hoch, Titel am Anfang.
+- Umgekehrt:
+  - RAU-04, NAV-05: der Titel am Handy steht am Anfang; vorher mittig.
+  - ZEI-01, DAT-04: jeder andere Anteil darf einen blauen Balken haben; vorher blieb er grau. Die Spur ist höchstens 280
+    breit statt immer 240.
+  - EBE-01, EIN-01, TXT-08: Feld, Icon-Kachel, Code und Auswahltaste haben eigene Gründe; vorher alles `control-fill`.
+    Auch ein Blatt wirft einen Schatten, eine Kachel je Ansicht darf näher stehen.
+- Geändert: FAR-01 (das heutige Datum ist gefüllt), RAU-05 und AKT-02 (60 statt 66), AKT-06 (Auswahltasten zählen nicht
+  als Tasten), DAT-01 (Zeichen vorn, starker Wert), BEW-02 (der Ort gleitet, Würfel kommen nacheinander zur Ruhe),
+  MOB-03 (Haptik auch beim Ortswechsel und je Würfel).
+- Entfallen: die Bauteil-Seite „Value tile“. Würfel zeichnet nur noch ein Produkt, und das tut es selbst.
+
 ## 6.0.2 · 2026-12-23
 
 - Kopie auf sebaro v5.0.2: Das Licht am Hauptknopf ist im Dunkeln leiser, die Kante des Knopfs bleibt scharf.

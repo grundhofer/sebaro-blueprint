@@ -14,7 +14,7 @@ One recording or sound file that plays in place, as a row among rows.
 ## Behaviour
 
 - The slider seeks with the pointer, the arrow keys (5 seconds), PageUp and PageDown (10 %), Home and End. It
-  reads „0:12 von 0:42“. Fill and thumb are `place-fill`, as on every slider.
+  reads „0:12 von 0:42“. The fill is `bar-fill`, the thumb `place-fill`, as on every slider.
 - The length shows before anything loads. Times read m:ss, from one hour h:mm:ss.
 - Several rows share one tile.
 - The row keeps no state: the app's player plays.

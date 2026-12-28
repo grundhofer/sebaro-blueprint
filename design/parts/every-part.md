@@ -11,9 +11,9 @@ What holds for all parts. A part's own page adds what differs.
 
 ## States
 
-- Default: `text` on `surface` or `bg`. A key, an icon tile and a field stand on `control-fill`. A control that its
-  words do not show (field, checkbox, radio, switch) has an edge in `border-strong`; `border` only divides inside a
-  tile. [FAR-07]
+- Default: `text` on `surface` or `bg`. A key stands on `control-fill`, an icon tile on `symbol-fill`, a field on
+  `surface`. A control that its words do not show (field, checkbox, radio, switch) has an edge in `border-strong`;
+  `border` only divides inside a tile. [FAR-07]
 - Secondary text is `text-muted`; `text-subtle` only from 24 px (18.66 px bold) or for text nobody needs to read.
   [FAR-06]
 - Hover: `hover-fill`, or the underline on links and text actions. Pressed: `pressed-fill`. Never a tint, shadow,
@@ -27,12 +27,11 @@ What holds for all parts. A part's own page adds what differs.
 
 ## Sizes and targets
 
-- Controls are 48, 56 or 66 high or have a 48 hit area. On pointer pages inline and breadcrumb links may be 24. [K23]
+- Controls are 48, 56 or 60 high or have a 48 hit area. On pointer pages inline and breadcrumb links may be 24. [K23]
 - In desktop windows rows are 32, 48 or 64 and tools 32; under touch all are 48. [K23]
 - Radii: 4 for tags, the checkbox and bars; 12 for icon tiles and parts inside a tile; 17 for controls; 22 for the bar
   and the main action; 28 for tiles, sheets and dialogs. Inner = outer minus the padding. The pill only for the switch.
   [K9]
-- A soft shadow only under the bar, a message and a menu. [K9]
 
 ## Motion
 

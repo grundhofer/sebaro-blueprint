@@ -8,16 +8,15 @@ place in a product, besides the app icon, that carries the app colour.
 ## States
 
 - Part: the filled part starts at the start edge and is as long as the number's share of the whole.
-- Full: the whole line is filled.
 - Over the whole: the line is empty and the words say it („12,40 € über dem Budget“).
 - No whole, or no value yet: no Spur, only the number or the sentence.
 
 ## Behaviour
 
-- 4 px high, 240 wide, centred under the number; in a narrower place as wide as the place. The filled part has the
-  app colour, the rest is `track`.
-- The number stands above in the largest type role with its unit; the sentence with the whole stands below the line:
-  „von 1.200 € übrig“, „von 8 Gläsern“.
+- 4 px high, at most 280 wide, centred with the number; in a wide view both may stand at the start. The filled part has
+  the app colour, the rest is `track`.
+- The number stands above with its unit and the word that explains it, small and muted („471,33 € übrig“); the whole
+  stands below the line: „von 550,00 €“. Without room the word goes there too.
 - The line changes only together with the number. Under reduced motion it jumps.
 - It is decoration for a screen reader: number and sentence say the same.
 - At large text the number shrinks to stay on one line; the line keeps its size.

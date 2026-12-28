@@ -15,12 +15,12 @@ A: `checks/lint-android.sh`); [du]: only you. The rule holds either way.
 ## Colour and light
 
 3. [Lint L1/L2/L4/A3/A5] Blue is the one family colour. The main action is the only shape filled in `primary-action`.
-   The current place and a chosen option are filled in `place-fill`. Links, focus and small glyphs use `accent`.
-   Status colours: only as glyph plus word. Everything else is neutral, with no other coloured ground behind text.
-   [FAR-01, FAR-02, NAV-01]
-4. [du] The app colour stands in one part of the app icon and in the filled part of the Spur, nowhere else. The Spur
-   is the thin line under a view's one main number: at most one per view, only where the product says „x of y“ and y
-   is fixed. It shows the same quantity as the number, never changes colour and never judges. [ZEI-01]
+   The current place, a chosen option and today's date tile are filled in `place-fill`. Links, focus and small glyphs
+   use `accent`. Status colours: only as glyph plus word. Everything else is neutral, with no other coloured ground
+   behind text. [FAR-01, FAR-02, NAV-01]
+4. [du] The app colour stands in one part of the app icon and in the filled part of the Spur, nowhere else. The Spur is
+   the thin line under a view's one main number: at most one per view, only for „x of y“ with a fixed y. It shows the
+   number's quantity and never judges. Any other share may have a calm blue bar. [ZEI-01]
 5. [du] Light and dark are equal: every view works in both, and every product offers the choice „Hell oder Dunkel“.
    [FAR-09, AKT-09]
 6. [Bauteil SbPrimaryAction] Blue means it works, light means now. The one light lies behind the main action: calm,
@@ -33,13 +33,12 @@ A: `checks/lint-android.sh`); [du]: only you. The rule holds either way.
 7. [du] Two font families: sebaro Sans for everything, sebaro Mono for code, IDs and versions. Only the type roles of
    the tokens (12, 14, 16, 18, 24, 38, 60); 60 is for the one main number. Numbers use tabular figures, never mono.
    [SCH-01, SCH-03, SCH-04]
-8. [du] Spacing only from the scale (4, 8, 12, 16, 24, 32), heights 48, 56 or 66, one density. Everything is
-   start-aligned, except the one main number with its Spur and the title in a phone's top bar, which are centred.
-   [RAU-01, RAU-04, RAU-05]
+8. [du] Spacing only from the scale (4, 8, 12, 16, 24, 32), heights 48, 56 or 60, one density. Everything is
+   start-aligned; only the one main number with its Spur may be centred. [RAU-01, RAU-04, RAU-05]
 9. [Bauteil SbListRow] One shape separates layers: the tile, a lighter ground with round corners, never a line or a
-   tint. A list stands in one tile; its rows are never tiles of their own and have no lines between them. A soft
-   shadow lies only under what floats: bar, message, menu. Radii 4, 12, 17, 22, 28; inner radius = outer radius minus
-   the padding. [EBE-01, DAT-01, FOR-01]
+   tint. A list stands in one tile, without lines between its rows; only what counts now may stand before it in a nearer
+   tile. Only what floats has a soft shadow: bar, sheet, message, menu. Radii 4, 12, 17, 22, 28; inner radius = outer
+   radius minus the padding. [EBE-01, DAT-01, FOR-01]
 
 ## Actions
 

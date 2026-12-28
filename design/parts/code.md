@@ -10,7 +10,7 @@ Code and machine values: a block with a copy key, inline code, and keys.
 
 ## Behaviour
 
-- The block stands on `control-fill`, with a bar that names the language and holds „Kopieren“. The code can take
+- The block stands on `symbol-fill`, with a bar that names the language and holds „Kopieren“. The code can take
   the focus, so it scrolls by keyboard.
 - A bare block without a bar keeps ground, padding and scroll, but has no language and no copy key.
 - „Kopiert“ is also announced politely, without a message and without moving the focus. [K11]
