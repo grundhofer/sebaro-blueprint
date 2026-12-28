@@ -1,14 +1,14 @@
 # Select
 
-`sb-select` · `SbSelectField`
+`sb-select` · `SbSelectField`; select keys: `SbPickTile`, `SbPickGrid` (Android only)
 
 One choice from a list that is too long for segments or radio rows, shown as a field with a chevron at its end.
 
 ## States
 
 - The chosen option stands in the field. Label, focus ring, error and disabled as the text field.
-- Several short choices of one task are select keys instead, two per row: 56 high, `choice-fill`, the small muted name
-  and the chevron inside, above the value. [K17]
+- Several short choices of one task are select keys instead, two per row, or all under each other where a word would
+  break: 56 high, `choice-fill`, the small muted name and the chevron inside, above the value. [K17]
 
 ## Behaviour
 

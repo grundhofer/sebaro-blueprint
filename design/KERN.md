@@ -37,7 +37,7 @@ A: `checks/lint-android.sh`); [du]: only you. The rule holds either way.
    start-aligned; only the one main number with its Spur may be centred. [RAU-01, RAU-04, RAU-05]
 9. [Bauteil SbListRow] One shape separates layers: the tile, a lighter ground with round corners, never a line or a
    tint. A list stands in one tile, without lines between its rows; only what counts now may stand before it in a nearer
-   tile. Only what floats has a soft shadow: bar, sheet, message, menu. Radii 4, 12, 17, 22, 28; inner radius = outer
+   tile. Only what floats has a soft shadow: bar, sheet, dialog, message, menu. Radii 4, 12, 17, 22, 28; inner radius = outer
    radius minus the padding. [EBE-01, DAT-01, FOR-01]
 
 ## Actions

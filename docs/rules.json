@@ -260,12 +260,12 @@
    "title": "Trennlinie und Bedienrand",
    "rule": "`border` divides inside a tile: table rows, the parts of a long tile. `border-strong` (at least 3:1) is the edge of a control that its words alone do not show, such as an empty field, a checkbox, a radio or a switch, and the axis of a chart. `border` is never a control's only edge.",
    "why": "`border` is far under 3:1 on every ground, and so is a neutral fill on a tile. WCAG 1.4.11 asks for 3:1 where the edge is needed to find a control.",
-   "except": "A key whose word or icon shows it needs no edge.",
+   "except": "A key whose word or icon shows it needs no edge. A disabled control may have only a `border` edge.",
    "platforms": [
     "alle"
    ],
    "status": "vorläufig",
-   "changed": "2026-12-22"
+   "changed": "2026-12-28"
   },
   {
    "id": "FAR-08",
@@ -273,12 +273,12 @@
    "title": "Zeiger und Druck ändern nur die Füllung",
    "rule": "Hover takes `hover-fill`, pressed `pressed-fill`, in 120 ms. Never a tint of another role, a shadow, a ripple or a movement as a state.",
    "why": "The same short answer on every platform. A darker hover looks like a hole in dark mode, so the tokens go lighter there.",
-   "except": "Main action and place fill change to the hover and pressed tone of their own role.",
+   "except": "Main action and place fill change to the hover and pressed tone of their own role. A filled key mixes 10 % of `link`, pressed 18 %, into its own ground; a deletion 5 and 10 % of `danger`.",
    "platforms": [
     "alle"
    ],
    "status": "entschieden",
-   "changed": "2026-12-22"
+   "changed": "2026-12-28"
   },
   {
    "id": "FAR-09",
@@ -461,7 +461,7 @@
    "id": "EBE-01",
    "area": "ebenen",
    "title": "Ebenen durch die Kachel",
-   "rule": "Layers separate by a lighter ground and the tile shape. `bg` is the ground of a view, `surface` a tile, a sheet or a dialog, `surface-raised` what floats, the one nearer tile and the cards of a board, `surface-sunken` a sidebar, `control-fill` a quiet key, `choice-fill` a select key, `symbol-fill` an icon tile. No layer lines, no tints; the dark's fine light top edge comes with the part. A soft shadow lies only under what floats: the bar, a sheet, a message, a menu. Things of one kind and settings of one group share one tile.",
+   "rule": "Layers separate by a lighter ground and the tile shape. `bg` is the ground of a view, `surface` a tile, a sheet or a dialog, `surface-raised` what floats, the one nearer tile and the cards of a board, `surface-sunken` a sidebar, `control-fill` a quiet key, `choice-fill` a select key, `symbol-fill` an icon tile. No layer lines, no tints; the dark's fine light top edge comes with the part. A soft shadow lies only under what floats: the bar, a sheet, a dialog, a message, a menu. Things of one kind and settings of one group share one tile.",
    "why": "One shape is learned once.",
    "platforms": [
     "alle"
@@ -552,7 +552,7 @@
    "title": "Neues kommt von unten",
    "rule": "What opens or is inserted enters from 8 px below in at most 200 ms, with transform and opacity only. Closing fades in 120 ms without moving. The place fill glides to its new place in 160 ms. Only the three durations (120, 160, 200 ms) and the three curves of the tokens.",
    "why": "One direction for everything new, short enough to feel like an answer.",
-   "except": "The phone's „Menü“ comes from the left edge it is joined to. Dice may show interim values and come to rest one after another within 320 ms.",
+   "except": "The phone's „Menü“ comes from the left edge it is joined to. Android's sheet goes back down in 200 ms. Dice may show interim values and come to rest one after another within 320 ms.",
    "platforms": [
     "alle"
    ],
@@ -704,11 +704,12 @@
    "title": "Der aktuelle Ort ist gefüllt",
    "rule": "The current place and a chosen option are filled in `place-fill` with their words in `on-place-fill`, in every navigation: bar, rail, sidebar, tabs, phases, trees, lists. A place with an icon also shows the filled icon. Never `primary-action`, never a line or bold type alone.",
    "why": "One sign for „you are here“ on every platform. On the bar, a tile and the sidebar the fill differs from its ground by at least 3:1, so it holds without colour, and its tone keeps it apart from the main action.",
+   "except": "In a list, the row beside its detail (NAV-04) stands on `symbol-fill`, its title in `link`.",
    "platforms": [
     "alle"
    ],
    "status": "entschieden",
-   "changed": "2026-12-22"
+   "changed": "2026-12-28"
   },
   {
    "id": "NAV-02",

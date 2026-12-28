@@ -8,7 +8,7 @@ text action.
 ## States
 
 - Rest: `control-fill`, words in `text`, no outline. Beside the main action `surface-raised` and the same height.
-- Hover, pressed and focus as every part. Disabled: `text-muted`.
+- Hover, pressed, focus and disabled as every part.
 - Busy: the turning loader icon replaces the leading icon, the words stay. Only for remote work over 1 s. [K18]
 
 ## Behaviour

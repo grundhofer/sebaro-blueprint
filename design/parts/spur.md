@@ -16,7 +16,7 @@ place in a product, besides the app icon, that carries the app colour.
 - 4 px high, at most 280 wide, centred with the number; in a wide view both may stand at the start. The filled part has
   the app colour, the rest is `track`.
 - The number stands above with its unit and the word that explains it, small and muted („471,33 € übrig“); the whole
-  stands below the line: „von 550,00 €“. Without room the word goes there too.
+  stands below the line: „von 550,00 €“. Without room the word stands under the number, above the line.
 - The line changes only together with the number. Under reduced motion it jumps.
 - It is decoration for a screen reader: number and sentence say the same.
 - At large text the number shrinks to stay on one line; the line keeps its size.

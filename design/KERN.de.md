@@ -40,7 +40,7 @@ nennt, was eine Regel trägt: ein Bauteil oder Lint der Kopie (L: `checks/lint-w
    Anfang aus. Mittig darf nur die eine Hauptzahl mit ihrer Spur stehen. [RAU-01, RAU-04, RAU-05]
 9. [Bauteil SbListRow] Eine Form trennt Ebenen: die Kachel, ein hellerer Grund mit runden Ecken, nie eine Linie oder
    eine Tönung. Eine Liste steht in einer Kachel, ohne Linien zwischen den Zeilen; nur, was jetzt zählt, darf davor in
-   einer näheren Kachel stehen. Nur Schwebendes hat einen weichen Schatten: Leiste, Blatt, Meldung, Menü. Radien 4, 12,
+   einer näheren Kachel stehen. Nur Schwebendes hat einen weichen Schatten: Leiste, Blatt, Dialog, Meldung, Menü. Radien 4, 12,
    17, 22, 28; innerer Radius = äußerer Radius minus Innenabstand. [EBE-01, DAT-01, FOR-01]
 
 ## Aktionen

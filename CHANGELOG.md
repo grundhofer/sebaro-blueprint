@@ -17,11 +17,19 @@ Regeln, geänderte Werte und neue Seiten; **Korrektur** für Wortlaut, Beispiele
   - ZEI-01, DAT-04: jeder andere Anteil darf einen blauen Balken haben; vorher blieb er grau. Die Spur ist höchstens 280
     breit statt immer 240.
   - EBE-01, EIN-01, TXT-08: Feld, Icon-Kachel, Code und Auswahltaste haben eigene Gründe; vorher alles `control-fill`.
-    Auch ein Blatt wirft einen Schatten, eine Kachel je Ansicht darf näher stehen.
+    Auch Blatt und Dialog werfen einen Schatten, eine Kachel je Ansicht darf näher stehen.
 - Geändert: FAR-01 (die heutige Datumskachel ist gefüllt), RAU-05 (60 statt 66; Zeilen mit Icon-Kachel 56 statt 64, erst
   mit zweiter Zeile 64), AKT-02 (60 statt 66, in Fenstern unter 480 Höhe 56; über der Leiste, wo daneben kein Platz
   ist), AKT-06 (Auswahltasten zählen nicht als Tasten), DAT-01 (Zeichen vorn, starker Wert), BEW-02 (der Ort gleitet,
-  Würfel kommen nacheinander zur Ruhe), MOB-03 (Haptik auch beim Ortswechsel und je Würfel).
+  Würfel kommen nacheinander zur Ruhe, das Blatt fährt auf Android in 200 ms zurück), MOB-03 (Haptik auch beim
+  Ortswechsel und je Würfel).
+- Neue Ausnahmen: FAR-07 (ein gesperrtes Bedienelement darf nur einen leisen Rand haben), FAR-08 (eine gefüllte Taste
+  mischt unter Zeiger und Druck etwas Linkblau in ihren Grund, die Löschtaste etwas Rot), NAV-01 (die Zeile neben ihrem
+  Detail steht auf `symbol-fill`).
+- Listenzeilen: Der Wert steht unter dem Titel, sobald beide nicht in eine Zeile passen. Einstellungen nennen ihre Wahl in
+  der zweiten Zeile und behalten den Pfeil. Ein Pfeil bekommt nie eine eigene Zeile, neben einem Wert steht keiner.
+- Gesperrte ruhige Tasten, Chips und Auswahltasten haben keine Füllung mehr, nur einen Rand.
+- Spur: Das Wort zur Zahl steht ohne Platz unter der Zahl, über der Linie.
 - Geänderte Farben auf den Bauteil-Seiten:
   - `bar-fill` statt `place-fill`: die Füllung von Fortschritt, Schieberegler und Tonzeile. Der Griff bleibt `place-fill`.
   - `choice-fill` statt `control-fill`: der Grund der Löschtaste.

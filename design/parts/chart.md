@@ -1,7 +1,7 @@
 # Chart
 
-`sb-chart` · `SbBarChart`, `SbLineChart`, `SbSeriesChart`, `SbShareRows`, `SbSparkline`, `SbGoalRing` (the last two:
-Android only)
+`sb-chart` · `SbBarChart`, `SbLineChart`, `SbSeriesChart`, `SbShareRows`, `SbShareBar`, `SbSparkline`,
+`SbGoalRing` (the last three: Android only)
 
 Figures over time or across parts. Pick the form by the question. A colour scale is a heatmap.
 
