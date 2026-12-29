@@ -19,6 +19,6 @@ How many actions of which weight an area may hold. Read it before you place a se
 - An area is a unit with its own task: a view's head, a tool row, a section, a tile, a row, a dialog's actions, a
   window part. A nested area owns its controls. A wrapper, a line break or a spacer is no area.
 - Do not split a task to gain more quiet keys.
-- Not counted: chips and segments (they choose a value), fields, the destructive action, a dialog's „Abbrechen“,
-  links, icon buttons and tags.
+- Not counted: chips, segments and select keys (they choose a value), fields, the destructive action, a dialog's
+  „Abbrechen“, links, icon buttons and tags.
 - A dialog has no main action and may show two or three quiet keys. [K10]

@@ -19,11 +19,12 @@ keyboard, motion, screen reader, a real device) as unchecked.
 | S07 | Words: „du“, short noun titles (a form's title may be a verb group: „Kauf bearbeiten“), numbers and dates in the page's language, no text of the other language left in a picture? (K21) |
 | S08 | Honest: no claim without proof, missing values said in words, invented data marked „Beispieldaten“? (K22) |
 | S09 | Light and dark: does every view work in both, nothing lost on either ground, a code a machine reads dark on light? (K5) |
-| S10 | Wide: does the view take the form of its kind at width (rail and two panes in an app from 840 dp), start-aligned, only the main number and a phone's title centred? (K8, K15) |
+| S10 | Wide: does the view take the form of its kind (rail and two panes from 840 dp), start-aligned, only the main number centred? (K8, K15) |
 | S11 | Narrow and large text: nothing scrolls sideways, nothing overlaps or is cut except by „…“, or at the edge of a board or table that scrolls in its own box? (K23) |
-| S12 | Colour: the current place and every choice in the dark place blue, no other coloured ground behind text; the app colour only in the app icon and in at most one Spur? (K3, K4) |
-| S13 | Bar: „Menü“ and at most three places with icon and word, the current one filled, the main action apart? (K14) |
-| S14 | Tiles and lists: every list in one tile without lines between its rows, no tile per row, a shadow only under what floats? (K9) |
+| S12 | Colour: the current place, every choice and today's date tile in the dark place blue, no other coloured ground behind text than the pale head and the one thing in the app colour; the app colour only in the app icon and on at most one thing (the Spur, or on Android what the view is about), never on a key, text or state and never beside a status colour? (K3, K4) |
+| S13 | Bar: „Menü“ and at most three places with icon and word, the current one filled, the main action apart? (K3, K14) |
+| S14 | Tiles and lists: every list in one tile without lines, a sign before every entry (settings and menus need none), before the list at most one answer or entry, in the head or in a nearer tile, a shadow only under what floats? (K9) |
 | S15 | Status: glyph plus word, never colour alone? (K16) |
 | S16 | Data: where something leaves the device, the line that says where it goes; none where nothing leaves? (K13) |
 | S17 | Fixed places: „Hell oder Dunkel“ where the kind puts it; „Über“ with app icon, name, version and „Ein Werkzeug von“, in a game too? (K5) |
+| S18 | Head (Android phone): does the view with the one answer people open the app for show it in the pale head, at most one such view per place of the bar, nothing made up and nothing said twice, „x of y“ with a framed band under the number instead of the Spur, its rest pale, its share said in words, blue where a warning or an error can stand beside it? No head on a list, settings, a form, an editor or the camera, and at 200 % text the calm form? (K4) |

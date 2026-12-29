@@ -10,6 +10,63 @@ Regeln, geänderte Werte und neue Seiten; **Korrektur** für Wortlaut, Beispiele
 
 ## Unveröffentlicht
 
+## 7.0.0 · 2026-12-29
+
+- Neue Gestalt „Die Mischung“: Marineblau als dunkler Grund, Zeichen vor jedem Eintrag, ruhige blaue Balken für Anteile
+  in Listen, Leiste und Hauptaktion 60 hoch, Titel am Anfang.
+- Umgekehrt:
+  - RAU-04, NAV-05: der Titel am Handy steht am Anfang; vorher mittig.
+  - ZEI-01, DAT-04: ein Anteil in einer Listenzeile darf einen blauen Balken haben; vorher blieb er grau. In Diagrammen
+    bleibt er grau. Die Spur ist höchstens 280 breit statt immer 240.
+  - EBE-01, EIN-01, TXT-08: Feld, Icon-Kachel, Code und Auswahltaste haben eigene Gründe; vorher alles `control-fill`.
+    Auch Blatt und Dialog werfen einen Schatten, eine Kachel je Ansicht darf näher stehen.
+- Geändert: FAR-01 (die heutige Datumskachel ist gefüllt; `bar-fill` ist die vierte blaue Rolle, für Fortschritt, Regler,
+  Tonzeile, Anteile und Ereignisse auf einer Zeitachse), RAU-05 (60 statt 66; Zeilen mit Icon-Kachel 56 statt 64, erst
+  mit zweiter Zeile 64), AKT-02 (60 statt 66, in Fenstern unter 480 Höhe 56; über der Leiste, wo daneben kein Platz
+  ist), AKT-06 (Auswahltasten zählen nicht als Tasten), DAT-01 (Zeichen vorn außer in
+  Einstellungen und Menüs, starker Wert), BEW-02 (der Ort gleitet, Würfel kommen nacheinander zur Ruhe, das Blatt fährt
+  auf Android in 200 ms zurück), MOB-03 (Haptik auch beim Ortswechsel und je Würfel).
+- Klarer gefasst, ohne Ausnahme neben der Regel:
+  - FAR-07: `border` ist der Rand eines gesperrten Bedienelements, nie der einzige eines bedienbaren.
+  - FAR-08: Was keine eigene Füllung hat, nimmt `hover-fill` und `pressed-fill`. Eine gefüllte Taste mischt etwas Linkblau
+    in ihren Grund, die Löschtaste etwas Rot.
+  - NAV-01: Eine Zeile neben ihrem Detail ist kein Ort und steht auf `symbol-fill`.
+  - BEW-02: Was an einer Kante hängt, kommt von dieser Kante („Menü“, Blatt auf Android). Nur Würfel dauern länger
+    als 200 ms, zusammen höchstens 320.
+- Neu: MOB-13, das Gesicht der Android-Apps. Eine Ansicht mit einer Antwort zeigt sie groß in einem blassen Kopf, mit der
+  neuen Seite `answer.md`, dem Muster unter „Obere Leiste“ und dem Sichtpunkt S18. Eine Ansicht ohne solche Antwort
+  bekommt keinen Kopf; Web und Desktop haben keinen.
+- Umgekehrt: ZEI-01, auf Android markiert die App-Farbe auch das, worum es in der Ansicht geht (der Würfel, das
+  Datumsblatt); vorher nur Icon und Spur. Weiter höchstens eine Sache je Ansicht, nie Taste, Text oder Zustand, nie neben
+  Warnung, Fehler oder Erfolg.
+- „x von y“ im Kopf (ZEI-01, MOB-13): Unter der Zahl steht statt der Spur ein Band, 14 dp hoch: dunkle Umrandung,
+  App-Farbe, dunkler Strich, heller Rest (im Dunkeln ruhiges Blau); leer und voll ohne Strich. Der Satz darunter sagt den
+  Anteil, neben Warnung oder Fehler ist die Füllung blau. Nur ein Wert, der sich von selbst bewegt, hält mit `widest`
+  Größe und Lage. Wo das Fenster keinen Kopf zeigt, ist es ein blauer Balken. Mit einem Datumsblatt stehen
+  die Worte am Anfang und das Blatt am Ende.
+- Ansichtstypen: Die Spalte „Answer“ ersetzt „Spur“ und sagt, welche Typen einen Kopf haben dürfen.
+- Dazu angepasst: FAR-02 (der blasse Kopf und die eine Sache in der App-Farbe dürfen hinter Text stehen), EBE-01
+  (`head-fill`), NAV-05 (die Kopfleiste steht über einer Antwort auf dem Kopf), DAT-01 und DAT-04, Kernregeln 3, 4, 9
+  und 19, Sichtpunkte S12, S13 und S14.
+- Kürzer, ohne neue Aussage: Kernregeln 5, 6, 10, 12, 14, 20, 21, 23 und 24; was fehlt, steht im Katalog und auf den
+  Bauteil-Seiten.
+- Listenzeilen: Der Wert steht unter dem Titel, sobald beide nicht in eine Zeile passen. Einstellungen nennen ihre Wahl in
+  der zweiten Zeile und behalten den Pfeil. Ein Pfeil bekommt nie eine eigene Zeile, neben einem Wert steht keiner.
+- Gesperrte ruhige Tasten, Chips und Auswahltasten haben keine Füllung mehr, nur einen Rand.
+- Auswahltasten: Bricht ein Wort, stehen nur die zwei dieser Reihe untereinander. Eigenschaften: Auf Android steht die
+  Beschriftung über dem Wert, sobald ein Datum daneben umbräche. Diagramme: Auf Android fallen zuerst die Werte 0 weg.
+- Spur: Das Wort zur Zahl steht ohne Platz unter der Zahl, über der Linie.
+- Geänderte Farben auf den Bauteil-Seiten:
+  - `bar-fill` statt `place-fill`: die Füllung von Fortschritt, Schieberegler und Tonzeile. Der Griff bleibt `place-fill`.
+  - `choice-fill` statt `control-fill`: der Grund der Löschtaste.
+  - `symbol-fill` statt `control-fill`: Segment, Hinweis, auf Android die Arten der Rückmeldung, die gewählte Zeile und
+    der Avatar ohne Personenfarbe. Mit Personenfarbe steht der Avatar auf `surface`.
+  - `surface-raised` statt `surface`: alle Karten einer Tafel.
+- Anteilszeilen in Diagrammen stehen auf `surface-sunken`. Balken, die nur vergleichen (Zahlen je Kategorie, Verteilung
+  von Bewertungen), haben keinen Grund dahinter.
+- Entfallen: die Bauteil-Seite „Value tile“. Würfel zeichnet nur noch ein Produkt, und das tut es selbst.
+- Kopie auf sebaro v6.0.0 gehoben.
+
 ## 6.0.2 · 2026-12-23
 
 - Kopie auf sebaro v5.0.2: Das Licht am Hauptknopf ist im Dunkeln leiser, die Kante des Knopfs bleibt scharf.

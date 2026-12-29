@@ -17,4 +17,3 @@ A whole view or area that has nothing to show yet. An empty list under its head 
 
 - A title and one sentence. The action stays at the bottom, never inside the empty area. [K18]
 - Only the spots of the set; a product draws none of its own. No mascots, no jokes. [ICO-07]
-- No Spur and no app colour: there is no number yet. [K4]

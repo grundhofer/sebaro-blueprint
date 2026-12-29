@@ -1,7 +1,7 @@
 {
  "$schema": "./rules.schema.json",
- "version": "6.0.2",
- "date": "2026-12-23",
+ "version": "7.0.0",
+ "date": "2026-12-29",
  "areas": [
   {
    "id": "haltung",
@@ -220,27 +220,27 @@
    "id": "FAR-01",
    "area": "farbe",
    "title": "Blau ist die eine Familienfarbe",
-   "rule": "Blue is the only family colour, in three roles that never swap. `primary-action`: the fill of the one main action. `place-fill`: the fill of the current place and of a chosen option. `accent`: links, focus and small glyphs. Status colours (`success`, `warning`, `danger`, `info`) stand only on a glyph beside its word, `danger` also on an error sentence and on the word of a deletion. Everything else is neutral, tinted blue.",
-   "why": "Whoever sees a filled blue shape knows it: bright means press, dark (by day) means you are here. One family colour keeps all products alike.",
+   "rule": "Blue is the only family colour, in four roles that never swap. `primary-action`: the fill of the one main action. `place-fill`: the fill of the current place, of a chosen option and of today's date tile. `accent`: links, focus and small glyphs. `bar-fill`: the filled part of a progress bar, a slider, an audio row or a share bar, and events on a time axis; never behind text. Status colours (`success`, `warning`, `danger`, `info`) stand only on a glyph beside its word, `danger` also on an error sentence and on the word of a deletion. Everything else is neutral, tinted blue.",
+   "why": "Whoever sees a filled blue shape knows it: bright means press, dark (by day) means you are here. A thin bar only measures.",
    "except": "Colours of content stay inside their part: code tones in code, category and mark (FAR-12), people (FAR-16), colour scales (DAT-11). The app colour: ZEI-01.",
    "platforms": [
     "alle"
    ],
    "status": "entschieden",
-   "changed": "2026-12-22"
+   "changed": "2026-12-29"
   },
   {
    "id": "FAR-02",
    "area": "farbe",
    "title": "Keine weitere farbige Fläche hinter Text",
-   "rule": "Text stands on neutral grounds. The only coloured fills behind text are the main action and the place fill, each with its own `on-` colour. Never tint a ground to say „error“, „new“ or „important“. No text on a picture.",
+   "rule": "Text stands on neutral grounds. The only coloured fills behind text are the main action and the place fill, each with its own `on-` colour, and in an Android app the pale head (MOB-13) and the one thing in the app colour (ZEI-01). Never tint a ground to say „error“, „new“ or „important“. No text on a picture.",
    "why": "Two fills with one meaning each can be read at a glance; a third makes all of them noise and has to be measured in every mode.",
    "except": "The mark on search hits (FAR-12). The icon circles of feedback carry an icon, never text.",
    "platforms": [
     "alle"
    ],
    "status": "entschieden",
-   "changed": "2026-12-22"
+   "changed": "2026-12-29"
   },
   {
    "id": "FAR-06",
@@ -258,27 +258,26 @@
    "id": "FAR-07",
    "area": "farbe",
    "title": "Trennlinie und Bedienrand",
-   "rule": "`border` divides inside a tile: table rows, the parts of a long tile. `border-strong` (at least 3:1) is the edge of a control that its words alone do not show, such as an empty field, a checkbox, a radio or a switch, and the axis of a chart. `border` is never a control's only edge.",
+   "rule": "`border` divides inside a tile (table rows, the parts of a long tile) and is the edge of a disabled control. A control one can use never has it as its only edge: `border-strong` (at least 3:1) is the edge of a control that its words alone do not show, such as an empty field, a checkbox, a radio or a switch, and the axis of a chart.",
    "why": "`border` is far under 3:1 on every ground, and so is a neutral fill on a tile. WCAG 1.4.11 asks for 3:1 where the edge is needed to find a control.",
    "except": "A key whose word or icon shows it needs no edge.",
    "platforms": [
     "alle"
    ],
    "status": "vorläufig",
-   "changed": "2026-12-22"
+   "changed": "2026-12-29"
   },
   {
    "id": "FAR-08",
    "area": "farbe",
    "title": "Zeiger und Druck ändern nur die Füllung",
-   "rule": "Hover takes `hover-fill`, pressed `pressed-fill`, in 120 ms. Never a tint of another role, a shadow, a ripple or a movement as a state.",
+   "rule": "What has no fill of its own takes `hover-fill` under the pointer and `pressed-fill` when pressed. What has one changes it: the main action and the place fill take the tones of their own role, a filled key and the pale head mix 10 % of `link`, pressed 18 %, into their ground, a deletion 5 and 10 % of `danger`. All in 120 ms. Never a shadow, a ripple or a movement as a state.",
    "why": "The same short answer on every platform. A darker hover looks like a hole in dark mode, so the tokens go lighter there.",
-   "except": "Main action and place fill change to the hover and pressed tone of their own role.",
    "platforms": [
     "alle"
    ],
    "status": "entschieden",
-   "changed": "2026-12-22"
+   "changed": "2026-12-29"
   },
   {
    "id": "FAR-09",
@@ -396,27 +395,27 @@
    "id": "RAU-04",
    "area": "raum",
    "title": "Anfangsbündig",
-   "rule": "Text, lists, forms and empty states start at the start edge. Centred are only the one main number with its Spur and the title in a phone's top bar.",
-   "why": "One reading edge is calm to scan; the main number is looked at, not read along.",
+   "rule": "Text, lists, forms and empty states start at the start edge. Only the one main number with its Spur may be centred.",
+   "why": "One reading edge is calm to scan.",
    "except": "The one line under a full-width action, the label inside a key.",
    "platforms": [
     "alle"
    ],
    "status": "entschieden",
-   "changed": "2026-12-22"
+   "changed": "2026-12-28"
   },
   {
    "id": "RAU-05",
    "area": "raum",
    "title": "Feste Höhen, eine Dichte",
-   "rule": "Controls are 48, 56 or 66 high: 48 the smallest target, 56 keys and fields that lead, 66 the bar and the main action. Rows are at least 48, with an icon tile 64, and grow with their text. There is no density switch.",
+   "rule": "Controls are 48, 56 or 60 high: 48 the smallest target, 56 keys and fields that lead, 60 the bar and the main action. Rows are at least 48, with an icon tile 56, with a second line 64, and grow with their text. There is no density switch.",
    "why": "Few heights keep views alike and tests short.",
    "except": "Windows: RAU-06.",
    "platforms": [
     "alle"
    ],
    "status": "entschieden",
-   "changed": "2026-12-22"
+   "changed": "2026-12-28"
   },
   {
    "id": "RAU-06",
@@ -461,13 +460,13 @@
    "id": "EBE-01",
    "area": "ebenen",
    "title": "Ebenen durch die Kachel",
-   "rule": "Layers separate by a lighter ground and the tile shape. `bg` is the ground of a view, `surface` a tile, a sheet or a dialog, `surface-raised` what floats, `surface-sunken` a sidebar, `control-fill` a quiet key, an icon tile or a field. No layer lines, no tints. A soft shadow lies only under what floats: the bar, a message, a menu. Things of one kind and settings of one group share one tile.",
-   "why": "One shape is learned once. A shadow under everything says nothing; under the bar it says „this stays while the rest moves“.",
+   "rule": "Layers separate by a lighter ground and the tile shape. `bg` is the ground of a view, `surface` a tile, a sheet or a dialog, `surface-raised` what floats, the one nearer tile and the cards of a board, `surface-sunken` a sidebar, `control-fill` a quiet key, `choice-fill` a select key, `symbol-fill` an icon tile, `head-fill` the head of an Android view, which joins the window's top edge (MOB-13). No layer lines, no tints; the dark's fine light top edge comes with the part. A soft shadow lies only under what floats: the bar, a sheet, a dialog, a message, a menu. Things of one kind and settings of one group share one tile.",
+   "why": "One shape is learned once.",
    "platforms": [
     "alle"
    ],
    "status": "entschieden",
-   "changed": "2026-12-22"
+   "changed": "2026-12-29"
   },
   {
    "id": "EBE-03",
@@ -550,14 +549,13 @@
    "id": "BEW-02",
    "area": "bewegung",
    "title": "Neues kommt von unten",
-   "rule": "What opens or is inserted enters from 8 px below in at most 200 ms, with transform and opacity only. Closing fades in 120 ms without moving. Only the three durations (120, 160, 200 ms) and the three curves of the tokens.",
+   "rule": "What opens or is inserted enters from 8 px below in at most 200 ms, with transform and opacity only, and on closing fades in 120 ms without moving. What is joined to an edge comes from that edge: the phone's „Menü“ from the left, Android's sheet from below and back down in 200 ms. The place fill glides to its new place in 160 ms. Only the three durations (120, 160, 200 ms) and the three curves of the tokens; dice alone show interim values and come to rest one after another, all within 320 ms.",
    "why": "One direction for everything new, short enough to feel like an answer.",
-   "except": "The phone's „Menü“ comes from the left edge it is joined to.",
    "platforms": [
     "alle"
    ],
    "status": "entschieden",
-   "changed": "2026-12-22"
+   "changed": "2026-12-29"
   },
   {
    "id": "BEW-04",
@@ -587,14 +585,14 @@
    "id": "AKT-02",
    "area": "aktionen",
    "title": "Ort und Form der Hauptaktion",
-   "rule": "The main action is the lowest control. On a phone it stands set apart at the end of the bar, or in full width where there is no bar; on the web at the bottom end. Three forms: a bare symbol (66 × 66) only for „add“; verb and thing with or without a symbol; full width, alone or with a second key above or beside it. A setting puts it on the other side for the left hand.",
-   "why": "It is found without looking, under the thumb. A lone plus is understood only for adding.",
-   "except": "At large text it moves above the bar.",
+   "rule": "The main action is the lowest control. On a phone it stands set apart at the end of the bar, or in full width where there is no bar or no room beside it (then above it); on the web at the bottom end. Three forms: a bare symbol (60 × 60) only for „add“; verb and thing with or without a symbol; full width, alone or with a second key above or beside it. A setting puts it on the other side for the left hand.",
+   "why": "It is found without looking, under the thumb.",
+   "except": "In windows under 480 high it is 56 high.",
    "platforms": [
     "alle"
    ],
    "status": "entschieden",
-   "changed": "2026-12-22"
+   "changed": "2026-12-28"
   },
   {
    "id": "AKT-04",
@@ -627,12 +625,12 @@
    "title": "Drei Stufen",
    "rule": "1: the main action. 2: at most one quiet key per area, `control-fill` without an outline, `surface-raised` and the same height beside the main action. 3: everything else is a text action or, where it acts in place, an icon button. Do not split an area to gain a second quiet key.",
    "why": "Three levels can be told apart at a glance.",
-   "except": "A dialog has no main action and may show two or three quiet keys. Chips, segments and fields choose a value and are not counted.",
+   "except": "A dialog has no main action and may show two or three quiet keys. Chips, segments, select keys and fields choose a value and are not counted.",
    "platforms": [
     "alle"
    ],
    "status": "entschieden",
-   "changed": "2026-12-22"
+   "changed": "2026-12-28"
   },
   {
    "id": "AKT-07",
@@ -702,13 +700,13 @@
    "id": "NAV-01",
    "area": "navigation",
    "title": "Der aktuelle Ort ist gefüllt",
-   "rule": "The current place and a chosen option are filled in `place-fill` with their words in `on-place-fill`, in every navigation: bar, rail, sidebar, tabs, phases, trees, lists. A place with an icon also shows the filled icon. Never `primary-action`, never a line or bold type alone.",
+   "rule": "The current place and a chosen option are filled in `place-fill` with their words in `on-place-fill`, in every navigation: bar, rail, sidebar, tabs, phases, trees. A list row beside its detail (NAV-04) is no place: it stands on `symbol-fill`, its title in `link`. A place with an icon also shows the filled icon. Never `primary-action`, never a line or bold type alone.",
    "why": "One sign for „you are here“ on every platform. On the bar, a tile and the sidebar the fill differs from its ground by at least 3:1, so it holds without colour, and its tone keeps it apart from the main action.",
    "platforms": [
     "alle"
    ],
    "status": "entschieden",
-   "changed": "2026-12-22"
+   "changed": "2026-12-29"
   },
   {
    "id": "NAV-02",
@@ -753,13 +751,13 @@
    "id": "NAV-05",
    "area": "navigation",
    "title": "Kopfleiste ohne Hauptaktion",
-   "rule": "The top bar names the view and holds the way back and a few tools, on the ground of the view. Never the main action, never „Sichern“. On a phone the title is centred.",
-   "why": "The main action is always at the bottom; at the top it would be out of reach and a second place to look.",
+   "rule": "The top bar names the view and holds the way back and a few tools, on the ground of the view, above an answer on the pale head (MOB-13). Never the main action, never „Sichern“. The title stands at the start, in a main place after the app's icon.",
+   "why": "The main action is always at the bottom.",
    "platforms": [
     "alle"
    ],
    "status": "entschieden",
-   "changed": "2026-12-22"
+   "changed": "2026-12-29"
   },
   {
    "id": "NAV-06",
@@ -876,14 +874,14 @@
    "id": "EIN-01",
    "area": "eingaben",
    "title": "Feld mit Beschriftung darüber",
-   "rule": "A visible label above the field, help below it, both linked for screen readers. The field is a `control-fill` ground with a visible edge (FAR-07), at least 48 high. Required is the norm and carries no mark; a voluntary field ends its label in „(optional)“. A placeholder is never the only name. A long value scrolls inside the field.",
+   "rule": "A visible label above the field, help below it, both linked for screen readers. The field is a `surface` ground with a visible edge (FAR-07), at least 48 high. Required is the norm and carries no mark; a voluntary field ends its label in „(optional)“. A placeholder is never the only name. A long value scrolls inside the field.",
    "why": "A placeholder vanishes on typing, and asterisks need a legend.",
-   "except": "The inspector of a window puts the label at the start of a 32 px field; changes there apply at once.",
+   "except": "The inspector of a window puts the label at the start of a 32 px field; changes there apply at once. A select key carries its name inside, above the value.",
    "platforms": [
     "alle"
    ],
    "status": "entschieden",
-   "changed": "2026-12-22"
+   "changed": "2026-12-28"
   },
   {
    "id": "EIN-02",
@@ -925,26 +923,26 @@
    "id": "DAT-01",
    "area": "daten",
    "title": "Liste in einer Kachel",
-   "rule": "A list stands in one tile. A row has an icon tile (40, radius 12), a title, one muted line and a value at the end; the whole row is the target. No lines between rows, no tile per row. The group's name and count stand above the tile. No endless scrolling: a list ends, or offers „Ältere zeigen“.",
-   "why": "One quiet shape per group; the icon tiles keep the rows apart. An end says „that is all“.",
-   "except": "Cards of a board that people move by hand are tiles in a sunken column (DAT-13).",
+   "rule": "A list stands in one tile. An entry has its sign in front (40, radius 12: icon, first letter or date), a title, one muted line and a strong value at the end; the whole row is the target. No lines between rows, no tile per row; only what counts now may stand before it, in the head (MOB-13) or a nearer tile. The group's name and count stand above the tile. No endless scrolling: a list ends, or offers „Ältere zeigen“.",
+   "why": "One quiet shape per group; the icon tiles keep the rows apart.",
+   "except": "Settings and menus need no sign. Cards of a board that people move by hand are tiles in a sunken column (DAT-13).",
    "platforms": [
     "alle"
    ],
    "status": "vorläufig",
-   "changed": "2026-12-22"
+   "changed": "2026-12-29"
   },
   {
    "id": "DAT-04",
    "area": "daten",
    "title": "Diagramme: neutral, das Jetzt in Blau",
-   "rule": "Bars and lines are grey; only the current period or the latest point takes `place-fill` and the stronger weight. Every word and number is real text of at least 14 px, never part of the picture. A caption says what, unit and period, and the values can be read as text. A target is a dashed line with its word. From two series on each has its name at its line's end, from three also a line style. Never a pie, an area fill or a colour that judges.",
-   "why": "Blue says „now“, as everywhere. Text inside a picture shrinks with it and stays silent for screen readers.",
+   "rule": "Bars, lines and share rows (on `surface-sunken`) are grey; only the current period or the latest point takes `place-fill` and the stronger weight. Every word and number is real text of at least 14 px, never part of the picture. A share under a value in a list and events on a time axis are blue (`bar-fill`). A caption says what, unit and period, and the values can be read as text. A target is a dashed line with its word. From two series on each has its name at its line's end, from three also a line style. The one thing of an Android head may have the app colour (ZEI-01). Never a pie, an area fill or a colour that judges.",
+   "why": "Blue says „now“, as everywhere.",
    "platforms": [
     "alle"
    ],
    "status": "entschieden",
-   "changed": "2026-12-22"
+   "changed": "2026-12-29"
   },
   {
    "id": "DAT-07",
@@ -1061,13 +1059,13 @@
    "id": "TXT-08",
    "area": "text",
    "title": "Code in sebaro Mono, drei Töne",
-   "rule": "Code stands in sebaro Mono on `control-fill`. Every highlighter maps to five looks: keyword, string, constant (the three syntax tones), comment (`text-muted`), plain. No bold, no italic. Wire highlighters only through the pieces the copy ships. A copy key says „Kopiert“ for 2 s. An error in code is a wavy underline plus its message in a line of its own. A changed line is told by + or − (U+2212), never by colour alone.",
+   "rule": "Code stands in sebaro Mono on `symbol-fill`. Every highlighter maps to five looks: keyword, string, constant (the three syntax tones), comment (`text-muted`), plain. No bold, no italic. Wire highlighters only through the pieces the copy ships. A copy key says „Kopiert“ for 2 s. An error in code is a wavy underline plus its message in a line of its own. A changed line is told by + or − (U+2212), never by colour alone.",
    "why": "One mapping keeps code alike in every product, and it stays readable without colour.",
    "platforms": [
     "alle"
    ],
    "status": "entschieden",
-   "changed": "2026-12-22"
+   "changed": "2026-12-28"
   },
   {
    "id": "TXT-09",
@@ -1195,15 +1193,15 @@
   {
    "id": "ZEI-01",
    "area": "zeichen",
-   "title": "App-Farbe: ein Teil im Icon und die Spur",
-   "rule": "Each app has one of six app colours, by purpose: green money and home, pink body, orange play and learning, violet sound and TV, turquoise writing and team, yellow tools. It stands in one part of the app icon and in the filled part of the Spur, nowhere else: no theme, no ground, no control, no start screen. The Spur is a 4 px line, 240 wide, centred under the one main number, on `track`. At most one per view, only where the product says „x of y“ and y is fixed. It shows the same quantity as the number: „übrig“ shrinks, over the limit it is empty and the words say so. It never changes colour and never judges.",
-   "why": "The colour tells the apps apart at two fixed places and competes with nothing. A line that shows something else than its number is wrong information.",
-   "except": "Charts, progress bars and other shares stay blue and grey.",
+   "title": "App-Farbe: ein Teil im Icon, eine Sache je Ansicht",
+   "rule": "Each app has one of six app colours, by purpose: green money and home, pink body, orange play and learning, violet sound and TV, turquoise writing and team, yellow tools. It stands in one part of the app icon and marks at most one thing per view: the filled part of the Spur or, in an Android app, what the view is about (the die, the date sheet, the filled part of a band in the head); a sign on it is dark. Never a theme, a ground, a control, a text, a state or the start screen. Where a warning, an error or a success can stand in the same view, that thing stays blue. The Spur is a 4 px line under the one main number, at most 280 wide, on `track`; in the pale head of an Android app a framed band takes its place (MOB-13). Both only where the product says „x of y“ and y is fixed. They show the same quantity as the number: „übrig“ shrinks, over the limit they are empty and the words say so. They never change colour and never judge.",
+   "why": "The colour tells the apps apart and points at one thing. Orange, pink and green look like warning, error and success, so beside one of those it would be misread.",
+   "except": "Any other share is a blue bar in its list row or a grey one in a chart; progress bars stay blue, and so does the answer's share where the window shows no head.",
    "platforms": [
     "alle"
    ],
    "status": "entschieden",
-   "changed": "2026-12-22"
+   "changed": "2026-12-29"
   },
   {
    "id": "ZEI-07",
@@ -1527,15 +1525,15 @@
   {
    "id": "MOB-03",
    "area": "plattform-mobile",
-   "title": "Haptik nur zweimal",
-   "rule": "Only under touch and only twice: a short light pulse when the main action succeeded, a stronger double pulse when a deletion was confirmed in a dialog. It follows the system's setting and may have a switch of the app.",
+   "title": "Haptik nur bei wenigen Anlässen",
+   "rule": "Only under touch: a light tick for a new place, a short pulse when the main action succeeded, a stronger double pulse after a deletion in a dialog. It follows the system's setting and may have an app switch.",
    "why": "Touch that answers everything says nothing.",
-   "except": "A result that is there at once plays none.",
+   "except": "Of results that are there at once only dice tick, once per die.",
    "platforms": [
     "mobile"
    ],
    "status": "entschieden",
-   "changed": "2026-12-22"
+   "changed": "2026-12-28"
   },
   {
    "id": "MOB-09",
@@ -1584,6 +1582,19 @@
    ],
    "status": "entschieden",
    "changed": "2026-12-22"
+  },
+  {
+   "id": "MOB-13",
+   "area": "plattform-mobile",
+   "title": "Der Kopf mit der einen Antwort",
+   "rule": "Every Android app has a face: a view with one answer, the number, word or state people open the app for, shows it large in a pale head (`head-fill`) that joins the top bar. At most one such view per place of the bar, and the detail of the same thing. A list, settings, a form, an editor and the camera have none, and an app may have none at all: no number is made up for the head, no word repeated. The answer is the view's one main number, in the largest type role and centred; with a date sheet the words stand at the start and the sheet at the end. „x of y“ has its share under the number as a band, 14 dp high: a dark frame, the app colour, a dark line, then the pale rest, white in light and a quiet blue in dark; empty and full have no line. The words say the share too, for the band is silent. Only a value that moves by itself keeps the room of its widest one. Aim at a head of at most 224 dp, 280 with a long name; narrow windows, long notes and larger text make it higher, so look at 320 dp and at 130 %.",
+   "why": "The answer is read before anything else, and the app is known at a glance. A head on every view would be a banner.",
+   "except": "From 600 dp width, or where the height divided by the text scale is under 480 dp, the same words stand without the head, the share as a blue bar 4 dp high. The web and the desktop have none.",
+   "platforms": [
+    "mobile"
+   ],
+   "status": "entschieden",
+   "changed": "2026-12-29"
   },
   {
    "id": "DSK-01",

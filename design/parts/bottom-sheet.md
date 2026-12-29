@@ -7,7 +7,8 @@ A layer from the bottom edge for choosing one of a few options. A question is a 
 ## Behaviour
 
 - It rises from below over the scrim and is joined to the bottom edge: `surface`, radius 28 at the top only. On the
-  web it fades out on closing. The page behind does not scroll and takes no input.
+  web it fades out on closing; on Android a press on the scrim sends it back down in 200 ms. The page behind does not
+  scroll and takes no input.
 - The head shows the title and „Schließen“; under it stand radio rows or a list. There is no drag handle.
 - At most 85 % of the window high; the content scrolls inside. On phones full width, from 640 px at most 560 px wide
   and centred.

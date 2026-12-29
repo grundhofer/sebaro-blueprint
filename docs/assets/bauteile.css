@@ -13,6 +13,7 @@
 
 /* specimens: a grid of state cells, each with its label */
 .g-bauteile-states { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, max(200px, 12.5rem)), 1fr)); gap: var(--sb-space-6) var(--sb-space-8); align-items: start; }
+.g-bauteile-states + .g-bauteile-states { margin-block-start: var(--sb-space-8); }
 .g-bauteile-states--wide { grid-template-columns: repeat(auto-fill, minmax(min(100%, max(340px, 21.25rem)), 1fr)); }
 .g-bauteile-state { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sb-space-2); justify-items: start; min-inline-size: 0; }
 .g-bauteile-state > * { max-inline-size: 100%; }

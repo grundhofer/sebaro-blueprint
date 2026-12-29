@@ -8,12 +8,12 @@ text action.
 ## States
 
 - Rest: `control-fill`, words in `text`, no outline. Beside the main action `surface-raised` and the same height.
-- Hover, pressed and focus as every part. Disabled: `text-muted`.
+- Hover, pressed, focus and disabled as every part.
 - Busy: the turning loader icon replaces the leading icon, the words stay. Only for remote work over 1 s. [K18]
 
 ## Behaviour
 
-- 48 or 56 high, 66 beside the main action.
+- 48 or 56 high, 60 beside the main action.
 - Work on the device that takes longer than about 1 s shows no spinner; its sentence stands where the result will
   appear („Wird exportiert …“). [K18]
 

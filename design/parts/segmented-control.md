@@ -7,7 +7,7 @@ Two to four short options that switch a view or a value, side by side: „Woche 
 ## States
 
 - Chosen: filled in `place-fill`, words in `on-place-fill` and the strong weight. The others stand on the shared
-  `control-fill`.
+  `symbol-fill`.
 - The focus ring stands inside the option.
 - One option disabled: its word in `text-muted`; arrow keys skip it.
 

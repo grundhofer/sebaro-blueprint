@@ -16,13 +16,12 @@ The next step of a view: the only shape filled in `primary-action` and the only 
 
 ## Behaviour
 
-- Three forms: a bare symbol, 66 by 66, only for „add“; verb and thing, with or without a symbol; full width, alone or
+- Three forms: a bare symbol, 60 by 60, only for „add“; verb and thing, with or without a symbol; full width, alone or
   with a second key above or beside it.
-- Phone: set apart at the end of the bar, or in full width where the view has no bar. Web: at the bottom end.
+- Phone: set apart at the end of the bar; without a bar or without room beside it in full width. Web: at the bottom end.
 - The light is a core in the shape of the key and a soft round spread, behind tiles and text. The scroll area fades out
   over 32 px above the bar, so no text stands on it.
-- The setting „Licht am Hauptknopf“ turns the light off, another puts the key on the other side. At large text it may
-  stand above the bar.
+- The setting „Licht am Hauptknopf“ turns the light off, another puts the key on the other side.
 - A result that is there at once (a roll) shows neither busy nor done.
 
 ## Rules

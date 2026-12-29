@@ -7,8 +7,8 @@ instead.
 
 ## States
 
-- Phone: the title centred. On a sub-screen a back or close button at the start.
-- Web app and rail layout: the title at the start, the app's icon beside it where no rail shows it.
+- The title at the start. In a main place the app's icon stands before it, unless a rail shows it; on a sub-screen a
+  back or close button.
 - Search view: the search field stands in place of the title and takes its width; the view then gets its name for screen
   readers.
 
@@ -23,5 +23,6 @@ instead.
 
 - Never the main action or „Sichern“ in the top bar. In a phone editor „Sichern“ stands at the bottom, and only while
   something is unsaved. [K15]
-- The bar stands on `bg`: no fill, no line, no shadow. [K9]
+- The bar stands on `bg`, above an [answer](answer.md) on its pale head: no line, no shadow. On Android
+  what scrolls under the plain bar fades out. [K4, K9]
 - The title is a short noun. It wraps and is never cut with an ellipsis. [K21, SCH-06]

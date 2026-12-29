@@ -11,7 +11,7 @@ and inspector uses the window instead.
 - From 840: the navigation is a rail at the start edge, the app's icon above its items. One pane fills the rest, or
   two: the list at the start, the detail at the end, apart by space and their tiles.
 - Nothing chosen: the end pane shows only „Nichts gewählt. Wähle einen Eintrag aus der Liste.“
-- Chosen row beside its detail: filled in `control-fill`. The phone form shows no mark.
+- Chosen row beside its detail: filled in `symbol-fill`. The phone form shows no mark.
 
 ## Behaviour
 
@@ -28,5 +28,5 @@ and inspector uses the window instead.
 - One navigation only. [K15]
 - Two panes are one view: at most one main action. One in the end pane hides the start pane's, but not its sentence.
   [K10]
-- A detail has no main action. [K10]
+- A detail has no main action but the item's own next step. [K10]
 - The list stays one tile of rows at every width. [K9]

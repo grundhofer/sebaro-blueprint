@@ -7,6 +7,7 @@ What holds for a phone app beyond the core rules and the view types.
 - The app draws edge to edge and takes mode, light and reduced motion from its own settings. The system's dynamic
   colour stays off. [MOB-01]
 - No stock controls of the platform: sebaro's parts replace them. [MOB-02]
+- The app colour and the head: [answer](../parts/answer.md). [K4]
 - An app starts with its icon in the middle of the plain ground, then fades into the first view. [STR-01]
 - „Hell oder Dunkel“ is a settings group with the rows „Wie das System“, „Hell“ and „Dunkel“, never a toggle in the top
   bar. Beside it stand „Licht am Hauptknopf“, „Bewegung immer reduzieren“ and the side of the main action. [K5, K6, K10]
@@ -15,8 +16,8 @@ What holds for a phone app beyond the core rules and the view types.
 
 ## Touch
 
-- Haptics only under touch and only twice: a short light pulse when the main action succeeded, a stronger double pulse
-  when a deletion was confirmed in a dialog. An instant result plays none. [MOB-03]
+- Haptics only under touch: a light tick for a new place or a die, a short pulse when the main action succeeded, a
+  double one after a deletion in a dialog. [MOB-03]
 - A shake may trigger the main action only in addition to its key: switchable off. [MOB-10]
 
 ## Outside the app
@@ -28,5 +29,4 @@ What holds for a phone app beyond the core rules and the view types.
 
 ## Camera
 
-- Only a page camera's preview and stills and the full-screen page view are dark; bars, errors, hints and keys
-  follow the mode: [camera-and-photos](../parts/camera-and-photos.md). [MOB-12]
+- What is dark and what follows the mode: [camera-and-photos](../parts/camera-and-photos.md). [MOB-12]

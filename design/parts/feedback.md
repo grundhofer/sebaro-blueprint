@@ -8,8 +8,8 @@ A bug, a wish or a question from inside the product, sent without an account as 
 
 - Desktop and wide windows: a floating tile at the bottom end. Phone: a sheet in two steps, first the kind, then the
   text.
-- Kind: „Fehler“, „Wunsch“, „Frage“, each with its icon (bug, bulb, question mark) on `control-fill`, the same
-  everywhere; the chosen one is filled. On the desktop the kind may stay empty.
+- Kind: „Fehler“, „Wunsch“, „Frage“, with the same icon everywhere (bug, bulb, question mark), on `control-fill`, on
+  Android `symbol-fill`; the chosen one is filled. On the desktop the kind may stay empty.
 - Picture: the own view as it was when the form opened, with every element the product marks private already
   blacked out (web `data-sb-private`, Compose `Modifier.sbPrivate()`). „Bearbeiten“ blacks out and marks more,
   „Weglassen“ drops it; at most three pictures.

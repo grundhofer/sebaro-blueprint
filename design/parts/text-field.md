@@ -6,7 +6,7 @@ Typed text, on one line or several, with a visible label above.
 
 ## States
 
-- Empty (the placeholder in `text-muted`) and filled: `control-fill` with a `border-strong` edge.
+- Empty (the placeholder in `text-muted`) and filled: `surface` with a `border-strong` edge.
 - Focus: the focus ring around the whole control.
 - Error: a `danger` edge, the error glyph and a sentence under the field. [K17]
 - Disabled: value and label `text-muted`, edge `border`.
@@ -16,8 +16,8 @@ Typed text, on one line or several, with a visible label above.
 - Under the field stands a help sentence, with an optional counter at the end, or the error. A unit may stand as a
   suffix inside the field.
 - Two fields in one row: when the wide one gets too narrow, the short one moves under it.
-- A value too long for a one-line field runs on sideways inside it. A read-only value that must be read whole is a
-  sentence, not a field.
+- A value too long for a one-line field runs on sideways inside it and shows its start again without the focus. A
+  read-only value that must be read whole is a sentence, not a field.
 - A password field masks its value, stays on one line, takes no suggestions. „Passwort zeigen“ as a checkbox row under
   it shows the value, starts off and keeps focus; a backup password always has it.
 - The error leaves with the field's first change.

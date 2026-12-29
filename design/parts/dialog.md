@@ -16,6 +16,7 @@ unsaved input or shows something. Choosing from options is a sheet.
 
 ## Behaviour
 
+- It floats: a tile with a soft shadow, in dark with a fine light upper edge. [K9]
 - Focus starts on „Abbrechen“, in an input dialog in the field, where Enter sends.
 - Escape, back and a press on the scrim cancel; the scrim does not while a field has changed. Focus returns to the
   opener, or to what the action created.

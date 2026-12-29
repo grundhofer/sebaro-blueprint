@@ -7,7 +7,7 @@ A notice that stands in the content: „Hinweis“, „Achtung“, „Fehler“,
 ## States
 
 - The four kinds are told apart by a filled glyph in the status colour plus the title word, on a tile; inside a tile on
-  `control-fill`.
+  `symbol-fill`.
 
 ## Behaviour
 
