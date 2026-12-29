@@ -23,12 +23,29 @@ Regeln, geänderte Werte und neue Seiten; **Korrektur** für Wortlaut, Beispiele
   ist), AKT-06 (Auswahltasten zählen nicht als Tasten), DAT-01 (Zeichen vorn, starker Wert), BEW-02 (der Ort gleitet,
   Würfel kommen nacheinander zur Ruhe, das Blatt fährt auf Android in 200 ms zurück), MOB-03 (Haptik auch beim
   Ortswechsel und je Würfel).
-- Neue Ausnahmen: FAR-07 (ein gesperrtes Bedienelement darf nur einen leisen Rand haben), FAR-08 (eine gefüllte Taste
-  mischt unter Zeiger und Druck etwas Linkblau in ihren Grund, die Löschtaste etwas Rot), NAV-01 (die Zeile neben ihrem
-  Detail steht auf `symbol-fill`).
+- Klarer gefasst, ohne Ausnahme neben der Regel:
+  - FAR-07: `border` ist der Rand eines gesperrten Bedienelements, nie der einzige eines bedienbaren.
+  - FAR-08: Was keine eigene Füllung hat, nimmt `hover-fill` und `pressed-fill`. Eine gefüllte Taste mischt etwas Linkblau
+    in ihren Grund, die Löschtaste etwas Rot.
+  - NAV-01: Eine Zeile neben ihrem Detail ist kein Ort und steht auf `symbol-fill`.
+  - BEW-02: Was an einer Kante hängt, kommt von dieser Kante („Menü“, Blatt auf Android). Nur Würfel dauern länger
+    als 200 ms, zusammen höchstens 320.
+- Neu: MOB-13, das Gesicht der Android-Apps. Eine Ansicht mit einer Antwort zeigt sie groß in einem blassen Kopf, mit der
+  neuen Seite `answer.md` und dem Sichtpunkt S18. Eine Ansicht ohne solche Antwort bekommt keinen Kopf; Web und Desktop
+  haben keinen.
+- Umgekehrt: ZEI-01, auf Android markiert die App-Farbe auch das, worum es in der Ansicht geht (der Würfel, das
+  Datumsblatt); vorher nur Icon und Spur. Weiter höchstens eine Sache je Ansicht, nie Taste, Text oder Zustand, nie neben
+  Warnung, Fehler oder Erfolg.
+- Dazu angepasst: FAR-02 (der blasse Kopf und die eine Sache in der App-Farbe dürfen hinter Text stehen), EBE-01
+  (`head-fill`), NAV-05 (die Kopfleiste steht über einer Antwort auf dem Kopf), DAT-01 und DAT-04, Kernregeln 3, 4, 9
+  und 19, Sichtpunkte S12 und S14.
+- Kürzer: Kernregeln 6, 12, 14 und 20 sagen nichts mehr doppelt; das Gestrichene steht im Katalog und auf den
+  Bauteil-Seiten.
 - Listenzeilen: Der Wert steht unter dem Titel, sobald beide nicht in eine Zeile passen. Einstellungen nennen ihre Wahl in
   der zweiten Zeile und behalten den Pfeil. Ein Pfeil bekommt nie eine eigene Zeile, neben einem Wert steht keiner.
 - Gesperrte ruhige Tasten, Chips und Auswahltasten haben keine Füllung mehr, nur einen Rand.
+- Auswahltasten: Bricht ein Wort, stehen nur die zwei dieser Reihe untereinander. Eigenschaften: Auf Android steht die
+  Beschriftung über dem Wert, sobald ein Datum daneben umbräche. Diagramme: Auf Android fallen zuerst die Werte 0 weg.
 - Spur: Das Wort zur Zahl steht ohne Platz unter der Zahl, über der Linie.
 - Geänderte Farben auf den Bauteil-Seiten:
   - `bar-fill` statt `place-fill`: die Füllung von Fortschritt, Schieberegler und Tonzeile. Der Griff bleibt `place-fill`.

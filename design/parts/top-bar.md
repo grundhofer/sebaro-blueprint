@@ -23,5 +23,6 @@ instead.
 
 - Never the main action or „Sichern“ in the top bar. In a phone editor „Sichern“ stands at the bottom, and only while
   something is unsaved. [K15]
-- The bar stands on `bg`: no fill, no line, no shadow. [K9]
+- The bar stands on `bg`, above an [answer](answer.md) on its pale head: no line, no shadow. On Android
+  what scrolls under the plain bar fades out. [K4, K9]
 - The title is a short noun. It wraps and is never cut with an ellipsis. [K21, SCH-06]

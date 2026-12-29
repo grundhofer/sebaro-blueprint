@@ -16,9 +16,9 @@ What holds for all parts. A part's own page adds what differs.
   `border` only divides inside a tile. [FAR-07]
 - Secondary text is `text-muted`; `text-subtle` only from 24 px (18.66 px bold) or for text nobody needs to read.
   [FAR-06]
-- Hover: `hover-fill`, or the underline on links and text actions. Pressed: `pressed-fill`. A filled key mixes a
-  little `link`, a deletion `danger`, into its ground instead. Never another tint, a shadow, ripple or motion. On
-  Android your own clickable draws the fill itself (`indication = null`). [FAR-08]
+- Hover: `hover-fill`, or the underline on links and text actions. Pressed: `pressed-fill`. A filled key and the head
+  mix a little `link`, a deletion `danger`, into their ground instead. Never another tint, a shadow, ripple or motion.
+  On Android your own clickable draws the fill itself (`indication = null`). [FAR-08]
 - Focus: the one focus ring; a control inside a frame puts it on the frame. [K23]
 - Disabled: `text` becomes `text-muted`, never opacity. A quiet key, chip or select key keeps only a `border` edge.
   [K11, K16, FAR-07]

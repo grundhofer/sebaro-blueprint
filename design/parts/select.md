@@ -7,8 +7,8 @@ One choice from a list that is too long for segments or radio rows, shown as a f
 ## States
 
 - The chosen option stands in the field. Label, focus ring, error and disabled as the text field.
-- Several short choices of one task are select keys instead, two per row, or all under each other where a word would
-  break: 56 high, `choice-fill`, the small muted name and the chevron inside, above the value. [K17]
+- Several short choices of one task are select keys instead, two per row; where a word would break, the two of that row
+  stand under each other: 56 high, `choice-fill`, the small muted name inside, above the value, and a chevron. [K17]
 
 ## Behaviour
 

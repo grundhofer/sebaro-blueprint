@@ -43,6 +43,4 @@ A rule such as `[AKT-01]`, never the whole catalogue:
 ## Done
 
 Core rule 24: CI green, every changed view seen, the unchecked named. Before a production release also: CI has made
-the contact sheet (the artifact with every view's pictures); a subagent checks each point of `design/checklist.md`
-on it and writes `docs/abnahme.md`, per point and view „erfüllt“, „verletzt“ or „nicht sichtbar“, and what it could
-not check. Fix a „verletzt“ or ask the owner.
+the contact sheet; a subagent checks each point of `design/checklist.md` on it and writes `docs/abnahme.md`, as that page says. Fix a „verletzt“ or ask the owner.

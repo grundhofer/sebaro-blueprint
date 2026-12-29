@@ -1,6 +1,6 @@
 # Main number and stats
 
-`sb-big-number`, `sb-stats`, `sb-stat` · `SbAnswer`, `SbBigNumber`, `SbStats`
+`sb-big-number`, `sb-stats`, `sb-stat` · `SbBigNumber`, `SbStats`
 
 The one figure that leads a view, or a few key figures side by side.
 
@@ -8,7 +8,7 @@ The one figure that leads a view, or a few key figures side by side.
 
 - Main number: the largest type role, centred, with its unit and a small muted word („übrig“); a muted sentence below.
   Where it is a share of a fixed whole, the [Spur](spur.md) stands between them.
-- Where the answer is a day („heute“), it stands in the one nearer tile, after its date tile.
+- On an Android phone the one answer of a view, a number or a word, stands in the head: [answer](answer.md).
 - Stats: columns in one tile, each with a small muted label and its value, apart by space.
 - A stat column has a least width and grows with the text. On a narrow phone or at large text fewer stats stand in a
   row; a value such as „31 Tage“ is never cut or broken.

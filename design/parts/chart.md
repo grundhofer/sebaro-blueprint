@@ -12,13 +12,14 @@ Figures over time or across parts. Pick the form by the question. A colour scale
 - A target is a dashed line with its word („Ziel 8“).
 - Line: the latest point is marked, its value at the line's end. A missing value leaves a gap, never bridged.
 - Labels never overlap. At large text those under the plot shrink first, never below their normal size; then they are
-  dropped from the front, so the latest stay.
+  dropped from the front, so the latest stay; on Android the values of 0 go first.
 - When series names no longer fit at their line ends, the legend above names them and each end keeps only its value.
 
 ## Rules
 
 - Charts are grey, shares and events on a time axis blue (`bar-fill`). `place-fill` marks only the current period or the
-  latest point. Never the app colour, a status colour, a gradient, an area fill, 3-D or a number on a fill. [DAT-04]
+  latest point. Never the app colour (only the one thing in a [head](answer.md) has it), a status colour, a gradient, an
+  area fill, 3-D or a number on a fill. [DAT-04]
 - Several series: name each at the end of its line. From three series add the legend, with line styles, never colour
   alone. [DAT-04]
 - Shares of a whole: labelled rows on `track`, in a fixed order, never a pie. Rows that only compare (counts per
