@@ -3,7 +3,8 @@
 `sb-spur` · `SbSpur`
 
 The thin line under the one main number of a view. It shows how much of a fixed whole the number is. It is the one
-place in a view that carries the app colour; an Android view without a Spur may mark another thing ([answer](answer.md)).
+place in its view that carries the app colour. In the pale head of an Android app a band takes its place
+([answer](answer.md)).
 
 ## States
 
@@ -23,7 +24,7 @@ place in a view that carries the app colour; an Android view without a Spur may 
 
 ## Rules
 
-- At most one per view, only where the product says „x of y“ and y is fixed. Never in the pale head. [K4]
+- At most one per view, only where the product says „x of y“ and y is fixed. Never in a view with a head. [K4]
 - It shows the same quantity as the number above it. When the number says what is left, the line shrinks. [K4]
 - It never changes colour, never judges and is no control. [K4]
 - The app colour comes from the product's kit; never set it by hand. [K4]

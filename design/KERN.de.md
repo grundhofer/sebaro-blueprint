@@ -1,9 +1,9 @@
 # sebaro: die Kernregeln
 
-Die 24 Regeln, die du im Kopf haben musst, wenn du einen Bildschirm in sebaro baust oder änderst. `[AKT-01]`
-verweist auf den Grund im Katalog `rules/rules.json`; wo er etwas anderes sagt, gelten diese Regeln. Eine Marke
-nennt, was eine Regel trägt: ein Bauteil oder Lint der Kopie (L: `checks/lint-web.sh`, A: `checks/lint-android.sh`);
-[du]: nur du. Die Regel gilt so oder so. Englische Fassung: [KERN.md](KERN.md).
+Die 24 Regeln zum Bauen und Ändern eines Bildschirms in sebaro. `[AKT-01]` verweist auf den Grund im Katalog
+`rules/rules.json`; wo er etwas anderes sagt, gelten diese Regeln. Eine Marke nennt, was eine Regel trägt: ein Bauteil
+oder Lint der Kopie (L: `checks/lint-web.sh`, A: `checks/lint-android.sh`); [du]: nur du. Die Regel gilt so oder so.
+Englische Fassung: [KERN.md](KERN.md).
 
 ## Das System
 
@@ -17,20 +17,21 @@ nennt, was eine Regel trägt: ein Bauteil oder Lint der Kopie (L: `checks/lint-w
 ## Farbe und Licht
 
 3. [Lint L1/L2/L4/A3/A5] Blau ist die eine Familienfarbe. Nur die Hauptaktion ist mit `primary-action` gefüllt. Der
-   aktuelle Ort, eine gewählte Möglichkeit und die heutige Datumskachel sind mit `place-fill` gefüllt. Links, Fokus und
-   kleine Zeichen nehmen `accent`. Statusfarben: nur als Glyphe mit Wort. Alles andere ist neutral; hinter Text steht
-   sonst nur der blasse Kopf (Regel 4). [FAR-01, FAR-02, NAV-01]
+   aktuelle Ort, eine gewählte Möglichkeit und die heutige Datumskachel sind mit `place-fill` gefüllt, Fortschritt und
+   Regler mit `bar-fill`. Links, Fokus und kleine Zeichen nehmen `accent`. Statusfarben: nur als Glyphe mit Wort.
+   Alles andere ist neutral; farbig hinter Text sind sonst nur der blasse Kopf und die eine Sache aus Regel 4.
+   [FAR-01, FAR-02, NAV-01]
 4. [du] Die App-Farbe steht in einem Teil des App-Icons und markiert höchstens eine Sache je Ansicht: den gefüllten
    Teil der Spur oder auf Android das, worum es geht (den Würfel); nie Taste, Text oder Zustand, nie neben einer
-   Statusfarbe. Die Spur ist die dünne Linie unter der einen Hauptzahl, nur bei „x von y“ mit festem y. Jeder andere
-   Anteil darf einen ruhigen blauen Balken haben. Am Android-Handy steht die eine Antwort, wegen der man die App
-   öffnet, im blassen Kopf; ohne Antwort kein Kopf. [ZEI-01, MOB-13]
-5. [du] Hell und Dunkel sind gleichwertig: Jede Ansicht funktioniert in beiden, und jedes Produkt bietet die Wahl
-   „Hell oder Dunkel“ an. [FAR-09, AKT-09]
+   Statusfarbe. Die Spur ist die dünne Linie unter der einen Hauptzahl, nur bei „x von y“ mit festem y. Andere Anteile
+   dürfen einen ruhigen `bar-fill`-Balken haben. Am Android-Handy steht die eine Antwort, wegen der man die App
+   öffnet, im blassen Kopf, „x von y“ dort als Band; ohne Antwort kein Kopf. [ZEI-01, MOB-13]
+5. [du] Jede Ansicht funktioniert in Hell und Dunkel gleich gut, jedes Produkt bietet die Wahl „Hell oder Dunkel“ an.
+   [FAR-09, AKT-09]
 6. [Bauteil SbPrimaryAction] Blau heißt: geht. Licht heißt: jetzt. Das eine Licht liegt hinter der Hauptaktion: ruhig,
    bereit, wenn es weitergehen kann, und kurz nach dem Erfolg geschafft. Es liegt nie über Kacheln oder Text, pulsiert
-   nie und sagt nie etwas allein.  Man kann es abschalten; Nachtansichten haben keins.
-   Sonst keine Verläufe, kein Leuchten, kein Schmuck. [FOR-03, HAL-06]
+   nie und sagt nie etwas allein. Man kann es abschalten; Nachtansichten haben keins. Sonst keine Verläufe, kein
+   Leuchten, kein Schmuck. [FOR-03, HAL-06]
 
 ## Schrift, Raum, Form
 
@@ -46,18 +47,17 @@ nennt, was eine Regel trägt: ein Bauteil oder Lint der Kopie (L: `checks/lint-w
 
 ## Aktionen
 
-10. [Lint A8] Höchstens eine Hauptaktion je Ansicht (zwei Spalten sind eine Ansicht). Sie ist das
-    unterste Bedienelement, steht abgesetzt unten am Ende und sagt Ding und Verb („Eintrag
-    anlegen“); ein bloßes Zeichen nur für „hinzufügen“. Keine, wo es keinen klaren nächsten Schritt gibt, und
-    keine in einem Dialog; in einer Detailansicht nur der nächste Schritt der Sache selbst („Abspielen“), nie das
-    Bearbeiten. Alles andere ist leiser: höchstens eine ruhige Taste je Bereich
+10. [Lint A8] Höchstens eine Hauptaktion je Ansicht (zwei Spalten sind eine Ansicht). Sie ist das unterste
+    Bedienelement, steht abgesetzt unten am Ende und sagt Ding und Verb („Eintrag anlegen“); ein bloßes Zeichen nur für
+    „hinzufügen“. Keine ohne klaren nächsten Schritt und keine in einem Dialog; in einer Detailansicht nur der nächste
+    Schritt der Sache selbst, nie das Bearbeiten. Alles andere ist leiser: höchstens eine ruhige Taste je Bereich
     (`control-fill`), dann Textaktionen. [AKT-01, AKT-02, AKT-04, AKT-06, AKT-11]
 11. [Bauteil SbPrimaryAction] Solange etwas fehlt, wartet die Hauptaktion: eine blasse Taste, deren eigene Wörter es
     nennen („Erst Betrag eingeben“); ein Druck führt dorthin. Sie zeigt ihren Fortschritt und ihr Ergebnis selbst.
     Kein Ladekreis über der Ansicht. [STA-03, AKT-05]
 12. [Bauteil SbToast] Ein gespeicherter Eintrag wird sofort gelöscht, und eine Meldung mit „Rückgängig“ holt alles
-    zurück. Ein Dialog fragt nur bei mehreren Einträgen auf einmal, einem Behälter mit Inhalt, allen Daten, einem Konto,
-    einer Wiederherstellung, die überschreibt, oder wo das Produkt einen Eintrag nicht vollständig zurückholen kann.
+    zurück. Ein Dialog fragt nur bei mehreren Einträgen, einem Behälter mit Inhalt, allen Daten, einem Konto, einer
+    Wiederherstellung, die überschreibt, oder wo das Produkt einen Eintrag nicht vollständig zurückholen kann.
     Wer ein Formular mit ungesicherten Eingaben verwirft, bekommt auch „Rückgängig“ oder wird gefragt. Eine Meldung
     trägt nie einen Fehler. [AKT-08, EBE-05]
 13. [du] Wo etwas das Gerät verlässt, sagt eine Zeile bei dieser Aktion, wohin. Was auf dem Gerät bleibt, bekommt
@@ -85,7 +85,7 @@ nennt, was eine Regel trägt: ein Bauteil oder Lint der Kopie (L: `checks/lint-w
 19. [Lint A6] Ruhig: keine Zähler auf Icons, keine roten Punkte, keine Banner. Bewegung antwortet nur auf eine Aktion (8
     px von unten, höchstens 200 ms, Würfel 320) und folgt der Einstellung „Bewegung reduzieren“ des Systems. [HAL-05,
     BEW-01, BEW-02, BEW-04]
-20. [du] Icons nur aus dem sebaro-Satz, jedes für eine Funktion, in 20, 24 oder 28.  Gefüllt nur für den aktuellen Ort,
+20. [du] Icons nur aus dem sebaro-Satz, jedes für eine Funktion, in 20, 24 oder 28. Gefüllt nur für den aktuellen Ort,
     einen eingeschalteten Zustand und Status. Ein App-Icon wird nie verändert. [ICO-03, ZEI-07]
 
 ## Wörter
@@ -111,5 +111,5 @@ nennt, was eine Regel trägt: ein Bauteil oder Lint der Kopie (L: `checks/lint-w
 
 ## Fertig
 
-24. [du] Ein Bildschirm ist fertig, wenn die Prüfungen des Projekts grün gelaufen sind und du ihn in Hell und Dunkel
-    angesehen hast, auf dem Handy und breit. Sag, was du nicht prüfen konntest. [TEC-06]
+24. [du] Ein Bildschirm ist fertig, wenn die Prüfungen des Projekts grün sind und du ihn in Hell und Dunkel angesehen
+    hast, auf dem Handy und breit. Sag, was du nicht prüfen konntest. [TEC-06]

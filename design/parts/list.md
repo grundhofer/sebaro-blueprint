@@ -10,7 +10,7 @@ Rows of one kind in one tile.
 - A row that opens something: the whole row is the target, `hover-fill`, the focus ring inside the row, a chevron at
   its end, never on a line of its own; none beside a value.
 - Current row beside its detail: filled in `symbol-fill`, its title in `link`.
-- Done row: `text-muted`, the success glyph in its icon tile, the time at the end.
+- Done row: `text-muted`, the success glyph in front without a tile, the time at the end.
 
 ## Behaviour
 

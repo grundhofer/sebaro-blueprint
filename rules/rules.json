@@ -220,14 +220,14 @@
    "id": "FAR-01",
    "area": "farbe",
    "title": "Blau ist die eine Familienfarbe",
-   "rule": "Blue is the only family colour, in three roles that never swap. `primary-action`: the fill of the one main action. `place-fill`: the fill of the current place, of a chosen option and of today's date tile. `accent`: links, focus and small glyphs. Status colours (`success`, `warning`, `danger`, `info`) stand only on a glyph beside its word, `danger` also on an error sentence and on the word of a deletion. Everything else is neutral, tinted blue.",
-   "why": "Whoever sees a filled blue shape knows it: bright means press, dark (by day) means you are here.",
+   "rule": "Blue is the only family colour, in four roles that never swap. `primary-action`: the fill of the one main action. `place-fill`: the fill of the current place, of a chosen option and of today's date tile. `accent`: links, focus and small glyphs. `bar-fill`: the filled part of a progress bar, a slider, an audio row or a share bar, and events on a time axis; never behind text. Status colours (`success`, `warning`, `danger`, `info`) stand only on a glyph beside its word, `danger` also on an error sentence and on the word of a deletion. Everything else is neutral, tinted blue.",
+   "why": "Whoever sees a filled blue shape knows it: bright means press, dark (by day) means you are here. A thin bar only measures.",
    "except": "Colours of content stay inside their part: code tones in code, category and mark (FAR-12), people (FAR-16), colour scales (DAT-11). The app colour: ZEI-01.",
    "platforms": [
     "alle"
    ],
    "status": "entschieden",
-   "changed": "2026-12-28"
+   "changed": "2026-12-29"
   },
   {
    "id": "FAR-02",
@@ -925,7 +925,7 @@
    "title": "Liste in einer Kachel",
    "rule": "A list stands in one tile. An entry has its sign in front (40, radius 12: icon, first letter or date), a title, one muted line and a strong value at the end; the whole row is the target. No lines between rows, no tile per row; only what counts now may stand before it, in the head (MOB-13) or a nearer tile. The group's name and count stand above the tile. No endless scrolling: a list ends, or offers „Ältere zeigen“.",
    "why": "One quiet shape per group; the icon tiles keep the rows apart.",
-   "except": "Cards of a board that people move by hand are tiles in a sunken column (DAT-13).",
+   "except": "Settings and menus need no sign. Cards of a board that people move by hand are tiles in a sunken column (DAT-13).",
    "platforms": [
     "alle"
    ],
@@ -936,7 +936,7 @@
    "id": "DAT-04",
    "area": "daten",
    "title": "Diagramme: neutral, das Jetzt in Blau",
-   "rule": "Bars, lines and share rows (on `track`) are grey; only the current period or the latest point takes `place-fill` and the stronger weight. Every word and number is real text of at least 14 px, never part of the picture. A share under a value in a list and events on a time axis are blue (`bar-fill`). A caption says what, unit and period, and the values can be read as text. A target is a dashed line with its word. From two series on each has its name at its line's end, from three also a line style. The one thing of an Android head may have the app colour (ZEI-01). Never a pie, an area fill or a colour that judges.",
+   "rule": "Bars, lines and share rows (on `surface-sunken`) are grey; only the current period or the latest point takes `place-fill` and the stronger weight. Every word and number is real text of at least 14 px, never part of the picture. A share under a value in a list and events on a time axis are blue (`bar-fill`). A caption says what, unit and period, and the values can be read as text. A target is a dashed line with its word. From two series on each has its name at its line's end, from three also a line style. The one thing of an Android head may have the app colour (ZEI-01). Never a pie, an area fill or a colour that judges.",
    "why": "Blue says „now“, as everywhere.",
    "platforms": [
     "alle"
@@ -1194,9 +1194,9 @@
    "id": "ZEI-01",
    "area": "zeichen",
    "title": "App-Farbe: ein Teil im Icon, eine Sache je Ansicht",
-   "rule": "Each app has one of six app colours, by purpose: green money and home, pink body, orange play and learning, violet sound and TV, turquoise writing and team, yellow tools. It stands in one part of the app icon and marks at most one thing per view: the filled part of the Spur or, in an Android app, what the view is about (the die, the date sheet, the snoring in the band), with a dark sign on it. Never a theme, a ground, a control, a text, a state or the start screen. Where a warning, an error or a success can stand in the same view, that thing stays blue. The Spur is a 4 px line under the one main number, at most 280 wide, on `track`, never in the pale head. Only where the product says „x of y“ and y is fixed. It shows the same quantity as the number: „übrig“ shrinks, over the limit it is empty and the words say so. It never changes colour and never judges.",
+   "rule": "Each app has one of six app colours, by purpose: green money and home, pink body, orange play and learning, violet sound and TV, turquoise writing and team, yellow tools. It stands in one part of the app icon and marks at most one thing per view: the filled part of the Spur or, in an Android app, what the view is about (the die, the date sheet, the filled part of a band in the head); a sign on it is dark. Never a theme, a ground, a control, a text, a state or the start screen. Where a warning, an error or a success can stand in the same view, that thing stays blue. The Spur is a 4 px line under the one main number, at most 280 wide, on `track`; in the pale head of an Android app a band takes its place (MOB-13). Both only where the product says „x of y“ and y is fixed. They show the same quantity as the number: „übrig“ shrinks, over the limit they are empty and the words say so. They never change colour and never judge.",
    "why": "The colour tells the apps apart and points at one thing. Orange, pink and green look like warning, error and success, so beside one of those it would be misread.",
-   "except": "Any other share is a blue bar in its list row or a grey one in a chart; progress bars stay blue.",
+   "except": "Any other share is a blue bar in its list row or a grey one in a chart; progress bars stay blue, and so does the answer's share where the window shows no head.",
    "platforms": [
     "alle"
    ],
@@ -1587,9 +1587,9 @@
    "id": "MOB-13",
    "area": "plattform-mobile",
    "title": "Der Kopf mit der einen Antwort",
-   "rule": "Every Android app has a face: a view with one answer, the number, word or state people open the app for, shows it large in a pale head (`head-fill`) that joins the top bar. At most one such view per place of the bar, and the detail of the same thing. A list, settings, a form, an editor and the camera have none, and an app may have none at all: no number is made up for the head, no word repeated. The answer is the view's one main number, in the largest type role and centred, beside a date sheet at the start. The head is at most 224 dp high, 280 with a long name.",
+   "rule": "Every Android app has a face: a view with one answer, the number, word or state people open the app for, shows it large in a pale head (`head-fill`) that joins the top bar. At most one such view per place of the bar, and the detail of the same thing. A list, settings, a form, an editor and the camera have none, and an app may have none at all: no number is made up for the head, no word repeated. The answer is the view's one main number, in the largest type role and centred; with a date sheet the words stand at the start and the sheet at the end. „x of y“ has its share under the number as a dark band, 14 dp high, filled in the app colour, and the sentence under it. The head is at most 224 dp high, 280 with a long name.",
    "why": "The answer is read before anything else, and the app is known at a glance. A head on every view would be a banner.",
-   "except": "From 600 dp width, or where the height divided by the text scale is under 480 dp, the same words stand without the head. The web and the desktop have none.",
+   "except": "From 600 dp width, or where the height divided by the text scale is under 480 dp, the same words stand without the head, the share as a blue bar 4 dp high. The web and the desktop have none.",
    "platforms": [
     "mobile"
    ],

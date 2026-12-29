@@ -7,8 +7,7 @@ What holds for a phone app beyond the core rules and the view types.
 - The app draws edge to edge and takes mode, light and reduced motion from its own settings. The system's dynamic
   colour stays off. [MOB-01]
 - No stock controls of the platform: sebaro's parts replace them. [MOB-02]
-- The theme gets the app colour once; which views have a head: [answer](../parts/answer.md). [K4]
-
+- The app colour and the head: [answer](../parts/answer.md). [K4]
 - An app starts with its icon in the middle of the plain ground, then fades into the first view. [STR-01]
 - „Hell oder Dunkel“ is a settings group with the rows „Wie das System“, „Hell“ and „Dunkel“, never a toggle in the top
   bar. Beside it stand „Licht am Hauptknopf“, „Bewegung immer reduzieren“ and the side of the main action. [K5, K6, K10]

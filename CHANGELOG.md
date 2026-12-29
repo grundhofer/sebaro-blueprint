@@ -18,11 +18,12 @@ Regeln, geänderte Werte und neue Seiten; **Korrektur** für Wortlaut, Beispiele
     bleibt er grau. Die Spur ist höchstens 280 breit statt immer 240.
   - EBE-01, EIN-01, TXT-08: Feld, Icon-Kachel, Code und Auswahltaste haben eigene Gründe; vorher alles `control-fill`.
     Auch Blatt und Dialog werfen einen Schatten, eine Kachel je Ansicht darf näher stehen.
-- Geändert: FAR-01 (die heutige Datumskachel ist gefüllt), RAU-05 (60 statt 66; Zeilen mit Icon-Kachel 56 statt 64, erst
+- Geändert: FAR-01 (die heutige Datumskachel ist gefüllt; `bar-fill` ist die vierte blaue Rolle, für Fortschritt, Regler,
+  Tonzeile, Anteile und Ereignisse auf einer Zeitachse), RAU-05 (60 statt 66; Zeilen mit Icon-Kachel 56 statt 64, erst
   mit zweiter Zeile 64), AKT-02 (60 statt 66, in Fenstern unter 480 Höhe 56; über der Leiste, wo daneben kein Platz
-  ist), AKT-06 (Auswahltasten zählen nicht als Tasten), DAT-01 (Zeichen vorn, starker Wert), BEW-02 (der Ort gleitet,
-  Würfel kommen nacheinander zur Ruhe, das Blatt fährt auf Android in 200 ms zurück), MOB-03 (Haptik auch beim
-  Ortswechsel und je Würfel).
+  ist), AKT-06 (Auswahltasten zählen nicht als Tasten), DAT-01 (Zeichen vorn außer in
+  Einstellungen und Menüs, starker Wert), BEW-02 (der Ort gleitet, Würfel kommen nacheinander zur Ruhe, das Blatt fährt
+  auf Android in 200 ms zurück), MOB-03 (Haptik auch beim Ortswechsel und je Würfel).
 - Klarer gefasst, ohne Ausnahme neben der Regel:
   - FAR-07: `border` ist der Rand eines gesperrten Bedienelements, nie der einzige eines bedienbaren.
   - FAR-08: Was keine eigene Füllung hat, nimmt `hover-fill` und `pressed-fill`. Eine gefüllte Taste mischt etwas Linkblau
@@ -36,10 +37,14 @@ Regeln, geänderte Werte und neue Seiten; **Korrektur** für Wortlaut, Beispiele
 - Umgekehrt: ZEI-01, auf Android markiert die App-Farbe auch das, worum es in der Ansicht geht (der Würfel, das
   Datumsblatt); vorher nur Icon und Spur. Weiter höchstens eine Sache je Ansicht, nie Taste, Text oder Zustand, nie neben
   Warnung, Fehler oder Erfolg.
+- „x von y“ im Kopf (ZEI-01, MOB-13): Unter der Zahl steht statt der Spur ein dunkles Band, 14 dp hoch, gefüllt in der
+  App-Farbe, darunter der Satz. Wo das Fenster keinen Kopf zeigt, ist es ein blauer Balken. Mit einem Datumsblatt stehen
+  die Worte am Anfang und das Blatt am Ende.
+- Ansichtstypen: Die Spalte „Answer“ ersetzt „Spur“ und sagt, welche Typen einen Kopf haben dürfen.
 - Dazu angepasst: FAR-02 (der blasse Kopf und die eine Sache in der App-Farbe dürfen hinter Text stehen), EBE-01
   (`head-fill`), NAV-05 (die Kopfleiste steht über einer Antwort auf dem Kopf), DAT-01 und DAT-04, Kernregeln 3, 4, 9
-  und 19, Sichtpunkte S12 und S14.
-- Kürzer: Kernregeln 6, 12, 14 und 20 sagen nichts mehr doppelt; das Gestrichene steht im Katalog und auf den
+  und 19, Sichtpunkte S12, S13 und S14.
+- Kürzer, ohne neue Aussage: Kernregeln 5, 6, 10, 12, 14, 20, 21, 23 und 24; was fehlt, steht im Katalog und auf den
   Bauteil-Seiten.
 - Listenzeilen: Der Wert steht unter dem Titel, sobald beide nicht in eine Zeile passen. Einstellungen nennen ihre Wahl in
   der zweiten Zeile und behalten den Pfeil. Ein Pfeil bekommt nie eine eigene Zeile, neben einem Wert steht keiner.
@@ -50,10 +55,11 @@ Regeln, geänderte Werte und neue Seiten; **Korrektur** für Wortlaut, Beispiele
 - Geänderte Farben auf den Bauteil-Seiten:
   - `bar-fill` statt `place-fill`: die Füllung von Fortschritt, Schieberegler und Tonzeile. Der Griff bleibt `place-fill`.
   - `choice-fill` statt `control-fill`: der Grund der Löschtaste.
-  - `symbol-fill` statt `control-fill`: Segment, Hinweis, die Icons der Rückmeldung, die gewählte Zeile und der Avatar
-    ohne Personenfarbe. Mit Personenfarbe steht der Avatar auf `surface`.
+  - `symbol-fill` statt `control-fill`: Segment, Hinweis, auf Android die Arten der Rückmeldung, die gewählte Zeile und
+    der Avatar ohne Personenfarbe. Mit Personenfarbe steht der Avatar auf `surface`.
   - `surface-raised` statt `surface`: alle Karten einer Tafel.
-- Balken, die nur vergleichen (Zahlen je Kategorie, Verteilung von Bewertungen), haben keinen Grund dahinter.
+- Anteilszeilen in Diagrammen stehen auf `surface-sunken`. Balken, die nur vergleichen (Zahlen je Kategorie, Verteilung
+  von Bewertungen), haben keinen Grund dahinter.
 - Entfallen: die Bauteil-Seite „Value tile“. Würfel zeichnet nur noch ein Produkt, und das tut es selbst.
 
 ## 6.0.2 · 2026-12-23

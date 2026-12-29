@@ -28,5 +28,5 @@ and inspector uses the window instead.
 - One navigation only. [K15]
 - Two panes are one view: at most one main action. One in the end pane hides the start pane's, but not its sentence.
   [K10]
-- A detail has no main action. [K10]
+- A detail has no main action but the item's own next step. [K10]
 - The list stays one tile of rows at every width. [K9]
