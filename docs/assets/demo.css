@@ -46,6 +46,33 @@
 /* frames are stand-ins: the bottom block sits at the end of the frame, it does not stick to the page's viewport */
 .sb-phone .sb-bottom-block { position: relative; }
 
+/* the pale head of an Android app, drawn here for the page: the web has no head and the copy no class for it. The app
+   colour is the bright one in both modes (data-theme="dark" on the thing), the sign on it the light mode's text */
+.demo-head { padding-block-end: var(--sb-space-4); border-radius: 0 0 var(--sb-radius-container) var(--sb-radius-container); background: var(--sb-color-head-fill); color: var(--sb-color-place-fill); }
+.demo-head :is(.sb-top-bar, .sb-icon-button) { background: transparent; color: inherit; }
+.demo-answer { padding-inline: var(--sb-spacing-gutter); text-align: center; }
+.demo-answer--sheet { display: flex; align-items: flex-start; gap: var(--sb-space-3); text-align: start; }
+.demo-answer__words { flex: 1 1 auto; min-inline-size: 0; }
+.demo-answer p { margin: 0; }
+.demo-answer__value { font: var(--sb-type-mobile-display); font-size: 3.75rem; line-height: 1; letter-spacing: -0.036em; font-variant-numeric: tabular-nums; }
+.demo-answer__line { word-spacing: var(--sb-space-1); }
+.demo-answer__word { word-spacing: normal; font: var(--sb-type-mobile-headline); letter-spacing: var(--sb-type-mobile-headline-tracking); }
+.demo-answer__title { font: var(--sb-type-mobile-title); letter-spacing: var(--sb-type-mobile-title-tracking); }
+.demo-answer__note { color: var(--sb-color-text-muted); }
+.demo-answer__sheet { display: grid; place-items: center; flex: none; inline-size: var(--sb-space-16); block-size: var(--sb-space-16); margin-block-start: var(--sb-space-3); border-radius: var(--sb-radius-control); background: var(--sb-product-track); }
+.demo-answer__sheet > span { color: var(--sb-color-text); font: var(--sb-type-mobile-title); }
+.demo-answer__band { block-size: var(--sb-space-6); margin: var(--sb-space-2) var(--sb-space-4) 0; overflow: hidden; border-radius: var(--sb-radius-small); background: var(--sb-color-place-fill); }
+.demo-answer__band > span { display: block; inline-size: var(--sb-space-4); block-size: 100%; margin-inline-start: 38%; background: var(--sb-product-track); }
+.demo-answer__hours { display: flex; justify-content: space-between; padding-inline: var(--sb-space-4); color: var(--sb-color-text-muted); font: var(--sb-type-caption); }
+@media screen and (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .demo-head { color: var(--sb-color-text); }
+  :root:not([data-theme="light"]) .demo-answer__band { background: var(--sb-color-bg); }
+}
+@media screen {
+  :root[data-theme="dark"] .demo-head { color: var(--sb-color-text); }
+  :root[data-theme="dark"] .demo-answer__band { background: var(--sb-color-bg); }
+}
+
 /* static specimens of overlays: a dialog, sheet, menu, toast or footnote popover that stands
    open in the page flow, with role="group" + a name instead of role="dialog" (it is not modal and traps nothing),
    no entry motion, and the width of its column (a dialog at most its 560 px). Demo pages only; never shipped */

@@ -32,8 +32,8 @@ Regeln, geänderte Werte und neue Seiten; **Korrektur** für Wortlaut, Beispiele
   - BEW-02: Was an einer Kante hängt, kommt von dieser Kante („Menü“, Blatt auf Android). Nur Würfel dauern länger
     als 200 ms, zusammen höchstens 320.
 - Neu: MOB-13, das Gesicht der Android-Apps. Eine Ansicht mit einer Antwort zeigt sie groß in einem blassen Kopf, mit der
-  neuen Seite `answer.md` und dem Sichtpunkt S18. Eine Ansicht ohne solche Antwort bekommt keinen Kopf; Web und Desktop
-  haben keinen.
+  neuen Seite `answer.md`, dem Muster unter „Obere Leiste“ und dem Sichtpunkt S18. Eine Ansicht ohne solche Antwort
+  bekommt keinen Kopf; Web und Desktop haben keinen.
 - Umgekehrt: ZEI-01, auf Android markiert die App-Farbe auch das, worum es in der Ansicht geht (der Würfel, das
   Datumsblatt); vorher nur Icon und Spur. Weiter höchstens eine Sache je Ansicht, nie Taste, Text oder Zustand, nie neben
   Warnung, Fehler oder Erfolg.
