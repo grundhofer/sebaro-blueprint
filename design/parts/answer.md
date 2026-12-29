@@ -19,7 +19,7 @@ The app's face: the number, word or state people open it for, large on top.
   tile it comes first. [K7, K8]
 - „x of y“ (`share`): under the number a band, 14 high: dark frame, app colour, dark line, pale rest. Then the note
   („von 550,00 €“): words say the share, the band is silent. It counts like the [Spur](spur.md) and replaces it. [K4]
-- At most 224 high, 280 with a long name.
+- Aim at 224 high, 280 with a long name.
 - What the view is about takes the app colour (`sbAppColor`): the die, the date sheet, the band. A sign on it is dark
   in both modes (`SbOnAppColor`), your own band stands on `sbHeadBand()`.
 - Without the head `share` is a blue bar, `SbDateSheet` a small tile. In your own drawing switch the sign to
