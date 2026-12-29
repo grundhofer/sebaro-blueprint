@@ -5,6 +5,299 @@ hand for someone who builds a product; the newest release stands first. Every pr
 release publishes it beside the copies, and `checks/update-copy.mjs` prints the sections between the release a copy
 had and the one it fetched. The headings are the release tags.
 
+## v6.0.0
+
+A new look for every product: deeper, layered blues in dark, tiles, fields and keys that are three different things, a
+large value at the end of a row, a bar and a main action of one height. `control-fill` means something else now, edges
+and heights move by a few dp, so every view of a product is looked at once. A copy on 5.0.x does not fetch this release
+by itself: `update-copy.mjs` wants `--release v6.0.0`. 5.0.x gets fixes until 2027-03-31.
+
+Never move a product by half: the copy, the product files and the list below belong to one branch.
+
+**What to do on Android**
+
+First the copy, then what no longer compiles, then the look, at last what the app no longer needs. The searches run in
+the root folder of the app and leave out the copy, which stays as it is.
+
+1. `node sebaro/checks/update-copy.mjs --release v6.0.0`, and right after it
+   `python3 sebaro/product/product_kit.py build sebaro.product.json --copy sebaro --out sebaro-product`; commit
+   both. Without the second the dark start screen keeps the old ground. No `--render`: the store pictures did not
+   change, and in a project without Playwright it ends with code 2 after it has written the files.
+2. Removed: the argument `hairline` of `SbListRow`, `SbCheckRow`, `SbTimeRow`, `SbTimelineEntry`, `SbAudioRow` and
+   `SbRecorderRow`. Delete it, true or false: the rows of a tile stand without lines
+   (`grep -rnE "\bhairline *=" --include='*.kt' --exclude-dir=sebaro .`). In an `SbListRow` call without names
+   it was the argument after `onClick`. The token `borderWidth.hairline` stays.
+3. Removed: `SbValueTile`, with `SbValueMeasureCache` and `LocalSbValueMeasureCache`. An app that shows such a value draws
+   its own tile from the colour roles; `SbValueState` and the words `valueKept` and `valueStruck` stay for it.
+4. Edges: a tile stands 16 dp from the window's edge, its words at 32 dp. `space.s3 + spacing.gutter` in your own code
+   becomes `space.s8` (`grep -rnE "space\.s3 *\+" --include='*.kt' --exclude-dir=sebaro .`). A sentence of your own under
+   a tile stands at `space.s8` too, as `SbListHeader` and `SbListEnd` do, no longer at `spacing.gutter`.
+5. Your own tiles with `horizontal = space.s3` go to `space.s4`.
+6. `controlFill` in your own code is stronger now. A small key keeps it; a ground that only says something takes
+   `symbolFill`; what opens a choice takes `choiceFill`. A link never stands on `controlFill` (4.40 : 1 in light).
+7. Your own bars and progress: `barFill` instead of `placeFill`, better `SbShareBar`.
+8. Every row that is an entry gets a sign at its start (`lead = { SbIconTile(…) }`): an icon, the first letter or a
+   date. Settings and menus do not.
+9. Look at the rows with a `value`: it is large and bold now. Words that only explain it move to `valueWord` („übrig“),
+   a second quiet fact to `metaEnd`. A row that opens a setting names its choice in `meta` („Sprache“, under it
+   „Deutsch“), not in `value`: there it stays quiet and the row keeps its chevron. The same holds for a word that says
+   there is nothing („Kein Budget“). If you measure yourself whether a value fits into a row, measure it in `title`, no
+   longer in `bodyStrong`.
+10. Look at your own uses of `primaryActionHeight` (66 → 60 dp).
+11. Pass your „Vibration“ setting to `SbAppFrame(haptics = …)` or `SbNavigationBar(haptics = …)`: the bar gives a light
+    tick at another place now.
+12. `SbSpur` keeps 32 dp from its edges and only 8 above and 4 below (was 16 and 24). Remove a gutter you put around it
+    and give what follows its own distance.
+13. `SbListEnd` belongs at the real end of a view, once. A sentence between two sections is a text of your own.
+14. A list that ends at the title bar (`Modifier.padding(padding)` before the scroll) is cut there in a line: put the new
+    `Modifier.sbScrollFade(state)` before the scroll. Content that scrolls in `SbScreen` under the bar fades by itself. The
+    top room of a list with an `SbStickyListHeader` comes from `Modifier.padding(top = …)`, not from `contentPadding`.
+15. Remove what the parts do themselves now, where your app has it:
+    - a text kept beside the ViewModel because fast typing lost letters, where the value comes back within half a second
+      (keep it for one that waits longer, for a server or a pause in typing);
+    - a cursor you moved to the end of a field, code that selected a proposed text whole (`selectAllOnFocus`);
+    - a delay before a message that the action of another message shows;
+    - your own flag against the pale strip of three-button navigation in a sheet;
+    - your own guard against the second tap of a double tap that closed a sheet, dialog, menu or side menu, or that opened an
+      `SbChoiceSheet`, `SbTimeSheet` or `SbSelectField`. Keep it where a tap opens an `SbBottomSheet` with content of your own
+      or puts another view or row under the finger;
+    - a second scroll to a control beside `sbShowWholeOnFocus`;
+    - a negative padding or an offset that drew the field of the main action nearer to it (`SbScreen(actionField = …)`),
+      and a fade of your own above that field;
+    - signs set by hand so that `meta` does not break before a „ · “;
+    - `menu = null` on an `SbPhotoThumb` while pages are saved: `enabled = false` keeps the ⋮ in its place.
+16. Tests:
+    - `performScrollTo().performClick()`: `performScrollTo` may leave the row under the floating bar, and the keys of the
+      bar take a tap up to their corners now. Such a test passed through the gap between two keys and now opens another
+      place. Bring the row above the bar first, for example with `performTouchInput { swipeUp() }` on the list, or press
+      it with `performSemanticsAction(SemanticsActions.OnClick)`.
+    - `performTextInput` into a field that already holds text writes behind the text now, not before it.
+    - A field given the focus has its cursor at the end of its text: on a hardware keyboard the first Down leaves it, also
+      with `singleLine = false`. Put the cursor into the text first where a test wants to stay.
+    - An edit your app refuses goes back in the next frame or after half a second (see `SbTextField` below), no longer in
+      the same one: advance the clock by a second.
+    - `SbMessages.dayDateWithYear` breaks after the weekday alone, by no-break spaces: compare with
+      `Sonntag, 1.\u00A0November\u00A02026` and `Sunday, November\u00A01,\u00A02026`.
+    - The sentence of `backLocked` stands over the main action, no longer under the title bar.
+17. The face, in every app: `SebaroAppTheme(face = AppProduct.tile, …)` in the app's root, and in every test that draws its
+    views or its store pictures. It changes nothing by itself. Then place by place:
+    - Has the view **one** answer, the number, word or state one opens the app for? Then `SbTopBar(answer = true)` and
+      `SbAnswer(…)` as the first thing of its content: at most one view per place of the bar, and the detail view of
+      the same thing. An app made from the starter gives `PlaceTopBar` of its own frame file the parameter
+      `answer: Boolean = false` and passes it on to `SbTopBar`. `SubTopBar(title, showBack, onBack)` stays, and a second one
+      `SubTopBar(title, showBack, answer, onBack)` stands beside it: `answer` before the last lambda, never after it, or a
+      call with `{ … }` behind its brackets no longer compiles. The starter has both now.
+    - A list, settings, a form, an editor or a camera has none: leave it as it is. Invent no number for the head and repeat no
+      word that stands there already. An app may have no head at all.
+    - The app colour, `sbAppColor(otherwise = …)`, marks exactly one thing per view, the one it is about (the die, the date
+      sheet, the snoring in the band), with a sign on it in `SbOnAppColor`. Never keys, text or a state. Nothing fits? Leave it out.
+    - Where no head is drawn (`sbHasFace()` is false: 200 % on a phone, landscape, a wide window), `SbAnswer` and
+      `sbAppColor` turn quiet by themselves, `SbOnAppColor` and `sbHeadBand()` do not. „x of y“ (`share`) and a date
+      (`SbDateSheet`) need nothing from you: take them before you draw your own. What you draw yourself in `mark`
+      and `below` switches by hand, or in light its sign is nearly invisible (1.3 : 1) and its band a heavy dark bar:
+      `if (sbHasFace()) SbOnAppColor else c.onPlaceFill` on `sbAppColor(c.placeFill)`, and the ground
+      `if (sbHasFace()) sbHeadBand() else c.track` under `sbAppColor(c.barFill)`.
+    - A length with two units is one value, `SbAnswer("1\u00A0h 27\u00A0min", word = "Schnarchen")`: with „min“ in `word` large
+      text puts it under „1 h 27“.
+    - Warning and error come first. In dark the orange, pink and green groups look almost like `warning`, `danger` and
+      `success`: where such a state can stand in the same view, draw that thing in its `otherwise` colour. Its
+      sign then takes the colour of that ground, `onPlaceFill` on `placeFill`, never `SbOnAppColor`, in the head too; a
+      band in the head keeps `sbHeadBand()`, for `track` hardly shows there.
+    - In light the app colour on the pale head itself has next to no contrast: give a band the ground `sbHeadBand()`.
+    - The head shows on windows under 600 dp wide with at least 480 dp of height per text size (at 200 % that is 960 dp); else
+      `SbAnswer` draws the calm form. Aim at a head of at most 224 dp, 280 with a long name. No part holds
+      it to that: a note on two lines, 320 dp or 130 % make it 230 to 270, so look there and shorten the words.
+    - `face = null` stays for a desktop app or a product of another family; the web has no head.
+18. Switch off the strip that Android lays behind its keys, or the light of the main action ends there in a line (Samsung
+    draws it behind the gesture line too). In the activity, after **every** `enableEdgeToEdge(…)`, which
+    switches it on again each time:
+    `if (Build.VERSION.SDK_INT >= 29) window.isNavigationBarContrastEnforced = false`. The starter has it.
+    `SbScreen` and `SbAppFrame` keep the three keys readable: over the bottom block as before, and without one the page's
+    colour now fades in under the keys, so a list still runs on to the edge. Only a view of your own that is neither draws
+    its own ground there, `WindowInsets.tappableElement` high. Look at one view without a bar and one with, light and dark,
+    with three keys and with gestures.
+19. Draw your screenshots anew.
+
+**What to do on the web**
+
+- Fetch the copy, build the product files anew (`theme-color` and the share pictures change).
+- Search your own CSS for `control-fill`, `pressed-fill`, `sebaro-number-`, `45px`, `116px` and `04060F`.
+- The outer edge of tiles, bar and main action is `min(var(--sb-space-4), 16px)`: 16 px at every text size. Own tiles
+  that line up with a list take the same value.
+- Give the rows of a list a sign at their start: `sb-icon-tile` in `sb-list-row__lead`.
+- `checks/sb-colour-count.js` knows the grounds a key mixes under the pointer, pressed and with its menu open, each only
+  on that key in that state.
+- Look at 390, 768, 1280 and 2000 px, in light and dark.
+
+**Every Android app: new parts and parameters**
+
+- The face, see step 17: `SebaroAppTheme(face = …)`, `SbTopBar(answer = true)`, `SbAnswer`, `sbHasFace()`, `sbAppColor()`,
+  `SbOnAppColor`, `sbHeadInk()`, `sbHeadBand()`, `LocalSbFace` and the colour `head-fill`.
+- `SbAnswer`: the answer of a view as its first content: a large value with its word, a title, a note, a band or a date
+  sheet. A value on several lines („Mia, Mama, Papa, …“) has the line height of a text and 8 dp under it, a title on
+  several lines 16 dp. `below` stands 32 dp from the sides unless the answer has a `mark`.
+- „x of y“ in the head: `SbAnswer("471,33 €", word = "übrig", note = "von 550,00 € im Oktober 2026", share = 0.857f)`. The
+  band has a dark frame, a dark line parts the app colour from the pale rest, it is as wide as the tiles below, and the note
+  stands under it; without a head it is the calm bar of `SbSpur`.
+  `shareInAppColor = false` beside a warning or an error. `SbShareBand(share)` is the band alone, for a tile. Both are
+  silent for TalkBack: the words say the share.
+- A value that moves: `SbAnswer("9°", word = "Norden", widest = "360°", widestWord = "Nordwesten")` keeps the size and the
+  place of the number for every value up to the widest. Only for such a value, and with the widest it usually takes: a
+  recorder „59:59“ and only from an hour on „9:59:59“, a search „Wärmer“ and not „Signal gefunden“.
+- `SbDateTile(date)` before a row (`month = false`: the day alone, `today = true`: on blue) and
+  `SbAnswer(…, mark = { SbDateSheet(date) })`, large in the app colour in the head and small without one. Both are silent:
+  the row or the note says the date. Where it does not („Montag“), take `val said = sbMessages().dayDateWithYear(date)` and
+  `SbDateTile(date, Modifier.semantics { contentDescription = said })`.
+- `SbLetterTile("Kino")`: the first letter of a name in the icon tile; `sbFirstLetter(name)` for the `letter` of `SbPickTile`.
+- `SbPickTile`, `SbPickGrid`: a key that names a choice and shows what is chosen, two in a row; a row whose word would
+  break puts its two under each other, the other rows stay. A long formula („1W20+2W6+3“) breaks after its „+“ and leaves
+  the tiles beside each other; every other value (a date, an address, an IBAN) stays whole while it fits a line. The
+  chevron stands after the label, in a wide tile in the middle of its height. `letter = "K"` stands in the icon's place for
+  a thing without an icon. A locked tile has only an edge and no chevron.
+- `SbShareBar`: a bar 4 dp high; filled is what is left.
+- `SbListRow`: a row with a value has its own arrangement, with the new last parameters `valueWord`, `metaEnd` and
+  `share`. The value is 18 sp on the title's baseline, or under the title where both do not fit in one line; without a
+  `share` `metaEnd` then follows it. The second line does the same with its end part, which keeps at least 12 dp from
+  `meta` or stands under it. A value too long for a line of its own is drawn at 16 sp where that keeps it on one line. No
+  chevron beside a value; the row is one TalkBack stop.
+- `SbIconTile { … }`: the icon tile with a letter or a date in it. It follows the system's text size and grows from
+  40 dp on.
+- `SbSpur(meaning = …)`: the word that explains the number, beside it where both fit, else under it. Number, word and
+  sentence are one TalkBack stop. A long value, a range of two amounts, goes down to 24 dp before it breaks.
+- `SbTextField(selectAllOnFocus = true)`: the text is only a proposal („Scan 28.12.“); the focus selects it whole until the
+  person has typed.
+- `SbPhotoThumb(enabled = false)` keeps picture, words and a pale ⋮ in place while pages are saved.
+- `Modifier.sbScrollFade(state)`: see step 14.
+- `SbNavigationBar`, `SbAppFrame`: `haptics`, see step 11. `SbHaptics.tick()` is new.
+
+**Every Android app: what looks or behaves differently**
+
+- `SbNavigationBar`: 60 dp high, 16 dp from the window's edges; places at rest are quiet, in the rail of a wide window
+  too. The fill glides to the chosen place. Beside the add action every key keeps 48 dp; there the words move a little
+  when another place is chosen. Where the words do not fit beside it (320 dp), the add action stands above the bar with
+  its words.
+- `SbPrimaryAction`: 60 dp high, 56 in a window under 480 dp. When it stops waiting, the colour comes first and then the
+  light.
+- An icon stays beside words on two lines, in `SbPrimaryAction`, `SbSecondaryAction` and `SbDangerAction`. Icon and words of a
+  filled `SbDangerAction` stand in its middle.
+- `SbSecondaryAction` and `SbChips`: locked, they have no fill, only an edge, as `SbPickTile`. A busy `SbSecondaryAction`
+  with an icon keeps its size and the place of its word.
+- `SbTopBar`, `SbScreen`, `SbAppFrame` and `SbSideMenu` keep clear of the camera cutout at the side of the window too. The panes of
+  `SbAppFrame` reach to the window's edges there, so the light of the main action no longer ends in a line at the system keys;
+  a `topBar` of your own that is no `SbTopBar` pads itself for the sides now.
+- `SbChoiceSheet`, `SbTimeSheet` and `SbSelectField`: the second tap of a double tap (300 ms) picks nothing in the sheet or menu that
+  just opened, and does not close the sheet.
+- `SbBottomSheet`, the sheets above, `SbConfirmDialog`, `SbUnsavedDialog`, `SbMenu` and `SbSideMenu`: the second tap of the
+  double tap that closed one, or several at once, presses nothing in the window below or in the sheet or dialog that opens
+  in its place (300 ms from the first; before, „Fertig“ in a sheet could press the main action under it). Scrolling,
+  TalkBack and a keyboard work at once. Nothing to do; a Compose test does not see it, for its taps do not go through the
+  window. A Robolectric test that taps through the window sees it only while the clock runs on from test to test: set
+  back, the guard takes the tap for an old one and lets it through. It does not reach a menu that opens in its place,
+  nor another activity that the tap starts.
+- `SbTopBar` keeps clear of system keys at the side of the window; what scrolls under it fades out in its last 12 dp,
+  or in less where two lines or large text leave less under its words.
+- `SbScreen(backLocked = true)`: the sentence stands over the main action, so the content no longer moves down. It is left
+  out where the busy action says the same words.
+- `SbScreen` in a window lower than 480 dp: the main action stands beside `navigation`, with `secondaryAction` over it,
+  where the places fit half the width.
+- `SbScreen` with an `actionField`: the padding of the content holds the 32 dp fade above the field, so content that ends
+  at the padding stays clear. The field stands 12 dp above the main action or the bar (was 24), and over the action's
+  light, no longer under it. The greatest height it can take is the greatest height of its constraints (half the window
+  less 24 dp); how much of that leaves your content whole, your app measures itself.
+- The toast of such a screen stands above the field as before. Where a tall field (at least twice as high as the toast)
+  would lift it into the upper half of the window, it stands over the end of the field, right above the main action. With
+  the keyboard open it never covers the field.
+- `SbToast` closes before `onAction` runs, so a message the action shows stays.
+- `SbListRow` without a value: a lone chevron stands at the end of the content's edge and never takes a line of its own,
+  also not at large text. In every row `meta` and `text` wrap at „ · “ without leaving the dot at a line's end. Choosing a
+  row rearranges nothing: a `selected` title that misses its line only for its weight is drawn a little smaller.
+- `SbGroup`, `sbGroupRow` and `sbTile` start 16 dp from the edge (was 12), `SbListHeader` and `SbListEnd` stand at 32 dp.
+  The fill of a selected or pressed row follows the tile's corners.
+- `SbIconTile` and `SbCallout(tile = false)` are visible on `surfaceRaised` in dark. A callout inside your own tile takes
+  `tile = false`.
+- `SbPhotoThumb`: the ⋮ stays at the name when only the lines below it are too long.
+- `SbMetaList` puts the labels above their values where a value would wrap beside its label and takes one line below it (a
+  date spelled out, whose year stood alone), or would take four lines and more and takes two below it.
+- `SbMessages.dayDateWithYear`: a day that takes two lines breaks after the weekday, „Donnerstag, / 24. Dezember 2026“, in
+  German and English. Where day, month and year do not fit one line either, the year goes under them („14. November /
+  2025“); every wrapping text opens its no-break spaces so, from the end and only where the line needs it.
+- `SbCalendar`: the month's name and the day's list keep the gutter on a narrow phone; with `agenda = false` the month
+  stands in the middle of a wide place. Every month is as tall as one of six weeks and as the year's longest name, so in a
+  sheet the arrows stay under the finger, and each of several quick taps counts.
+- `SbBarChart`: where the values do not all fit, those above 0 go before noughts. Every label stays where the labels fit
+  among themselves; else a bar beside the current one keeps its label where that fits, a little further from the current
+  one's, in dark as in light. Where noughts are among the bars, the first bar keeps its label if it is above 0.
+- `SbTextField` and the other fields: a field that is given the focus (a `FocusRequester`, Tab, TalkBack) has its cursor
+  behind the text it holds, no longer before it, also when your app sets that text after an earlier visit or while the
+  empty field has the focus. A tap places the cursor as before; a field one comes back to keeps a place the person chose. A
+  line longer than its field shows its start again once the focus has left.
+- `SbTextField`: a value that comes back up to half a second late (through a ViewModel) no longer replaces newer letters,
+  also where your app changes it (capitals, digits only, a trimmed start). One that takes longer can still lose letters or
+  mix them up: hold such a text in Compose state yourself. An edit you refuse (the value stays the old one) goes back, and what
+  was typed after it stays: in the next frame where your `onValueChange` writes Compose state (`text = it`, a
+  `mutableStateOf` of the ViewModel), half a second after the last key where the value comes from a flow, or where the
+  field's very first edit is refused. Your `onValueChange` gets the letters after a refused one a second time, without it. The
+  cursor stays at its letters when your app changes the text in the middle.
+- Fields stand on `surface` with the `borderStrong` edge; segments, tabs, steps, code blocks, callouts inside a tile and
+  feedback kinds stand on `symbolFill`; `SbDangerAction` stands on `choiceFill`. `SbControlColors.textField()` has a
+  line under it.
+- `SbWrapText`, and so a list row: a formula with a „+“ that is wider than its line breaks after that alone, no longer after a „-“.
+- Progress bars, the loading ring, sliders and the seek bar fill in `barFill`; thumbs stay `placeFill`.
+- `SbBottomSheet`: soft shadow and, in dark, a light upper edge; it opens and closes in 200 ms and does not move with
+  reduced motion. The system's pale strip behind three-button navigation is off in its window. The window of your screens is
+  the app's, see step 18.
+- `SbMenu` and `SbToast` have the light upper edge in dark too; the menu's hairline is drawn in light only.
+- `SbConfirmDialog`, `SbUnsavedDialog` and the toast have the blue shadow of the bar, the dialogs in dark its light upper
+  edge too.
+- `sbShowWholeOnFocus`: a part that still grows while the focus comes keeps its control in view.
+- The sign of an amount in `SbSpur` keeps its place in a right-to-left layout („471,33 €“).
+- `SbMessages.valueStruck` says „dropped“ in English (was „struck“), the word of dice games. For another word provide a
+  table of your own: `LocalSbMessages provides sbMessages().copy(valueStruck = …)`.
+- The checks A3 and A8 of `lint-android.sh` let `SbPrimaryAction(` pass in a file that opens an `SbBottomSheet(`: an input
+  sheet has its own main action. On a screen it still goes through `SbScreen`.
+
+**Every web product**
+
+- `sb-list-row__value` shows the value at the end of a row large and in the text colour.
+- `sb-icon-tile` holds a first letter too. A row with one puts its status under the text below 304 px, keeps one key at
+  its end with any words above it, and at large text puts the tile above the words.
+- `sb-stats` has 8 px between its columns, so three stats stand in a row at 320 px. `sb-list-end` after a list stands
+  over the words of its rows.
+- A locked chip, quiet key or key that deletes has no fill, only an edge.
+- The bottom bar counts the gaps between its places when it fits the words.
+- A key under the pointer mixes 10 % of the link blue into its own ground, pressed 18 %; the key that deletes 5 % and
+  10 % of its red, so its word stays readable.
+
+**Tokens**
+
+- New: `symbol-fill`, `choice-fill`, `bar-fill`, `head-fill`.
+- Other values: every ground and fill in dark, `control-fill` in light, the shadows, some dark colours of
+  people, categories and charts. The light behind the main action is as it was.
+- Removed: `number-size` and `number-line` (`--sb-x-sebaro-number-size` 60px and `--sb-x-sebaro-number-line` 66px,
+  `numberSize` and `numberLine` in Kotlin), which no part used. Kotlin that names them no longer compiles; CSS falls back
+  without a word: search for them, take `SbSpur` or `SbAnswer`, or write your own size.
+- Sizes: main action and bar 60 (was 66), the line of the Spur 280 wide (was 240).
+
+**Icons**
+
+- Eight new: `basket`, `ticket`, `income`, `account`, `cash`, `transfer` and `backspace` (outline 24, `backspace`
+  mirrors in RTL), and `pause` filled, the pair of the filled `play`; each with its Android drawable. `cash` is a
+  banknote, `account` a card, `income` an arrow into an open ring; `download` stays the sign for loading a file.
+
+## v5.0.3
+
+The end of a long list on Android is readable. No renamed or removed token, class, attribute, key or signature; no
+product needs a change of its code.
+
+**What to do on Android**
+
+- Draw your screenshots anew where one shows a list scrolled to its end.
+
+**Every Android app**
+
+- `SbListEnd`: over a bottom block it keeps the height of the block's fade (32 dp) free under itself. Scrolled to the
+  end, the sentence stood in the fade and was hardly readable (seen on a Pixel 5 in a list of 60 rows).
+
 ## v5.0.2
 
 A quieter light at the main action in dark. No renamed or removed token, class, attribute, key or signature; no

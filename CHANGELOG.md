@@ -63,6 +63,7 @@ Regeln, geänderte Werte und neue Seiten; **Korrektur** für Wortlaut, Beispiele
 - Anteilszeilen in Diagrammen stehen auf `surface-sunken`. Balken, die nur vergleichen (Zahlen je Kategorie, Verteilung
   von Bewertungen), haben keinen Grund dahinter.
 - Entfallen: die Bauteil-Seite „Value tile“. Würfel zeichnet nur noch ein Produkt, und das tut es selbst.
+- Kopie auf sebaro v6.0.0 gehoben.
 
 ## 6.0.2 · 2026-12-23
 
