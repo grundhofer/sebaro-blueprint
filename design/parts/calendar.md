@@ -16,7 +16,8 @@ A month in which the person chooses a day, with the list of that day's entries.
 
 - The month stands on top and the chosen day's list below; side by side from 640 of the calendar's own width.
 - The head shows month and year with „Voriger Monat“ and „Nächster Monat“. The month changes in place without motion,
-  focus stays on the button, and the new month is announced.
+  focus stays on the button, and the new month is announced. Every month is as tall as six weeks, so the buttons stay
+  under the finger, and each quick press counts.
 - Keyboard: one day is in the tab order. Arrows move by a day or a week, Home and End to the ends of the week, PageUp
   and PageDown by a month, with Shift by a year. Enter, Space or a press chooses the day.
 - Weekday heads have two letters and no period; where the columns get too narrow, every second head is left out.
