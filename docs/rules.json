@@ -936,7 +936,7 @@
    "id": "DAT-04",
    "area": "daten",
    "title": "Diagramme: neutral, das Jetzt in Blau",
-   "rule": "Bars and lines are grey, shares of a whole (on `track`) and events on a time axis blue (`bar-fill`); only the current period or the latest point takes `place-fill` and the stronger weight. Every word and number is real text of at least 14 px, never part of the picture. A caption says what, unit and period, and the values can be read as text. A target is a dashed line with its word. From two series on each has its name at its line's end, from three also a line style. The one thing of an Android head may have the app colour (ZEI-01). Never a pie, an area fill or a colour that judges.",
+   "rule": "Bars, lines and share rows (on `track`) are grey; only the current period or the latest point takes `place-fill` and the stronger weight. Every word and number is real text of at least 14 px, never part of the picture. A share under a value in a list and events on a time axis are blue (`bar-fill`). A caption says what, unit and period, and the values can be read as text. A target is a dashed line with its word. From two series on each has its name at its line's end, from three also a line style. The one thing of an Android head may have the app colour (ZEI-01). Never a pie, an area fill or a colour that judges.",
    "why": "Blue says „now“, as everywhere.",
    "platforms": [
     "alle"
@@ -1196,7 +1196,7 @@
    "title": "App-Farbe: ein Teil im Icon, eine Sache je Ansicht",
    "rule": "Each app has one of six app colours, by purpose: green money and home, pink body, orange play and learning, violet sound and TV, turquoise writing and team, yellow tools. It stands in one part of the app icon and marks at most one thing per view: the filled part of the Spur or, in an Android app, what the view is about (the die, the date sheet, the snoring in the band), with a dark sign on it. Never a theme, a ground, a control, a text, a state or the start screen. Where a warning, an error or a success can stand in the same view, that thing stays blue. The Spur is a 4 px line under the one main number, at most 280 wide, on `track`, never in the pale head. Only where the product says „x of y“ and y is fixed. It shows the same quantity as the number: „übrig“ shrinks, over the limit it is empty and the words say so. It never changes colour and never judges.",
    "why": "The colour tells the apps apart and points at one thing. Orange, pink and green look like warning, error and success, so beside one of those it would be misread.",
-   "except": "Every other share is a blue bar in its row; charts and progress bars stay blue and grey.",
+   "except": "Any other share is a blue bar in its list row or a grey one in a chart; progress bars stay blue.",
    "platforms": [
     "alle"
    ],

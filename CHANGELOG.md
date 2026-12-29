@@ -10,12 +10,12 @@ Regeln, geänderte Werte und neue Seiten; **Korrektur** für Wortlaut, Beispiele
 
 ## Unveröffentlicht
 
-- Neue Gestalt „Die Mischung“: Marineblau als dunkler Grund, Zeichen vor jedem Eintrag, ruhige blaue Balken für Anteile,
-  Leiste und Hauptaktion 60 hoch, Titel am Anfang.
+- Neue Gestalt „Die Mischung“: Marineblau als dunkler Grund, Zeichen vor jedem Eintrag, ruhige blaue Balken für Anteile
+  in Listen, Leiste und Hauptaktion 60 hoch, Titel am Anfang.
 - Umgekehrt:
   - RAU-04, NAV-05: der Titel am Handy steht am Anfang; vorher mittig.
-  - ZEI-01, DAT-04: jeder andere Anteil darf einen blauen Balken haben; vorher blieb er grau. Die Spur ist höchstens 280
-    breit statt immer 240.
+  - ZEI-01, DAT-04: ein Anteil in einer Listenzeile darf einen blauen Balken haben; vorher blieb er grau. In Diagrammen
+    bleibt er grau. Die Spur ist höchstens 280 breit statt immer 240.
   - EBE-01, EIN-01, TXT-08: Feld, Icon-Kachel, Code und Auswahltaste haben eigene Gründe; vorher alles `control-fill`.
     Auch Blatt und Dialog werfen einen Schatten, eine Kachel je Ansicht darf näher stehen.
 - Geändert: FAR-01 (die heutige Datumskachel ist gefüllt), RAU-05 (60 statt 66; Zeilen mit Icon-Kachel 56 statt 64, erst
@@ -53,7 +53,7 @@ Regeln, geänderte Werte und neue Seiten; **Korrektur** für Wortlaut, Beispiele
   - `symbol-fill` statt `control-fill`: Segment, Hinweis, die Icons der Rückmeldung, die gewählte Zeile und der Avatar
     ohne Personenfarbe. Mit Personenfarbe steht der Avatar auf `surface`.
   - `surface-raised` statt `surface`: alle Karten einer Tafel.
-- Balken ohne Grund dahinter, die nur vergleichen (Zahlen je Kategorie, Verteilung von Bewertungen), bleiben grau.
+- Balken, die nur vergleichen (Zahlen je Kategorie, Verteilung von Bewertungen), haben keinen Grund dahinter.
 - Entfallen: die Bauteil-Seite „Value tile“. Würfel zeichnet nur noch ein Produkt, und das tut es selbst.
 
 ## 6.0.2 · 2026-12-23

@@ -1489,7 +1489,7 @@ npm run build</code></pre>
       <!-- ============================================================ DIAGRAMME -->
       <section class="sb-section" id="diagramme" aria-labelledby="diagramme-h">
         <h2 class="sb-section__title" id="diagramme-h">Diagramme</h2>
-        <p class="demo-section-text">Ein Diagramm ist grau, Anteile sind ruhig blau, das Jetzt ist kräftig blau. Schrift steht als HTML neben und unter dem Bild und bleibt bei jeder Breite 14&nbsp;px; nur die Formen sind SVG und dehnen sich mit der Spalte. Werte stehen als Text daneben, damit niemand Farben zuordnen muss, und jede Grafik hat eine Fassung in Text: als Beschriftung, als Zeilen oder als Tabelle zum Aufklappen. Welche Form zu welcher Frage passt, sagt <code>DAT-04</code>. Statusfarben, die App-Farbe, Verläufe und 3-D kommen in Diagrammen nicht vor.</p>
+        <p class="demo-section-text">Ein Diagramm ist grau, nur das Jetzt ist blau. Schrift steht als HTML neben und unter dem Bild und bleibt bei jeder Breite 14&nbsp;px; nur die Formen sind SVG und dehnen sich mit der Spalte. Werte stehen als Text daneben, damit niemand Farben zuordnen muss, und jede Grafik hat eine Fassung in Text: als Beschriftung, als Zeilen oder als Tabelle zum Aufklappen. Welche Form zu welcher Frage passt, sagt <code>DAT-04</code>. Statusfarben, die App-Farbe, Verläufe und 3-D kommen in Diagrammen nicht vor.</p>
         <div class="g-daten-items">
 
           <article class="g-daten-item g-daten-item--wide" aria-labelledby="d-balken-h">
@@ -1660,7 +1660,7 @@ npm run build</code></pre>
                   </figure>
                   <!-- /g-src:zeilen -->
                 </div>
-                <p class="g-ex__note">Jede Reihe eine beschriftete Zeile, Name und Wert als Text, der Balken <code>aria-hidden</code>. Er bleibt neutral und hat keinen Grund dahinter: Hier werden Reihen verglichen, nicht ein Ganzes geteilt.</p>
+                <p class="g-ex__note">Jede Reihe eine beschriftete Zeile, Name und Wert als Text, der Balken <code>aria-hidden</code>. Er hat keinen Grund dahinter: Hier werden Reihen verglichen, nicht ein Ganzes geteilt.</p>
               </div>
               <div class="g-ex g-ex--dont">
                 <p class="g-ex__label"><svg class="sb-icon sb-icon--16" aria-hidden="true" focusable="false"><use href="#close--16"/></svg>Nicht so</p>
@@ -1684,7 +1684,7 @@ npm run build</code></pre>
                 <p class="g-ex__note">Farbe trägt die Zuordnung, die Werte fehlen, das Auge springt zwischen Legende und Balken.</p>
               </div>
             </div>
-            <p class="g-daten-rule">Jede Reihe trägt ihren Namen und Wert direkt am Balken. Reihen, die nur verglichen werden, bleiben neutral; blau sind erst Teile eines Ganzen (<a href="#d-anteil-h">Anteile am Ganzen</a>). Die sechs Kategoriefarben gelten nur für unbeschriftete, überlappende Reihen.</p>
+            <p class="g-daten-rule">Jede Reihe trägt ihren Namen und Wert direkt am Balken. Reihen, die nur verglichen werden, haben keinen Grund hinter dem Balken; den haben erst <a href="#d-anteil-h">Anteile am Ganzen</a>. Die sechs Kategoriefarben gelten nur für unbeschriftete, überlappende Reihen.</p>
             <p class="g-daten-refs">Regeln: <code>DAT-04</code>, <a href="index.html#regel-3">FAR-01</a></p>
             <!-- g-source:zeilen Beschriftete Zeilen --><details class="g-source"><summary>Markup</summary><div class="sb-code"><div class="sb-code__bar"><span class="sb-code__lang">HTML</span><button class="sb-code__copy" type="button"><svg class="sb-icon sb-icon--16" aria-hidden="true" focusable="false"><use href="#copy--16"/></svg><span class="sb-code__copy-label">Kopieren</span></button></div>
 <pre tabindex="0" role="region" aria-label="Markup: Beschriftete Zeilen"><code>&lt;<span class="sb-tok-keyword">figure</span> class=<span class="sb-tok-string">"sb-chart"</span>&gt;
@@ -1863,11 +1863,11 @@ npm run build</code></pre>
                   <li class="sb-chart__row"><span class="sb-chart__name">Bewegung <b>19</b></span><svg viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect class="sb-chart__track" width="100" height="12"/><rect class="sb-chart__fill" width="19" height="12"/></svg></li>
                   <li class="sb-chart__row"><span class="sb-chart__name">Schlaf <b>12</b></span><svg viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect class="sb-chart__track" width="100" height="12"/><rect class="sb-chart__fill" width="12" height="12"/></svg></li>
                 </ul>
-                <figcaption>Erledigte Einträge im Oktober, zusammen 100; blauer Balken auf grauem Grund, der Grund ist das Ganze <span class="sb-demo-marker">Beispieldaten</span></figcaption>
+                <figcaption>Erledigte Einträge im Oktober, zusammen 100; der blasse Grund hinter dem Balken ist das Ganze <span class="sb-demo-marker">Beispieldaten</span></figcaption>
               </figure>
               <!-- /g-src:anteile -->
             </div>
-            <p class="g-daten-rule">Teile eines Ganzen stehen als beschriftete Zeilen, ein blauer Balken auf grauem Grund; Name und Wert als Text, über die Zeit immer in derselben Reihenfolge. Einen Stapel gibt es nur für zwei oder drei Teile, wenn die Summe die Aussage ist. Kein Kreis- und kein Ringdiagramm.</p>
+            <p class="g-daten-rule">Teile eines Ganzen stehen als beschriftete Zeilen, ein grauer Balken auf blassem Grund; Name und Wert als Text, über die Zeit immer in derselben Reihenfolge. Einen Stapel gibt es nur für zwei oder drei Teile, wenn die Summe die Aussage ist. Kein Kreis- und kein Ringdiagramm.</p>
             <p class="g-daten-refs">Regeln: <code>DAT-04</code>, <a href="index.html#regel-21">TXT-04</a></p>
             <!-- g-source:anteile Anteile am Ganzen --><details class="g-source"><summary>Markup</summary><div class="sb-code"><div class="sb-code__bar"><span class="sb-code__lang">HTML</span><button class="sb-code__copy" type="button"><svg class="sb-icon sb-icon--16" aria-hidden="true" focusable="false"><use href="#copy--16"/></svg><span class="sb-code__copy-label">Kopieren</span></button></div>
 <pre tabindex="0" role="region" aria-label="Markup: Anteile am Ganzen"><code>&lt;<span class="sb-tok-keyword">figure</span> class=<span class="sb-tok-string">"sb-chart"</span>&gt;
@@ -1877,7 +1877,7 @@ npm run build</code></pre>
     &lt;<span class="sb-tok-keyword">li</span> class=<span class="sb-tok-string">"sb-chart__row"</span>&gt;&lt;<span class="sb-tok-keyword">span</span> class=<span class="sb-tok-string">"sb-chart__name"</span>&gt;Bewegung &lt;<span class="sb-tok-keyword">b</span>&gt;19&lt;/<span class="sb-tok-keyword">b</span>&gt;&lt;/<span class="sb-tok-keyword">span</span>&gt;&lt;<span class="sb-tok-keyword">svg</span> viewBox=<span class="sb-tok-string">"0 0 100 12"</span> preserveAspectRatio=<span class="sb-tok-string">"none"</span> aria-hidden=<span class="sb-tok-string">"true"</span> focusable=<span class="sb-tok-string">"false"</span>&gt;&lt;<span class="sb-tok-keyword">rect</span> class=<span class="sb-tok-string">"sb-chart__track"</span> width=<span class="sb-tok-string">"100"</span> height=<span class="sb-tok-string">"12"</span>/&gt;&lt;<span class="sb-tok-keyword">rect</span> class=<span class="sb-tok-string">"sb-chart__fill"</span> width=<span class="sb-tok-string">"19"</span> height=<span class="sb-tok-string">"12"</span>/&gt;&lt;/<span class="sb-tok-keyword">svg</span>&gt;&lt;/<span class="sb-tok-keyword">li</span>&gt;
     &lt;<span class="sb-tok-keyword">li</span> class=<span class="sb-tok-string">"sb-chart__row"</span>&gt;&lt;<span class="sb-tok-keyword">span</span> class=<span class="sb-tok-string">"sb-chart__name"</span>&gt;Schlaf &lt;<span class="sb-tok-keyword">b</span>&gt;12&lt;/<span class="sb-tok-keyword">b</span>&gt;&lt;/<span class="sb-tok-keyword">span</span>&gt;&lt;<span class="sb-tok-keyword">svg</span> viewBox=<span class="sb-tok-string">"0 0 100 12"</span> preserveAspectRatio=<span class="sb-tok-string">"none"</span> aria-hidden=<span class="sb-tok-string">"true"</span> focusable=<span class="sb-tok-string">"false"</span>&gt;&lt;<span class="sb-tok-keyword">rect</span> class=<span class="sb-tok-string">"sb-chart__track"</span> width=<span class="sb-tok-string">"100"</span> height=<span class="sb-tok-string">"12"</span>/&gt;&lt;<span class="sb-tok-keyword">rect</span> class=<span class="sb-tok-string">"sb-chart__fill"</span> width=<span class="sb-tok-string">"12"</span> height=<span class="sb-tok-string">"12"</span>/&gt;&lt;/<span class="sb-tok-keyword">svg</span>&gt;&lt;/<span class="sb-tok-keyword">li</span>&gt;
   &lt;/<span class="sb-tok-keyword">ul</span>&gt;
-  &lt;<span class="sb-tok-keyword">figcaption</span>&gt;Erledigte Einträge im Oktober, zusammen 100; blauer Balken auf grauem Grund, der Grund ist das Ganze &lt;<span class="sb-tok-keyword">span</span> class=<span class="sb-tok-string">"sb-demo-marker"</span>&gt;Beispieldaten&lt;/<span class="sb-tok-keyword">span</span>&gt;&lt;/<span class="sb-tok-keyword">figcaption</span>&gt;
+  &lt;<span class="sb-tok-keyword">figcaption</span>&gt;Erledigte Einträge im Oktober, zusammen 100; der blasse Grund hinter dem Balken ist das Ganze &lt;<span class="sb-tok-keyword">span</span> class=<span class="sb-tok-string">"sb-demo-marker"</span>&gt;Beispieldaten&lt;/<span class="sb-tok-keyword">span</span>&gt;&lt;/<span class="sb-tok-keyword">figcaption</span>&gt;
 &lt;/<span class="sb-tok-keyword">figure</span>&gt;</code></pre></div></details><!-- /g-source:anteile -->
           </article>
 
