@@ -37,8 +37,10 @@ Regeln, geänderte Werte und neue Seiten; **Korrektur** für Wortlaut, Beispiele
 - Umgekehrt: ZEI-01, auf Android markiert die App-Farbe auch das, worum es in der Ansicht geht (der Würfel, das
   Datumsblatt); vorher nur Icon und Spur. Weiter höchstens eine Sache je Ansicht, nie Taste, Text oder Zustand, nie neben
   Warnung, Fehler oder Erfolg.
-- „x von y“ im Kopf (ZEI-01, MOB-13): Unter der Zahl steht statt der Spur ein dunkles Band, 14 dp hoch, gefüllt in der
-  App-Farbe, darunter der Satz. Wo das Fenster keinen Kopf zeigt, ist es ein blauer Balken. Mit einem Datumsblatt stehen
+- „x von y“ im Kopf (ZEI-01, MOB-13): Unter der Zahl steht statt der Spur ein Band, 14 dp hoch: dunkle Umrandung,
+  App-Farbe, dunkler Strich, heller Rest (im Dunkeln ruhiges Blau); leer und voll ohne Strich. Der Satz darunter sagt den
+  Anteil, neben Warnung oder Fehler ist die Füllung blau. Nur ein Wert, der sich von selbst bewegt, hält mit `widest`
+  Größe und Lage. Wo das Fenster keinen Kopf zeigt, ist es ein blauer Balken. Mit einem Datumsblatt stehen
   die Worte am Anfang und das Blatt am Ende.
 - Ansichtstypen: Die Spalte „Answer“ ersetzt „Spur“ und sagt, welche Typen einen Kopf haben dürfen.
 - Dazu angepasst: FAR-02 (der blasse Kopf und die eine Sache in der App-Farbe dürfen hinter Text stehen), EBE-01

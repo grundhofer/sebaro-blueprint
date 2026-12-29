@@ -3,7 +3,7 @@
 `sb-spur` · `SbSpur`
 
 The thin line under the one main number of a view. It shows how much of a fixed whole the number is. It is the one
-place in its view that carries the app colour. In the pale head of an Android app a band takes its place
+place in its view that carries the app colour. In the pale head of an Android app a framed band takes its place
 ([answer](answer.md)).
 
 ## States

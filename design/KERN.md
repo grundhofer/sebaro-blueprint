@@ -21,8 +21,8 @@ A: `checks/lint-android.sh`); [du]: only you. The rule holds either way.
 4. [du] The app colour stands in part of the app icon and marks at most one thing per view: the filled part of the
    Spur or, on Android, what the view is about (the die); never a key, text or state, never beside a status colour.
    The Spur is the thin line under the one main number, only for „x of y“ with a fixed y. Other shares may have a calm
-   `bar-fill` bar. On Android phones the one answer people open the app for stands in a pale head, „x of y“ there as a
-   band; no answer, no head. [ZEI-01, MOB-13]
+   `bar-fill` bar. On Android phones the one answer people open the app for stands in a pale head, „x of y“ as a
+   framed band; no answer, no head. [ZEI-01, MOB-13]
 5. [du] Every view works equally in light and dark; every product offers the choice „Hell oder Dunkel“.
    [FAR-09, AKT-09]
 6. [Bauteil SbPrimaryAction] Blue means it works, light means now. The one light lies behind the main action: calm,

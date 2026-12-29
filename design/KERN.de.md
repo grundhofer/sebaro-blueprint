@@ -25,7 +25,7 @@ Englische Fassung: [KERN.md](KERN.md).
    Teil der Spur oder auf Android das, worum es geht (den Würfel); nie Taste, Text oder Zustand, nie neben einer
    Statusfarbe. Die Spur ist die dünne Linie unter der einen Hauptzahl, nur bei „x von y“ mit festem y. Andere Anteile
    dürfen einen ruhigen `bar-fill`-Balken haben. Am Android-Handy steht die eine Antwort, wegen der man die App
-   öffnet, im blassen Kopf, „x von y“ dort als Band; ohne Antwort kein Kopf. [ZEI-01, MOB-13]
+   öffnet, im blassen Kopf, „x von y“ dort als umrandetes Band; ohne Antwort kein Kopf. [ZEI-01, MOB-13]
 5. [du] Jede Ansicht funktioniert in Hell und Dunkel gleich gut, jedes Produkt bietet die Wahl „Hell oder Dunkel“ an.
    [FAR-09, AKT-09]
 6. [Bauteil SbPrimaryAction] Blau heißt: geht. Licht heißt: jetzt. Das eine Licht liegt hinter der Hauptaktion: ruhig,
