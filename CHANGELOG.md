@@ -10,6 +10,8 @@ Regeln, geänderte Werte und neue Seiten; **Korrektur** für Wortlaut, Beispiele
 
 ## Unveröffentlicht
 
+## 7.0.0 · 2026-12-29
+
 - Neue Gestalt „Die Mischung“: Marineblau als dunkler Grund, Zeichen vor jedem Eintrag, ruhige blaue Balken für Anteile
   in Listen, Leiste und Hauptaktion 60 hoch, Titel am Anfang.
 - Umgekehrt:

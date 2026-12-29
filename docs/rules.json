@@ -1,7 +1,7 @@
 {
  "$schema": "./rules.schema.json",
- "version": "6.0.2",
- "date": "2026-12-23",
+ "version": "7.0.0",
+ "date": "2026-12-29",
  "areas": [
   {
    "id": "haltung",
@@ -1593,7 +1593,7 @@
    "platforms": [
     "mobile"
    ],
-   "status": "vorläufig",
+   "status": "entschieden",
    "changed": "2026-12-29"
   },
   {
