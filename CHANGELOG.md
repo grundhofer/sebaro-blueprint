@@ -10,6 +10,29 @@ Regeln, geänderte Werte und neue Seiten; **Korrektur** für Wortlaut, Beispiele
 
 ## Unveröffentlicht
 
+- „Aufgaben“: Der Blueprint sagt jetzt auch, was nach dem Druck auf die Hauptaktion kommt. Neue Apps halten sich gleich
+  daran, vorhandene beim nächsten Umbau der Ansicht.
+- Umgekehrt:
+  - AKT-01: Die Hauptaktion ist das, was man in der Ansicht am häufigsten tut, und heißt „weiter …“, wenn etwas
+    angefangen ist; in einer Liste nicht mehr fest „anlegen“. Sie tut beim ersten Druck, was sie sagt, und verwirft nie
+    etwas. Ein Blatt darf eine haben, wenn es ein kleiner Eintrag ist.
+  - EBE-05, AKT-05: Schließt sich die Ansicht nach dem Sichern, sagt eine Meldung das Ergebnis („12,90 € gesichert“);
+    vorher nie eine Meldung zum Ergebnis der Hauptaktion.
+  - EBE-04: Ein Blatt von unten darf einen kleinen Eintrag aufnehmen, einen Wert und eine Wahl, und die Wahl sichert
+    sofort; vorher nur Auswahl.
+  - MOB-11: Ein Widget zeigt bei großer Schrift alles, was passt, und der Satz kommt vor den Zeilen; vorher fielen Satz
+    und Liste über 100 % immer weg.
+- Neu: AKT-12 (danach: zurück mit kurzer Meldung, das Neue steht offen da, oder eine Kachel mit einem nächsten Schritt),
+  AKT-13 (die letzte Wahl ist wieder da, sichtbar und änderbar; Suche und angetippter Tag nur für diesen Besuch),
+  AKT-14 (machen und wiederholen: Die Einstellung steht fest über der Taste, das Ergebnis verschiebt nichts).
+- Geändert: AKT-08 („Rückgängig“ auch nach Ersetzen, Beenden, Verschieben, Verstellen und Import, wo man es nicht mit
+  wenigen Tipps wiederbekommt), NAV-03 (das Zurück des Systems führt von jedem anderen Ort zum ersten der Leiste und erst
+  von dort aus der App).
+- `views.md`: Die Spalte „Danach“ ersetzt „Antwort“; welche Typen eine Antwort haben dürfen, steht darüber in einem Satz.
+- `app-frame.md`: „Bearbeiten“ im Detail ist eine ruhige Taste am Anfang, nie in voller Breite. Der nächste Schritt der
+  Sache selbst darf dort Hauptaktion sein, wie Kernregel 10 es schon sagte.
+- Sichtprüfung: neuer Punkt S19, „Was steht nach dem Sichern da?“.
+
 ## 7.0.0 · 2026-12-29
 
 - Neue Gestalt „Die Mischung“: Marineblau als dunkler Grund, Zeichen vor jedem Eintrag, ruhige blaue Balken für Anteile

@@ -2,7 +2,7 @@
 
 Die 24 Regeln zum Bauen und Ändern eines Bildschirms in sebaro. `[AKT-01]` verweist auf den Grund im Katalog
 `rules/rules.json`; wo er etwas anderes sagt, gelten diese Regeln. Eine Marke nennt, was eine Regel trägt: ein Bauteil
-oder Lint der Kopie (L: `checks/lint-web.sh`, A: `checks/lint-android.sh`); [du]: nur du. Die Regel gilt so oder so.
+oder Lint der Kopie (L: `checks/lint-web.sh`, A: `checks/lint-android.sh`); [du]: nur du.
 Englische Fassung: [KERN.md](KERN.md).
 
 ## Das System
@@ -47,18 +47,19 @@ Englische Fassung: [KERN.md](KERN.md).
 
 ## Aktionen
 
-10. [Lint A8] Höchstens eine Hauptaktion je Ansicht (zwei Spalten sind eine Ansicht). Sie ist das unterste
-    Bedienelement, steht abgesetzt unten am Ende und sagt Ding und Verb („Eintrag anlegen“); ein bloßes Zeichen nur für
-    „hinzufügen“. Keine ohne klaren nächsten Schritt und keine in einem Dialog; in einer Detailansicht nur der nächste
-    Schritt der Sache selbst, nie das Bearbeiten. Alles andere ist leiser: höchstens eine ruhige Taste je Bereich
-    (`control-fill`), dann Textaktionen. [AKT-01, AKT-02, AKT-04, AKT-06, AKT-11]
+10. [Lint A8] Höchstens eine Hauptaktion je Ansicht (zwei Spalten sind eine Ansicht): das, was man dort am häufigsten
+    tut, oder „weiter …“, wenn etwas angefangen ist. Sie ist das unterste Bedienelement, steht abgesetzt unten am Ende,
+    sagt Ding und Verb („Eintrag anlegen“) und tut das beim ersten Druck; ein bloßes Zeichen nur für „hinzufügen“. Sie
+    verwirft nie etwas. Keine ohne klaren nächsten Schritt und keine in einem Dialog; in einer Detailansicht nie das
+    Bearbeiten. Alles andere ist leiser: höchstens eine ruhige Taste je Bereich (`control-fill`), dann Textaktionen.
+    [AKT-01, AKT-02, AKT-04, AKT-06, AKT-11]
 11. [Bauteil SbPrimaryAction] Solange etwas fehlt, wartet die Hauptaktion: eine blasse Taste, deren eigene Wörter es
-    nennen („Erst Betrag eingeben“); ein Druck führt dorthin. Sie zeigt ihren Fortschritt und ihr Ergebnis selbst.
-    Kein Ladekreis über der Ansicht. [STA-03, AKT-05]
-12. [Bauteil SbToast] Ein gespeicherter Eintrag wird sofort gelöscht, und eine Meldung mit „Rückgängig“ holt alles
-    zurück. Ein Dialog fragt nur bei mehreren Einträgen, einem Behälter mit Inhalt, allen Daten, einem Konto, einer
-    Wiederherstellung, die überschreibt, oder wo das Produkt einen Eintrag nicht vollständig zurückholen kann.
-    Wer ein Formular mit ungesicherten Eingaben verwirft, bekommt auch „Rückgängig“ oder wird gefragt. Eine Meldung
+    nennen („Erst Betrag eingeben“); ein Druck führt dorthin. Die letzte Wahl und was die App wissen kann, sind schon
+    eingetragen, sichtbar und änderbar. Den Fortschritt zeigt die Taste selbst. [STA-03, AKT-05, AKT-13]
+12. [Bauteil SbToast] Eine Meldung mit „Rückgängig“ holt alles zurück, was man nicht mit wenigen Tipps wiederbekommt:
+    einen sofort gelöschten Eintrag, verworfene Eingaben, etwas Ersetztes, Beendetes, Verschobenes oder Importiertes.
+    Ein Dialog fragt nur bei mehreren Einträgen, einem Behälter mit Inhalt, allen Daten, einem Konto, einer
+    Wiederherstellung, die überschreibt, oder wo das Produkt etwas nicht vollständig zurückholen kann. Eine Meldung
     trägt nie einen Fehler. [AKT-08, EBE-05]
 13. [du] Wo etwas das Gerät verlässt, sagt eine Zeile bei dieser Aktion, wohin. Was auf dem Gerät bleibt, bekommt
     keine. [BEL-10]
@@ -67,8 +68,7 @@ Englische Fassung: [KERN.md](KERN.md).
 
 14. [Bauteil SbNavigationBar] Handy: eine schwebende Leiste mit „Menü“ und höchstens drei Orten, jeder mit Icon und
     Wort. „Menü“ nennt nur, was die Leiste nicht zeigt. Weniger als zwei Orte: keine Leiste. Eine Unteransicht hat
-    stattdessen „Zurück“. Ein Werkzeug, das an Ort und Stelle wirkt, darf allein ein Icon sein, ein Ort nie. [NAV-02,
-    NAV-03]
+    stattdessen „Zurück“. Das Zurück des Systems führt zum ersten Ort, erst dann aus der App. [NAV-02, NAV-03]
 15. [Bauteil SbAppFrame] Breit: Eine App zeigt ab 840 dp eine Leiste am Rand und zwei Spalten, die Liste am Anfang,
     das Detail am Ende. Eine Website und ein Ablauf im Browser mit seinen Phasen haben die Navigation oben. Die
     Kopfleiste trägt nie die Hauptaktion. [NAV-04, NAV-05]
@@ -79,9 +79,9 @@ Englische Fassung: [KERN.md](KERN.md).
     [STA-01, STA-02]
 17. [Bauteil SbTextField] Felder haben eine sichtbare Beschriftung darüber. Ein Fehler ist ein roter Rand, eine Glyphe
     und ein Satz, der sagt, was falsch ist und was zu tun ist. [EIN-01, EIN-02, TXT-07]
-18. [du] Leer: „Noch keine <Dinge>“ und ein Satz, wie es sich füllt; die Aktion bleibt unten. Laden: Arbeit auf dem
-    Gerät zeigt keinen Ladekreis; dauert sie länger als etwa 1 s, steht ein kurzer Satz dort, wo das Ergebnis stehen
-    wird („Wird gesichert …“). Arbeit über das Netz sagt nach 1 s „Wird geladen …“. [DAT-07, STA-06]
+18. [du] Leer: „Noch keine <Dinge>“ und ein Satz, wie es sich füllt; die Aktion bleibt unten. Laden: nie ein Ladekreis;
+    nach etwa 1 s steht ein kurzer Satz dort, wo das Ergebnis stehen wird („Wird gesichert …“, „Wird geladen …“).
+    [DAT-07, STA-06]
 19. [Lint A6] Ruhig: keine Zähler auf Icons, keine roten Punkte, keine Banner. Bewegung antwortet nur auf eine Aktion (8
     px von unten, höchstens 200 ms, Würfel 320) und folgt der Einstellung „Bewegung reduzieren“ des Systems. [HAL-05,
     BEW-01, BEW-02, BEW-04]

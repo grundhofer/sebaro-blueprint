@@ -187,6 +187,18 @@
    "home": "core",
    "ref": 10
   },
+  "AKT-12": {
+   "home": "view",
+   "ref": "form"
+  },
+  "AKT-13": {
+   "home": "core",
+   "ref": 11
+  },
+  "AKT-14": {
+   "home": "view",
+   "ref": "tool"
+  },
   "NAV-01": {
    "home": "core",
    "ref": 3

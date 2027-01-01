@@ -2,8 +2,8 @@
 
 `sb-toast`, `sb-toast__action` · `SbToast`, `SbToastHost`
 
-One short sentence for a result that can be taken back, with the action „Rückgängig“: „„Zahnarzt“ gelöscht“,
-„Eingaben verworfen“, „Nach „Ideen“ verschoben“. An error stays next to what failed.
+One short sentence for what just happened, with the action „Rückgängig“ where it can be taken back: „„Zahnarzt“
+gelöscht“, „Eingaben verworfen“, „12,90 € gesichert“. An error stays next to what failed.
 
 ## Behaviour
 
@@ -19,8 +19,9 @@ One short sentence for a result that can be taken back, with the action „Rück
 
 ## Rules
 
-- Only for a result that can be taken back, with exactly one action. [K12]
-- Never for an error, for the result of the main action, for what the view already shows, or for something the person
-  did not do. [K12]
-- The one message without „Rückgängig“ says „In die Zwischenablage kopiert“ after a copy from the palette or a menu.
-  A copy key shows „Kopiert“ in itself. From Android 13 the system confirms a copy: no message. [K12]
+- After deleting, discarding, replacing, ending, moving or importing what a few taps do not bring back; at most the one
+  action „Rückgängig“. A new roll needs none. [K12]
+- After the main action only when its view has closed. [AKT-12]
+- Never for an error, for what the view already shows, or for something the person did not do. [K12]
+- „In die Zwischenablage kopiert“ comes after a copy from the palette or a menu, without „Rückgängig“. A copy key
+  shows „Kopiert“ in itself. From Android 13 the system confirms a copy: no message. [K12]

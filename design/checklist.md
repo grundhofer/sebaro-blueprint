@@ -10,7 +10,7 @@ keyboard, motion, screen reader, a real device) as unchecked.
 
 | ID | Question |
 |---|---|
-| S01 | Main action: at most one shape in the action blue, the lowest control, verb plus thing (a bare symbol only for „add“), last in its group; none in a dialog or without a clear next step, on a detail view only the item's own next step („Abspielen“), never editing? (K10) |
+| S01 | Main action: at most one shape in the action blue, for what people do most in the view or to go on with what is begun, the lowest control, verb plus thing (a bare symbol only for „add“), last in its group; none in a dialog or without a clear next step, on a detail view only the item's own next step („Abspielen“), never editing? (K10) |
 | S02 | Light: only behind the main action, never over tiles or text, none while it waits and none where no main action is? (K6) |
 | S03 | Waiting: where something is missing, is the key pale and do its words name what is missing? (K11) |
 | S04 | Empty: does every list, overview and search show „Noch keine …“ with one sentence on how it fills, the action still at the bottom? (K18) |
@@ -28,3 +28,4 @@ keyboard, motion, screen reader, a real device) as unchecked.
 | S16 | Data: where something leaves the device, the line that says where it goes; none where nothing leaves? (K13) |
 | S17 | Fixed places: „Hell oder Dunkel“ where the kind puts it; „Über“ with app icon, name, version and „Ein Werkzeug von“, in a game too? (K5) |
 | S18 | Head (Android phone): does the view with the one answer people open the app for show it in the pale head, at most one such view per place of the bar, nothing made up and nothing said twice, „x of y“ with a framed band under the number instead of the Spur, its rest pale, its share said in words, blue where a warning or an error can stand beside it? No head on a list, settings, a form, an editor or the camera, and at 200 % text the calm form? (K4) |
+| S19 | After saving: what stands there then: the place one came from with a short message, the new thing itself, or a tile with one next step where the result usually leaves the app? (K10) |
