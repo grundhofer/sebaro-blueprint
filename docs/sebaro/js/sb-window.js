@@ -889,7 +889,7 @@
     return el instanceof Element && (el.isContentEditable ||
       el.matches("input:not([type='checkbox']):not([type='radio']):not([type='button']):not([type='submit']):not([type='range']), textarea, select"));
   }
-  var AREA = ".sb-app-frame__rail, .sb-app-frame__pane, .sb-window__titlebar, .sb-window__sidebar, .sb-window__content, .sb-window__inspector, .sb-window > .sb-bottom-block";
+  var AREA = ".sb-app-frame__rail, .sb-app-frame__pane, .sb-window__titlebar, .sb-window__sidebar, .sb-window__content, .sb-window__inspector, :is(.sb-window, .sb-window__stage) > .sb-bottom-block";
   // an editor (contenteditable, e.g. CodeMirror) counts as a control; an element with tabindex -1 does not:
   // roving tab stops (tabs, tree rows, list rows) are entered on their one tabindex 0, the current tab
   var NOT_ROVING = ":not([tabindex='-1'])";
@@ -900,8 +900,8 @@
     if (win.matches(".sb-app-frame")) return Array.from(win.querySelectorAll(".sb-app-frame__rail, .sb-app-frame__pane")).filter(shown);
     var list = [win.querySelector(":scope > .sb-window__titlebar")];
     var body = win.querySelector(":scope > .sb-window__body");
-    if (body) list = list.concat(Array.prototype.slice.call(body.querySelectorAll(":scope > .sb-window__sidebar, :scope > .sb-window__content, :scope > .sb-window__inspector")));
-    list.push(win.querySelector(":scope > .sb-bottom-block"));
+    if (body) list = list.concat(Array.prototype.slice.call(body.querySelectorAll(":scope > .sb-window__sidebar, :scope > .sb-window__content, :scope > .sb-window__stage > .sb-window__content, :scope > .sb-window__inspector")));
+    list.push(win.querySelector(":scope > .sb-bottom-block, :scope > .sb-window__body > .sb-window__stage > .sb-bottom-block"));
     return list.filter(shown);
   }
   function firstTabbable(area) {
@@ -1092,7 +1092,7 @@
   function fit(win) {
     var ds = dividersOf(win);
     if (!ds.length) return;
-    var body = ds[0].parentElement, room = body.clientWidth - CONTENT_MIN;
+    var body = ds[0].parentElement, room = bodyRoom(body);
     var docked = ds.filter(shown);
     docked.forEach(function (d) { room -= d.offsetWidth; });
     var open = docked.filter(function (d) { var p = dividerPane(d); return p && !p.hidden; });
@@ -1110,8 +1110,12 @@
       else if (open.indexOf(d) < 0) showWidth(d, dState(d).width);   // an overlay pane keeps the user's width
     });
   }
+  function bodyRoom(body) {   // the body's width without the content's 480 px and the stage's 8 px to the edge
+    var stage = body.querySelector(":scope > .sb-window__stage"), cs = stage && getComputedStyle(stage);
+    return body.clientWidth - CONTENT_MIN - (cs ? parseFloat(cs.marginInlineEnd) + parseFloat(cs.paddingInlineEnd) : 0);
+  }
   function roomFor(d) {   // the widest this pane may be now, beside the content's 480 px and the other docked pane
-    var body = d.parentElement, room = body.clientWidth - CONTENT_MIN;
+    var body = d.parentElement, room = bodyRoom(body);
     dividersOf(d.closest(".sb-window")).forEach(function (x) {
       if (!shown(x)) return;
       room -= x.offsetWidth;
@@ -1196,6 +1200,7 @@
     var startEdge = rtl ? lr.right - padStart : lr.left + padStart, endEdge = rtl ? lr.left : lr.right;
     // D108 (4): the pinned tab stays at the row's start (sticky), so another tab is revealed after its end, not under it
     var pin = list.querySelector(".sb-doc-tabs__item--pinned");
+    if (pin && pin === item) { list.scrollLeft = 0; return; }   // it stands at the edge at every scroll position, so its place measures nothing
     if (pin && pin !== item) { var pr = pin.getBoundingClientRect(), gap = parseFloat(cs.columnGap) || 0; startEdge = rtl ? Math.min(startEdge, pr.left - gap) : Math.max(startEdge, pr.right + gap); }
     var delta = 0;
     if (!rtl) { if (r.left < startEdge) delta = r.left - startEdge; else if (r.right > endEdge) delta = Math.min(r.right - endEdge, r.left - startEdge); }

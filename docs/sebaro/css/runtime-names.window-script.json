@@ -28,6 +28,7 @@
         "sb-window__divider",
         "sb-window__inspector",
         "sb-window__sidebar",
+        "sb-window__stage",
         "sb-window__titlebar",
         "string"
       ],

@@ -10,6 +10,15 @@ Regeln, geänderte Werte und neue Seiten; **Korrektur** für Wortlaut, Beispiele
 
 ## Unveröffentlicht
 
+## 9.0.0 · 2027-01-02
+
+- Das Fenster am Rechner bekommt den neuen Look: Titelleiste, Seitenleiste und Inspektor stehen auf dem Grund des
+  Fensters, der Inhalt mit seiner Aktionszone ist die eine große Kachel daneben, dahinter das Licht der Hauptaktion.
+- Umgekehrt: EBE-08, die Aktionszone steht unter dem Inhalt in derselben Kachel; vorher lief sie unter der Seitenleiste
+  durch.
+- Geändert: DSK-01, der Aufbau des Fensters mit der Kachel; die Seitenleiste hat keinen eigenen Grauton mehr.
+- `window.md`, `window-action-zone.md`, `platforms/desktop.md`: dasselbe an den Bauteilen.
+
 ## 8.0.0 · 2027-01-01
 
 - „Aufgaben“: Der Blueprint sagt jetzt auch, was nach dem Druck auf die Hauptaktion kommt. Neue Apps halten sich gleich

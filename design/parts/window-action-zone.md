@@ -3,7 +3,7 @@
 `sb-bottom-block`, `sb-primary-action-bar__status`, `sb-primary-action-bar__counts`,
 `sb-primary-action-bar__message` · web and desktop
 
-The foot of a window across its whole width: the state sentence at the start, the one main action at the end.
+The foot of the stage, under the content: the state sentence at the start, the one main action at the end.
 
 ## States
 
@@ -27,5 +27,6 @@ The foot of a window across its whole width: the state sentence at the start, th
 
 - The total of the states appears exactly once, here, never at the foot of the sidebar. It speaks only about what
   is open. [STA-07]
-- The zone spans the window under sidebar and content. [EBE-08]
+- The zone stands in the stage with the content, never under a side pane. In a window without side panes it spans the
+  width. [EBE-08]
 - One main action, last and at the end. [K10]
