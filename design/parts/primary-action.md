@@ -2,15 +2,16 @@
 
 `sb-primary-action`, `sb-primary-action-bar` · `SbScreen(primaryAction = SbPrimaryActionModel(…))`
 
-The next step of a view: the only shape filled in `primary-action` and the only lit one.
+The only shape filled in `primary-action` and the only lit one.
 
 ## States
 
 - Calm: start pages, nothing presses; weakest light. Ready: everything is there, stronger light.
 - Waiting: something is missing. `control-fill`, `text-muted` words that name it („Erst Betrag eingeben“), no light.
   A press leads there.
-- Busy: the words say what runs („Wird gesichert …“), a bar runs along its foot.
-- Done: a check and a word („Gesichert“) for about 1.2 s, with the strongest light.
+- Busy: its words say what runs („Wird gesichert …“), a bar runs along its foot.
+- Done, where the view stays: a check and a word („Gesichert“) for about 1.2 s, with the strongest light. Where it
+  closes: a [message](toast.md).
 - Failed: the words name the thing again („Gewohnheit noch mal anlegen“); the reason stands above, after the error
   glyph and „Fehler:“.
 
@@ -26,8 +27,8 @@ The next step of a view: the only shape filled in `primary-action` and the only 
 
 ## Rules
 
-- At most one per view, the lowest control; the same one in all main places where it is valid. None without a next
-  step, in the top bar, a dialog or a sheet; in a detail only its own („Abspielen“). [K10, K15]
+- At most one per view, the lowest control, for what people do there most; the same one in all main places where it is
+  valid. None in the top bar or a dialog; in a sheet only for a small entry; in a detail only its own next step
+  („Abspielen“). [K10, K15]
 - The label is verb plus thing, never „OK“ or a bare „Weiter“. A step of a fixed flow reads „Weiter: <Ziel>“. [K10]
 - The light never pulses, never lies over text and never says anything the words do not say. [K6]
-- On Android pass it to the screen.

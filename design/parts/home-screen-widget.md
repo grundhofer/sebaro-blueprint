@@ -16,9 +16,8 @@ Shows one thing of an app on the phone's home screen. There is nothing to edit i
 - Medium (4 × 2): a title, the next number with unit and sentence, and a list of at most three rows with name and
   value.
 - The whole widget is one target and opens the app at the thing shown. Rows are no targets.
-- Large text: the widget keeps its cells, and the text grows up to 125 % and stops. Above 100 % the small widget
-  drops its sentence and the medium one its list. In a cell smaller than the content the rows go first, from the
-  last one up, then the sentence.
+- Large text: the widget keeps its cells, and the text grows up to 125 % and stops. Everything that fits stays. For the
+  sentence the text goes back towards 100 %; only then the rows go, from the last one up, then the sentence.
 - A number too wide for its cell shrinks beside its unit, down to the unit's size; the unit stays. Only then does
   the unit go.
 - Notice, when the thing is gone or not chosen yet: a short word and an instruction, flush („Noch leer“, „Termin

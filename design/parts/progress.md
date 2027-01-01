@@ -18,7 +18,7 @@ Shows that remote work runs and, where known, how far it is.
 
 - Only for remote work over 1 s. Local work shows nothing; when it takes longer than about 1 s, its sentence stands
   where the result will appear, without a spinner. [K18]
-- The main action shows its own progress. No spinner over the view. [K11]
+- The main action shows its own progress. No spinner over the view. [K11, K18]
 - No shimmer on a skeleton. [K18]
 - A countdown needs only its number and sentence („noch 61 Tage“).
 - The ring is for loading only; a goal uses the goal ring of the charts.

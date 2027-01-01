@@ -1,7 +1,7 @@
 {
  "$schema": "./rules.schema.json",
- "version": "7.0.0",
- "date": "2026-12-29",
+ "version": "8.0.0",
+ "date": "2027-01-01",
  "areas": [
   {
    "id": "haltung",
@@ -483,29 +483,29 @@
   {
    "id": "EBE-04",
    "area": "ebenen",
-   "title": "Blatt von unten nur zum Auswählen",
-   "rule": "A sheet rises from the bottom, is joined to the bottom edge and has radius 28 at the top. It shows a title, „Schließen“ and a few options. At most 85 % of the height; from 640 px at most 560 px wide. Never for evidence, never a form.",
-   "why": "Choosing is short and near the thumb. What needs reading or typing needs a view.",
+   "title": "Blatt von unten: auswählen oder ein kleiner Eintrag",
+   "rule": "A sheet rises from the bottom, is joined to the bottom edge and has radius 28 at the top. It shows a title, „Schließen“ and a few options. At most 85 % of the height; from 640 px at most 560 px wide. Never for evidence. A small entry may stand in it: one value and one choice, and the choice saves at once; while the value is missing, the key waits with its words. What needs more fields is a form.",
+   "why": "Choosing is short and near the thumb, and so is a daily entry of one value. What needs reading or more typing needs a view.",
    "except": "The feedback form on a phone (EIN-07).",
    "platforms": [
     "mobile",
     "web"
    ],
    "status": "entschieden",
-   "changed": "2026-12-22"
+   "changed": "2027-01-01"
   },
   {
    "id": "EBE-05",
    "area": "ebenen",
    "title": "Meldung mit „Rückgängig“",
-   "rule": "A message is one sentence for a result that can be taken back, with the one action „Rückgängig“: a deleted entry, a discarded form, something hidden, archived or moved out of sight. It stands above the bar and covers neither the bar nor the main action. It stays at least 10 s and longer while pointer or focus is on it; with a screen reader until it is dismissed. Never for an error, for the main action's own result or for what the view already shows.",
+   "rule": "A message is one sentence for what just happened, with the one action „Rückgängig“ where it can be taken back: an entry deleted, a form discarded, something replaced, ended, hidden, archived, moved or imported, or an entry saved whose view has closed („12,90 € gesichert“). It stands above the bar and covers neither the bar nor the main action. It stays at least 10 s and longer while pointer or focus is on it; with a screen reader until it is dismissed. Never for an error or for what the view already shows.",
    "why": "The message is the only way back after a deletion, so there must be time to read it and to reach it.",
-   "except": "One message has no action: a copy from a menu or the palette, where no copy key stays visible. A copy key says „Kopiert“ in itself for 2 s. From Android 13 the system confirms a copy: no message.",
+   "except": "Without an action: what cannot be taken back, and a copy from a menu or the palette, where no copy key stays visible. A copy key says „Kopiert“ in itself for 2 s. From Android 13 the system confirms a copy: no message.",
    "platforms": [
     "alle"
    ],
    "status": "entschieden",
-   "changed": "2026-12-22"
+   "changed": "2027-01-01"
   },
   {
    "id": "EBE-07",
@@ -573,13 +573,13 @@
    "id": "AKT-01",
    "area": "aktionen",
    "title": "Höchstens eine Hauptaktion",
-   "rule": "At most one main action per view, for the clear next step; two panes are one view. None in a dialog or a sheet, and none that deletes. On a detail view only the item's own next step („Abspielen“), never editing. In the main places of an app the same main action stays where it is, as long as it is valid in all of them. A phone editor shows „Sichern“ only while something is unsaved.",
-   "why": "One key at one place: in every view it is clear where to go on.",
+   "rule": "At most one main action per view; two panes are one view. It is what people do there most often, not what the screen was built around: to start, to record, to go on; where something is begun, it reads „weiter …“. It does on the first press what it says, and never deletes or discards. A view without such an act has none. None in a dialog; in a sheet only for a small entry (EBE-04). On a detail view only the item's own next step („Abspielen“), never editing. In the main places of an app the same main action stays where it is, as long as it is valid in all of them. A phone editor shows „Sichern“ only while something is unsaved.",
+   "why": "One key at one place: in every view it is clear where to go on. The best place and the light are wasted on a rare act.",
    "platforms": [
     "alle"
    ],
    "status": "entschieden",
-   "changed": "2026-12-22"
+   "changed": "2027-01-01"
   },
   {
    "id": "AKT-02",
@@ -610,14 +610,14 @@
    "id": "AKT-05",
    "area": "aktionen",
    "title": "Die Hauptaktion zeigt Fortschritt und Ergebnis selbst",
-   "rule": "Work over about 1 s: the key stays in place, its words say what runs, a bar runs along its foot. Then a check and a word („Gesichert“) for about 1.2 s, with the strongest light. A failure is a sentence above the key after the error glyph and „Fehler:“, and the key offers the thing again. No spinner over the view, no message, no dialog.",
+   "rule": "Work over about 1 s: the key stays in place, its words say what runs, a bar runs along its foot. Where the view stays, then a check and a word („Gesichert“) for about 1.2 s, with the strongest light; where it closes, a message says it (AKT-12). A failure is a sentence above the key after the error glyph and „Fehler:“, and the key offers the thing again. No spinner over the view, no dialog.",
    "why": "The answer stands where the person just pressed.",
    "except": "A result that is there at once (a roll, a counter) shows neither busy nor done.",
    "platforms": [
     "alle"
    ],
    "status": "entschieden",
-   "changed": "2026-12-22"
+   "changed": "2027-01-01"
   },
   {
    "id": "AKT-06",
@@ -648,15 +648,15 @@
   {
    "id": "AKT-08",
    "area": "aktionen",
-   "title": "Löschen: sofort, mit „Rückgängig“",
-   "rule": "One saved entry is deleted at once, without a question. A message with „Rückgängig“ (EBE-05) brings back all of it, attachments and links included. A dialog asks first only for: several entries at once, a container with its contents, all data, an account, a restore that overwrites. If the product cannot bring an entry back completely, it asks too. The dialog names what is lost, with numbers („Alle 214 Buchungen löschen?“). Discarding a form with unsaved input offers „Rückgängig“ too, or asks; it never loses the input silently.",
+   "title": "Löschen und Ersetzen: sofort, mit „Rückgängig“",
+   "rule": "One saved entry is deleted at once, without a question. A message with „Rückgängig“ (EBE-05) brings back all of it, attachments and links included. A dialog asks first only for: several entries at once, a container with its contents, all data, an account, a restore that overwrites. If the product cannot bring an entry back completely, it asks too. The dialog names what is lost, with numbers („Alle 214 Buchungen löschen?“). „Rückgängig“ also follows whatever else a few taps do not bring back: something replaced, ended, moved, adjusted or imported. Discarding a form with unsaved input offers it too, or asks; it never loses the input silently.",
    "why": "A question on every deletion gets clicked away and protects nobody. Undo protects after the mistake, when it is noticed. Where much is lost at once, or nothing brings it back, the question is worth the stop.",
-   "except": "With a real trash the words name it („In den Papierkorb legen“), and the message comes all the same. A final step that deletes nothing but cannot be undone asks.",
+   "except": "With a real trash the words name it („In den Papierkorb legen“), and the message comes all the same. A final step that deletes nothing but cannot be undone asks. What repeats with one press (a new roll) needs no „Rückgängig“.",
    "platforms": [
     "alle"
    ],
    "status": "entschieden",
-   "changed": "2026-12-22"
+   "changed": "2027-01-01"
   },
   {
    "id": "AKT-09",
@@ -697,6 +697,42 @@
    "changed": "2026-12-22"
   },
   {
+   "id": "AKT-12",
+   "area": "aktionen",
+   "title": "Was nach der Hauptaktion dasteht",
+   "rule": "After the main action one of three things stands there: the place one came from with a short message („12,90 € gesichert“), the new thing itself, open, or a tile with one next step („Teilen“). The tile comes only where the result usually leaves the app, such as a scan or a recording. A tool shows its result in place.",
+   "why": "A saved thing that vanishes leaves people searching for it and for the next step.",
+   "platforms": [
+    "alle"
+   ],
+   "status": "entschieden",
+   "changed": "2027-01-01"
+  },
+  {
+   "id": "AKT-13",
+   "area": "aktionen",
+   "title": "Die letzte Wahl ist wieder da",
+   "rule": "What someone chose last (an account, a folder, a setting) is filled in the next time, in sight and changeable with one tap; so is what the app can know or suggest, such as a title. A search, a filter and a tapped day hold only for this visit.",
+   "why": "Nobody wants to say the same thing every day. A search that stays on hides entries.",
+   "platforms": [
+    "alle"
+   ],
+   "status": "entschieden",
+   "changed": "2027-01-01"
+  },
+  {
+   "id": "AKT-14",
+   "area": "aktionen",
+   "title": "Machen und wiederholen",
+   "rule": "Where one act is done again and again (dice, a level, a timer), the setting stands at a fixed place above the key, the result moves nothing in the view, and a saved setting acts with one tap.",
+   "why": "The thumb finds the key again without looking.",
+   "platforms": [
+    "alle"
+   ],
+   "status": "entschieden",
+   "changed": "2027-01-01"
+  },
+  {
    "id": "NAV-01",
    "area": "navigation",
    "title": "Der aktuelle Ort ist gefüllt",
@@ -725,14 +761,14 @@
    "id": "NAV-03",
    "area": "navigation",
    "title": "Leiste am Handy: „Menü“ und höchstens drei Orte",
-   "rule": "One floating bar: „Menü“ first, then at most three top-level places, each at least 48 px wide. „Menü“ opens from the left, flush with the top, bottom and left edge, and lists only what the bar does not show. An app with fewer than two places has no bar. A sub-screen shows „back“ and no bar.",
-   "why": "Three places fit beside the main action with whole words. A fourth makes targets too small or words too short; „Menü“ takes the rest without repeating anything.",
+   "rule": "One floating bar: „Menü“ first, then at most three top-level places, each at least 48 px wide. „Menü“ opens from the left, flush with the top, bottom and left edge, and lists only what the bar does not show. An app with fewer than two places has no bar. A sub-screen shows „back“ and no bar. The system's back closes what lies on top, then the sub-screen; from any other place, one in „Menü“ too, it leads to the first place of the bar, and only from there out of the app.",
+   "why": "Three places fit beside the main action with whole words. A fourth makes targets too small or words too short; „Menü“ takes the rest without repeating anything. Who presses back in the second place wants to go back, not to leave.",
    "platforms": [
     "mobile",
     "web"
    ],
    "status": "entschieden",
-   "changed": "2026-12-22"
+   "changed": "2027-01-01"
   },
   {
    "id": "NAV-04",
@@ -1563,13 +1599,13 @@
    "id": "MOB-11",
    "area": "plattform-mobile",
    "title": "Widget: eine Sache, ein Ziel",
-   "rule": "A widget shows one thing of the app and opens it as a whole. It is a tile in the light or dark values, never the system's surface. Two sizes: small with number, unit and one sentence; medium with a title, the number and at most three rows. At large text it drops the sentence or the rows first, never the number. Nothing under 14, no state by colour alone.",
-   "why": "On a home screen people glance; what has to be read belongs in the app.",
+   "rule": "A widget shows one thing of the app and opens it as a whole. It is a tile in the light or dark values, never the system's surface. Two sizes: small with number, unit and one sentence; medium with a title, the number and at most three rows. At large text everything that fits stays; the text goes back towards 100 % so that the sentence stays. Where there is no room even then, the rows go first, then the sentence, never the number. Nothing under 14, no state by colour alone.",
+   "why": "On a home screen people glance; what has to be read belongs in the app. A number alone („45 Tage“) does not say what it counts.",
    "platforms": [
     "mobile"
    ],
    "status": "entschieden",
-   "changed": "2026-12-22"
+   "changed": "2027-01-01"
   },
   {
    "id": "MOB-12",

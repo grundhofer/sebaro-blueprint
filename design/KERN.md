@@ -1,8 +1,8 @@
 # sebaro core rules
 
-The 24 rules for building or changing a sebaro screen. `[AKT-01]` points to its reason in `rules/rules.json`; this
-file wins any conflict. A mark names what carries a rule: a part or a lint of the copy (L: `checks/lint-web.sh`,
-A: `checks/lint-android.sh`); [du]: only you. The rule holds either way.
+The 24 rules for every sebaro screen. `[AKT-01]` points to its reason in `rules/rules.json`; this
+file wins. A mark names what carries a rule: a part or a lint of the copy (L: `checks/lint-web.sh`,
+A: `checks/lint-android.sh`); [du]: only you.
 
 ## The system
 
@@ -23,11 +23,10 @@ A: `checks/lint-android.sh`); [du]: only you. The rule holds either way.
    The Spur is the thin line under the one main number, only for „x of y“ with a fixed y. Other shares may have a calm
    `bar-fill` bar. On Android phones the one answer people open the app for stands in a pale head, „x of y“ as a
    framed band; no answer, no head. [ZEI-01, MOB-13]
-5. [du] Every view works equally in light and dark; every product offers the choice „Hell oder Dunkel“.
-   [FAR-09, AKT-09]
+5. [du] Every view works equally in light and dark; every product offers the choice „Hell oder Dunkel“. [FAR-09, AKT-09]
 6. [Bauteil SbPrimaryAction] Blue means it works, light means now. The one light lies behind the main action: calm,
    ready when things can go on, done for a moment after success. It never covers tiles or text, pulses or says anything
-   alone. It can be switched off; night views have none. No other gradient, glow or ornament. [FOR-03, HAL-06]
+   alone. It can be switched off; night views have none. No other gradient or ornament. [FOR-03, HAL-06]
 
 ## Type, space, shape
 
@@ -43,25 +42,26 @@ A: `checks/lint-android.sh`); [du]: only you. The rule holds either way.
 
 ## Actions
 
-10. [Lint A8] At most one main action per view (two panes are one view): the lowest control, set apart at the bottom
-    end, saying verb plus thing; a bare symbol only for „add“. None without a clear next step or in a dialog; on a
-    detail view only the item's own next step, never editing. Everything else is quieter: at most one quiet key per area
-    (`control-fill`), then text actions. [AKT-01, AKT-02, AKT-04, AKT-06, AKT-11]
+10. [Lint A8] At most one main action per view (two panes are one view): what people do there most, or „weiter …“ when
+    begun. It is the lowest control, set apart at the bottom end, says verb plus thing and does it at the first press; a
+    bare symbol only for „add“. It never discards. None without a clear next step or in a dialog; on a detail view never
+    editing. Everything else is quieter: at most one quiet key per area (`control-fill`), then text actions. [AKT-01,
+    AKT-02, AKT-04, AKT-06, AKT-11]
 11. [Bauteil SbPrimaryAction] While something is missing, the main action waits: a pale key whose own words name it
-    („Erst Betrag eingeben“); a press leads there. It shows its own progress and result. No spinner over the view.
-    [STA-03, AKT-05]
-12. [Bauteil SbToast] One saved entry is deleted at once, and a message with „Rückgängig“ brings back all of it. A
-    dialog asks only for several entries at once, a container with its contents, all data, an account, a restore that
-    overwrites, or an entry the product cannot bring back completely. Discarding a form with unsaved input offers
-    „Rückgängig“ too, or asks. A message never carries an error. [AKT-08, EBE-05]
+    („Erst Betrag eingeben“); a press leads there. The last choice and what the app can know are filled in, changeable
+    in sight. The key shows its own progress. [STA-03, AKT-05, AKT-13]
+12. [Bauteil SbToast] A message with „Rückgängig“ brings back all that a few taps cannot: an entry deleted at once,
+    discarded input, something replaced, ended, moved or imported. A dialog asks only for several entries at once, a
+    container with its contents, all data, an account, a restore that overwrites, or what the product cannot bring back
+    completely. A message never carries an error. [AKT-08, EBE-05]
 13. [du] Where something leaves the device, one line at that action says where it goes. Data that stays gets none.
     [BEL-10]
 
 ## Navigation
 
 14. [Bauteil SbNavigationBar] Phone: one floating bar with „Menü“ and at most three places, each with icon and word.
-    „Menü“ lists only what the bar does not show. Fewer than two places: no bar. A sub-screen has „back“ instead. A tool
-    that acts in place may be icon-only, a place never. [NAV-02, NAV-03]
+    „Menü“ lists only what the bar does not show. Fewer than two places: no bar. A sub-screen has „back“ instead. System
+    back leads to the first place, then out of the app. [NAV-02, NAV-03]
 15. [Bauteil SbAppFrame] Wide: an app shows a rail and two panes from 840 dp, list at the start, detail at the end. A
     website, and a process in the browser with its phases, has its navigation at the top. The top bar never carries
     the main action. [NAV-04, NAV-05]
@@ -72,12 +72,12 @@ A: `checks/lint-android.sh`); [du]: only you. The rule holds either way.
     [STA-01, STA-02]
 17. [Bauteil SbTextField] Fields have a visible label above. An error is a red edge, a glyph and a sentence that says
     what is wrong and what to do. [EIN-01, EIN-02, TXT-07]
-18. [du] Empty: „Noch keine <Ding>“ plus one sentence on how it fills; the action stays at the bottom. Loading: local
-    work shows no spinner; past about 1 s, a short sentence where the result will stand („Wird gesichert …“). Remote
-    work says „Wird geladen …“ then. [DAT-07, STA-06]
+18. [du] Empty: „Noch keine <Ding>“ plus one sentence on how it fills; the action stays at the bottom. Loading: never a
+    spinner; past about 1 s, a short sentence where the result will stand („Wird gesichert …“, „Wird geladen …“).
+    [DAT-07, STA-06]
 19. [Lint A6] Calm: no count badges, red dots or banners. Motion only answers an action (8 px from below, at most 200
     ms, dice 320) and follows the system's reduce-motion setting. [HAL-05, BEW-01, BEW-02, BEW-04]
-20. [du] Icons only from the sebaro set, one function each, 20, 24 or 28. Filled only for the current place, an
+20. [du] Icons only from the sebaro set, one function each: 20, 24, 28. Filled only for the current place, an
     on-state and status. An app icon is never altered. [ICO-03, ZEI-07]
 
 ## Words
@@ -85,7 +85,7 @@ A: `checks/lint-android.sh`); [du]: only you. The rule holds either way.
 21. [du] German UI says „du“. Titles are short nouns. Numbers: U+00A0 between number and unit, „10.000“, „12,90 €“,
     „08:00–22:00“. Every string comes from the string table. Apps and websites ship in German and English from their
     first version; a site of articles keeps its one language. [TXT-01, TXT-03, TXT-04, TEC-10]
-22. [Lint L6] Honest: no claim without proof, concrete facts instead of slogans, failures and missing values said in
+22. [Lint L6] Honest: no claim without proof, facts instead of slogans, failures and missing values said in
     words, sample data marked „Beispieldaten“. Nothing loads from third-party servers. [HAL-03, HAL-04, HAL-09,
     BEL-01, BEL-09]
 
@@ -101,5 +101,5 @@ A: `checks/lint-android.sh`); [du]: only you. The rule holds either way.
 
 ## Done
 
-24. [du] A screen is done when the project's checks ran green and you looked at it in light and dark, on the phone and
-    wide. Say what you could not check. [TEC-06]
+24. [du] A screen is done when the project's checks ran green and you looked at it in light and dark, narrow and wide.
+    Name what is unchecked. [TEC-06]
