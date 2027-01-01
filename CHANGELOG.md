@@ -10,6 +10,8 @@ Regeln, geänderte Werte und neue Seiten; **Korrektur** für Wortlaut, Beispiele
 
 ## Unveröffentlicht
 
+## 8.0.0 · 2027-01-01
+
 - „Aufgaben“: Der Blueprint sagt jetzt auch, was nach dem Druck auf die Hauptaktion kommt. Neue Apps halten sich gleich
   daran, vorhandene beim nächsten Umbau der Ansicht.
 - Umgekehrt:
