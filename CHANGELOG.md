@@ -13,7 +13,7 @@ Regeln, geänderte Werte und neue Seiten; **Korrektur** für Wortlaut, Beispiele
 - Das Fenster am Rechner bekommt den neuen Look: Titelleiste, Seitenleiste und Inspektor stehen auf dem Grund des
   Fensters, der Inhalt mit seiner Aktionszone ist die eine große Kachel daneben, dahinter das Licht der Hauptaktion.
 - Umgekehrt: EBE-08, die Aktionszone steht unter dem Inhalt in derselben Kachel; vorher lief sie unter der Seitenleiste
-  durch. Die Regel ist vorläufig, bis der Inhaber sie bestätigt.
+  durch.
 - Geändert: DSK-01, der Aufbau des Fensters mit der Kachel; die Seitenleiste hat keinen eigenen Grauton mehr.
 - `window.md`, `window-action-zone.md`, `platforms/desktop.md`: dasselbe an den Bauteilen.
 
