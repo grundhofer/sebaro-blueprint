@@ -5,6 +5,202 @@ hand for someone who builds a product; the newest release stands first. Every pr
 release publishes it beside the copies, and `checks/update-copy.mjs` prints the sections between the release a copy
 had and the one it fetched. The headings are the release tags.
 
+## v6.2.0
+
+The window gets the new look on the desktop: title bar, sidebar and inspector stand on the window's own ground, and the
+content with its action zone is the one tile between them, with the light of the main action behind it. That is the new
+`sb-window__stage`. A window without it looks as before. No renamed or removed token, class, attribute, key or signature.
+Websites and Android get nothing new.
+
+**What to do in a desktop app, or a web app with a window**
+
+- Put the content and the bottom block into the stage, between the panes (the dividers stay where they are):
+  `div.sb-window__body > nav.sb-window__sidebar + div.sb-window__stage > main.sb-window__content + div.sb-bottom-block`, then
+  the inspector. The bottom block leaves the end of `.sb-window`. An open document takes `sb-window__stage--document`
+  (`surface`); boards, lists of cards, settings and „Über“ are tiles themselves and take the plain stage (`bg`), also in a
+  view without side panes, so the title bar keeps its ground.
+- Code of your own that looks for `.sb-window > .sb-bottom-block` looks for
+  `:is(.sb-window, .sb-window__stage) > .sb-bottom-block`. F6 keeps its order, the zone last: in the page it now stands before
+  the inspector (`lib/areas.ts` of the starter sorts it).
+- Something of your own that has to cover the ground, such as a fade or a pinned head, takes `var(--sb-stage-ground)`. Remove
+  a stage, a light behind the editor or a ground for title bar and sidebar that you built yourself.
+- A window that sets the width of its panes itself counts 8 px more beside the content: the tile's room to the edge.
+- Look at the window at 480, 721, 1003 and 1440 px in light and dark, with the sidebar open, closed and over the content.
+
+**In detail**
+
+- In the stage an editor, its line numbers and `sb-doc-bar` have no ground and no line of their own, so the light shows behind
+  the text; a notice on a document stands on `symbol-fill`; the content fades out over the zone; a divider shows under the
+  pointer and with the keyboard's focus.
+- A window that is not in front has no light (`html[data-sb-window-active="false"]`, set by `sb-window.js` or the app).
+- On macOS the title bar leaves 88 px instead of 80 px at its start: the window buttons of macOS 26 and later are larger and
+  stood 4 px from the app sign.
+- `sb-window.js`: choosing the pinned tab scrolls the row of tabs back to its start; a row scrolled further stopped short.
+
+## v6.1.0
+
+On Android a widget keeps the name of what it counts at a larger font, and Back leads from every place of the bar to the first
+one before it leaves the app. No renamed or removed token, class, attribute, key or signature. The web and the desktop get
+nothing new.
+
+**What to do on Android**
+
+- Fetch the copy and build; `sbWidgetSmall` and `sbWidgetMedium` keep their calls. Draw your widget pictures again above 100 %
+  font size: the sentence and the rows that fit are there now. A test that expects them gone there changes. An app that puts
+  something of its own beside the copy's widget, a picture, keeps room for the sentence at every font size.
+- New products start from the Blueprint's „Aufgaben“ (8.0.0): in the starter a new entry begins in the title field, title and
+  note are both voluntary (without a title the entry is called like the first line of its note), „Eintrag bearbeiten“ is a
+  quiet key at the start instead of one in full width at the bottom, and `AppTest.theMainTaskAndItsTouches` walks the main
+  task and counts its touches. An existing app takes this over when its view is worked on.
+- Back: an app with a bar leads from any other place, also from „Einstellungen“, to the first place of the bar, and leaves only
+  from there (Blueprint NAV-03). The copy does not hold an app's navigation: take `canGoBack` and `goBack()` from
+  `Destination.kt` of the starter, the `BackHandler` from `MusterappApp.kt`, and its test
+  `backLeadsFromEveryPlaceToTheFirstAndLeavesTheAppOnlyThere`.
+
+**Every Android app**
+
+- `sbWidgetSmall`, `sbWidgetMedium`: above 100 % font size the small widget always dropped its sentence and the medium one its
+  list, also in a cell with room for them: „45 Tage“ stood there without what it counts. They show what fits now, as at 100 %.
+  Where the sentence fits only with a smaller text, the text goes back towards 100 % for it; the rows take the room that is
+  left. The text still stops at 125 %, and a cell too low for the sentence at 100 % drops it as before.
+- German: the help under „Bewegung immer reduzieren“ says „Handy“ instead of „Telefon“. An app that says „Telefon“ in its own
+  texts changes them with its next release, so that one word stands everywhere.
+
+## v6.0.3
+
+On Android the words outside the app, in a notification or a widget, keep the language the person chose for this app alone, also
+after the app was swiped away. In an `SbBottomSheet` a line that is brought into sight comes to the lower edge. A masked
+password is dots for an accessibility service as well. And a text field keeps the order of keys that come faster than the
+phone draws. No renamed or removed token, class, attribute, key or signature; nothing looks different at rest. The web and the
+desktop get nothing new.
+
+**What to do on Android**
+
+- Fetch the copy and build; an app that calls `sbResolveAppLocale(context, …)` with its own context changes nothing.
+- Look for words outside the app that never ask for the language: a `getString` with the context of a receiver, a service or a
+  worker (`grep -rnE "context\.getString|context\.resources" --include='*.kt' --exclude-dir=sebaro .`). They speak the phone's
+  language there, and so does a function of your own that reads `configuration.locales`. Take the recipe in `NOTIFICATIONS.md`,
+  Words.
+- You can remove your own question to the `LocaleManager` in front of `sbResolveAppLocale`. One that stays does no harm.
+- Tests: `context.getSystemService(LocaleManager::class.java).applicationLocales = LocaleList.forLanguageTags("de")` on a phone
+  in English (`qualifiers = "en-rUS"`) is the state after swiping away; the notification has to be German.
+- Tests: in a sheet over a screen with a main action or a navigation bar, what was brought into sight can stand up to 32 dp
+  lower now, or more where a toast stood.
+- Tests: `SemanticsProperties.EditableText` of a masked `SbPasswordField` is one dot per character. Look at the value the app
+  holds, or press „Passwort zeigen“ first; `performTextInput` and `performTextReplacement` write as before.
+
+**Every Android app**
+
+- `sbResolveAppLocale`: with a language chosen for the app alone (Android 13 and later, „App-Sprachen“ in the system's settings)
+  Android gives the process the phone's language again once the last activity is gone. The function read only the
+  configuration, so a notification or a widget drawn then came in the phone's language. It asks the `LocaleManager` first now. A
+  context with a language of its own (`createConfigurationContext`, a preview, a test) keeps it, one with another font size or
+  dark mode follows the choice, and before Android 13 nothing changes. `SebaroAppTheme` goes on reading the configuration of its
+  window.
+- `SbBottomSheet`: it kept free what only the screen under it needs, the 32 dp in which the content fades out over the bottom
+  block and the height of a toast. On a phone on its side, over the keyboard, that was over a third of the room: an app that brought the
+  sentence of an error into sight had the value typed above it cut off. Only the 4 dp of the focus ring stay free now.
+- `SbPasswordField`: Compose marks a masked password as one and hands it to accessibility services as typed all the same, so
+  every service with access to the screen could read it, and so could `uiautomator dump`. It gets one dot per character now,
+  as from Android's own field; with „Passwort zeigen“ checked, the value. Writing, selecting, pasting and the actions stay, and
+  a password manager is still given the value itself and fills it.
+- `SbTextField`, `SbPasswordField` and `SbSearchField`: a key that came right after a frame could be taken for refused in the
+  next one, before the app had been able to answer. It came back with the app's answer, but the cursor stood before it, so the
+  next key went in front: „412“ typed fast gave „421“. The field waits for the answer now. The same for an app whose answer
+  takes longer than the field waits: the letter that comes back stands before the cursor again.
+
+## v6.0.2
+
+On Android a field in a form keeps the line one writes in in sight, and every screen keeps the keyboard's room, also one
+without a primary action. No renamed or removed token, class, attribute, key or signature; nothing looks different at rest.
+An app changes its code only where it lifted the message or its content over the keyboard by itself, see the third point. The
+web and the desktop get nothing new.
+
+**What to do on Android**
+
+- Fetch the copy and build; that is all most apps need. A form scrolls with `sbFormScroll(padding, state)`, or stands below the
+  head with `.padding(padding).verticalScroll(state)`. With `.verticalScroll(state).padding(padding)` it still ends behind
+  the action and the keyboard: put `sbFormScroll` there
+  (`grep -rnE "verticalScroll\(.*\)\.padding\(" --include='*.kt' --exclude-dir=sebaro .`).
+- You can remove your own way around it: a `LocalBringIntoViewSpec` around your fields that gives them Compose's rule, or one
+  around a form that takes off the height of the head. One that stays does no harm: the head is taken off once, as long as
+  yours hands the rule of the screen the height without the head, not only the offset.
+- Look for your own room for the keyboard in a screen without a primary action, or with only the navigation bar under it:
+  `grep -rnE "imePadding|WindowInsets\.ime|isImeVisible" --include='*.kt' --exclude-dir=sebaro .`. The padding `SbScreen` and
+  `SbAppPane` give the content holds the keyboard now, and so does the place of the message.
+  - `imePadding()` and `windowInsetsPadding(WindowInsets.ime…)` around the content or around the `SbToastHost` do no harm: inside
+    the screen the keyboard counts as taken, so they add nothing. You can remove them.
+  - What adds the height of the keyboard by hand has to go: `padding(bottom = …)` or an `offset` with the number read from
+    `WindowInsets.ime`, above all one that lifts the message. It would stand twice as high. The higher of the two,
+    `maxOf(padding.calculateBottomPadding(), keyboard)`, stays right.
+  - Content that does not take the padding and only sets `imePadding()` ends behind the keyboard now: take the padding.
+- Tests: a screenshot of a form in which a field has the focus can stand at another place now. Look at it and record it anew.
+
+**Every Android app**
+
+- `SbTextField` with more than one line, and one that grows: with a key the page scrolled on to its end, with the next one
+  back. It happened under a toast („Rückgängig“), and without one at the latest when the text outgrew the field. The page now
+  moves only as far as the line needs: the field scrolls its own lines as Compose does, and the room for the toast holds
+  for the page alone.
+- `sbFormScroll`: the page scrolls under the head, and what stood under it counted as seen. A field, a line or a key that gets
+  the focus there comes out below the head.
+- The keyboard that opens takes the line of the cursor with it, also where the field was not in sight as a whole, as with a long
+  help, a large font or a toast. Before, it came with the first key. The same happens when the keyboard grows while the
+  field has the focus.
+- All this holds in an `SbBottomSheet` too, where its content scrolls and ends at the keyboard (`imePadding()`).
+- `SbScreen` and `SbAppFrame` without a primary action, or with a navigation bar: the content, the field of the action and the
+  message („Rückgängig“) end above the keyboard. Before, only an action without a bar brought that room: a field low on such a
+  screen lay behind the keyboard, scrolling did not bring it out, and the message came up behind it. A list that takes the
+  padding as its `contentPadding` leads its field out from behind the keyboard as well. The bar itself stays behind the
+  keyboard, and content that takes no padding (a map, a picture) keeps its size.
+- `sbFormScroll`: while a message stands, the end of the page scrolls clear of it, so the last field of a form is no longer
+  written in under „Rückgängig“. The page does not move when the message comes or goes: the room comes under its end, and
+  what one scrolled into goes when one scrolls back.
+
+## v6.0.1
+
+On Android the second tap of a double tap no longer reaches the window that the first one opened. No renamed or removed
+token, class, attribute, key or signature; no product needs a change of its code for it, and nothing looks different. An app
+made from the starter `android-compose` takes one correction over by hand: a form that was begun outlives the process.
+
+**What to do on Android**
+
+- You can remove your own guard against the second tap of a double tap that opened a window of the system: an
+  `SbConfirmDialog`, an `SbUnsavedDialog`, an `SbBottomSheet` with content of your own, `SbFeedback`, `SbMenu`, `SbSideMenu`.
+  Step 15 of v6.0.0 told you to keep it for such a sheet. One that stays does no harm. Keep it where a tap puts another
+  view or row under the finger, or opens a `Dialog`, a `Popup` or another activity of your own.
+- A window of the system that opens over a `Dialog` of your own is guarded where that `Dialog` shows an `SbScreen`. Where it
+  does not, keep your guard there.
+- Tests: a Compose test (`performClick`) still sees nothing of this, for its taps go past the windows and all act. That holds for
+  the rows of `SbChoiceSheet`, `SbTimeSheet` and `SbSelectField` now too: remove a wait of 300 ms before them; a test that
+  checks that the second tap picks nothing there sends both taps through the windows, the first one too
+  (`window.decorView.dispatchTouchEvent`). In Robolectric the clock no longer has to run on from test to test, as it had to
+  with v6.0.0.
+- An app made from the starter `android-compose`: a form that was begun is empty after the system ended the process in the
+  background. `rememberViewModelStoreOwner()` gives the view model of a sub-screen a `SavedStateHandle` that is saved nowhere
+  (lifecycle 2.11). The starter's files are your own, so take this over by hand:
+  1. Copy `core/ui/…/ScreenOwner.kt` of the starter, with the two lifecycle libraries in `core/ui/build.gradle.kts` and
+     `lifecycle-runtime-2.11.0.aar` in `gradle/verification-metadata.xml`.
+  2. Replace `rememberViewModelStoreOwner()` with `rememberScreenOwner()` in every route.
+  3. In the navigation write `key(Destination.encode(it))` instead of `key(it)`. An enum inside a destination has another hash in
+     every process, and nothing saved below that key is found again.
+  4. Copy `KeptDraftsTest` and give each of your forms a test in it. It runs in one process and does not see step 3: fill in a
+     form on a device, put the app in the background, `adb shell am kill <package>`, open it again. Passwords stay out of the
+     `SavedStateHandle`, for Android writes it to disk.
+
+**Every Android app**
+
+- `SbConfirmDialog`, `SbUnsavedDialog`, `SbBottomSheet`, `SbFeedback`, `SbMenu` and `SbSideMenu`: the second tap of the double
+  tap that opened one presses nothing in it and does not close it. Before, a second tap beside a question closed it again
+  (measured on a Galaxy S20 FE, from about 130 ms between the taps), and one on „Löschen“ or „Verwerfen“ confirmed. This
+  holds too for a menu that lies over its own key or that another menu opens.
+- The time is the same everywhere, for a window that opens and for one that closes: 300 ms from the moment the finger is
+  lifted until the next one touches the screen. `SbChoiceSheet`, `SbTimeSheet` and `SbSelectField` counted from their first
+  picture and held back a tap of its own on a slow phone; they no longer do.
+- Scrolling and dragging, TalkBack and a keyboard work at once, and a window that opens without a finger waits for nothing.
+- `SebaroAppTheme` and `SbScreen` stand before the `Window.Callback` of their window from the start, and stay: they learn there
+  which finger opened a window. Everything goes on to your own callback.
+
 ## v6.0.0
 
 A new look for every product: deeper, layered blues in dark, tiles, fields and keys that are three different things, a
@@ -97,7 +293,7 @@ the root folder of the app and leave out the copy, which stays as it is.
       and `below` switches by hand, or in light its sign is nearly invisible (1.3 : 1) and its band a heavy dark bar:
       `if (sbHasFace()) SbOnAppColor else c.onPlaceFill` on `sbAppColor(c.placeFill)`, and the ground
       `if (sbHasFace()) sbHeadBand() else c.track` under `sbAppColor(c.barFill)`.
-    - A length with two units is one value, `SbAnswer("1\u00A0h 27\u00A0min", word = "Schnarchen")`: with „min“ in `word` large
+    - A length with two units is one value, `SbAnswer("1\u00A0h\u00A027\u00A0min", word = "Schnarchen")`: with „min“ in `word` large
       text puts it under „1 h 27“.
     - Warning and error come first. In dark the orange, pink and green groups look almost like `warning`, `danger` and
       `success`: where such a state can stand in the same view, draw that thing in its `otherwise` colour. Its
@@ -1070,7 +1266,7 @@ changes over by hand where the product kept them)
   „backup off“; the backup then has to be set up again.
 - `feature/settings`: `backupRoute` and `restoreRoute` take their view model from their own
   `rememberViewModelStoreOwner()` (`hiltViewModel<…>(rememberViewModelStoreOwner())`) instead of the owner around the
-  pane.
+  pane. Since v6.0.1 it is `rememberScreenOwner()`: the other one loses what the view model saved when the process ends.
 - `NOTIFICATIONS.md`: words outside Compose resolve the app language with
   `sbResolveAppLocale(context, appLocales(resources), fallback = Locale.ENGLISH)`.
 
