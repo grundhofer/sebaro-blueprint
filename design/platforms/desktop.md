@@ -4,8 +4,8 @@ What holds for a desktop app beyond the core rules and the view types. Its parts
 
 ## Window
 
-- A window is title bar, sidebar, content, inspector and one action zone across its full width, set off by their
-  grounds, without lines. [DSK-01, EBE-08]
+- Title bar, sidebar and inspector stand on the window's ground. The content with its action zone is the one tile beside
+  them ([window](../parts/window.md)), without lines. [DSK-01, EBE-08]
 - macOS: our bar is the title bar. Windows and Linux: the system's frame, our bar below. [DSK-06]
 - Sidebar and inspector can be hidden or dragged narrower; the content keeps 480 px. [DSK-04]
 - Rows are 32, 48 or 64 px; 48 px under touch. [RAU-06]

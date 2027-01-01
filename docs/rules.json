@@ -522,15 +522,15 @@
   {
    "id": "EBE-08",
    "area": "ebenen",
-   "title": "Aktionszone über die ganze Fensterbreite",
-   "rule": "In a window the action zone spans the whole width under sidebar and content: the state sentence at the start, the main action at the end. Below 480 px the sentence stands above the key.",
-   "why": "The key stays where it is when a pane opens or closes.",
+   "title": "Aktionszone unter dem Inhalt",
+   "rule": "In a window with side panes the action zone stands under the content, in the same tile, never under a sidebar or an inspector: the state sentence at the start, the main action at the end. Without side panes it spans the window. Below 480 px the sentence stands above the key.",
+   "why": "The key acts on what the tile shows, and its light lies on the same ground.",
    "platforms": [
     "desktop",
     "web"
    ],
-   "status": "entschieden",
-   "changed": "2026-12-22"
+   "status": "vorläufig",
+   "changed": "2027-01-01"
   },
   {
    "id": "BEW-01",
@@ -1636,13 +1636,13 @@
    "id": "DSK-01",
    "area": "plattform-desktop",
    "title": "Aufbau des Fensters",
-   "rule": "Title bar, sidebar, content, inspector and one action zone, as named regions. The parts separate by their grounds: the sidebar `surface-sunken`, the content on `bg` with its tiles. Simple apps use one wide view.",
-   "why": "The same frame in every desktop app, with the classes of the web.",
+   "rule": "Title bar, sidebar, content, inspector and one action zone, as named regions. Title bar and side panes stand on the window's ground `bg` over their full height; the content with its action zone is the one tile beside them, `surface` for an open document, `bg` where the content is tiles itself. Simple apps use one wide view.",
+   "why": "One tile beside the panes shows at once what the window is about; the classes are those of the web.",
    "platforms": [
     "desktop"
    ],
    "status": "vorläufig",
-   "changed": "2026-12-22"
+   "changed": "2027-01-01"
   },
   {
    "id": "DSK-02",
